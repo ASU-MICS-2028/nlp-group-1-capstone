@@ -6,3 +6,9 @@ Every choice others should know about, one numbered file each, from [`TEMPLATE.m
 
 | Title | status | date |
 |---|---|---|
+| [Split the work by pipeline stage, plus a RAG-vs-MeMo experiment](0001-split-by-pipeline-stage.md) | Accepted | 2026-11-30 |
+| [Bernard takes data as he proposed; the other slots were drawn at random](0002-owners.md) | Accepted | 2026-11-30 |
+| [The day-1 contract between stages](0003-day-1-contract.md) | Proposed | 2026-11-30 |
+| [A lighter workflow than Prosit 3, so everyone uses it](0004-workflow.md) | Accepted | 2026-11-30 |
+| [Data sources, licences and what never goes in the repo](0005-data-sources-and-licences.md) | Accepted | 2026-11-30 |
+| [Kaggle for GPU work, no laptop training, cost stated before every run](0006-compute-and-api-cost.md) | Proposed | 2026-11-30 |
