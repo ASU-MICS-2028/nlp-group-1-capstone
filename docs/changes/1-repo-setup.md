@@ -7,6 +7,7 @@ ai-use: Claude Code ported the Prosit 3 scaffold and wrote the new scripts, temp
 ---
 
 # Repo setup: guards, indexes, workflow, skills, decisions 0001-0006
+
 ## What changed
 
 The empty repo is now a working team repo:

@@ -47,7 +47,7 @@ def change_file(pr: dict) -> tuple[str, str]:
         "",
     ]
     body = [f"## {name}\n\n{found[name]}\n" for name in KEPT if found.get(name)]
-    return f"{pr['headRefName']}.md", "\n".join(head) + "\n".join(body)
+    return f"{pr['headRefName']}.md", "\n".join(head) + "\n" + "\n".join(body)
 
 
 def main(argv=None) -> int:

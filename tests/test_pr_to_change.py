@@ -66,3 +66,8 @@ def test_cli_writes_nothing_on_error(tmp_path, monkeypatch):
     monkeypatch.setattr(p2c.subprocess, "run", lambda *a, **k: fake)
     assert p2c.main(["30", "--root", str(tmp_path)]) == 1
     assert not (tmp_path / "docs" / "changes").exists() or not any((tmp_path / "docs" / "changes").iterdir())
+
+
+def test_blank_line_after_title():
+    _, text = p2c.change_file(pr(FILLED))
+    assert "# Retrieval: BM25 baseline\n\n## What changed" in text
