@@ -28,6 +28,8 @@ Prosit 3's shared first task blocked everyone for 6 days. Here, every stage must
 - `utt_id` = `{source}:{YYYY-MM-DD}:{seq:05d}`.
 - `source` is `corpus` or `hansard_pdf`; `source_ref` is the corpus ID, or the PDF URL plus page.
 - `link_method` is `exact`, `same_day`, `parliament_list` or `unknown`. `mp_id` is empty **if and only if** `link_method` is `unknown`. A wrong MP is worse than `unknown`.
+- **Ambiguous name variants:** about 28 variants in `mps.csv` belong to more than one MP (surnames such as "Mensah" or "Mahama", initials such as "H. Iddrisu"). A variant that matches more than one MP must never decide a link on its own: narrow it down (same sitting, constituency, party) or link as `unknown`.
+- `utt_id`s are unique. `read_utterances(path, mps=...)` also checks that every `mp_id` is in the MP list.
 - Dates are ISO `YYYY-MM-DD`.
 
 **Sample** (`samples/utterances_sample.csv`, committed): about 200 utterances in exactly that format, from Hansard PDFs opened by hand (decision 0005), linked by hand. Written by Bernard (issue #5).

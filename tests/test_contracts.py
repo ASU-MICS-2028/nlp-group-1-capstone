@@ -61,3 +61,27 @@ def test_read_mps_variants_and_open_term(tmp_path):
 def test_read_topics(tmp_path):
     text = "topic,description\nroads and transport,Roads.\nhealth,Hospitals.\n"
     assert read_topics(write(tmp_path, text, "t.csv")) == ["roads and transport", "health"]
+
+
+MPS = "mp_id,name,name_variants,party,constituency,region,parliament,start_date,end_date\nabena-mensah,Abena Mensah,Abena Mensah,NDC,Ketu South,Volta,9,2025-01-07,\n"
+
+
+def test_unknown_mp_id_raises_when_mps_given(tmp_path):
+    mps = read_mps(write(tmp_path, MPS, "mps.csv"))
+    bad = OK1.replace(",abena-mensah,", ",abena-mensa,")
+    with pytest.raises(ValueError, match="row 2.*abena-mensa"):
+        read_utterances(write(tmp_path, UTT_HEAD + bad), mps=mps)
+    assert len(read_utterances(write(tmp_path, UTT_HEAD + OK1 + OK2), mps=mps)) == 2
+
+
+def test_bad_or_duplicate_utt_id_raises(tmp_path):
+    with pytest.raises(ValueError, match="utt_id"):
+        read_utterances(write(tmp_path, UTT_HEAD + OK1.replace("hansard_pdf:2026-11-18:00001", "x1", 1)))
+    with pytest.raises(ValueError, match="row 3.*duplicate"):
+        read_utterances(write(tmp_path, UTT_HEAD + OK1 + OK1))
+
+
+def test_ragged_row_raises(tmp_path):
+    bad = OK2.replace("Hear! Hear!", "Hear, hear, hear")
+    with pytest.raises(ValueError, match="row 2.*columns"):
+        read_utterances(write(tmp_path, UTT_HEAD + bad))

@@ -15,6 +15,9 @@ Conventions:
 - an empty CSV cell means None
 - name_variants is ";"-separated in CSV
 - mp_id is empty if and only if link_method is "unknown": a wrong MP is worse than "unknown"
+- a name variant in mps.csv can belong to more than one MP (surnames like "Mensah", initials like "H. Iddrisu").
+  A variant that matches more than one MP must never decide a link on its own: narrow it down (same sitting,
+  constituency, party) or link as "unknown"
 """
 
 import csv
@@ -26,6 +29,7 @@ SOURCES = ("corpus", "hansard_pdf")
 LINK_METHODS = ("exact", "same_day", "parliament_list", "unknown")
 STANCES = ("support", "oppose", "neutral")
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+UTT_ID = re.compile(r"(corpus|hansard_pdf):\d{4}-\d{2}-\d{2}:\d{5}")
 
 
 @dataclass(frozen=True)
@@ -79,6 +83,8 @@ def _rows(path, columns):
         if missing:
             raise ValueError(f"{path}: missing column(s) {', '.join(missing)}")
         for n, row in enumerate(reader, start=2):
+            if None in row:  # more cells than columns: an unquoted comma would silently cut the text
+                raise ValueError(f"{path}: row {n}: more cells than columns; quote any text that contains a comma")
             yield n, {c: (row[c] or "").strip() for c in columns}
 
 
@@ -100,14 +106,20 @@ def read_mps(path) -> list[MP]:
     return out
 
 
-def read_utterances(path) -> list[Utterance]:
-    out = []
+def read_utterances(path, mps: list[MP] | None = None) -> list[Utterance]:
+    """Pass mps (from read_mps) to also check that every mp_id exists in the MP list."""
+    known = {m.mp_id for m in mps} if mps is not None else None
+    out, seen = [], set()
     for n, r in _rows(path, [f.name for f in fields(Utterance)]):
+        _check(path, n, UTT_ID.fullmatch(r["utt_id"]), f"utt_id must look like hansard_pdf:2026-11-18:00042, got {r['utt_id']!r}")
+        _check(path, n, r["utt_id"] not in seen, f"duplicate utt_id {r['utt_id']!r}")
+        seen.add(r["utt_id"])
         _check(path, n, r["source"] in SOURCES, f"source must be one of {SOURCES}, got {r['source']!r}")
         _check(path, n, r["link_method"] in LINK_METHODS, f"link_method must be one of {LINK_METHODS}, got {r['link_method']!r}")
         _check(path, n, ISO_DATE.fullmatch(r["sitting_date"]), f"sitting_date must be YYYY-MM-DD, got {r['sitting_date']!r}")
         _check(path, n, bool(r["mp_id"]) != (r["link_method"] == "unknown"),
                f"mp_id {r['mp_id']!r} does not match link_method {r['link_method']!r} (empty mp_id if and only if 'unknown')")
+        _check(path, n, known is None or not r["mp_id"] or r["mp_id"] in known, f"mp_id {r['mp_id']!r} is not in the MP list")
         out.append(Utterance(**{**r, "mp_id": r["mp_id"] or None}))
     return out
 
