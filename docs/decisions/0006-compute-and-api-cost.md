@@ -26,5 +26,5 @@ Stance fine-tuning (C), embedding the corpus (R) and the MeMo memory model (M) n
 
 ## Consequences
 
-- Kaggle's weekly GPU quota is shared by nobody, but each person's is limited: plan big runs early.
+- Each member has their own weekly Kaggle GPU quota, so plan big runs early.
 - **Open:** the group's API spending ceiling. This decision becomes Accepted once the group sets it.
