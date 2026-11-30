@@ -1,0 +1,36 @@
+name: Task
+description: One unit of work, assigned to one person
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What will exist when this is finished, and why the project needs it.
+    validations:
+      required: true
+  - type: dropdown
+    id: slot
+    attributes:
+      label: Slot
+      options: [setup, D, R, M, G, C, A, knowledge, report, slides, reading, eval-set]
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: The steps; for each important step, the alternatives worth comparing (same test set, same scorer) and the failure cases worth testing; the expected GPU or API cost. The start-task skill fills this in with you.
+      value: "To be filled by start-task."
+  - type: input
+    id: blocked
+    attributes:
+      label: Blocked by
+      placeholder: "none, or #N"
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A checklist. Each item can be checked by running something.
+      value: "- [ ] "
+    validations:
+      required: true
