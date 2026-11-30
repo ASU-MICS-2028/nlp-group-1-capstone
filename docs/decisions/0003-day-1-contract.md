@@ -47,5 +47,6 @@ Prosit 3's shared first task blocked everyone for 6 days. Here, every stage must
 
 - R, G, C, M and A build against the sample from day 1, and the full data replaces it without code changes.
 - The sample comes from recent PDFs, which keep digits; the corpus has them stripped. Each stage re-checks on the full data at the day-7 milestone.
+- **The MP list has 275 rows, not 276.** Wikipedia's table lists no MP for **Akwatia**: the page says a by-election was held on 2 September 2025 after the MP's death, but the main table was not updated. The page also says **Tamale Central** has been vacant since the MP's death on 6 August 2025, yet its MP is still listed with no end date. Both are fixed by hand in issue #17 (slot A), not by padding the list.
 - Any change to these formats needs a new decision that supersedes this one.
 - Becomes **Accepted** when all five members have replied "ok" on issue #3.
