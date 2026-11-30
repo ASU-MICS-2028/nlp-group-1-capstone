@@ -87,3 +87,47 @@ def test_report_exception_is_pdf_only(tmp_path):
         d.mkdir()
         r = run_on(d, {name: "x"})
         assert r.returncode == 1, name
+
+
+def test_allows_code_under_pipeline_data(tmp_path):
+    r = run_on(tmp_path, {"pipeline/data/link.py": "print('hi')\n"})
+    assert r.returncode == 0, r.stderr
+
+
+def test_blocks_env_variants_and_more_keys(tmp_path):
+    keys = {
+        ".env.local": "X=1\n",
+        "a.md": "AIza" + "B" * 35 + "\n",
+        "b.md": "sk-proj-" + "a1_-" * 10 + "\n",
+        "c.md": "gsk_" + "a" * 44 + "\n",
+        "d.md": "ghp_" + "a" * 36 + "\n",
+    }
+    for name, text in keys.items():
+        d = tmp_path / name.replace(".", "_")
+        d.mkdir()
+        r = run_on(d, {name: text})
+        assert r.returncode == 1, name
+
+
+def test_allows_env_example(tmp_path):
+    r = run_on(tmp_path, {".env.example": "HF_TOKEN=\n"})
+    assert r.returncode == 0, r.stderr
+
+
+def test_size_uses_bytes_not_decoded_text(tmp_path):
+    p = tmp_path / "fig.png"
+    p.write_bytes(bytes(range(128, 256)) * (3 * 1024 * 1024 // 128))  # 3 MB of non-UTF-8 bytes
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "fig.png"], cwd=tmp_path, check=True)
+    r = subprocess.run([sys.executable, str(SCRIPT), "--staged"], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+
+
+def test_non_ascii_pdf_name_is_blocked_clearly(tmp_path):
+    r = run_on(tmp_path, {"Hansard – 18 Nov.pdf": "%PDF"})
+    assert r.returncode == 1 and "Hansard – 18 Nov.pdf" in r.stderr and "Traceback" not in r.stderr
+
+
+def test_report_pdf_only_at_top_level(tmp_path):
+    r = run_on(tmp_path, {"report/figures/hansard-2026-11-18.pdf": "%PDF"})
+    assert r.returncode == 1

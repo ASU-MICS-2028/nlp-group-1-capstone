@@ -1,0 +1,6 @@
+docs/changes/README.md merge=union
+docs/decisions/README.md merge=union
+knowledge/README.md merge=union
+knowledge/sources/README.md merge=union
+learnings/README.md merge=union
+eval/results/README.md merge=union
