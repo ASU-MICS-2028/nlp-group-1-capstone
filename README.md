@@ -1,3 +1,56 @@
 # What Did My MP Say?
 
-Setup in progress, see issue #1.
+ICS554 Natural Language Processing, Ashesi University, final project. NLP Group 1: Michael Boadi, Joseph Etse, Alice Kara-Acquah, Bernard Marfo, Eric Sunu.
+
+An app that tells any Ghanaian what their own MP has said in Parliament, on any topic, with proof. You give a place and a question ("What has my MP said about roads?"). It finds your MP, then writes a short summary of what they said, with every claim linked to the exact Hansard speech and date, plus their most-discussed topics and their stance over time. The Hansard is public but practically unread, so closing that gap is an NLP problem: linking speakers to MPs, retrieval, cited summaries and stance detection over a large, messy archive. We also compare RAG with MeMo ("Memory as a Model", 2026), which stores a corpus in a small fine-tuned model instead of a search index.
+
+## Results at a glance
+
+Coming soon. Every number will come from a saved file in [`eval/results/`](eval/results/README.md).
+
+## Who does what
+
+| Slot | What | Owner |
+|---|---|---|
+| D | Data: corpus loader, Hansard scraper, PDF → text, speaker → MP linking | Bernard |
+| R | Retrieval: BM25, dense, hybrid, reranker | Michael |
+| M | RAG vs MeMo experiment | Michael |
+| G | Cited answer writer and its faithfulness check | Alice |
+| C | Stance and topics over time | Eric |
+| A | MP lists, location → MP, the app; repo setup (lead) | Joseph |
+
+How owners were chosen: [decision 0002](docs/decisions/0002-owners.md). Work is tracked in [GitHub issues](https://github.com/ASU-MICS-2028/nlp-group-1-capstone/issues). The plan for each issue is in the issue itself. Each merged change has a file in [`docs/changes/`](docs/changes/README.md) saying who did it and how AI was used.
+
+## Start here
+
+1. Install [uv](https://docs.astral.sh/uv/), then run `uv sync`.
+2. Turn on the safety hook: `git config core.hooksPath .githooks`.
+3. Run `cp .env.example .env` and fill it in (never commit it).
+4. Find your work: `gh issue list --assignee <your GitHub login>`. With Claude Code, say "start #N".
+
+More setup is in [`knowledge/environment.md`](knowledge/environment.md). AI assistants read [`AGENTS.md`](AGENTS.md).
+
+## Folder guide
+
+| Folder | What is in it |
+|---|---|
+| [`knowledge/`](knowledge/README.md) | What the team knows, one idea per file: lectures, the brief, retrieval and LLM concepts, setup |
+| [`learnings/`](learnings/README.md) | What we found while building, one finding per file, including the options that lost |
+| [`docs/decisions/`](docs/decisions/README.md) | Numbered decision records |
+| [`docs/changes/`](docs/changes/README.md) | One change record per merged PR |
+| `common/` | The day-1 contract every stage uses: shared types, the MP list, the topic list |
+| `samples/` | A small sample of utterances in the final format |
+| `pipeline/` | One folder per stage: `data/`, `retrieval/`, `memo/`, `answer/`, `stance/` |
+| `app/` | Location → MP, and the Streamlit app |
+| [`eval/`](eval/README.md) | Fixed test sets and scorers; [`eval/results/`](eval/results/README.md) holds every saved result |
+| `report/` | The report |
+
+Slides live in the group's shared Drive (`NLP-GROUP-1/final project/`).
+
+## Data and licences
+
+- **Ghana Parliament speeches, 2005 – Jul 2024:** [`MARIANNE-INRIA/PoliticalDebatesCorpus-EN`](https://huggingface.co/datasets/MARIANNE-INRIA/PoliticalDebatesCorpus-EN), `africa.csv`, CC-BY-NC-ND 4.0. Downloaded by script into `data/` and **never committed**.
+- **Hansard, Aug 2024 onward:** daily PDFs from [parliament.gh](https://www.parliament.gh/docs?type=HS), fetched politely within `robots.txt`. Public record; the PDFs are **never committed**.
+- **MP lists:** Wikipedia (CC BY-SA 4.0), saved in `common/mps.csv` with attribution.
+
+Details and limits: [decision 0005](docs/decisions/0005-data-sources-and-licences.md).
