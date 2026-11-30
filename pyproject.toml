@@ -1,0 +1,18 @@
+[project]
+name = "nlp-group-1-capstone"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "lxml>=6.2.1",
+    "pandas>=3.1.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = ["network: needs the internet; run with: uv run pytest -m network"]
+addopts = "-m 'not network'"
