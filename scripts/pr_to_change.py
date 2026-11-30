@@ -47,7 +47,10 @@ def change_file(pr: dict) -> tuple[str, str]:
         "",
     ]
     body = [f"## {name}\n\n{found[name]}\n" for name in KEPT if found.get(name)]
-    return f"{pr['headRefName']}.md", "\n".join(head) + "\n" + "\n".join(body)
+    branch = pr["headRefName"]
+    if not re.fullmatch(r"\d+-[a-z0-9-]+", branch):  # e.g. patch-1, or a fork's main: name it <issue#>-<title slug>
+        branch = f"{closes.group(1)}-" + re.sub(r"[^a-z0-9]+", "-", pr["title"].lower()).strip("-")[:50].rstrip("-")
+    return f"{branch}.md", "\n".join(head) + "\n" + "\n".join(body)
 
 
 def main(argv=None) -> int:
