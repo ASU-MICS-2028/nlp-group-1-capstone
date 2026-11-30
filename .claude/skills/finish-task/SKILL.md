@@ -21,4 +21,5 @@ description: Use when a member believes their issue is done (e.g. "#8 is finishe
 
    `gh pr create --title "<title>" --body-file <file>`.
 5. **Generate the change file from the PR:** `python3 scripts/pr_to_change.py <PR#>`, then `python3 scripts/build_indexes.py`. Commit `Change record for #N` and push. If the script refuses, the PR body is missing something: fix the PR (`gh pr edit`) and run it again.
-6. **Say what is next:** once it merges, comment on any issue that was waiting on this one (`gh issue comment M --body "#N is merged: …"`).
+6. **If GitHub says the PR conflicts in a `README.md` index** (two PRs added files at once): `git merge origin/main` locally. The indexes merge on their own (`.gitattributes`: `merge=union`). Then run `python3 scripts/build_indexes.py`, commit and push.
+7. **Say what is next:** once it merges, comment on any issue that was waiting on this one (`gh issue comment M --body "#N is merged: …"`).

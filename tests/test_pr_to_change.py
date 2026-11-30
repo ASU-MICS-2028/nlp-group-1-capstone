@@ -71,3 +71,9 @@ def test_cli_writes_nothing_on_error(tmp_path, monkeypatch):
 def test_blank_line_after_title():
     _, text = p2c.change_file(pr(FILLED))
     assert "# Retrieval: BM25 baseline\n\n## What changed" in text
+
+
+def test_name_from_issue_when_branch_is_not_issue_slug():
+    for branch in ["ama/7-linker", "patch-1", "main"]:
+        name, _ = p2c.change_file(pr(FILLED, branch=branch))
+        assert name == "8-retrieval-bm25-baseline.md", branch

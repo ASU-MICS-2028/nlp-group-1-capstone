@@ -4,7 +4,8 @@
     python3 scripts/build_indexes.py --check   # exit 1 if any index is stale (hook and CI)
 
 Everything above the `<!-- index -->` line in a README is kept; everything below is replaced.
-Nobody edits below that line by hand, so parallel PRs never fight over an index.
+Nobody edits below that line by hand. Parallel PRs merge the indexes with git's union driver
+(.gitattributes); if rows come out in the wrong order, --check fails, and a rebuild fixes it.
 """
 
 import argparse
