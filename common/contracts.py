@@ -1,0 +1,128 @@
+"""The day-1 contract between stages (decision 0003). Every stage imports these types.
+
+Stage functions, each implemented in its own folder:
+
+    R  pipeline/retrieval/  search(query: str, mp_id: str | None = None, k: int = 10) -> list[Hit]
+    G  pipeline/answer/     answer(question: str, hits: list[Hit]) -> Answer
+    M  pipeline/memo/       memo_answer(question: str) -> Answer   (claims may have empty utt_ids: that is the finding)
+    C  pipeline/stance/     stance(text: str, topic: str) -> tuple[str, float]   (label in STANCES, probability)
+                            topics(mp_id: str) -> list[tuple[str, dict[int, int]]]   (topic, count by year)
+    A  app/                 find_mp(place: str) -> list[MP]
+
+Conventions:
+- utt_id = "{source}:{YYYY-MM-DD}:{seq:05d}", e.g. "hansard_pdf:2026-11-18:00042"
+- dates are ISO YYYY-MM-DD
+- an empty CSV cell means None
+- name_variants is ";"-separated in CSV
+- mp_id is empty if and only if link_method is "unknown": a wrong MP is worse than "unknown"
+- a name variant in mps.csv can belong to more than one MP (surnames like "Mensah", initials like "H. Iddrisu").
+  A variant that matches more than one MP must never decide a link on its own: narrow it down (same sitting,
+  constituency, party) or link as "unknown"
+"""
+
+import csv
+import re
+from dataclasses import dataclass, fields
+from pathlib import Path
+
+SOURCES = ("corpus", "hansard_pdf")
+LINK_METHODS = ("exact", "same_day", "parliament_list", "unknown")
+STANCES = ("support", "oppose", "neutral")
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+UTT_ID = re.compile(r"(corpus|hansard_pdf):\d{4}-\d{2}-\d{2}:\d{5}")
+
+
+@dataclass(frozen=True)
+class MP:
+    mp_id: str
+    name: str
+    name_variants: tuple[str, ...]
+    party: str
+    constituency: str
+    region: str
+    parliament: int
+    start_date: str
+    end_date: str | None
+
+
+@dataclass(frozen=True)
+class Utterance:
+    utt_id: str
+    sitting_date: str
+    source: str
+    source_ref: str
+    speaker_raw: str
+    mp_id: str | None
+    link_method: str
+    text: str
+
+
+@dataclass(frozen=True)
+class Hit:
+    utt_id: str
+    score: float
+
+
+@dataclass(frozen=True)
+class Claim:
+    text: str
+    utt_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Answer:
+    summary: str
+    claims: tuple[Claim, ...]
+
+
+def _rows(path, columns):
+    """Yield (row number, row dict) for each data row; the header is row 1."""
+    with open(Path(path), newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        missing = [c for c in columns if c not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"{path}: missing column(s) {', '.join(missing)}")
+        for n, row in enumerate(reader, start=2):
+            if None in row:  # more cells than columns: an unquoted comma would silently cut the text
+                raise ValueError(f"{path}: row {n}: more cells than columns; quote any text that contains a comma")
+            yield n, {c: (row[c] or "").strip() for c in columns}
+
+
+def _check(path, n, ok, message):
+    if not ok:
+        raise ValueError(f"{path}: row {n}: {message}")
+
+
+def read_mps(path) -> list[MP]:
+    out = []
+    for n, r in _rows(path, [f.name for f in fields(MP)]):
+        for d in ("start_date", "end_date"):
+            _check(path, n, not r[d] or ISO_DATE.fullmatch(r[d]), f"{d} must be YYYY-MM-DD, got {r[d]!r}")
+        _check(path, n, r["parliament"].isdigit(), f"parliament must be a number, got {r['parliament']!r}")
+        out.append(MP(
+            **{**r, "name_variants": tuple(v.strip() for v in r["name_variants"].split(";") if v.strip()),
+               "parliament": int(r["parliament"]), "end_date": r["end_date"] or None},
+        ))
+    return out
+
+
+def read_utterances(path, mps: list[MP] | None = None) -> list[Utterance]:
+    """Pass mps (from read_mps) to also check that every mp_id exists in the MP list."""
+    known = {m.mp_id for m in mps} if mps is not None else None
+    out, seen = [], set()
+    for n, r in _rows(path, [f.name for f in fields(Utterance)]):
+        _check(path, n, UTT_ID.fullmatch(r["utt_id"]), f"utt_id must look like hansard_pdf:2026-11-18:00042, got {r['utt_id']!r}")
+        _check(path, n, r["utt_id"] not in seen, f"duplicate utt_id {r['utt_id']!r}")
+        seen.add(r["utt_id"])
+        _check(path, n, r["source"] in SOURCES, f"source must be one of {SOURCES}, got {r['source']!r}")
+        _check(path, n, r["link_method"] in LINK_METHODS, f"link_method must be one of {LINK_METHODS}, got {r['link_method']!r}")
+        _check(path, n, ISO_DATE.fullmatch(r["sitting_date"]), f"sitting_date must be YYYY-MM-DD, got {r['sitting_date']!r}")
+        _check(path, n, bool(r["mp_id"]) != (r["link_method"] == "unknown"),
+               f"mp_id {r['mp_id']!r} does not match link_method {r['link_method']!r} (empty mp_id if and only if 'unknown')")
+        _check(path, n, known is None or not r["mp_id"] or r["mp_id"] in known, f"mp_id {r['mp_id']!r} is not in the MP list")
+        out.append(Utterance(**{**r, "mp_id": r["mp_id"] or None}))
+    return out
+
+
+def read_topics(path) -> list[str]:
+    return [r["topic"] for _, r in _rows(path, ["topic"])]

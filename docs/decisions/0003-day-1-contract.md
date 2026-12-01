@@ -28,6 +28,8 @@ Prosit 3's shared first task blocked everyone for 6 days. Here, every stage must
 - `utt_id` = `{source}:{YYYY-MM-DD}:{seq:05d}`.
 - `source` is `corpus` or `hansard_pdf`; `source_ref` is the corpus ID, or the PDF URL plus page.
 - `link_method` is `exact`, `same_day`, `parliament_list` or `unknown`. `mp_id` is empty **if and only if** `link_method` is `unknown`. A wrong MP is worse than `unknown`.
+- **Ambiguous name variants:** about 28 variants in `mps.csv` belong to more than one MP (surnames such as "Mensah" or "Mahama", initials such as "H. Iddrisu"). A variant that matches more than one MP must never decide a link on its own: narrow it down (same sitting, constituency, party) or link as `unknown`.
+- `utt_id`s are unique. `read_utterances(path, mps=...)` also checks that every `mp_id` is in the MP list.
 - Dates are ISO `YYYY-MM-DD`.
 
 **Sample** (`samples/utterances_sample.csv`, committed): about 200 utterances in exactly that format, from Hansard PDFs opened by hand (decision 0005), linked by hand. Written by Bernard (issue #5).
@@ -47,5 +49,6 @@ Prosit 3's shared first task blocked everyone for 6 days. Here, every stage must
 
 - R, G, C, M and A build against the sample from day 1, and the full data replaces it without code changes.
 - The sample comes from recent PDFs, which keep digits; the corpus has them stripped. Each stage re-checks on the full data at the day-7 milestone.
+- **The MP list has 275 rows, not 276.** Wikipedia's table lists no MP for **Akwatia**: the page says a by-election was held on 2 September 2025 after the MP's death, but the main table was not updated. The page also says **Tamale Central** has been vacant since the MP's death on 6 August 2025, yet its MP is still listed with no end date. Both are fixed by hand in issue #17 (slot A), not by padding the list.
 - Any change to these formats needs a new decision that supersedes this one.
 - Becomes **Accepted** when all five members have replied "ok" on issue #3.
