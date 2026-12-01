@@ -3,7 +3,9 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .env
-data/
+.env.*
+!.env.example
+/data/
 *.wav
 *.WAV
 *.mp3
@@ -14,7 +16,7 @@ data/
 *.webm
 *.tar.gz
 *.pdf
-!report/**/*.pdf
+!report/*.pdf
 CLAUDE.local.md
 .claude/settings.local.json
 .superpowers/
