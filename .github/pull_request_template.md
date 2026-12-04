@@ -18,4 +18,3 @@ Closes #
 ## Checklist
 - [ ] Every reported number is saved in `eval/results/`
 - [ ] `python3 scripts/build_indexes.py` was run
-- [ ] I can explain every line of this PR without AI (viva)
