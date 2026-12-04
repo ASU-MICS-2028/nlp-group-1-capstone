@@ -85,3 +85,9 @@ def test_ragged_row_raises(tmp_path):
     bad = OK2.replace("Hear! Hear!", "Hear, hear, hear")
     with pytest.raises(ValueError, match="row 2.*columns"):
         read_utterances(write(tmp_path, UTT_HEAD + bad))
+
+
+def test_very_long_speech_loads(tmp_path):
+    long_text = "word " * 60_000  # 300,000 characters: some corpus speeches pass csv's default 131,072 limit
+    p = write(tmp_path, f"{UTT_HEAD}corpus:2022-03-01:00001,2022-03-01,corpus,x#1,Speaker,,unknown,\"{long_text}\"\n")
+    assert len(read_utterances(p)[0].text) == len(long_text.strip())

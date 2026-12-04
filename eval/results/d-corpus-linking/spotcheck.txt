@@ -1,0 +1,103 @@
+# 60 random distinct (speaker, MP) links, seed 554. Checked by eye: speaker string vs MP name.
+parliament_list  'Mr. Alfred W. G. Abayateye'                  -> Alfred W. Gbordzor Abayateye
+exact            'Mr Ebo Barton-Odro) (MP'                     -> Ebo Barton-Odro
+parliament_list  'Mr. E. K. Bandua'                            -> Emmanuel Kwasi Bandua
+parliament_list  'Mr Hottordze'                                -> Alexander R Hottordze
+same_day         'Mr. Gyamfi'                                  -> Emmanuel Akwasi Gyamfi
+parliament_list  'Mr C. O. Amankwah'                           -> Collins Owusu Amankwah
+parliament_list  'Alhaji A. S. Boniface'                       -> Boniface Abubakar Saddique
+exact            'Mr Mahama Ayariga (MP'                       -> Mahama Ayariga
+parliament_list  'Mr P Dery'                                   -> Ambrose P. Dery
+parliament_list  'Mr. E.T.Mensah'                              -> Enoch Teye Mensah
+exact            'Dr. Joseph Samuel Annan'                     -> Joseph Samuel Annan
+parliament_list  'Mr David Assumeng'                           -> David Tetteh Assumeng
+exact            'Dr Mohammed Amin Adam) (MP'                  -> Mohammed Amin Adam
+parliament_list  'Mr Peter W. Pepera'                          -> Peter Wiafe Pepera
+parliament_list  'Dr. A. Osei'                                 -> Anthony Akoto Osei
+parliament_list  'Mr Frank B. Agyen'                           -> Frank Boakye Agyen
+parliament_list  'Ms Sophia K. E. Ackuaku'                     -> Sophia Karen Edem Ackuaku
+parliament_list  'Maj. (Dr) (Alhaji) Ahmed (retd'              -> Mustapha Ahmed
+parliament_list  'Mr G. K. Aboagye'                            -> George Kwame Aboagye
+parliament_list  'Mr Donkor'                                   -> Kwabena Donkor
+parliament_list  'Prof Ameyaw-Akumfi'                          -> Christopher Ameyaw-Akumfi
+exact            'Ms Elizabeth Ofosu-Adjare'                   -> Elizabeth Ofosu-Adjare
+same_day         'Mr Appiah-Kubi'                              -> Andy Kwame Appiah-Kubi
+parliament_list  'Mr N. S. Azumah'                             -> Azumah Namoro Sanda
+exact            'Mr Mustapha Ussif) (MP'                      -> Mustapha Ussif
+parliament_list  'Mr. Mike A.Hammah'                           -> Mike Allen Hammah
+parliament_list  'Maj Oduro(retd'                              -> Major. Derrick Oduro
+parliament_list  'Dr. Ayine'                                   -> Dominic Akuritinga Ayine
+parliament_list  'Mr K. A. Asiamah'                            -> Kwabena Amankwah Asiamah
+parliament_list  'Kyei-Mensah-Bonsu'                           -> Osei Kyei Mensah Bonsu
+exact            'Mr Stephen Amoah'                            -> Stephen Amoah
+parliament_list  'Mrs. Afeku'                                  -> Catherine Afeku
+exact            'Ms Joycelyn Tetteh'                          -> Joycelyn Tetteh
+same_day         'Ms Kusi'                                     -> Gifty Eugenia Kusi
+exact            'Capt. Nkrabeah Effah-Dartey(rtd.):'          -> Nkrabeah Effah Dartey
+parliament_list  'Mr. J. J. Appiah'                            -> Justice Joe Appiah
+parliament_list  'Ms Rosemund C. Abrah'                        -> Rosemund Comfort Abrah
+parliament_list  'Mr. K. Avedzi'                               -> James Klutse Avedzi
+parliament_list  'Mr Joseph Bipoba Naabu'                      -> Naabu Joseph Bipoba
+parliament_list  'Mr Y. Chireh'                                -> Joseph Yieleh Chireh
+parliament_list  'Capt. Effah-Dartey'                          -> Nkrabeah Effah Dartey
+parliament_list  'Dr. Akoto Osei'                              -> Anthony Akoto Osei
+parliament_list  'Mrs. Irene Addo'                             -> Irene Naa Torshie Addo
+exact            'Mr Robert Kwasi Amoah'                       -> Robert Kwasi Amoah
+parliament_list  'Mr Shaibu'                                   -> Shaibu Mahama Kalba
+parliament_list  'Dr Mathew O.Prempeh'                         -> Mathew Opoku Prempeh
+exact            'Mrs. Esther Obeng-Dapaah'                    -> Esther Obeng Dapaah
+exact            'Ms Gifty Twum-Ampofo)(MP)'                   -> Gifty Twum Ampofo
+parliament_list  'Mr Richard K. Sefe'                          -> Richard Kwame Sefe
+parliament_list  'Mrs Osei-Opare-'                             -> Akosua Frema Osei-Opare
+same_day         'Mr Gidisu'                                   -> Joe Kwashie Gidisu
+exact            'Prof. Aaron Michael Oquaye'                  -> Aaron Michael Oquaye
+exact            'Mr Patrick Banor'                            -> Patrick Banor
+exact            'Mr Joseph Cudjoe) (MP'                       -> Joseph Cudjoe
+parliament_list  'Mr Chireh'                                   -> Joseph Yieleh Chireh
+parliament_list  'Dr. K. Ampofo'                               -> Daniel Kwame Ampofo
+exact            'Mr Daniel Botwe'                             -> Daniel Botwe
+parliament_list  'Mr Kyei-Mensah-Bonsu'                        -> Osei Kyei Mensah Bonsu
+parliament_list  'Mr. Joseph Z.Amenowode'                      -> Joseph Zaphenat Amenowode
+parliament_list  'Mr G. K. Essilfie'                           -> Gabriel Kodwo Essilfie
+
+# Surname-first fallback links: 189 distinct, 7073 rows. Top 40 by rows:
+  2987 'Alhaji Muntaka' -> Muntaka Mohammed Mabarak
+  1139 'Mr Puozaa' -> Puozaa Mathias Asuma
+   687 'Alhaji Muntaka' -> Muntaka Mohammed Mubarak
+   190 'Mr Emmanuel Armah-Kofi Buah' -> Emmanuel Armah Kofi Buah
+   177 'Mr M. M. Ibrahim' -> Ibrahim Murtala Muhammed
+   155 'Mr Asamoa' -> Asamoa Yaw Buaben
+   137 'Mr. Bayon' -> Bayon Godfrey Tangu
+   132 'Alhaji Boniface' -> Boniface Abubakar Saddique
+    94 'Mr. Ofosu' -> Ofosu Asamoah
+    94 'Mr Ofosu' -> Ofosu Asamoah
+    80 'Mr Siaka' -> Siaka Stevens
+    55 'Mr. Asamoah Ofosu' -> Ofosu Asamoah
+    49 'Mr Murtala Muhammed Ibrahim' -> Ibrahim Murtala Muhammed
+    47 'Mr Mathias A. Puozaa' -> Puozaa Mathias Asuma
+    42 'Mr. Pele' -> Pele Tumbakura Abugu
+    41 'Mr Ussif' -> Ussif Mustapha
+    40 'Mr Sumah' -> Sumah Anthony Mwinikaara
+    39 'Mr Ibrahim Ahmed' -> Ahmed Ibrahim
+    36 'Alhaji Seidu Amadu' -> Amadu Seidu
+    36 'Mr Issifu' -> Issifu Seidu
+    35 'Mr Asamoah Ofosu' -> Ofosu Asamoah
+    35 'Mr Seidu Issifu' -> Issifu Seidu
+    34 'Mr Yaw Buaben Asamoa' -> Asamoa Yaw Buaben
+    34 'Mr Abdul-Aziz' -> Abdul-Aziz Mohammed
+    33 'Mr Murtala M. Ibrahim' -> Ibrahim Murtala Muhammed
+    28 'Mr Stevens Siaka' -> Siaka Stevens
+    28 'Mr Fuseini Issah' -> Issah Fuseini
+    24 'Mr Mohammed Abdul-Aziz' -> Abdul-Aziz Mohammed
+    21 'Alhaji Imoro' -> Imoro Yakubu Kakpagu
+    21 'Mr Issah' -> Issah Fuseini
+    17 'Mr Naabu' -> Naabu Joseph Bipoba
+    16 'Mr. Puozaa' -> Puozaa Mathias Asuma
+    16 'Kwabena Owusu Aduomi' -> Kwabena Owusu-Aduomi
+    15 'Mr. Boniface' -> Boniface Abubakar Saddique
+    13 'Mr Tampi' -> Tampi Achemapong Simon
+    12 'Mr. Masoud' -> Masoud Baba Abdul-Rahman
+    12 'Mr. Jabaah' -> Jabaah John Bennam
+    11 'Alhaji A. S. Boniface' -> Boniface Abubakar Saddique
+    11 'Mr Jabaah' -> Jabaah John Bennam
+    11 'Alhaji Yakubu K. Imoro' -> Imoro Yakubu Kakpagu

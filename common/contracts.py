@@ -21,6 +21,7 @@ Conventions:
 """
 
 import csv
+import sys
 import re
 from dataclasses import dataclass, fields
 from pathlib import Path
@@ -77,6 +78,7 @@ class Answer:
 
 def _rows(path, columns):
     """Yield (row number, row dict) for each data row; the header is row 1."""
+    csv.field_size_limit(sys.maxsize)  # some speeches are longer than csv's default 131,072 characters
     with open(Path(path), newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         missing = [c for c in columns if c not in (reader.fieldnames or [])]
