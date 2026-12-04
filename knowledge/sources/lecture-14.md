@@ -1,6 +1,6 @@
 ---
 title: "Lecture 14: The speech recognition pipeline (frames, features, CTC, LM rescoring, encoder-decoder, self-supervised pretraining); final project logistics"
-source: Lecture 14 recording (Week 12; exact date not in the recording file). The file named Lecture 15 is byte-identical to Lecture 14, so it is not summarised separately.
+source: Lecture 14 recording (Week 12; exact date not in the recording file).
 author: NLP Group 1
 ai-use: Claude summarised from the recording file's own summary section plus targeted reads of the transcript, not a full read; check before citing
 ---
