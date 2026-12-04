@@ -1,20 +1,36 @@
-"""Build common/mps.csv for the 9th Parliament from Wikipedia (decision 0003).
+"""Build common/mps.csv for the 4th to 9th Parliaments (2005 onward) from Wikipedia (decision 0003).
 
     uv run python scripts/build_mps.py
 
-One HTTP request. The page is CC BY-SA 4.0; common/README.md carries the attribution.
+Six HTTP requests, one page per election. The pages are CC BY-SA 4.0; common/README.md carries the attribution.
+One row per MP per Parliament; one mp_id per person across Parliaments.
 """
 
 import csv
 import re
+from datetime import date, timedelta
 import sys
+import time
 import unicodedata
 import urllib.request
 from pathlib import Path
 
 from lxml import html as lxml_html
 
-URL = "https://en.wikipedia.org/wiki/List_of_MPs_elected_in_the_2024_Ghanaian_general_election"
+URL = "https://en.wikipedia.org/wiki/List_of_MPs_elected_in_the_{}"
+PAGES = {  # Parliament -> the election that filled it
+    4: "2004_Ghanaian_parliamentary_election", 5: "2008_Ghanaian_parliamentary_election",
+    6: "2012_Ghanaian_parliamentary_election", 7: "2016_Ghanaian_parliamentary_election",
+    8: "2020_Ghanaian_general_election", 9: "2024_Ghanaian_general_election",
+}
+TERMS = {4: "2005-01-07", 5: "2009-01-07", 6: "2013-01-07", 7: "2017-01-07", 8: "2021-01-07", 9: "2025-01-07"}  # first sitting
+# 9th Parliament by-elections, from the 2024 page's "By-elections" section: (seat, winner, party, date[, region if the seat is not in the table])
+# ponytail: by-elections in the 4th-8th Parliaments are not listed; add them here if speaker linking needs them.
+BY_ELECTIONS = [
+    ("Akwatia", "Bernard Baidoo", "NDC", "2025-09-02", "Eastern"),  # Ernest Kumi won in 2024 but was never sworn in
+    ("Tamale Central", "Alidu Mahama Seidu", "NDC", "2025-09-30"),
+    ("Ayawaso East", "Baba Jamal", "NDC", "2026-03-03"),
+]
 COLUMNS = ["mp_id", "name", "name_variants", "party", "constituency", "region", "parliament", "start_date", "end_date"]
 TITLES = {"hon", "dr", "prof", "mr", "mrs", "ms", "rev", "alhaji", "hajia", "nana", "ing", "esq"}
 GHANAIAN_LETTERS = str.maketrans({"Ɛ": "E", "ɛ": "e", "Ɔ": "O", "ɔ": "o", "Ŋ": "Ng", "ŋ": "ng"})
@@ -45,19 +61,22 @@ def table_to_mps(html: str, parliament: int, start_date: str) -> list[dict]:
     """Read the page's MP table: region heading rows, header rows, then one row per seat."""
     doc = lxml_html.fromstring(html)
     table = next(t for t in doc.iter("table") if any(c.text_content().strip() == "Constituency" for c in t.iter("th")))
-    rows, seen, region = [], {}, ""
+    rows, seen, region, col = [], {}, "", 0
     for tr in table.iter("tr"):
         cells = [re.sub(r"\[[^\]]*\]", "", c.text_content()).strip() for c in tr.xpath("./th|./td")]
-        if not cells:
+        filled = [c for c in cells if c]
+        if not filled:
             continue
-        first = cells[0]
-        heading = re.match(r"(.+?) Region\b", first)
-        if heading and len(cells) == 1:
+        heading = re.match(r"(.+?) Region\b", filled[0])
+        if heading and len(filled) == 1:
             region = heading.group(1).strip()
             continue
-        if first == "Constituency" or len(cells) < 3 or not region:
+        if "Constituency" in cells:  # header row; the 2020 page has an extra "No." column first
+            col = cells.index("Constituency")
             continue
-        name = clean_name(cells[1])
+        if len(cells) < col + 3 or not region:
+            continue
+        seat, name, party = cells[col], clean_name(cells[col + 1]), cells[col + 2]
         if not name:  # a seat the page lists with no MP (e.g. after a by-election); see decision 0003
             continue
         base = slug(name)
@@ -66,12 +85,70 @@ def table_to_mps(html: str, parliament: int, start_date: str) -> list[dict]:
             "mp_id": base if seen[base] == 1 else f"{base}-{seen[base]}",
             "name": name,
             "name_variants": name_variants(name),
-            "party": cells[2].strip(),
-            "constituency": first.strip(),
+            "party": party.strip(),
+            "constituency": seat.strip(),
             "region": region,
             "parliament": parliament,
             "start_date": start_date,
             "end_date": None,
+        })
+    return rows
+
+
+def seat_key(seat: str) -> str:
+    """'Adansi-Akrofuom(formerly Akrofuom)' and 'Adansi Akrofuom' give the same key."""
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\(.*", "", seat).lower())
+
+
+def _day_before(iso: str) -> str:
+    return (date.fromisoformat(iso) - timedelta(days=1)).isoformat()
+
+
+def link_people(by_parliament: dict[int, list[dict]]) -> list[dict]:
+    """Give each person one mp_id across Parliaments, newest Parliament first so today's ids stay put.
+
+    Same name slug and same seat: the same person. Same slug, other seat, same party, only one candidate:
+    the same person (moved seat). Anything else: a new person with a -2, -3 suffix. A wrong MP is worse
+    than two ids for one person (decision 0003).
+    ponytail: exact slugs only, so a name spelled differently on two pages becomes two ids.
+    """
+    people, out = [], []
+    for parl in sorted(by_parliament, reverse=True):
+        used = set()
+        for r in by_parliament[parl]:
+            s, seat = slug(r["name"]), seat_key(r["constituency"])
+            cands = [p for p in people if p["slug"] == s and p["id"] not in used]
+            match = next((p for p in cands if seat in p["seats"]), None)
+            if match is None:
+                same_party = [p for p in cands if p["party"] == r["party"]]
+                match = same_party[0] if len(same_party) == 1 else None
+            if match is None:
+                n = sum(p["slug"] == s for p in people)
+                match = {"id": s if n == 0 else f"{s}-{n + 1}", "slug": s, "seats": set(), "party": r["party"]}
+                people.append(match)
+            match["seats"].add(seat)
+            used.add(match["id"])
+            nxt = TERMS.get(parl + 1)
+            out.append({**r, "mp_id": match["id"], "start_date": TERMS[parl], "end_date": _day_before(nxt) if nxt else None})
+    return out
+
+
+def apply_by_elections(rows: list[dict], by_elections) -> list[dict]:
+    """Close the sitting MP's row the day before each by-election and add the winner's row."""
+    rows, ids = [dict(r) for r in rows], {r["mp_id"] for r in rows}
+    for seat, name, party, day, *region in by_elections:
+        old = next((r for r in rows if seat_key(r["constituency"]) == seat_key(seat) and r["end_date"] is None), None)
+        if old:
+            old["end_date"] = _day_before(day)
+        base, n = slug(name), 1
+        while (f"{base}-{n}" if n > 1 else base) in ids:
+            n += 1
+        mp_id = f"{base}-{n}" if n > 1 else base
+        ids.add(mp_id)
+        rows.append({
+            "mp_id": mp_id, "name": name, "name_variants": name_variants(name), "party": party,
+            "constituency": old["constituency"] if old else seat, "region": old["region"] if old else region[0],
+            "parliament": old["parliament"] if old else max(TERMS), "start_date": day, "end_date": None,
         })
     return rows
 
@@ -85,12 +162,17 @@ def write_csv(rows: list[dict], path) -> None:
 
 
 def main() -> int:
-    req = urllib.request.Request(URL, headers={"User-Agent": "nlp-group-1-capstone/0.1"})
-    html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
-    rows = table_to_mps(html, parliament=9, start_date="2025-01-07")
+    by_parliament = {}
+    for parl, page in PAGES.items():
+        req = urllib.request.Request(URL.format(page), headers={"User-Agent": "nlp-group-1-capstone/0.1"})
+        html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+        by_parliament[parl] = table_to_mps(html, parliament=parl, start_date=TERMS[parl])
+        print(f"Parliament {parl}: {len(by_parliament[parl])} seats")
+        time.sleep(1)  # be polite to Wikipedia
+    rows = apply_by_elections(link_people(by_parliament), BY_ELECTIONS)
     out = Path(__file__).resolve().parents[1] / "common" / "mps.csv"
     write_csv(rows, out)
-    print(f"wrote {len(rows)} MPs to {out.relative_to(out.parents[1])}")
+    print(f"wrote {len(rows)} rows ({len({r['mp_id'] for r in rows})} people) to {out.relative_to(out.parents[1])}")
     return 0
 
 

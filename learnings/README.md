@@ -6,3 +6,4 @@ What we found while building: one finding per file, with numbers, and the option
 
 | Title | tags | author |
 |---|---|---|
+| [Matching MPs across Parliaments by name plus seat or party gives one id per person without wrong merges](mp-ids-across-parliaments.md) | [A, D, mps, linking] | Joseph Etse |
