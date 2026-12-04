@@ -29,8 +29,8 @@ Topics: n-gram language models · LLMs and pre-training · LLM post-training (in
 | 4–6 | Sep 28 – Oct 16 | **Prosit 2: LLM Agentic Application.** Topics: LLMs, post-training, information retrieval, RAG, agentic systems |
 | 7 | Oct 19–23 | **Close Prosit 2: presentations, report, viva, Quiz 2** |
 | 8 | Oct 26–30 | Mid-semester break |
-| 9–11 | Nov 2–20 | Prosit 3: Fine-tuning Speech Recognition Models (closes Week 11 with Quiz 3). **Out of date:** the class is behind the outline; Prosit 3 launched in Lecture 12 (Nov 9) and its deadline is not set yet |
-| 12–14 | Nov 23 – Dec 11 | Final project: code and presentations in Week 13, report and viva in Week 14 |
+| 9–11 | Nov 2–20 | Prosit 3: Fine-tuning Speech Recognition Models (closes Week 11 with Quiz 3). **Out of date:** the class is behind the outline; Prosit 3 launched in Lecture 12 (Nov 9) and its code is due Sun 6 Dec, with the presentation and quiz on Tue 8 Dec (Lecture 15) |
+| 12–14 | Nov 23 – Dec 11 | Final project: the outline said code and presentations in Week 13, report and viva in Week 14. **Out of date:** Lecture 15 moved it to Sun 13 Dec |
 
 ## Grading
 
