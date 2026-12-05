@@ -106,4 +106,4 @@ for i, (h, u) in enumerate(results, 1):
 
 st.divider()
 st.caption("Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the "
-           "original text, so figures may be missing. MP lists: Wikipedia (CC BY-SA 4.0). An Ashesi University ICS554 student project.")
+           "original text, so figures may be missing. MP lists: Wikipedia (CC BY-SA 4.0). Towns: GeoNames (CC BY 4.0). An Ashesi University ICS554 student project.")

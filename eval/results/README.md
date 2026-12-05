@@ -8,6 +8,7 @@ Every saved result, one folder per run: predictions, `scores.json`, logs, and a 
 |---|---|---|---|
 | [The app on the real data, four journeys, driven headless](a-app-smoke/run.md) | A | Joseph Etse | 4/4 journeys ran with no error; data loads in about 5 s |
 | [Place → MP lookup on 29 hand-labelled places (labels not yet checked)](a-find-mp/run.md) | A | Joseph Etse | right seat in the list 97%; exact list 79%; wrong-only 0 (29 places, unchecked labels) |
+| [Place → MP lookup with a GeoNames town gazetteer](a-find-mp-gazetteer/run.md) | A | Joseph Etse | right seat in list 81.2% (was 64.6%); exact 52.1% (was 50%); 2 wrong-only (was 1) on 48 sourced places |
 | [Place → MP lookup with old seat names (51 sourced renames and splits)](a-find-mp-old-names/run.md) | A | Joseph Etse | right seat in list 64.6% (was 62.5%); exact 50%; 1 wrong-only (48 sourced places) |
 | [Place → MP lookup on 48 web-verified places (baseline before old names and neighbourhoods)](a-find-mp-verified/run.md) | A | Joseph Etse | right seat in list 62.5%; exact 50%; 1 wrong-only (48 places, sourced labels) |
 | [Corpus speaker → MP link coverage (2005–2024)](d-corpus-linking/run.md) | D | Joseph Etse | 83.0% of named-member speeches linked; 60/60 spot-checked links correct |
