@@ -1,0 +1,181 @@
+{
+ "rows": 346173,
+ "by_link_method": {
+  "unknown": 173121,
+  "parliament_list": 141895,
+  "exact": 27241,
+  "same_day": 3916
+ },
+ "named_member_rows": 208384,
+ "named_member_by_link_method": {
+  "parliament_list": 141895,
+  "unknown": 35332,
+  "exact": 27241,
+  "same_day": 3916
+ },
+ "named_member_linked_share": 0.8304,
+ "people_linked": 704,
+ "sittings": 1583,
+ "top_unlinked_named_speakers": [
+  [
+   "Dr Prempeh",
+   1260
+  ],
+  [
+   "Mr Owusu-Agyemang",
+   812
+  ],
+  [
+   "Mr Amoako-Attah",
+   810
+  ],
+  [
+   "Mr. H. Iddrisu",
+   723
+  ],
+  [
+   "Alhaji I.A.B. Fuseini",
+   686
+  ],
+  [
+   "Mr J. B. Aidoo",
+   681
+  ],
+  [
+   "Alhaji Mohammed-Mubarak Muntaka",
+   583
+  ],
+  [
+   "Dr Alhassan",
+   507
+  ],
+  [
+   "Mr. Haruna Iddrisu",
+   491
+  ],
+  [
+   "Alhaji Abukari",
+   483
+  ],
+  [
+   "Prof. Gyan-Baffour",
+   464
+  ],
+  [
+   "Mr. Owusu-Agyemang",
+   422
+  ],
+  [
+   "Mr George",
+   398
+  ],
+  [
+   "Alhaji Fuseini",
+   360
+  ],
+  [
+   "Betty Mould-Iddrisu",
+   346
+  ],
+  [
+   "Mr Agyeman-Manu",
+   312
+  ],
+  [
+   "Mr K. S. Acheampong",
+   311
+  ],
+  [
+   "Mr Terkpeh",
+   307
+  ],
+  [
+   "Mr. A. S. K. Bagbin",
+   256
+  ],
+  [
+   "Mr Hackman Owusu-Agyemang",
+   245
+  ],
+  [
+   "Mr Ayariga",
+   230
+  ],
+  [
+   "Cecilia Abena Dapaah",
+   212
+  ],
+  [
+   "Kwaku Ofori Asiamah",
+   206
+  ],
+  [
+   "Mr. Hackman Owusu-Agyemang",
+   204
+  ],
+  [
+   "Mr Dominic B. A. Nitiwul",
+   201
+  ],
+  [
+   "Ken Ofori-Atta",
+   194
+  ],
+  [
+   "Mrs Owusu-Ekuful",
+   193
+  ],
+  [
+   "Alhaji Sumani Abukari",
+   189
+  ],
+  [
+   "Mr Alexander K. Afenyo-Markin",
+   184
+  ],
+  [
+   "Mr. Akologu",
+   177
+  ],
+  [
+   "Mr Kyerematen",
+   177
+  ],
+  [
+   "Dr Akoto",
+   174
+  ],
+  [
+   "Mr. F. K. Owusu-Adjapong",
+   172
+  ],
+  [
+   "Alhaji I. A. B. Fuseini",
+   167
+  ],
+  [
+   "Dr Kunbuor",
+   160
+  ],
+  [
+   "Mr Bedzrah",
+   153
+  ],
+  [
+   "Dr Clement A. Apaak",
+   151
+  ],
+  [
+   "Alhaji Inusah A. B. Fuseini",
+   150
+  ],
+  [
+   "Dr Oteng-Adjei",
+   150
+  ],
+  [
+   "Nana Abu-Bonsra",
+   143
+  ]
+ ]
+}
