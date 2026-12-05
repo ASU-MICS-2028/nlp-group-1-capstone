@@ -1,0 +1,109 @@
+"""What Did My MP Say? The page (issue #19).
+
+    uv run streamlit run app/streamlit_app.py
+
+Needs data/utterances_corpus.csv and data/index/bm25/ (see README "Start here").
+"""
+
+import csv
+import sys
+from pathlib import Path
+
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so `streamlit run` finds common/, pipeline/, app/
+
+from app.find_mp import find_mp  # noqa: E402
+from app.service import ROOT, load_default  # noqa: E402
+from common.contracts import read_topics  # noqa: E402
+
+st.set_page_config(page_title="What Did My MP Say?", page_icon="🇬🇭", layout="centered")
+
+
+@st.cache_resource(show_spinner="Loading 20 years of Parliament speeches...")
+def service():
+    return load_default()
+
+
+@st.cache_data
+def constituencies_by_region() -> dict[str, list[str]]:
+    out: dict[str, set[str]] = {}
+    with open(ROOT / "common" / "places.csv", encoding="utf-8", newline="") as f:
+        for p in csv.DictReader(f):
+            out.setdefault(p["region"], set()).add(p["constituency"])
+    return {r: sorted(s) for r, s in sorted(out.items())}
+
+
+def label(m) -> str:
+    return f"{m.name} ({m.party}), {m.constituency}"
+
+
+st.title("What Did My MP Say?")
+st.write("Find out what your Member of Parliament has said in Parliament, on any topic, with the record to prove it.")
+
+# 1. Where do you live?
+place = st.text_input("Your town or constituency", placeholder="e.g. Tamale, Ejisu, Ketu South")
+with st.expander("Or pick your constituency from a list"):
+    regions = constituencies_by_region()
+    region = st.selectbox("Region", [""] + list(regions), format_func=lambda r: r or "Choose a region")
+    if region:
+        seat = st.selectbox("Constituency", [""] + regions[region], format_func=lambda s: s or "Choose a constituency")
+        place = seat or place
+
+if not place.strip():
+    st.stop()
+
+svc = service()
+found = find_mp(place)
+if not found:
+    st.warning(f"We could not find a constituency for **{place}**. Try a nearby district capital, or pick from the list above.")
+    st.stop()
+
+mp = found[0] if len(found) == 1 else st.radio("More than one constituency matches. Which one is yours?", found, format_func=label)
+
+# 2. Whose speeches? (A new MP may have none yet: the records end in July 2024.)
+history = svc.seat_mps(mp)
+st.subheader(mp.name)
+st.caption(f"{mp.party} · {mp.constituency}, {mp.region} Region · MP since {mp.start_date[:4]}")
+speaker = mp
+if svc.speech_count(mp.mp_id) == 0:
+    st.info(f"We have no speeches from {mp.name} yet. Our records run from 2005 to July 2024, and newer ones are being added. "
+            "You can read what earlier MPs for this seat said.")
+    earlier = [m for m in history if m.mp_id != mp.mp_id and svc.speech_count(m.mp_id) > 0]
+    if not earlier:
+        st.stop()
+    speaker = st.selectbox("Earlier MPs for this seat", earlier,
+                           format_func=lambda m: f"{m.name} ({m.party}), until {(m.end_date or 'now')[:4]}")
+st.caption(f"{svc.speech_count(speaker.mp_id):,} speeches on record from {speaker.name}.")
+
+# 3. Ask
+topics = read_topics(ROOT / "common" / "topics.csv")
+pick = st.pills("Popular topics", topics, selection_mode="single")
+question = st.text_input(f"What has {speaker.name.split()[0]} said about...", value=pick or "", placeholder="e.g. roads, galamsey, teachers' pay")
+if not question.strip():
+    st.stop()
+
+results = svc.speeches(speaker.mp_id, question, k=8)
+if not results:
+    st.warning(f"No speech by {speaker.name} on record mentions that. Try other words.")
+    st.stop()
+
+answer, note = svc.cited_answer(question, results)
+number = {h.utt_id: i for i, (h, _) in enumerate(results, 1)}
+if answer:
+    st.markdown("#### In short")
+    for c in answer.claims:
+        refs = " ".join(f"[{number[u]}]" for u in c.utt_ids if u in number)
+        st.markdown(f"- {c.text} {refs}")
+elif note:
+    st.caption(note)
+
+st.markdown("#### What they said")
+for i, (h, u) in enumerate(results, 1):
+    with st.expander(f"[{i}] {u.sitting_date} · {u.speaker_raw}", expanded=i <= 2):
+        st.write(u.text if len(u.text) < 1500 else u.text[:1500] + "…")
+        st.caption(f"Source: Parliament of Ghana Hansard, sitting of {u.sitting_date} (corpus record {u.source_ref})")
+
+st.divider()
+st.caption("Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the "
+           "original text, so figures may be missing. MP lists: Wikipedia (CC BY-SA 4.0). An Ashesi University ICS554 student project.")
