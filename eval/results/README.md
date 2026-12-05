@@ -8,5 +8,6 @@ Every saved result, one folder per run: predictions, `scores.json`, logs, and a 
 |---|---|---|---|
 | [The app on the real data, four journeys, driven headless](a-app-smoke/run.md) | A | Joseph Etse | 4/4 journeys ran with no error; data loads in about 5 s |
 | [Place → MP lookup on 29 hand-labelled places (labels not yet checked)](a-find-mp/run.md) | A | Joseph Etse | right seat in the list 97%; exact list 79%; wrong-only 0 (29 places, unchecked labels) |
+| [Place → MP lookup on 48 web-verified places (baseline before old names and neighbourhoods)](a-find-mp-verified/run.md) | A | Joseph Etse | right seat in list 62.5%; exact 50%; 1 wrong-only (48 places, sourced labels) |
 | [Corpus speaker → MP link coverage (2005–2024)](d-corpus-linking/run.md) | D | Joseph Etse | 83.0% of named-member speeches linked; 60/60 spot-checked links correct |
 | [BM25 baseline search over the corpus table (speed and sample results)](r-bm25-baseline/run.md) | R | Joseph Etse | 326,637 speeches indexed in 21 s; median query 0.6 ms (quality not measured yet) |
