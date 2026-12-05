@@ -1,0 +1,30 @@
+place,expected,kind,checked
+Ejisu,Ejisu,constituency,no
+Ho Central,Ho Central,constituency,no
+Bawku Central,Bawku Central,constituency,no
+Ketu South,Ketu South,constituency,no
+Bantama,Bantama,constituency,no
+tamale south,Tamale South,lowercase,no
+  KETU NORTH ,Ketu North,lowercase,no
+Winneba,Effutu,capital,no
+Sunyani,Sunyani East,capital,no
+Bolgatanga,Bolgatanga Central,capital,no
+Wa,Wa Central,capital,no
+Goaso,Asunafo North,capital,no
+Techiman,Techiman South,capital,no
+Kete Krachi,Krachi West,capital,no
+Tamale,Tamale Central;Tamale North;Tamale South,several,no
+Tema,Tema East;Tema Central;Tema West,several,no
+Cape Coast,Cape Coast North;Cape Coast South,several,no
+Obuasi,Obuasi East;Obuasi West,several,no
+Madina,Madina,town,no
+Kasoa,Awutu Senya East,town,no
+Osu,Korle Klottey,town,no
+Nima,Ayawaso East,town,no
+Kumasi,Subin;Manhyia North;Manhyia South;Bantama;Nhyiaeso;Asawase;Kwadaso;Asokwa;Oforikrom;Suame;Old Tafo;Tafo Pankrono,several,no
+Tamle South,Tamale South,misspelling,no
+Bolgatanaga,Bolgatanga Central,misspelling,no
+Techimann,Techiman South,misspelling,no
+Ejisu Juaben,Ejisu,old name,no
+Lagos,,not in Ghana,no
+Zzyzx,,nonsense,no
