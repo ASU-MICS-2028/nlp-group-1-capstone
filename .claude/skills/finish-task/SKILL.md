@@ -18,7 +18,6 @@ description: Use when a member believes their issue is done (e.g. "#8 is finishe
    - **Who did it:** their name first, then anyone who helped;
    - **AI use:** a one-line summary first, then what AI did (which parts, which tool), what they did themselves, and how they checked the AI's part. Write it honestly; the course AI policy depends on it;
    - **Produced:** links to learnings, decisions and results.
-   - **Viva check:** ask once, "Can you explain every line of this PR without AI?" Add their answer as the last line of the body: `Viva check: yes` or `Viva check: not yet (<which parts>)`. It is a reminder, not a gate: open the PR either way.
 
    `gh pr create --title "<title>" --body-file <file>`.
 5. **Generate the change file from the PR:** `python3 scripts/pr_to_change.py <PR#>`, then `python3 scripts/build_indexes.py`. Commit `Change record for #N` and push. If the script refuses, the PR body is missing something: fix the PR (`gh pr edit`) and run it again.

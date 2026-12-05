@@ -18,4 +18,4 @@ One finding = one file. If you are writing a second heading, it is a second file
 
    Link related notes with `[[slug]]`. If a new technical word appears, check that `knowledge/` has a note for it, or write one.
 5. **If it led to a choice**, also record a decision (`.claude/skills/new-decision/SKILL.md`) and link this note from it.
-6. **Check with your member** that they could explain it in the viva without AI. Run `python3 scripts/build_indexes.py` and commit: `Learning: <title>`.
+6. Run `python3 scripts/build_indexes.py` and commit: `Learning: <title>`.
