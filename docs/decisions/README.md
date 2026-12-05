@@ -13,3 +13,4 @@ Every choice others should know about, one numbered file each, from [`TEMPLATE.m
 | [Data sources, licences and what never goes in the repo](0005-data-sources-and-licences.md) | Accepted | 2026-11-30 |
 | [Kaggle for GPU work, no laptop training, cost stated before every run](0006-compute-and-api-cost.md) | Proposed | 2026-11-30 |
 | [Keep "What Did My MP Say?" at full scope; final project due Sunday 13 December](0007-keep-mp-app-full-scope.md) | Accepted | 2026-12-04 |
+| [Host the app on one new Google Cloud VM, as Prosit 2 did](0008-host-on-one-gcp-vm.md) | Accepted | 2026-12-05 |

@@ -21,6 +21,8 @@ Coming soon. Every number will come from a saved file in [`eval/results/`](eval/
 
 How owners were chosen: [decision 0002](docs/decisions/0002-owners.md). Work is tracked in [GitHub issues](https://github.com/ASU-MICS-2028/nlp-group-1-capstone/issues). The plan for each issue is in the issue itself. Each merged change has a file in [`docs/changes/`](docs/changes/README.md) saying who did it and how AI was used.
 
+**Live:** https://34-38-179-68.sslip.io (one Google Cloud VM, decision 0008).
+
 ## Start here
 
 1. Install [uv](https://docs.astral.sh/uv/), then run `uv sync`.
