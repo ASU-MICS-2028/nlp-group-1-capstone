@@ -1,6 +1,6 @@
 """find_mp(place) -> list[MP]: the MPs sitting today for a constituency, district or town name (decision 0003).
 
-Tries, in order, stopping at the first that matches: the exact constituency, a district or its capital
+Tries, in order, stopping at the first that matches: the exact constituency, a district, its capital or an old seat name
 or a word inside constituency names ("Tamale" -> three seats), then a close spelling. Several MPs can come
 back; the app lets the person choose rather than guessing.
 """
@@ -39,7 +39,7 @@ def matching_seats(place: str, places: list[dict]) -> set[str]:
     by = lambda kinds: {key(p["constituency"]) for p in places if p["kind"] in kinds and key(p["place"]) == q}
     words = set(q.split())
     named = {key(p["constituency"]) for p in places if words <= set(key(p["constituency"]).split())}
-    seats = by({"constituency"}) or (by({"capital", "district"}) | named)  # "Obuasi": capital of one seat, name of two
+    seats = by({"constituency"}) or (by({"capital", "district", "old_name"}) | named)  # "Obuasi": capital of one seat, name of two
     if not seats:
         names = {key(p["place"]) for p in places}
         close = set(difflib.get_close_matches(q, names, n=3, cutoff=0.85))
