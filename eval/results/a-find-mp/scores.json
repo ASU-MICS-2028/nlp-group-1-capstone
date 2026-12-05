@@ -1,0 +1,366 @@
+{
+ "rows": 29,
+ "exact": 0.793,
+ "hit": 0.966,
+ "wrong": 0,
+ "unchecked_labels": 29,
+ "per_row": [
+  {
+   "place": "Ejisu",
+   "expected": "Ejisu",
+   "kind": "constituency",
+   "checked": "no",
+   "got": [
+    "ejisu"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Ho Central",
+   "expected": "Ho Central",
+   "kind": "constituency",
+   "checked": "no",
+   "got": [
+    "ho central"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Bawku Central",
+   "expected": "Bawku Central",
+   "kind": "constituency",
+   "checked": "no",
+   "got": [
+    "bawku central"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Ketu South",
+   "expected": "Ketu South",
+   "kind": "constituency",
+   "checked": "no",
+   "got": [
+    "ketu south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Bantama",
+   "expected": "Bantama",
+   "kind": "constituency",
+   "checked": "no",
+   "got": [
+    "bantama"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "tamale south",
+   "expected": "Tamale South",
+   "kind": "lowercase",
+   "checked": "no",
+   "got": [
+    "tamale south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "  KETU NORTH ",
+   "expected": "Ketu North",
+   "kind": "lowercase",
+   "checked": "no",
+   "got": [
+    "ketu north"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Winneba",
+   "expected": "Effutu",
+   "kind": "capital",
+   "checked": "no",
+   "got": [
+    "effutu"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Sunyani",
+   "expected": "Sunyani East",
+   "kind": "capital",
+   "checked": "no",
+   "got": [
+    "sunyani east",
+    "sunyani west"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Bolgatanga",
+   "expected": "Bolgatanga Central",
+   "kind": "capital",
+   "checked": "no",
+   "got": [
+    "bolgatanga central",
+    "bolgatanga east"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Wa",
+   "expected": "Wa Central",
+   "kind": "capital",
+   "checked": "no",
+   "got": [
+    "wa central",
+    "wa east",
+    "wa west"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Goaso",
+   "expected": "Asunafo North",
+   "kind": "capital",
+   "checked": "no",
+   "got": [
+    "asunafo north"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Techiman",
+   "expected": "Techiman South",
+   "kind": "capital",
+   "checked": "no",
+   "got": [
+    "techiman north",
+    "techiman south"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Kete Krachi",
+   "expected": "Krachi West",
+   "kind": "capital",
+   "checked": "no",
+   "got": [
+    "krachi west"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Tamale",
+   "expected": "Tamale Central;Tamale North;Tamale South",
+   "kind": "several",
+   "checked": "no",
+   "got": [
+    "tamale central",
+    "tamale north",
+    "tamale south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Tema",
+   "expected": "Tema East;Tema Central;Tema West",
+   "kind": "several",
+   "checked": "no",
+   "got": [
+    "tema central",
+    "tema east",
+    "tema west"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Cape Coast",
+   "expected": "Cape Coast North;Cape Coast South",
+   "kind": "several",
+   "checked": "no",
+   "got": [
+    "cape coast north",
+    "cape coast south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Obuasi",
+   "expected": "Obuasi East;Obuasi West",
+   "kind": "several",
+   "checked": "no",
+   "got": [
+    "obuasi east",
+    "obuasi west"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Madina",
+   "expected": "Madina",
+   "kind": "town",
+   "checked": "no",
+   "got": [
+    "madina"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Kasoa",
+   "expected": "Awutu Senya East",
+   "kind": "town",
+   "checked": "no",
+   "got": [
+    "awutu senya east"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Osu",
+   "expected": "Korle Klottey",
+   "kind": "town",
+   "checked": "no",
+   "got": [
+    "korle klottey"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Nima",
+   "expected": "Ayawaso East",
+   "kind": "town",
+   "checked": "no",
+   "got": [
+    "ayawaso east"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Kumasi",
+   "expected": "Subin;Manhyia North;Manhyia South;Bantama;Nhyiaeso;Asawase;Kwadaso;Asokwa;Oforikrom;Suame;Old Tafo;Tafo Pankrono",
+   "kind": "several",
+   "checked": "no",
+   "got": [
+    "bantama",
+    "manhyia north",
+    "manhyia south",
+    "nhyiaeso",
+    "subin"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Tamle South",
+   "expected": "Tamale South",
+   "kind": "misspelling",
+   "checked": "no",
+   "got": [
+    "tamale south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Bolgatanaga",
+   "expected": "Bolgatanga Central",
+   "kind": "misspelling",
+   "checked": "no",
+   "got": [
+    "bolgatanga central"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Techimann",
+   "expected": "Techiman South",
+   "kind": "misspelling",
+   "checked": "no",
+   "got": [
+    "techiman south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Ejisu Juaben",
+   "expected": "Ejisu",
+   "kind": "old name",
+   "checked": "no",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Lagos",
+   "expected": "",
+   "kind": "not in Ghana",
+   "checked": "no",
+   "got": [],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Zzyzx",
+   "expected": "",
+   "kind": "nonsense",
+   "checked": "no",
+   "got": [],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  }
+ ]
+}
