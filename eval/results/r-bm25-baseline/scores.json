@@ -1,0 +1,164 @@
+{
+ "indexed_speeches": 326637,
+ "build_seconds": 21.1,
+ "load_seconds": 0.8,
+ "median_query_ms": 0.6,
+ "queries": [
+  {
+   "query": "roads",
+   "mp_id": null,
+   "ms": 3.5,
+   "hits": 5,
+   "top": [
+    {
+     "utt_id": "corpus:2021-07-09:00022",
+     "score": 3.33,
+     "mp_id": "wisdom-kobena-mensah-woyome",
+     "start": "ngu): Toask the Minister for Roads andHighways when the followingtownship roads of major t"
+    },
+    {
+     "utt_id": "corpus:2021-06-24:00080",
+     "score": 3.32,
+     "mp_id": "wisdom-kobena-mensah-woyome",
+     "start": "h Tongu): Toask the Minister for Roads andHighways when the followingtownship roads of maj"
+    },
+    {
+     "utt_id": "corpus:2021-06-16:00096",
+     "score": 3.29,
+     "mp_id": "frank-annoh-dompreh",
+     "start": "Mr Speaker, my checks reveal that onrelative times, budget earmarked forcocoa roads have g"
+    }
+   ]
+  },
+  {
+   "query": "galamsey illegal mining",
+   "mp_id": null,
+   "ms": 0.6,
+   "hits": 5,
+   "top": [
+    {
+     "utt_id": "corpus:2006-10-31:00022",
+     "score": 11.68,
+     "mp_id": "daniel-kwame-ampofo",
+     "start": "Mr. Speaker, galamsey implies illegal mining. Underwhat clause of the Minerals and MiningL"
+    },
+    {
+     "utt_id": "corpus:2021-07-23:00300",
+     "score": 11.13,
+     "mp_id": null,
+     "start": "It is your first sentence or statement that I do notunderstand. Is it the case that yousai"
+    },
+    {
+     "utt_id": "corpus:2017-03-03:00052",
+     "score": 11.04,
+     "mp_id": null,
+     "start": "Thank you very much, Hon Member. There is a similar Statement from Hon George Mireku Duker"
+    }
+   ]
+  },
+  {
+   "query": "free senior high school",
+   "mp_id": null,
+   "ms": 1.4,
+   "hits": 5,
+   "top": [
+    {
+     "utt_id": "corpus:2014-03-07:00264",
+     "score": 12.5,
+     "mp_id": "frank-annoh-dompreh",
+     "start": "Mr Speaker, but in moving ahead yes, the Free SeniorHigh School that was negatively reject"
+    },
+    {
+     "utt_id": "corpus:2019-03-28:00150",
+     "score": 11.73,
+     "mp_id": "haruna-iddrisu",
+     "start": "Mr Speaker, is free senior high school capitalist?"
+    },
+    {
+     "utt_id": "corpus:2018-07-27:00020",
+     "score": 10.55,
+     "mp_id": "haruna-iddrisu",
+     "start": "Mr Speaker, I am done with the Free Senior High School programme;thank you. [Interruption."
+    }
+   ]
+  },
+  {
+   "query": "roads in Tamale",
+   "mp_id": "haruna-iddrisu",
+   "ms": 0.1,
+   "hits": 5,
+   "top": [
+    {
+     "utt_id": "corpus:2013-02-13:00091",
+     "score": 3.3,
+     "mp_id": "haruna-iddrisu",
+     "start": "Mr Speaker, I am a Member of Parliament for Tamale South."
+    },
+    {
+     "utt_id": "corpus:2024-02-13:00026",
+     "score": 3.08,
+     "mp_id": "haruna-iddrisu",
+     "start": "Mr Speaker, I thankyou for this rare opportunity for me tocome under Order of the Standing"
+    },
+    {
+     "utt_id": "corpus:2020-11-04:00018",
+     "score": 3.01,
+     "mp_id": "haruna-iddrisu",
+     "start": "Mr Speaker, for instance in Tamale South, I would [MR IDDRISU]want to know which police of"
+    }
+   ]
+  },
+  {
+   "query": "cedi depreciation",
+   "mp_id": "kwaku-agyemang-kwarteng",
+   "ms": 0.0,
+   "hits": 5,
+   "top": [
+    {
+     "utt_id": "corpus:2018-03-08:00197",
+     "score": 3.94,
+     "mp_id": "kwaku-agyemang-kwarteng",
+     "start": "Mr Speaker, the expression, Ghana cedi enteredbusiness lexicon post-redenominationbecause "
+    },
+    {
+     "utt_id": "corpus:2023-03-30:00085",
+     "score": 2.46,
+     "mp_id": "kwaku-agyemang-kwarteng",
+     "start": "Mr Speaker, it is important to know that, in the originalMotion, the domestic VAT has been"
+    },
+    {
+     "utt_id": "corpus:2022-07-22:00181",
+     "score": 2.27,
+     "mp_id": "kwaku-agyemang-kwarteng",
+     "start": "Mr Speaker, I would like Alhaji Muntaka to adverthis mind to this: even if we do notreduce"
+    }
+   ]
+  },
+  {
+   "query": "teachers allowance",
+   "mp_id": "osei-kyei-mensah-bonsu",
+   "ms": 0.1,
+   "hits": 5,
+   "top": [
+    {
+     "utt_id": "corpus:2011-11-15:00340",
+     "score": 5.05,
+     "mp_id": "osei-kyei-mensah-bonsu",
+     "start": "Mr Speaker, really, whether or not the word the isthere, in my view it does not spoil theb"
+    },
+    {
+     "utt_id": "corpus:2010-06-02:00298",
+     "score": 4.34,
+     "mp_id": "osei-kyei-mensah-bonsu",
+     "start": "Mr Speaker, with respect, I guess we have made a smallomission because clause provides for"
+    },
+    {
+     "utt_id": "corpus:2012-05-17:00057",
+     "score": 4.1,
+     "mp_id": "osei-kyei-mensah-bonsu",
+     "start": "Madam Speaker, the Hon Minister is talking aboutupgrading in their levels and paying somes"
+    }
+   ]
+  }
+ ]
+}
