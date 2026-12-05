@@ -17,7 +17,7 @@ sudo -u mpapp -H bash -lc "
   cd ~ && (test -d repo || git clone -q https://github.com/ASU-MICS-2028/nlp-group-1-capstone repo)
   cd repo && git fetch -q && git switch -q $BRANCH && git pull -q
   ~/.local/bin/uv sync -q
-  for i in 1 2 3; do ~/.local/bin/uv run python -m pipeline.data.download_corpus && break; test \$i = 3 && exit 1; sleep 30; done  # Hugging Face sometimes answers 502
+  ~/.local/bin/uv run python -m pipeline.data.download_corpus
   ~/.local/bin/uv run python -m pipeline.data.build_corpus
   ~/.local/bin/uv run python -m pipeline.retrieval.bm25"
 sudo tee /etc/caddy/Caddyfile >/dev/null <<CADDY
