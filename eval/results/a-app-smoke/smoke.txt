@@ -1,0 +1,46 @@
+
+=== Tamale South + roads
+exceptions: []
+  subheader: Haruna Iddrisu
+  caption: NDC · Tamale South, Northern Region · MP since 2025
+  caption: 4,737 speeches on record from Haruna Iddrisu.
+  caption: The written summary is not switched on yet.
+  caption: Source: Parliament of Ghana Hansard, sitting of 2016-06-01 (corpus record GhanaParliament_01-06-2016#174)
+  caption: Source: Parliament of Ghana Hansard, sitting of 2017-06-13 (corpus record GhanaParliament_13-06-2017#21)
+  caption: Source: Parliament of Ghana Hansard, sitting of 2017-12-15 (corpus record GhanaParliament_15-12-2017#37)
+  caption: Source: Parliament of Ghana Hansard, sitting of 2017-08-02 (corpus record GhanaParliament_02-08-2017#365)
+  caption: Source: Parliament of Ghana Hansard, sitting of 2017-08-02 (corpus record GhanaParliament_02-08-2017#363)
+  caption: Source: Parliament of Ghana Hansard, sitting of 2018-12-14 (corpus record GhanaParliament_14-12-2018#229)
+  caption: Source: Parliament of Ghana Hansard, sitting of 2020-07-29 (corpus record GhanaParliament_29-07-2020#62)
+  caption: Source: Parliament of Ghana Hansard, sitting of 2017-03-24 (corpus record GhanaParliament_24-03-2017#125)
+  caption: Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the original text, so figures may be missing. MP 
+  selectboxes: ['Region']
+  speeches shown: 8
+(first load incl. data: 5s)
+
+=== Tamale (several seats)
+exceptions: []
+  subheader: Suhuyini Alhassan Sayibu
+  caption: NDC · Tamale North, Northern Region · MP since 2025
+  caption: 235 speeches on record from Suhuyini Alhassan Sayibu.
+  radio options: ['Suhuyini Alhassan Sayibu (NDC), Tamale North', 'Haruna Iddrisu (NDC), Tamale South', 'Alidu Mahama Seidu (NDC), Tamale Central']
+  selectboxes: ['Region']
+  speeches shown: 0
+
+=== Ejisu (MP elected 2024: speeches?)
+exceptions: []
+  subheader: Kwabena Boateng
+  info: We have no speeches from Kwabena Boateng yet. Our records run from 2005 to July 2024, and newer ones are being added. You can read what earlier MPs for this sea
+  caption: NPP · Ejisu, Ashanti Region · MP since 2025
+  caption: 15 speeches on record from John Ampotuah Kumah.
+  caption: The written summary is not switched on yet.
+  caption: Source: Parliament of Ghana Hansard, sitting of 2021-11-25 (corpus record GhanaParliament_25-11-2021#178)
+  caption: Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the original text, so figures may be missing. MP 
+  selectboxes: ['Region', 'Earlier MPs for this seat']
+  speeches shown: 1
+
+=== Nonsense place
+exceptions: []
+  warning: We could not find a constituency for **Zzyzx**. Try a nearby district capital, or pick from the list above.
+  selectboxes: ['Region']
+  speeches shown: 0

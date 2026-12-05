@@ -26,7 +26,14 @@ How owners were chosen: [decision 0002](docs/decisions/0002-owners.md). Work is 
 1. Install [uv](https://docs.astral.sh/uv/), then run `uv sync`.
 2. Turn on the safety hook: `git config core.hooksPath .githooks`.
 3. Run `cp .env.example .env` and fill it in (never commit it).
-4. Find your work: `gh issue list --assignee <your GitHub login>`. With Claude Code, say "start #N".
+4. Build the data and run the app (about 4 minutes the first time; nothing here is committed):
+   ```
+   uv run python -m pipeline.data.download_corpus
+   uv run python -m pipeline.data.build_corpus
+   uv run python -m pipeline.retrieval.bm25
+   uv run streamlit run app/streamlit_app.py
+   ```
+5. Find your work: `gh issue list --assignee <your GitHub login>`. With Claude Code, say "start #N".
 
 More setup is in [`knowledge/environment.md`](knowledge/environment.md). AI assistants read [`AGENTS.md`](AGENTS.md).
 
