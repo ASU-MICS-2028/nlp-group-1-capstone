@@ -78,3 +78,11 @@ def test_capital_match_also_includes_seats_named_after_the_town():
                            ("Obuasi East", "Tutuka", "Obuasi East", "Ashanti")])
     mps = [mp("w", "Obuasi West"), mp("e", "Obuasi East")]
     assert sorted(m.mp_id for m in fm.find_mp("Obuasi", day="2026-01-01", mps=mps, places=places)) == ["e", "w"]
+
+
+def test_old_seat_name_finds_its_successors():
+    places = bp.to_places([("Ejisu Municipal", "Ejisu", "Ejisu", "Ashanti"), ("Juaben Municipal", "Juaben", "Juaben", "Ashanti")])
+    places += bp.old_name_places([{"old_name": "Ejisu-Juaben", "current": "Ejisu;Juaben"}], places)
+    mps = [mp("e", "Ejisu"), mp("j", "Juaben")]
+    assert sorted(m.mp_id for m in fm.find_mp("Ejisu Juaben", day="2026-01-01", mps=mps, places=places)) == ["e", "j"]
+    assert [m.mp_id for m in fm.find_mp("Ejisu", day="2026-01-01", mps=mps, places=places)] == ["e"]  # today's name wins

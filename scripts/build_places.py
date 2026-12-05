@@ -74,6 +74,13 @@ def to_places(rows) -> list[dict]:
     return out
 
 
+def old_name_places(old_rows, places) -> list[dict]:
+    """Seats renamed or split since 2004 (common/old_constituencies.csv, each row sourced) as extra place names."""
+    region = {p["constituency"]: p["region"] for p in places}
+    return [{"place": r["old_name"], "kind": "old_name", "constituency": seat, "region": region.get(seat, "")}
+            for r in old_rows for seat in r["current"].split(";")]
+
+
 def main() -> int:
     req = urllib.request.Request(URL, headers={"User-Agent": "nlp-group-1-capstone/0.1"})
     doc = lxml_html.fromstring(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
@@ -85,7 +92,10 @@ def main() -> int:
         region = re.sub(r"\s*Region\b.*", "", _text(heading[0])) if heading else ""
         rows += table_rows(t, region)
     places = to_places(rows)
-    out = Path(__file__).resolve().parents[1] / "common" / "places.csv"
+    common = Path(__file__).resolve().parents[1] / "common"
+    with open(common / "old_constituencies.csv", encoding="utf-8", newline="") as f:
+        places += old_name_places(list(csv.DictReader(f)), places)
+    out = common / "places.csv"
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
