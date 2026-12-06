@@ -1,0 +1,104 @@
+qid,mp_id,topic,question,pattern
+q001,osei-kyei-mensah-bonsu,roads and transport,Has my MP said anything about road tolls?,(?i)\btolls?\b|toll booth
+q002,osei-kyei-mensah-bonsu,security and policing,What has he said about the fighting in Bawku?,(?i)bawku|chieftaincy (dispute|conflict|crisis)
+q003,osei-kyei-mensah-bonsu,galamsey and environment,What does my MP think about galamsey destroying our rivers?,(?i)galamsey|illegal mining|small.?scale mining|polluted rivers?
+q004,osei-kyei-mensah-bonsu,housing,What has he said about building affordable houses for workers?,(?i)affordable housing|housing deficit|housing units|housing (scheme|project|programme)|Saglemi
+q005,anthony-akoto-osei,economy and budget,What did my MP say about Ghana going to the IMF for help?,\bIMF\b|(?i:International Monetary Fund|Fund programme)
+q006,anthony-akoto-osei,health,What has he said about money for the health insurance scheme?,\bNHIS\b|(?i:health insurance)
+q007,anthony-akoto-osei,foreign affairs and trade,What has my MP said about the loans we take from China?,\bChina\b|(?i:chinese|\bCDB\b)
+q008,haruna-iddrisu,jobs and youth,What has he said about the government's job schemes for the youth?,\bNYEP\b|\bYEA\b|GYEEDA|(?i:youth employment|employment (agency|programme|module))
+q009,haruna-iddrisu,roads and transport,What has my MP said about railways?,(?i)railways?|\brail\b
+q010,haruna-iddrisu,security and policing,What did he say about the Bawku conflict?,(?i)bawku|chieftaincy (dispute|conflict|crisis)
+q011,haruna-iddrisu,galamsey and environment,What has the Tamale South MP said about illegal mining?,(?i)galamsey|illegal mining|small.?scale mining
+q012,haruna-iddrisu,agriculture,Has my MP talked about fertiliser for farmers?,(?i)fertili[sz]er
+q013,james-klutse-avedzi,economy and budget,What has my MP said about how much debt Ghana owes?,(?i)public debt|debt (stock|sustainability|burden|levels?|servicing)|debt.to.GDP|indebted
+q014,james-klutse-avedzi,corruption and accountability,What did he say about judgment debts paid by government?,(?i)judge?ment debts?|Woyome
+q015,james-klutse-avedzi,energy and electricity,What has he said about how our oil money is spent?,(?i)petroleum revenue|oil revenue|ABFA|Annual Budget Funding Amount|Heritage Fund|Stabilisation Fund|Stabilization Fund
+q016,james-klutse-avedzi,water and sanitation,Has the Ketu North MP spoken about floods?,(?i)\bflood|tidal wave|sea erosion
+q017,james-klutse-avedzi,agriculture,What has my MP said about fishermen and premix fuel?,(?i)fisher|fishing|premix
+q018,joseph-yieleh-chireh,health,What has my MP said about nurses and midwives?,(?i)\bnurses?\b|nursing|midwi
+q019,joseph-yieleh-chireh,health,What did he say about malaria and other disease outbreaks?,(?i)malaria|cholera|ebola|meningitis|HIV|AIDS|tuberculosis|epidemic|outbreak
+q020,joseph-yieleh-chireh,local government and decentralisation,What has the Wa West MP said about the District Assemblies Common Fund?,(?i)common fund
+q021,joseph-yieleh-chireh,water and sanitation,What has he said about toilets and keeping our towns clean?,(?i)sanitation|toilets?|latrines?|waste management|refuse (collection|dump)|filth
+q022,cletus-apul-avoka,security and policing,What has my MP said about the conflict in Bawku?,(?i)bawku|chieftaincy (dispute|conflict|crisis)
+q023,cletus-apul-avoka,foreign affairs and trade,What has the Zebilla MP said about ECOWAS?,ECOWAS|(?i:economic community of west african)
+q024,cletus-apul-avoka,sports and culture,Has he spoken about sports in Ghana?,(?i)\bsports?\b|football|Black Stars|athlet|stadium
+q025,papa-owusu-ankomah,education,What has my MP said about teachers?,(?i)\bteachers?\b|teaching
+q026,papa-owusu-ankomah,security and policing,What did he say about the police service?,\b[Pp]olice\b|(?i:policing)
+q027,papa-owusu-ankomah,agriculture,What has the Sekondi MP said about fishermen?,(?i)fisher|fishing|premix|canoe
+q028,mark-assibey-yeboah,economy and budget,What did my MP say about how much Ghana is borrowing?,(?i)public debt|debt (stock|sustainability|burden|levels?|servicing)|debt.to.GDP|eurobond|borrowing
+q029,mark-assibey-yeboah,roads and transport,What has he said about our sea ports and harbours?,(?i)\bports?\b|harbou?r|Tema port|Takoradi port
+q030,mark-assibey-yeboah,agriculture,What has my MP said about Planting for Food and Jobs?,(?i)planting for food
+q031,mark-assibey-yeboah,jobs and youth,What has the New Juaben South MP said about unemployment?,(?i)unemploy|jobless|youth employment|job creation
+q032,alexander-afenyo-markin,agriculture,What has he said about the fisherfolk in his area?,(?i)fisher|fishing|premix|canoe
+q033,alexander-afenyo-markin,education,What is my MP's position on free SHS?,(?i)free SHS|free senior high|free secondary
+q034,alexander-afenyo-markin,corruption and accountability,What has he said about judgment debts?,(?i)judge?ment debts?|Woyome
+q035,ben-abdallah-banda,security and policing,What has my MP said about the police?,\b[Pp]olice\b|(?i:policing)
+q036,ben-abdallah-banda,housing,What has he said about land titles and the Lands Commission?,(?i)land title|land registr|lands commission|land guard|land tenure|stool land
+q037,ben-abdallah-banda,corruption and accountability,What has he said about the Auditor-General's findings?,(?i)auditor.?general
+q038,kwame-governs-agbodza,roads and transport,What has my MP said about the railway lines?,(?i)railways?|\brail\b
+q039,kwame-governs-agbodza,roads and transport,What does he think about road tolls?,(?i)\btolls?\b|toll booth
+q040,kwame-governs-agbodza,agriculture,What has he said about roads to cocoa farming areas?,(?i)cocoa roads?|feeder roads?|cocoa.growing areas
+q041,kwame-governs-agbodza,water and sanitation,Has the Adaklu MP talked about flooding?,(?i)\bflood
+q042,kwame-governs-agbodza,corruption and accountability,What has my MP said about how road contracts are awarded?,(?i)procurement|sole.?sourc|award(ing|ed)? (of )?(the )?contracts?|contracts? (were|was|are|is|being) awarded|single.?sourc
+q043,abdul-rashid-hassan-pelpuo,jobs and youth,What has my MP said about young people without jobs?,(?i)unemploy|jobless|youth employment|job creation
+q044,abdul-rashid-hassan-pelpuo,galamsey and environment,What has he said about galamsey?,(?i)galamsey|illegal mining|small.?scale mining
+q045,abdul-rashid-hassan-pelpuo,sports and culture,Has the Wa Central MP said anything about football and sports?,(?i)\bsports?\b|football|Black Stars|athlet|stadium
+q046,samuel-okudzeto-ablakwa,education,What has my MP said about free senior high school?,(?i)free SHS|free senior high|free secondary|progressively free
+q047,samuel-okudzeto-ablakwa,foreign affairs and trade,What has he said about ECOWAS?,ECOWAS|(?i:economic community of west african)
+q048,samuel-okudzeto-ablakwa,water and sanitation,Has the North Tongu MP spoken about floods in his area?,(?i)\bflood|spillage|Akosombo dam
+q049,samuel-okudzeto-ablakwa,sports and culture,What has he said about tourism?,(?i)touris
+q050,kobina-tahir-hammond,energy and electricity,What has my MP said about fuel prices?,(?i)fuel prices?|price of fuel|petrol|diesel|petroleum prices?|price of petroleum
+q051,kobina-tahir-hammond,energy and electricity,What has he said about Ghana's oil and gas?,(?i)oil and gas|crude oil|oil find|Jubilee|petroleum revenue|oil field|oil company
+q052,mahama-ayariga,security and policing,What has my MP said about the violence in Bawku?,(?i)bawku|chieftaincy (dispute|conflict|crisis)
+q053,mahama-ayariga,security and policing,Has he talked about armed robbery?,(?i)armed robbery|robbers?
+q054,mahama-ayariga,agriculture,What did he say about fertiliser for farmers?,(?i)fertili[sz]er
+q055,mahama-ayariga,local government and decentralisation,What has the Bawku Central MP said about the Common Fund?,(?i)common fund
+q056,frank-annoh-dompreh,galamsey and environment,What has my MP said about climate change?,(?i)climate change|global warming|carbon|greenhouse|deforestation
+q057,frank-annoh-dompreh,roads and transport,What has he said about railways?,(?i)railways?|\brail\b
+q058,frank-annoh-dompreh,water and sanitation,Has the Nsawam Adoagyiri MP spoken about floods?,(?i)\bflood
+q059,ahmed-ibrahim,agriculture,What has my MP said about Planting for Food and Jobs?,(?i)planting for food
+q060,ahmed-ibrahim,local government and decentralisation,What has the Banda MP said about the Common Fund?,(?i)common fund
+q061,ahmed-ibrahim,foreign affairs and trade,What has he said about ECOWAS?,ECOWAS|(?i:economic community of west african)
+q062,isaac-kwame-asiamah,sports and culture,What has my MP said about the Black Stars and football?,(?i)black stars|football|world cup|AFCON|black queens|black satellites
+q063,isaac-kwame-asiamah,jobs and youth,What has he said about jobs for the youth?,(?i)unemploy|jobless|youth employment|job creation|\bYEA\b|NYEP
+q064,isaac-kwame-asiamah,security and policing,Has the Atwima-Mponua MP talked about armed robbery?,(?i)armed robbery|robbers?
+q065,sarah-adwoa-safo,corruption and accountability,What has my MP said about public procurement?,(?i)procurement|sole.?sourc|single.?sourc
+q066,sarah-adwoa-safo,roads and transport,What has she said about road accidents?,(?i)road (accidents?|safety|crash)|accidents on|carnage
+q067,sarah-adwoa-safo,corruption and accountability,What has she said about the Auditor-General's reports?,(?i)auditor.?general
+q068,emmanuel-armah-kofi-buah,energy and electricity,What has my MP said about dumsor?,(?i)dumsor|power (outage|cuts?|crisis|supply)|load.?shedding|erratic power
+q069,emmanuel-armah-kofi-buah,energy and electricity,What has he said about electricity tariffs?,(?i)tariffs?
+q070,emmanuel-armah-kofi-buah,jobs and youth,What has the Ellembelle MP said about small businesses?,(?i)small (and medium )?(scale )?(businesses|enterprises)|\bSMEs?\b|local content
+q071,cassiel-ato-baah-forson,economy and budget,What has my MP said about the IMF programme?,\bIMF\b|(?i:International Monetary Fund|Fund programme)
+q072,cassiel-ato-baah-forson,agriculture,What has he said about cocoa farmers and COCOBOD?,(?i)cocoa|cocobod
+q073,cassiel-ato-baah-forson,economy and budget,What has he said about Ghana's debt?,(?i)public debt|debt (stock|sustainability|burden|levels?|servicing|restructuring|exchange)|debt.to.GDP|eurobond
+q074,matthew-opoku-prempeh,health,What has my MP said about disease outbreaks like COVID?,(?i)covid|coronavirus|pandemic|malaria|cholera|ebola|outbreak
+q075,matthew-opoku-prempeh,sports and culture,Has the Manhyia South MP spoken about sports?,(?i)\bsports?\b|football|Black Stars|athlet|stadium
+q076,matthew-opoku-prempeh,local government and decentralisation,What has he said about the Common Fund?,(?i)common fund
+q077,benjamin-komla-kpodo,local government and decentralisation,What has my MP said about the District Assemblies Common Fund?,(?i)common fund
+q078,benjamin-komla-kpodo,agriculture,What has the Ho Central MP said about cocoa?,(?i)cocoa|cocobod
+q079,benjamin-komla-kpodo,corruption and accountability,What has he said about procurement?,(?i)procurement|sole.?sourc|single.?sourc
+q080,dominc-aduna-bingab-nitiwul,security and policing,What has my MP said about the chieftaincy conflicts in Bimbilla and the north?,(?i)bimbilla|chieftaincy (dispute|conflict|crisis)|bawku|curfew
+q081,dominc-aduna-bingab-nitiwul,sports and culture,Has he spoken about sports?,(?i)\bsports?\b|football|Black Stars|athlet|stadium
+q082,dominc-aduna-bingab-nitiwul,health,What has the Bimbilla MP said about diseases like malaria?,(?i)malaria|cholera|ebola|meningitis|guinea worm|HIV|outbreak|covid
+q083,collins-dauda,water and sanitation,What has my MP said about clean drinking water?,(?i)potable water|drinking water|boreholes?|Ghana Water|water supply|water systems?
+q084,collins-dauda,galamsey and environment,What has he said about illegal mining?,(?i)galamsey|illegal mining|small.?scale mining
+q085,collins-dauda,housing,What has the Asutifi South MP said about land and the Lands Commission?,(?i)land title|land registr|lands commission|land guard|land tenure|stool land|land administration
+q086,collins-dauda,galamsey and environment,Has he spoken about forests and climate change?,(?i)climate change|deforestation|forest reserves?|afforestation|tree planting
+q087,gifty-eugenia-kusi,energy and electricity,What has my MP said about fuel prices?,(?i)fuel prices?|price of fuel|petrol|diesel|petroleum prices?|price of petroleum
+q088,gifty-eugenia-kusi,water and sanitation,What has she said about water supply in her area?,(?i)potable water|drinking water|boreholes?|Ghana Water|water supply|water systems?
+q089,gifty-eugenia-kusi,education,What has the Tarkwa-Nsuaem MP said about teachers?,(?i)\bteachers?\b|teaching
+q090,cletus-apul-avoka,housing,Has the Zebilla MP spoken about rent and landlords?,\b[Rr]ent [Aa]ct|(?i:landlords?|rent advance|tenants?|Rent Control)
+q091,haruna-iddrisu,education,What has my MP said about the school feeding programme?,(?i)school feeding
+q092,mark-assibey-yeboah,foreign affairs and trade,What has he said about Ghanaians living abroad?,(?i)diaspora|Ghanaians (living )?abroad|remittances
+q093,anthony-akoto-osei,security and policing,What has my MP said about the Bawku conflict?,(?i)bawku|chieftaincy (dispute|conflict|crisis)
+q094,ben-abdallah-banda,energy and electricity,What has my MP said about fuel prices?,(?i)fuel prices?|price of fuel|petrol|diesel|petroleum prices?|price of petroleum
+q095,cletus-apul-avoka,galamsey and environment,What has he said about galamsey?,(?i)galamsey|illegal mining|small.?scale mining
+q096,papa-owusu-ankomah,education,What did my MP say about free SHS?,(?i)free SHS|free senior high|free secondary|progressively free
+q097,joseph-yieleh-chireh,energy and electricity,What has he said about Ghana's oil and gas?,(?i)oil and gas|crude oil|oil find|Jubilee|petroleum revenue|oil field|oil company
+q098,kwame-governs-agbodza,energy and electricity,What has my MP said about electricity tariffs?,(?i)tariffs?|electricity bills?|utility (bills?|prices?)
+q099,matthew-opoku-prempeh,foreign affairs and trade,What has he said about ECOWAS?,ECOWAS|(?i:economic community of west african)
+q100,benjamin-komla-kpodo,housing,What has my MP said about affordable housing?,(?i)affordable housing|housing deficit|housing units|housing (scheme|project|programme)|Saglemi|\bhousing\b
+q101,collins-dauda,economy and budget,What has he said about the IMF?,\bIMF\b|(?i:International Monetary Fund)
+q102,dominc-aduna-bingab-nitiwul,sports and culture,What has my MP said about tourism?,(?i)touris|festival|creative arts
+q103,cassiel-ato-baah-forson,sports and culture,Has he ever spoken about sports?,(?i)\bsports?\b|football|Black Stars|athlet|stadium
