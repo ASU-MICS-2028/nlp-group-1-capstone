@@ -1,0 +1,26 @@
+{
+ "questions": 103,
+ "no_answer": 10,
+ "candidates": 6387,
+ "unjudged": 0,
+ "relevant_by_source": {
+  "bm25": 730,
+  "keyword": 1697,
+  "random": 59
+ },
+ "relevant_missed_by_bm25_top30": 1176,
+ "relevant_total": 1906,
+ "spot_check": {
+  "pairs": 58,
+  "agree": 54,
+  "haiku_yes_opus_no": 3,
+  "haiku_no_opus_yes": 1
+ },
+ "recheck": {
+  "pairs": 11,
+  "agree": 5,
+  "haiku_yes_opus_no": 6,
+  "haiku_no_opus_yes": 0
+ },
+ "spent_this_run_usd": 0.0
+}

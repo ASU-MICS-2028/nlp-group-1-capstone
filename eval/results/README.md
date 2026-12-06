@@ -15,3 +15,4 @@ Every saved result, one folder per run: predictions, `scores.json`, logs, and a 
 | [Cited answers from retrieved speeches (Claude Opus 5.5)](g-cited-answers/run.md) | G | Joseph Etse | 63/63 claims cite a retrieved speech; 58/63 (92%) supported by a Claude judge; 3/3 off-topic refused; US$0.58 |
 | [Claude API smoke test](llm-smoke-test/run.md) | G | Joseph Etse | 1 live call OK: claude-opus-5-5, 1.6 s, US$0.0017 |
 | [BM25 baseline search over the corpus table (speed and sample results)](r-bm25-baseline/run.md) | R | Joseph Etse | 326,637 speeches indexed in 21 s; median query 0.6 ms (quality not measured yet) |
+| [The labelled question set (eval/questions.csv), machine-drafted](r-question-set/run.md) | R | Joseph Etse | 103 questions (93 with an answer, 10 with none), 26 MPs, 15/15 topics, 1,906 relevant speeches; Haiku vs Opus agree on 54/58 spot-checked verdicts; US$0.76 |
