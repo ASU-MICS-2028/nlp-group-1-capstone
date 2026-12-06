@@ -1,0 +1,16 @@
+{
+ "labels_by": {
+  "person": 0,
+  "opus": 200
+ },
+ "haiku_pledge_precision": 0.538,
+ "haiku_pledge_recall_within_candidates": 1.0,
+ "keyword_filter_dropped_real_pledges": "0 of 50",
+ "link_same_pledge_precision": 0.5,
+ "link_label_accuracy": 0.78,
+ "n": {
+  "detect": 100,
+  "filtered": 50,
+  "link": 50
+ }
+}

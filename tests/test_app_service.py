@@ -63,3 +63,28 @@ def test_spent_daily_cap_gets_a_plain_note():
         raise SpendCapReached()
     answer, note = svc(capped).cited_answer("roads", svc().speeches("a", "roads"))
     assert answer is None and "tomorrow" in note
+
+
+def test_promises_grouped_by_mp_with_their_followups_in_date_order(tmp_path):
+    import json
+    from app.service import load_promises
+    p = {"pledge_id": "corpus:2019-03-05:00007#1", "utt_id": "corpus:2019-03-05:00007", "mp_id": "murtala",
+         "date": "2019-03-05", "what": "Tar the road", "place": "Tamale", "promiser": "mp", "sentence": "I will..."}
+    (tmp_path / "pledges.jsonl").write_text(json.dumps(p) + "\n")
+    (tmp_path / "followups.jsonl").write_text("".join(json.dumps(f) + "\n" for f in [
+        {"pledge_id": p["pledge_id"], "utt_id": "corpus:2023-01-01:00002", "label": "done", "why": "finished"},
+        {"pledge_id": p["pledge_id"], "utt_id": "corpus:2021-01-01:00002", "label": "in_progress", "why": "half"}]))
+    got = load_promises(tmp_path)
+    assert list(got) == ["murtala"]
+    assert [f["utt_id"] for f in got["murtala"][0]["followups"]] == ["corpus:2021-01-01:00002", "corpus:2023-01-01:00002"]
+    assert load_promises(tmp_path / "missing") == {}
+
+
+def test_news_check_out_of_budget_says_so():
+    from common.llm import SpendCapReached
+
+    def broke(pledge):
+        raise SpendCapReached()
+    s = Service(MPS, UTTS, fake_search, news_fn=broke)
+    result, note = s.news({"pledge_id": "x"})
+    assert result is None and "tomorrow" in note
