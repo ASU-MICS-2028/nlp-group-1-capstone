@@ -1,1 +1,9 @@
-judged; $0.58
+451 pledges to re-check; batch msgbatch_01NW6jsYpURZXvEuiACKyDJd
+229 of 451 pledges confirmed; 0 without an answer; $0.53
+1071 pairs from 229 pledges; batch msgbatch_01S5qorqS46wtCEeMinprNAn
+293 follow-ups of 1071 pairs; 0 failed; $0.06
+293 follow-ups to re-check; batch msgbatch_01CTcbSXyJUDvYqCkomPoGvM
+201 of 293 follow-ups confirmed; 0 without an answer; $0.37
+200 rows -> /Users/josetseph/Projects/Technical/ashesi/nlp-group-1-capstone/data/promises/label_sheet.csv
+judged; $0.65
+[exited with code 0]

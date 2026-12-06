@@ -68,8 +68,8 @@ def score():
     rel = lambda x: x != "unrelated"  # noqa: E731
     out = {
         "labels_by": {"person": sum(bool(r["gold"]) for r in rows), "opus": sum(not r["gold"] for r in rows)},
-        "haiku_pledge_precision": round(tp / max(tp + fp, 1), 3),
-        "haiku_pledge_recall_within_candidates": round(tp / max(tp + fn, 1), 3),
+        "pledge_precision": round(tp / max(tp + fp, 1), 3),
+        "pledge_recall_within_candidates": round(tp / max(tp + fn, 1), 3),
         "keyword_filter_dropped_real_pledges": f"{sum(r['truth'] == 'yes' for r in missed)} of {len(missed)}",
         "link_same_pledge_precision": round(sum(rel(r["machine"]) and rel(r["truth"]) for r in link)
                                             / max(sum(rel(r["machine"]) for r in link), 1), 3),
