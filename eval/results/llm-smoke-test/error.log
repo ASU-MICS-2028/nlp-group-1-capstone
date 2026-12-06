@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/josetseph/Projects/Technical/ashesi/nlp-group-1-capstone/eval/results/llm-smoke-test/check.py", line 5, in <module>
+    r = client().messages.create(model=MODEL, max_tokens=300, output_config={"effort": "low"},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/josetseph/Projects/Technical/ashesi/nlp-group-1-capstone/.venv/lib/python3.12/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/josetseph/Projects/Technical/ashesi/nlp-group-1-capstone/.venv/lib/python3.12/site-packages/anthropic/resources/messages/messages.py", line 1279, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/josetseph/Projects/Technical/ashesi/nlp-group-1-capstone/.venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 1798, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/josetseph/Projects/Technical/ashesi/nlp-group-1-capstone/.venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 1334, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/josetseph/Projects/Technical/ashesi/nlp-group-1-capstone/.venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 1441, in _request
+    raise self._make_status_error_from_response(response) from None
+anthropic.AuthenticationError: 401 invalid x-api-key (request_id: req_011ChhuPWrEyDDdqxSAFpYjj, path: /v1/messages, type: authentication_error)
+
+2026-12-06: reran with the key copied from Prosit 2's .env (same key: identical SHA-256 prefix 5f211ee568c7, prefix sk-ant-usr-).
+401 invalid x-api-key (request_id: req_011ChkNrRq34AhUFtSvTvjS2). Prosit 2 called the same API with it, so it has likely been revoked since.

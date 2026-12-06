@@ -92,6 +92,7 @@ answer, note = svc.cited_answer(question, results)
 number = {h.utt_id: i for i, (h, _) in enumerate(results, 1)}
 if answer:
     st.markdown("#### In short")
+    st.write(answer.summary)
     for c in answer.claims:
         refs = " ".join(f"[{number[u]}]" for u in c.utt_ids if u in number)
         st.markdown(f"- {c.text} {refs}")
