@@ -1,7 +1,8 @@
 """Step 2 of promise tracking (#25, decision 0010): Haiku reads each candidate sentence and keeps the real pledges.
 
     uv run python -m pipeline.promises.extract submit    # candidates -> one Batch API job (half price)
-    uv run python -m pipeline.promises.extract collect   # results -> data/promises/pledges.jsonl
+    uv run python -m pipeline.promises.extract retry     # resubmit answers that were cut off or failed
+    uv run python -m pipeline.promises.extract collect   # results of every batch -> data/promises/pledges.jsonl
 
 Output stays in data/ (git-ignored): it quotes the corpus, which is CC BY-NC-ND.
 """
@@ -52,7 +53,7 @@ def _cid(pledge_id: str) -> str:
 
 def request(c: dict) -> dict:
     return {"custom_id": _cid(c["pledge_id"]), "params": {
-        "model": MODEL, "max_tokens": 300, "system": SYSTEM,
+        "model": MODEL, "max_tokens": 300, "system": SYSTEM, "thinking": {"type": "disabled"},
         "messages": [{"role": "user", "content": f"{c['date']}, {c['speaker']}.\nSentence: {c['sentence']}\n"
                                                  f"Around it: {c['context']}"}],
         "output_config": {"format": {"type": "json_schema", "schema": SCHEMA}}}}
@@ -79,21 +80,36 @@ def submit():
     print(f"{len(cands)} candidates; batch {batch.id}")
 
 
+def _results(api):
+    """custom_id -> answer text, over every batch in batch_id.txt (one id a line; later batches win)."""
+    out, cost = {}, 0.0
+    for bid in (OUT / "batch_id.txt").read_text().split():
+        for r in api.messages.batches.results(bid):
+            if r.result.type == "succeeded":
+                m = r.result.message
+                cost += (m.usage.input_tokens * 0.10 + m.usage.output_tokens * 0.50) / 2e6
+                if m.stop_reason == "end_turn":
+                    out[r.custom_id] = "".join(b.text for b in m.content if b.type == "text")
+    return out, cost
+
+
+def retry():
+    api = client()
+    done, _ = _results(api)
+    todo = [c for c in map(json.loads, open(OUT / "candidates.jsonl")) if _cid(c["pledge_id"]) not in done]
+    batch = api.messages.batches.create(requests=[request(c) for c in todo])
+    with open(OUT / "batch_id.txt", "a") as f:
+        f.write("\n" + batch.id)
+    print(f"{len(todo)} resubmitted; batch {batch.id}")
+
+
 def collect():
     by_cid = {_cid(c["pledge_id"]): c for c in map(json.loads, open(OUT / "candidates.jsonl"))}
-    api, kept, failed, cost = client(), [], 0, 0.0
-    for r in api.messages.batches.results((OUT / "batch_id.txt").read_text().strip()):
-        if r.result.type != "succeeded":
-            failed += 1
-            continue
-        m = r.result.message
-        cost += (m.usage.input_tokens * 0.10 + m.usage.output_tokens * 0.50) / 2e6
-        p = parse("".join(b.text for b in m.content if b.type == "text"))
-        if p:
-            kept.append({**by_cid[r.custom_id], **p})
+    done, cost = _results(client())
+    kept = [{**by_cid[cid], **p} for cid, text in done.items() if (p := parse(text))]
     (OUT / "pledges.jsonl").write_text("".join(json.dumps(p) + "\n" for p in kept))
-    print(f"{len(kept)} pledges of {len(by_cid)} candidates; {failed} failed; ${cost:.2f}")
+    print(f"{len(kept)} pledges of {len(by_cid)} candidates; {len(by_cid) - len(done)} without an answer; ${cost:.2f}")
 
 
 if __name__ == "__main__":
-    {"submit": submit, "collect": collect}[sys.argv[1]]()
+    {"submit": submit, "retry": retry, "collect": collect}[sys.argv[1]]()

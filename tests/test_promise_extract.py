@@ -27,3 +27,8 @@ def test_parse_keeps_only_real_pledges():
     yes = {"is_pledge": True, "promiser": "mp", "what": "Tar the Tamale-Yendi road", "place": "Tamale; Yendi"}
     assert parse(json.dumps(yes)) == yes
     assert parse(json.dumps({**yes, "is_pledge": False})) is None
+
+
+def test_request_turns_thinking_off():
+    # with thinking on, 489 of 2,569 answers ran out of tokens before the JSON
+    assert request(find([U])[0])["params"]["thinking"] == {"type": "disabled"}
