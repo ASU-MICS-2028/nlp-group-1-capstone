@@ -19,8 +19,11 @@ MODEL = "claude-haiku-5-5"  # $0.10 / $0.50 per million tokens; batch halves it
 OUT = ROOT / "data" / "promises"
 SYSTEM = (
     "You read one sentence from a speech in Ghana's Parliament, with the sentences around it. Decide if the sentence "
-    "is a concrete pledge: a promise that something specific will be done (built, repaired, supplied, paid, created...). "
-    "Vague intentions ('we will continue to support farmers'), procedure, questions and opinions are not pledges. "
+    "is a concrete pledge: a promise that a specific, checkable thing will be done, such as a named road, school, "
+    "hospital, borehole, payment or appointment, so that a journalist could later find out whether it happened. "
+    "Not pledges: plans in ministry language ('the Ministry will continue efforts to...', 'will strengthen capacity'), "
+    "conditional or hedged intentions ('where there is a need', 'we might'), promises to the House itself (to brief, "
+    "supply details, write a letter), quoting someone else's promise, procedure, questions and opinions. "
     "promiser: 'mp' if the speaker promises it personally or for their constituency, 'government' if they promise it "
     "for the government or a ministry, 'other' otherwise. what: the pledge in under 15 plain words. "
     "place: the towns, districts or regions named, ';'-separated, or ''."

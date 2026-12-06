@@ -18,9 +18,9 @@ MAX_CHARS = 2500
 LABELS = ["done", "in_progress", "not_done", "repeated", "unrelated"]
 SYSTEM = (
     "You get a pledge made in Ghana's Parliament and a later speech. Does the later speech report on that same "
-    "pledge? label: 'done' (reported finished), 'in_progress', 'not_done' (reported not started, stalled or "
-    "abandoned), 'repeated' (the pledge is made again), or 'unrelated' (another project, place or topic, or only a "
-    "passing mention). why: under 20 words, from the speech only."
+    "pledge: the same project in the same place, not just the same sector or programme? label: 'done' (reported finished), 'in_progress', 'not_done' (reported not started, stalled or "
+    "abandoned), 'repeated' (the pledge is made again), or 'unrelated' (another project, place or topic, general progress "
+    "in the sector, or only a passing mention). When unsure, 'unrelated'. why: under 20 words, from the speech only."
 )
 SCHEMA = {"type": "object", "properties": {"label": {"type": "string", "enum": LABELS}, "why": {"type": "string"}},
           "required": ["label", "why"], "additionalProperties": False}
@@ -34,7 +34,7 @@ def later(pledge: dict, search_fn, k: int = K) -> list[str]:
 
 def request(pledge: dict, utt_id: str, text: str) -> dict:
     return {"custom_id": f"{_cid(pledge['pledge_id'])}__{_cid(utt_id)}", "params": {
-        "model": MODEL, "max_tokens": 300, "system": SYSTEM,
+        "model": MODEL, "max_tokens": 300, "system": SYSTEM, "thinking": {"type": "disabled"},
         "messages": [{"role": "user", "content": f"Pledge ({pledge['date']}): {pledge['what']}. Places: "
                       f"{pledge['place'] or 'not named'}. Words: {pledge['sentence']}\n\nLater speech "
                       f"({utt_id.split(':')[1]}):\n{text[:MAX_CHARS]}"}],
@@ -71,6 +71,9 @@ def collect():
             continue
         m = r.result.message
         cost += (m.usage.input_tokens * 0.10 + m.usage.output_tokens * 0.50) / 2e6
+        if m.stop_reason != "end_turn":  # cut off before the JSON
+            failed += 1
+            continue
         out = parse("".join(b.text for b in m.content if b.type == "text"))
         if out:
             kept.append({**pairs[r.custom_id], **out})
