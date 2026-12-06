@@ -22,3 +22,12 @@ def test_request_and_parse_label_one_pair():
     assert "40 per cent" in r["params"]["messages"][0]["content"]
     assert parse('{"label": "in_progress", "why": "40% done"}') == {"label": "in_progress", "why": "40% done"}
     assert parse('{"label": "unrelated", "why": ""}') is None
+
+
+def test_request_turns_thinking_off():
+    assert request(P, "corpus:2021-07-02:00003", "x")["params"]["thinking"] == {"type": "disabled"}
+
+
+def test_link_request_can_use_the_checker_model():
+    from pipeline.promises.extract import VERIFY
+    assert request(P, "corpus:2021-07-02:00003", "x", VERIFY)["params"]["model"] == VERIFY

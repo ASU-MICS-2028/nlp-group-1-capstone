@@ -32,3 +32,9 @@ def test_parse_keeps_only_real_pledges():
 def test_request_turns_thinking_off():
     # with thinking on, 489 of 2,569 answers ran out of tokens before the JSON
     assert request(find([U])[0])["params"]["thinking"] == {"type": "disabled"}
+
+
+def test_sonnet_checks_with_its_own_way_of_turning_thinking_off():
+    from pipeline.promises.extract import VERIFY
+    p = request(find([U])[0], VERIFY)["params"]
+    assert p["model"] == "claude-sonnet-5-5" and p["thinking"] == {"type": "between_tools"}

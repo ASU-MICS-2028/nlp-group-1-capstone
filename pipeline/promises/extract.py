@@ -3,6 +3,8 @@
     uv run python -m pipeline.promises.extract submit    # candidates -> one Batch API job (half price)
     uv run python -m pipeline.promises.extract retry     # resubmit answers that were cut off or failed
     uv run python -m pipeline.promises.extract collect   # results of every batch -> data/promises/pledges.jsonl
+    uv run python -m pipeline.promises.extract verify    # Sonnet re-checks Haiku's pledges (pledges_haiku.jsonl kept)
+    uv run python -m pipeline.promises.extract collect-verified
 
 Output stays in data/ (git-ignored): it quotes the corpus, which is CC BY-NC-ND.
 """
@@ -16,6 +18,8 @@ from common.llm import ROOT, client
 from pipeline.promises.candidates import candidates, sentences
 
 MODEL = "claude-haiku-5-5"  # $0.10 / $0.50 per million tokens; batch halves it
+VERIFY = "claude-sonnet-5-5"  # $2 / $10: re-checks only what Haiku kept (Haiku alone: 54% precision, run.md)
+PRICE = {MODEL: (0.10, 0.50), VERIFY: (2.00, 10.00)}
 OUT = ROOT / "data" / "promises"
 SYSTEM = (
     "You read one sentence from a speech in Ghana's Parliament, with the sentences around it. Decide if the sentence "
@@ -54,9 +58,16 @@ def _cid(pledge_id: str) -> str:
     return pledge_id.replace(":", "_").replace("#", "_")
 
 
-def request(c: dict) -> dict:
+def settings(model: str) -> dict:
+    """Thinking off: on Haiku it ran out of tokens before the JSON. Sonnet 5.5 refuses "disabled"."""
+    if model == MODEL:
+        return {"model": model, "max_tokens": 300, "thinking": {"type": "disabled"}}
+    return {"model": model, "max_tokens": 600, "thinking": {"type": "between_tools"}}
+
+
+def request(c: dict, model: str = MODEL) -> dict:
     return {"custom_id": _cid(c["pledge_id"]), "params": {
-        "model": MODEL, "max_tokens": 300, "system": SYSTEM, "thinking": {"type": "disabled"},
+        **settings(model), "system": SYSTEM,
         "messages": [{"role": "user", "content": f"{c['date']}, {c['speaker']}.\nSentence: {c['sentence']}\n"
                                                  f"Around it: {c['context']}"}],
         "output_config": {"format": {"type": "json_schema", "schema": SCHEMA}}}}
@@ -83,14 +94,15 @@ def submit():
     print(f"{len(cands)} candidates; batch {batch.id}")
 
 
-def _results(api):
-    """custom_id -> answer text, over every batch in batch_id.txt (one id a line; later batches win)."""
+def _results(api, ids: str = "batch_id.txt"):
+    """custom_id -> answer text, over every batch in the ids file (one id a line; later batches win)."""
     out, cost = {}, 0.0
-    for bid in (OUT / "batch_id.txt").read_text().split():
+    for bid in (OUT / ids).read_text().split():
         for r in api.messages.batches.results(bid):
             if r.result.type == "succeeded":
                 m = r.result.message
-                cost += (m.usage.input_tokens * 0.10 + m.usage.output_tokens * 0.50) / 2e6
+                i, o = PRICE[m.model] if m.model in PRICE else PRICE[VERIFY]
+                cost += (m.usage.input_tokens * i + m.usage.output_tokens * o) / 2e6
                 if m.stop_reason == "end_turn":
                     out[r.custom_id] = "".join(b.text for b in m.content if b.type == "text")
     return out, cost
@@ -114,5 +126,21 @@ def collect():
     print(f"{len(kept)} pledges of {len(by_cid)} candidates; {len(by_cid) - len(done)} without an answer; ${cost:.2f}")
 
 
+def verify():
+    ps = (OUT / "pledges.jsonl").read_text()
+    (OUT / "pledges_haiku.jsonl").write_text(ps)
+    batch = client().messages.batches.create(requests=[request(json.loads(line), VERIFY) for line in ps.splitlines()])
+    (OUT / "verify_batch_id.txt").write_text(batch.id)
+    print(f"{len(ps.splitlines())} pledges to re-check; batch {batch.id}")
+
+
+def collect_verified():
+    ps = {_cid(p["pledge_id"]): p for p in map(json.loads, open(OUT / "pledges_haiku.jsonl"))}
+    done, cost = _results(client(), "verify_batch_id.txt")
+    kept = [{**ps[cid], **p} for cid, text in done.items() if (p := parse(text))]
+    (OUT / "pledges.jsonl").write_text("".join(json.dumps(p) + "\n" for p in kept))
+    print(f"{len(kept)} of {len(ps)} pledges confirmed; {len(ps) - len(done)} without an answer; ${cost:.2f}")
+
+
 if __name__ == "__main__":
-    {"submit": submit, "retry": retry, "collect": collect}[sys.argv[1]]()
+    {"submit": submit, "retry": retry, "collect": collect, "verify": verify, "collect-verified": collect_verified}[sys.argv[1]]()

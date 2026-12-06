@@ -11,7 +11,7 @@ import json
 import sys
 
 from common.llm import client
-from pipeline.promises.extract import MODEL, OUT, _cid
+from pipeline.promises.extract import MODEL, OUT, VERIFY, _cid, _results, settings
 
 K = 5
 MAX_CHARS = 2500
@@ -32,9 +32,9 @@ def later(pledge: dict, search_fn, k: int = K) -> list[str]:
     return keep[:k]
 
 
-def request(pledge: dict, utt_id: str, text: str) -> dict:
+def request(pledge: dict, utt_id: str, text: str, model: str = MODEL) -> dict:
     return {"custom_id": f"{_cid(pledge['pledge_id'])}__{_cid(utt_id)}", "params": {
-        "model": MODEL, "max_tokens": 300, "system": SYSTEM, "thinking": {"type": "disabled"},
+        **settings(model), "system": SYSTEM,
         "messages": [{"role": "user", "content": f"Pledge ({pledge['date']}): {pledge['what']}. Places: "
                       f"{pledge['place'] or 'not named'}. Words: {pledge['sentence']}\n\nLater speech "
                       f"({utt_id.split(':')[1]}):\n{text[:MAX_CHARS]}"}],
@@ -46,14 +46,16 @@ def parse(text: str) -> dict | None:
     return None if out["label"] == "unrelated" else out
 
 
+def _texts(want: set[str]) -> dict[str, str]:
+    csv.field_size_limit(sys.maxsize)
+    return {r["utt_id"]: r["text"] for r in csv.DictReader(open(OUT.parent / "utterances_corpus.csv")) if r["utt_id"] in want}
+
+
 def submit():
     from pipeline.retrieval.bm25 import search
     pledges = [json.loads(line) for line in open(OUT / "pledges.jsonl")]
     pairs = {(p["pledge_id"], u): p for p in pledges for u in later(p, lambda q, k: search(q, k=k))}
-    want = {u for _, u in pairs}
-    csv.field_size_limit(sys.maxsize)
-    texts = {r["utt_id"]: r["text"] for r in csv.DictReader(open(OUT.parent / "utterances_corpus.csv"))
-             if r["utt_id"] in want}
+    texts = _texts({u for _, u in pairs})
     reqs = [request(p, u, texts[u]) for (_, u), p in pairs.items()]
     (OUT / "followup_pairs.jsonl").write_text("".join(json.dumps({"pledge_id": pid, "utt_id": u}) + "\n"
                                                       for pid, u in pairs))
@@ -81,5 +83,26 @@ def collect():
     print(f"{len(kept)} follow-ups of {len(pairs)} pairs; {failed} failed; ${cost:.2f}")
 
 
+def verify():
+    """Sonnet re-checks the pairs Haiku linked (followups_haiku.jsonl kept); its label replaces Haiku's."""
+    fs = (OUT / "followups.jsonl").read_text()
+    (OUT / "followups_haiku.jsonl").write_text(fs)
+    fs = [json.loads(line) for line in fs.splitlines()]
+    pledges = {p["pledge_id"]: p for p in map(json.loads, open(OUT / "pledges.jsonl"))}
+    texts = _texts({f["utt_id"] for f in fs})
+    batch = client().messages.batches.create(
+        requests=[request(pledges[f["pledge_id"]], f["utt_id"], texts[f["utt_id"]], VERIFY) for f in fs])
+    (OUT / "followup_verify_batch_id.txt").write_text(batch.id)
+    print(f"{len(fs)} follow-ups to re-check; batch {batch.id}")
+
+
+def collect_verified():
+    fs = {f"{_cid(f['pledge_id'])}__{_cid(f['utt_id'])}": f for f in map(json.loads, open(OUT / "followups_haiku.jsonl"))}
+    done, cost = _results(client(), "followup_verify_batch_id.txt")
+    kept = [{**fs[cid], **out} for cid, text in done.items() if (out := parse(text))]
+    (OUT / "followups.jsonl").write_text("".join(json.dumps(f) + "\n" for f in kept))
+    print(f"{len(kept)} of {len(fs)} follow-ups confirmed; {len(fs) - len(done)} without an answer; ${cost:.2f}")
+
+
 if __name__ == "__main__":
-    {"submit": submit, "collect": collect}[sys.argv[1]]()
+    {"submit": submit, "collect": collect, "verify": verify, "collect-verified": collect_verified}[sys.argv[1]]()
