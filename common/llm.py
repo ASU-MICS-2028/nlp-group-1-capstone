@@ -15,8 +15,9 @@ from pathlib import Path
 import anthropic
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = "claude-opus-5-5"  # $4 / $20 per million input / output tokens
-PRICE_PER_MTOK = {"input": 4.00, "output": 20.00}
+MODEL = "claude-opus-5-5"
+HAIKU = "claude-haiku-5-5"  # bulk work, e.g. MeMo's synthetic QA (#11)
+PRICE_PER_MTOK = {MODEL: {"input": 4.00, "output": 20.00}, HAIKU: {"input": 0.10, "output": 0.50}}  # US$
 
 
 def api_key(env_file: Path = ROOT / ".env") -> str:
@@ -35,8 +36,9 @@ def client() -> anthropic.Anthropic:
     return anthropic.Anthropic(api_key=api_key())
 
 
-def cost_usd(usage) -> float:
-    return (usage.input_tokens * PRICE_PER_MTOK["input"] + usage.output_tokens * PRICE_PER_MTOK["output"]) / 1e6
+def cost_usd(usage, model: str = MODEL) -> float:
+    p = PRICE_PER_MTOK[model]
+    return (usage.input_tokens * p["input"] + usage.output_tokens * p["output"]) / 1e6
 
 
 class SpendCapReached(RuntimeError):

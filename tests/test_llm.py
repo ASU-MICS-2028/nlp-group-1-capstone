@@ -22,6 +22,13 @@ def test_missing_key_says_where_to_put_it(tmp_path, monkeypatch):
         llm.api_key(tmp_path / ".env")
 
 
+def test_cost_is_priced_by_model():
+    from types import SimpleNamespace
+    usage = SimpleNamespace(input_tokens=1_000_000, output_tokens=1_000_000)
+    assert llm.cost_usd(usage) == pytest.approx(24.0)  # Opus is the default
+    assert llm.cost_usd(usage, llm.HAIKU) == pytest.approx(0.60)
+
+
 @pytest.mark.network
 def test_live_call():
     r = llm.client().messages.create(model=llm.MODEL, max_tokens=200, output_config={"effort": "low"},
