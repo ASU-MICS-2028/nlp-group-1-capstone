@@ -54,3 +54,12 @@ def test_answer_writer_used_when_present():
     ok = lambda q, hits: Answer("He raised roads.", (Claim("He raised roads.", (hits[0].utt_id,)),))
     ans, note = svc(ok).cited_answer("roads?", svc().speeches("murtala", "roads"))
     assert ans.summary == "He raised roads." and note == ""
+
+
+def test_spent_daily_cap_gets_a_plain_note():
+    from common.llm import SpendCapReached
+
+    def capped(q, hits):
+        raise SpendCapReached()
+    answer, note = svc(capped).cited_answer("roads", svc().speeches("a", "roads"))
+    assert answer is None and "tomorrow" in note

@@ -6,8 +6,10 @@ from functools import partial
 from pathlib import Path
 
 from common.contracts import MP, Answer, Hit, Utterance, read_mps, read_utterances
+from common.llm import DailyCapped, SpendCapReached, client
 
 ROOT = Path(__file__).resolve().parents[1]
+DAILY_CAP_USD = 2.0  # about 60 answers a day for public visitors (decision 0006: US$100 in total)
 
 
 def _seat(name: str) -> str:
@@ -39,6 +41,8 @@ class Service:
             return None, "The written summary is not switched on yet."
         try:
             return self.answer_fn(question, [h for h, _ in found]), ""
+        except SpendCapReached:
+            return None, "Today's written summaries are used up; they come back tomorrow. The speeches below are the source."
         except Exception as e:  # a bad key, a timeout, a refusal: show the speeches anyway
             return None, f"The summary could not be written this time ({type(e).__name__}). The speeches below are the source."
 
@@ -51,4 +55,5 @@ def load_default() -> Service:
 
     mps = read_mps(ROOT / "common" / "mps.csv")
     utts = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv")}
-    return Service(mps, utts, search, partial(answer, utterances=utts))  # the speeches are already in memory
+    capped = DailyCapped(client, DAILY_CAP_USD, ROOT / "data" / "spend.json")
+    return Service(mps, utts, search, partial(answer, utterances=utts, client=capped))  # the speeches are already in memory

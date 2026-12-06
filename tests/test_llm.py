@@ -27,3 +27,36 @@ def test_live_call():
     r = llm.client().messages.create(model=llm.MODEL, max_tokens=200, output_config={"effort": "low"},
                                      messages=[{"role": "user", "content": "Reply with the single word OK."}])
     assert r.stop_reason == "end_turn" and "OK" in "".join(b.text for b in r.content if b.type == "text")
+
+
+class FakeMessages:
+    def __init__(self):
+        self.calls = 0
+
+    def create(self, **kw):
+        from types import SimpleNamespace
+        self.calls += 1
+        return SimpleNamespace(usage=SimpleNamespace(input_tokens=100_000, output_tokens=0))  # US$0.40 a call
+
+
+def test_daily_cap_stops_calls_once_the_day_is_spent(tmp_path):
+    inner = __import__("types").SimpleNamespace(messages=FakeMessages())
+    day = {"d": "2026-12-06"}
+    capped = llm.DailyCapped(lambda: inner, cap_usd=1.0, ledger=tmp_path / "spend.json", today=lambda: day["d"])
+    for _ in range(3):  # 0.40 + 0.40 + 0.40: the third goes over and is allowed, the fourth is not
+        capped.messages.create(model="m")
+    with pytest.raises(llm.SpendCapReached):
+        capped.messages.create(model="m")
+    assert inner.messages.calls == 3
+    again = llm.DailyCapped(lambda: inner, cap_usd=1.0, ledger=tmp_path / "spend.json", today=lambda: day["d"])
+    with pytest.raises(llm.SpendCapReached):  # the ledger survives a restart
+        again.messages.create(model="m")
+    day["d"] = "2026-12-07"
+    again.messages.create(model="m")  # a new day starts at zero
+    assert inner.messages.calls == 4
+
+
+def test_capped_client_is_only_built_when_first_used(tmp_path):
+    def no_key():
+        raise RuntimeError("No Claude key")
+    llm.DailyCapped(no_key, cap_usd=2.0, ledger=tmp_path / "spend.json")  # the app must still start without a key

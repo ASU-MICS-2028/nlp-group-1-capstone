@@ -21,4 +21,5 @@ One file per merged PR: what changed, who did it, the issue, and **how AI was us
 | [Drop the per-PR viva check](46-drop-the-per-pr-viva-check.md) | Joseph Etse | #46 | Claude removed the two lines at Joseph's request. |
 | [Live on one GCP VM; chunked corpus download](47-live-on-one-gcp-vm-chunked-corpus-download.md) | Joseph Etse | #47 | Claude created the VM, ran the setup and fixed the downloader; Joseph chose a new VM in the Prosit 2 project. |
 | [API ceiling: US$100 total (decision 0006)](49-api-ceiling-us-100-total-decision-0006.md) | Joseph Etse | #49 | Claude wrote Joseph's ceiling into the decision. |
+| [Daily US$2 cap for the live app](52-daily-us-2-cap-for-the-live-app.md) | Joseph Etse | #52 | Claude wrote the cap and its tests; Joseph set it at US$2 a day. |
 | [Corpus loader and speaker → MP linker (2005–2024)](6-corpus-loader.md) | Joseph Etse (standing in for Bernard while he finishes Prosit 3; Bernard owns slot D and can take over the linker) | #6 | Claude wrote the download script, linker, builder and tests, ran the build and the measurements; Joseph reviewed the spot check. |

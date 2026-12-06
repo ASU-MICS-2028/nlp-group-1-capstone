@@ -28,4 +28,4 @@ Stance fine-tuning (C), embedding the corpus (R) and the MeMo memory model (M) n
 ## Consequences
 
 - Each member has their own weekly Kaggle GPU quota, so plan big runs early.
-- The $100 ceiling covers development, evaluation and the live app together. The live app needs its own guard (a per-day cap) before the key goes on the server.
+- The $100 ceiling covers development, evaluation and the live app together. The live app is capped at **US$2 a day** (set 2026-12-06; `DAILY_CAP_USD` in `app/service.py`, spend kept in `data/spend.json` on the server). After that it still shows the speeches, without summaries, until the next day.
