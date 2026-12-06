@@ -6,7 +6,10 @@
 The key comes from LLM_API_KEY in the environment or in .env. It is never printed or logged.
 """
 
+import json
 import os
+import threading
+from datetime import date
 from pathlib import Path
 
 import anthropic
@@ -34,3 +37,36 @@ def client() -> anthropic.Anthropic:
 
 def cost_usd(usage) -> float:
     return (usage.input_tokens * PRICE_PER_MTOK["input"] + usage.output_tokens * PRICE_PER_MTOK["output"]) / 1e6
+
+
+class SpendCapReached(RuntimeError):
+    """Today's Claude budget is used up (decision 0006)."""
+
+
+class DailyCapped:
+    """A Claude client that stops calling once today's spend reaches cap_usd.
+
+    The spend per day lives in a small JSON file, so a restart does not reset it. The call that crosses the cap is
+    allowed (its cost is only known afterwards); the next one is refused. The client is built on first use, so the app
+    starts even without a key.
+    """
+
+    def __init__(self, make_client, cap_usd: float, ledger: Path, today=lambda: date.today().isoformat()):
+        self.make_client, self.cap, self.ledger, self.today = make_client, cap_usd, Path(ledger), today
+        self.inner, self.lock, self.messages = None, threading.Lock(), self
+
+    def _spent(self) -> dict:
+        return json.loads(self.ledger.read_text()) if self.ledger.exists() else {}
+
+    def create(self, **kw):
+        with self.lock:
+            if self._spent().get(self.today(), 0.0) >= self.cap:
+                raise SpendCapReached()
+            self.inner = self.inner or self.make_client()
+        r = self.inner.messages.create(**kw)
+        with self.lock:
+            spent = self._spent()
+            spent[self.today()] = spent.get(self.today(), 0.0) + cost_usd(r.usage)
+            self.ledger.parent.mkdir(parents=True, exist_ok=True)
+            self.ledger.write_text(json.dumps(spent, indent=1))
+        return r
