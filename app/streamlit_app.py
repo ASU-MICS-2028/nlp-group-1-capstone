@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so `streamlit ru
 from app.find_mp import find_mp  # noqa: E402
 from app.service import ROOT, load_default  # noqa: E402
 from common.contracts import read_topics  # noqa: E402
+from pipeline.promises.news import saved  # noqa: E402
 
 st.set_page_config(page_title="What Did My MP Say?", page_icon="🇬🇭", layout="centered")
 
@@ -76,7 +77,35 @@ if svc.speech_count(mp.mp_id) == 0:
                            format_func=lambda m: f"{m.name} ({m.party}), until {(m.end_date or 'now')[:4]}")
 st.caption(f"{svc.speech_count(speaker.mp_id):,} speeches on record from {speaker.name}.")
 
-# 3. Ask
+# 3. Promises made in Parliament, and the evidence since (issue #25, decision 0010). Evidence only, never a verdict.
+STATUS = {"done": "✅ reported done", "in_progress": "🚧 reported in progress", "not_done": "⛔ reported not done",
+          "repeated": "🔁 promised again", "unclear": "❔ unclear"}
+pledges = svc.promises.get(speaker.mp_id, [])
+if pledges:
+    with st.expander(f"Promises {speaker.name.split()[0]} made in Parliament ({len(pledges)})"):
+        st.caption("Found by AI in the speeches and checked against later speeches and the news. We show the evidence; "
+                   "we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news "
+                   "does not mean nothing happened.")
+        for n, p in enumerate(pledges[:15]):
+            who = "" if p["promiser"] == "mp" else " (for the government)"
+            st.markdown(f"**{p['date'][:4]}: {p['what']}**{who}")
+            st.caption(f"“{p['sentence']}”")
+            for f in p["followups"]:
+                u = svc.utts.get(f["utt_id"])
+                st.markdown(f"- {f['utt_id'].split(':')[1]}, in Parliament: {STATUS[f['label']]}: {f['why']}"
+                            + (f" ({u.speaker_raw})" if u else ""))
+            news = saved(p["pledge_id"])
+            if news is None and st.button("Check the news", key=f"news{n}"):
+                with st.spinner("Searching Ghanaian news (about 30 seconds)..."):
+                    news, note = svc.news(p)
+                if note:
+                    st.caption(note)
+            if news:
+                st.markdown(f"- News, checked {news['checked_on']}: {news['summary']}")
+                for i in news["items"]:
+                    st.markdown(f"  - {i['date']}: {STATUS[i['status']]}: [{i['what']}]({i['url']})")
+
+# 4. Ask
 topics = read_topics(ROOT / "common" / "topics.csv")
 pick = st.pills("Popular topics", topics, selection_mode="single")
 question = st.text_input(f"What has {speaker.name.split()[0]} said about...", value=pick or "", placeholder="e.g. roads, galamsey, teachers' pay")

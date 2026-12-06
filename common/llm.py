@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL = "claude-opus-5-5"
 HAIKU = "claude-haiku-5-5"  # bulk work, e.g. MeMo's synthetic QA (#11)
 PRICE_PER_MTOK = {MODEL: {"input": 4.00, "output": 20.00}, HAIKU: {"input": 0.10, "output": 0.50}}  # US$
+PRICE_PER_SEARCH = 0.01  # web search: $10 per 1,000
 
 
 def api_key(env_file: Path = ROOT / ".env") -> str:
@@ -38,7 +39,8 @@ def client() -> anthropic.Anthropic:
 
 def cost_usd(usage, model: str = MODEL) -> float:
     p = PRICE_PER_MTOK[model]
-    return (usage.input_tokens * p["input"] + usage.output_tokens * p["output"]) / 1e6
+    searches = getattr(getattr(usage, "server_tool_use", None), "web_search_requests", 0) or 0
+    return (usage.input_tokens * p["input"] + usage.output_tokens * p["output"]) / 1e6 + searches * PRICE_PER_SEARCH
 
 
 class SpendCapReached(RuntimeError):

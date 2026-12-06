@@ -1,5 +1,6 @@
 """What the page needs, as plain functions, so it can be tested without Streamlit (issue #19)."""
 
+import json
 import re
 from collections import Counter
 from functools import partial
@@ -17,8 +18,10 @@ def _seat(name: str) -> str:
 
 
 class Service:
-    def __init__(self, mps: list[MP], utterances: dict[str, Utterance], search_fn, answer_fn=None):
+    def __init__(self, mps: list[MP], utterances: dict[str, Utterance], search_fn, answer_fn=None,
+                 promises: dict[str, list[dict]] | None = None, news_fn=None):
         self.mps, self.utts, self.search_fn, self.answer_fn = mps, utterances, search_fn, answer_fn
+        self.promises, self.news_fn = promises or {}, news_fn
         self.counts = Counter(u.mp_id for u in utterances.values() if u.mp_id)
 
     def seat_mps(self, mp: MP) -> list[MP]:
@@ -47,13 +50,42 @@ class Service:
             return None, f"The summary could not be written this time ({type(e).__name__}). The speeches below are the source."
 
 
+    def news(self, pledge: dict) -> tuple[dict | None, str]:
+        """(saved or fresh news check, note for the reader). Never raises, like cited_answer."""
+        if self.news_fn is None:
+            return None, "News checks are not switched on yet."
+        try:
+            return self.news_fn(pledge), ""
+        except SpendCapReached:
+            return None, "Today's news checks are used up; try again tomorrow."
+        except Exception as e:
+            return None, f"The news check failed this time ({type(e).__name__})."
+
+
+def load_promises(folder: Path) -> dict[str, list[dict]]:
+    """Pledges by MP, newest first, each with its later mentions in Parliament (issue #25). Empty if not built."""
+    if not (folder / "pledges.jsonl").exists():
+        return {}
+    later: dict[str, list[dict]] = {}
+    if (folder / "followups.jsonl").exists():
+        for f in map(json.loads, open(folder / "followups.jsonl")):
+            later.setdefault(f["pledge_id"], []).append(f)
+    out: dict[str, list[dict]] = {}
+    for p in map(json.loads, open(folder / "pledges.jsonl")):
+        p["followups"] = sorted(later.get(p["pledge_id"], []), key=lambda f: f["utt_id"].split(":")[1])
+        out.setdefault(p["mp_id"], []).append(p)
+    return {mp: sorted(ps, key=lambda p: p["date"], reverse=True) for mp, ps in out.items()}
+
+
 def load_default() -> Service:
     """The real data: the utterance table and BM25 index in data/ (built by the pipeline, never committed)."""
     from pipeline.retrieval.bm25 import search
 
     from pipeline.answer.cited import answer
+    from pipeline.promises.news import check
 
     mps = read_mps(ROOT / "common" / "mps.csv")
     utts = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv")}
     capped = DailyCapped(client, DAILY_CAP_USD, ROOT / "data" / "spend.json")
-    return Service(mps, utts, search, partial(answer, utterances=utts, client=capped))  # the speeches are already in memory
+    return Service(mps, utts, search, partial(answer, utterances=utts, client=capped),  # the speeches are already in memory
+                   load_promises(ROOT / "data" / "promises"), partial(check, client=capped))
