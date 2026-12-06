@@ -17,6 +17,7 @@ import anthropic
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = "claude-opus-5-5"  # $4 / $20 per million input / output tokens
 PRICE_PER_MTOK = {"input": 4.00, "output": 20.00}
+PRICE_PER_SEARCH = 0.01  # web search: $10 per 1,000
 
 
 def api_key(env_file: Path = ROOT / ".env") -> str:
@@ -36,7 +37,9 @@ def client() -> anthropic.Anthropic:
 
 
 def cost_usd(usage) -> float:
-    return (usage.input_tokens * PRICE_PER_MTOK["input"] + usage.output_tokens * PRICE_PER_MTOK["output"]) / 1e6
+    searches = getattr(getattr(usage, "server_tool_use", None), "web_search_requests", 0) or 0
+    return ((usage.input_tokens * PRICE_PER_MTOK["input"] + usage.output_tokens * PRICE_PER_MTOK["output"]) / 1e6
+            + searches * PRICE_PER_SEARCH)
 
 
 class SpendCapReached(RuntimeError):

@@ -1,0 +1,99 @@
+"""Step 2 of promise tracking (#25, decision 0010): Haiku reads each candidate sentence and keeps the real pledges.
+
+    uv run python -m pipeline.promises.extract submit    # candidates -> one Batch API job (half price)
+    uv run python -m pipeline.promises.extract collect   # results -> data/promises/pledges.jsonl
+
+Output stays in data/ (git-ignored): it quotes the corpus, which is CC BY-NC-ND.
+"""
+
+import csv
+import json
+import sys
+
+from common.contracts import Utterance
+from common.llm import ROOT, client
+from pipeline.promises.candidates import candidates, sentences
+
+MODEL = "claude-haiku-5-5"  # $0.10 / $0.50 per million tokens; batch halves it
+OUT = ROOT / "data" / "promises"
+SYSTEM = (
+    "You read one sentence from a speech in Ghana's Parliament, with the sentences around it. Decide if the sentence "
+    "is a concrete pledge: a promise that something specific will be done (built, repaired, supplied, paid, created...). "
+    "Vague intentions ('we will continue to support farmers'), procedure, questions and opinions are not pledges. "
+    "promiser: 'mp' if the speaker promises it personally or for their constituency, 'government' if they promise it "
+    "for the government or a ministry, 'other' otherwise. what: the pledge in under 15 plain words. "
+    "place: the towns, districts or regions named, ';'-separated, or ''."
+)
+SCHEMA = {
+    "type": "object",
+    "properties": {"is_pledge": {"type": "boolean"}, "promiser": {"type": "string", "enum": ["mp", "government", "other"]},
+                   "what": {"type": "string"}, "place": {"type": "string"}},
+    "required": ["is_pledge", "promiser", "what", "place"],
+    "additionalProperties": False,
+}
+
+
+def find(utterances) -> list[dict]:
+    out = []
+    for u in utterances:
+        sents, n = sentences(u.text), 0
+        for i, s in enumerate(sents):
+            if candidates(s):
+                n += 1
+                out.append({"pledge_id": f"{u.utt_id}#{n}", "utt_id": u.utt_id, "mp_id": u.mp_id,
+                            "speaker": u.speaker_raw, "date": u.sitting_date, "sentence": s,
+                            "context": " ".join(sents[max(i - 1, 0):i + 2])})
+    return out
+
+
+def _cid(pledge_id: str) -> str:
+    return pledge_id.replace(":", "_").replace("#", "_")
+
+
+def request(c: dict) -> dict:
+    return {"custom_id": _cid(c["pledge_id"]), "params": {
+        "model": MODEL, "max_tokens": 300, "system": SYSTEM,
+        "messages": [{"role": "user", "content": f"{c['date']}, {c['speaker']}.\nSentence: {c['sentence']}\n"
+                                                 f"Around it: {c['context']}"}],
+        "output_config": {"format": {"type": "json_schema", "schema": SCHEMA}}}}
+
+
+def parse(text: str) -> dict | None:
+    out = json.loads(text)
+    return out if out["is_pledge"] else None
+
+
+def _linked():
+    csv.field_size_limit(sys.maxsize)
+    for r in csv.DictReader(open(ROOT / "data" / "utterances_corpus.csv")):
+        if r["mp_id"]:
+            yield Utterance(**r)
+
+
+def submit():
+    OUT.mkdir(parents=True, exist_ok=True)
+    cands = find(_linked())
+    (OUT / "candidates.jsonl").write_text("".join(json.dumps(c) + "\n" for c in cands))
+    batch = client().messages.batches.create(requests=[request(c) for c in cands])
+    (OUT / "batch_id.txt").write_text(batch.id)
+    print(f"{len(cands)} candidates; batch {batch.id}")
+
+
+def collect():
+    by_cid = {_cid(c["pledge_id"]): c for c in map(json.loads, open(OUT / "candidates.jsonl"))}
+    api, kept, failed, cost = client(), [], 0, 0.0
+    for r in api.messages.batches.results((OUT / "batch_id.txt").read_text().strip()):
+        if r.result.type != "succeeded":
+            failed += 1
+            continue
+        m = r.result.message
+        cost += (m.usage.input_tokens * 0.10 + m.usage.output_tokens * 0.50) / 2e6
+        p = parse("".join(b.text for b in m.content if b.type == "text"))
+        if p:
+            kept.append({**by_cid[r.custom_id], **p})
+    (OUT / "pledges.jsonl").write_text("".join(json.dumps(p) + "\n" for p in kept))
+    print(f"{len(kept)} pledges of {len(by_cid)} candidates; {failed} failed; ${cost:.2f}")
+
+
+if __name__ == "__main__":
+    {"submit": submit, "collect": collect}[sys.argv[1]]()
