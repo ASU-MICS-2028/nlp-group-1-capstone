@@ -17,3 +17,6 @@ Traceback (most recent call last):
   File "/Users/josetseph/Projects/Technical/ashesi/nlp-group-1-capstone/.venv/lib/python3.12/site-packages/anthropic/_base_client.py", line 1441, in _request
     raise self._make_status_error_from_response(response) from None
 anthropic.AuthenticationError: 401 invalid x-api-key (request_id: req_011ChhuPWrEyDDdqxSAFpYjj, path: /v1/messages, type: authentication_error)
+
+2026-12-06: reran with the key copied from Prosit 2's .env (same key: identical SHA-256 prefix 5f211ee568c7, prefix sk-ant-usr-).
+401 invalid x-api-key (request_id: req_011ChkNrRq34AhUFtSvTvjS2). Prosit 2 called the same API with it, so it has likely been revoked since.
