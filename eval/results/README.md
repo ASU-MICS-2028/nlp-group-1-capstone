@@ -16,3 +16,4 @@ Every saved result, one folder per run: predictions, `scores.json`, logs, and a 
 | [Claude API smoke test](llm-smoke-test/run.md) | G | Joseph Etse | 1 live call OK: claude-opus-5-5, 1.6 s, US$0.0017 |
 | [BM25 baseline search over the corpus table (speed and sample results)](r-bm25-baseline/run.md) | R | Joseph Etse | 326,637 speeches indexed in 21 s; median query 0.6 ms (quality not measured yet) |
 | [The labelled question set (eval/questions.csv), machine-drafted](r-question-set/run.md) | R | Joseph Etse | 103 questions (93 with an answer, 10 with none), 26 MPs, 15/15 topics, 1,906 relevant speeches; Haiku vs Opus agree on 54/58 spot-checked verdicts; US$0.76 |
+| [Retrieval compared on the question set (BM25 vs BM25 with stemming; dense, hybrid and reranker pending on Kaggle)](r-retrieval/run.md) | R | Joseph Etse | nDCG@10 BM25 0.426, BM25+stemming 0.446 (MP-filtered, 93 answered questions); GPU methods pending |

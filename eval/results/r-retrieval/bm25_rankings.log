@@ -1,0 +1,20 @@
+stemmed index: 326637
+kaggle/speeches.csv: 72716 speeches by 26 MPs
+       27.75 real        26.12 user         0.79 sys
+          1568505856  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              241859  page reclaims
+                 189  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                 322  voluntary context switches
+               26699  involuntary context switches
+           222116021  instructions retired
+            82884718  cycles elapsed
+            12943864  peak memory footprint
