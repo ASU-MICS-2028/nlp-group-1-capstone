@@ -1,0 +1,49 @@
+place,expected,kind,checked,source
+Ejisu,Ejisu,constituency,web,Wikipedia constituency / district pages (research 2026-12-05)
+Ho Central,Ho Central,constituency,web,Wikipedia constituency / district pages (research 2026-12-05)
+Bawku Central,Bawku Central,constituency,web,Wikipedia constituency / district pages (research 2026-12-05)
+Ketu South,Ketu South,constituency,web,Wikipedia constituency / district pages (research 2026-12-05)
+Bantama,Bantama,constituency,web,Wikipedia constituency / district pages (research 2026-12-05)
+tamale south,Tamale South,lowercase,web,Wikipedia constituency / district pages (research 2026-12-05)
+  KETU NORTH ,Ketu North,lowercase,web,Wikipedia constituency / district pages (research 2026-12-05)
+Winneba,Effutu,capital,web,Wikipedia constituency / district pages (research 2026-12-05)
+Sunyani,Sunyani East,capital,web,Wikipedia constituency / district pages (research 2026-12-05)
+Bolgatanga,Bolgatanga Central,capital,web,Wikipedia constituency / district pages (research 2026-12-05)
+Wa,Wa Central,capital,web,Wikipedia constituency / district pages (research 2026-12-05)
+Goaso,Asunafo North,capital,web,Wikipedia constituency / district pages (research 2026-12-05)
+Techiman,Techiman South,capital,web,Wikipedia constituency / district pages (research 2026-12-05)
+Kete Krachi,Krachi West,capital,web,Wikipedia constituency / district pages (research 2026-12-05)
+Tamale,Tamale Central;Tamale North;Tamale South;Sagnarigu,several,web,Wikipedia: Sagnarigu (carved from Tamale Metro 2012)
+Tema,Tema East;Tema Central;Tema West,several,web,"GNA constituency profiles: Tema East, Tema West"
+Cape Coast,Cape Coast North;Cape Coast South,several,web,Wikipedia: 2012 MP list (Cape Coast split)
+Obuasi,Obuasi East;Obuasi West,several,web,Wikipedia: Obuasi
+Madina,Madina,town,web,"Wikipedia: Madina, Ghana"
+Kasoa,Awutu-Senya East,town,web,Wikipedia: Awutu Senya East (municipal district)
+Osu,Korle Klottey,town,web,Daily Graphic: Klottey Korle article
+Nima,Ayawaso East,town,web,Joy Online: Ayawaso East voters' voice
+Kumasi,Subin;Manhyia North;Manhyia South;Bantama;Nhyiaeso;Asawase;Kwadaso;Asokwa;Oforikrom;Suame;Old Tafo,several,web,Wikipedia: Kumasi Metropolitan District (carved-out municipalities); Joy Online on Tafo Pankrono = Old Tafo
+Tamle South,Tamale South,misspelling,web,Wikipedia constituency / district pages (research 2026-12-05)
+Bolgatanaga,Bolgatanga Central,misspelling,web,Wikipedia constituency / district pages (research 2026-12-05)
+Techimann,Techiman South,misspelling,web,Wikipedia constituency / district pages (research 2026-12-05)
+Ejisu Juaben,Ejisu;Juaben,old name,web,"Wikipedia: Juaben (Ghana parliament constituency), split from Ejisu-Juaben 2012"
+Lagos,,not in Ghana,web,Wikipedia constituency / district pages (research 2026-12-05)
+Zzyzx,,nonsense,web,Wikipedia constituency / district pages (research 2026-12-05)
+Legon,Ayawaso West Wuogon,neighbourhood,web,"Citi Newsroom 2024, Ayawaso West Wuogon"
+East Legon,Ayawaso West Wuogon,neighbourhood,web,"GNA 2024, Ayawaso West Wuogon result"
+Teshie,Ledzokuku,neighbourhood,web,Wikipedia: Teshie
+Nungua,Krowor,neighbourhood,web,Wikipedia: Nungua
+Labadi,Dade Kotopon,neighbourhood,web,Wikipedia: Labadi
+Adabraka,Korle Klottey,neighbourhood,web,Daily Graphic: Klottey Korle article
+Asylum Down,Korle Klottey,neighbourhood,web,Daily Graphic: Klottey Korle article
+Jamestown,Odododiodio,neighbourhood,web,Daily Graphic: Odododiodio constituency
+Old Fadama,Odododiodio,neighbourhood,web,Daily Graphic constituency watch (medium)
+Maamobi,Ayawaso East,neighbourhood,web,Joy Online: Ayawaso East voters' voice
+Haatso,Dome-Kwabenya,neighbourhood,web,Wikipedia: Haatso
+Frafraha,Adenta,neighbourhood,web,Wikipedia: Frafraha (medium)
+Sakumono,Tema West,neighbourhood,web,GNA: Tema West profile
+Lashibi,Tema West,neighbourhood,web,GNA: Tema West profile
+Fiapre,Sunyani West,neighbourhood,web,Wikipedia: Fiapre
+Ayeduase,Oforikrom,neighbourhood,web,KNUST news; Oforikrom Municipal zonal councils
+Buduburam,Gomoa East,neighbourhood,web,Wikipedia: Buduburam (medium)
+Ablekuma,Anyaa-Sowutuom,neighbourhood,web,Wikipedia: Ablekuma (medium)
+Mallam,Weija-Gbawe,neighbourhood,web,"Wikipedia: Mallam, Ghana (medium)"

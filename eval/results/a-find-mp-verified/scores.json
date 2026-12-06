@@ -1,0 +1,613 @@
+{
+ "rows": 48,
+ "exact": 0.5,
+ "hit": 0.625,
+ "wrong": 1,
+ "unverified_labels": 0,
+ "per_row": [
+  {
+   "place": "Ejisu",
+   "expected": "Ejisu",
+   "kind": "constituency",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "ejisu"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Ho Central",
+   "expected": "Ho Central",
+   "kind": "constituency",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "ho central"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Bawku Central",
+   "expected": "Bawku Central",
+   "kind": "constituency",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "bawku central"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Ketu South",
+   "expected": "Ketu South",
+   "kind": "constituency",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "ketu south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Bantama",
+   "expected": "Bantama",
+   "kind": "constituency",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "bantama"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "tamale south",
+   "expected": "Tamale South",
+   "kind": "lowercase",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "tamale south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "  KETU NORTH ",
+   "expected": "Ketu North",
+   "kind": "lowercase",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "ketu north"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Winneba",
+   "expected": "Effutu",
+   "kind": "capital",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "effutu"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Sunyani",
+   "expected": "Sunyani East",
+   "kind": "capital",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "sunyani east",
+    "sunyani west"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Bolgatanga",
+   "expected": "Bolgatanga Central",
+   "kind": "capital",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "bolgatanga central",
+    "bolgatanga east"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Wa",
+   "expected": "Wa Central",
+   "kind": "capital",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "wa central",
+    "wa east",
+    "wa west"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Goaso",
+   "expected": "Asunafo North",
+   "kind": "capital",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "asunafo north"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Techiman",
+   "expected": "Techiman South",
+   "kind": "capital",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "techiman north",
+    "techiman south"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Kete Krachi",
+   "expected": "Krachi West",
+   "kind": "capital",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "krachi west"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Tamale",
+   "expected": "Tamale Central;Tamale North;Tamale South;Sagnarigu",
+   "kind": "several",
+   "checked": "web",
+   "source": "Wikipedia: Sagnarigu (carved from Tamale Metro 2012)",
+   "got": [
+    "tamale central",
+    "tamale north",
+    "tamale south"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Tema",
+   "expected": "Tema East;Tema Central;Tema West",
+   "kind": "several",
+   "checked": "web",
+   "source": "GNA constituency profiles: Tema East, Tema West",
+   "got": [
+    "tema central",
+    "tema east",
+    "tema west"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Cape Coast",
+   "expected": "Cape Coast North;Cape Coast South",
+   "kind": "several",
+   "checked": "web",
+   "source": "Wikipedia: 2012 MP list (Cape Coast split)",
+   "got": [
+    "cape coast north",
+    "cape coast south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Obuasi",
+   "expected": "Obuasi East;Obuasi West",
+   "kind": "several",
+   "checked": "web",
+   "source": "Wikipedia: Obuasi",
+   "got": [
+    "obuasi east",
+    "obuasi west"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Madina",
+   "expected": "Madina",
+   "kind": "town",
+   "checked": "web",
+   "source": "Wikipedia: Madina, Ghana",
+   "got": [
+    "madina"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Kasoa",
+   "expected": "Awutu-Senya East",
+   "kind": "town",
+   "checked": "web",
+   "source": "Wikipedia: Awutu Senya East (municipal district)",
+   "got": [
+    "awutu senya east"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Osu",
+   "expected": "Korle Klottey",
+   "kind": "town",
+   "checked": "web",
+   "source": "Daily Graphic: Klottey Korle article",
+   "got": [
+    "korle klottey"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Nima",
+   "expected": "Ayawaso East",
+   "kind": "town",
+   "checked": "web",
+   "source": "Joy Online: Ayawaso East voters' voice",
+   "got": [
+    "ayawaso east"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Kumasi",
+   "expected": "Subin;Manhyia North;Manhyia South;Bantama;Nhyiaeso;Asawase;Kwadaso;Asokwa;Oforikrom;Suame;Old Tafo",
+   "kind": "several",
+   "checked": "web",
+   "source": "Wikipedia: Kumasi Metropolitan District (carved-out municipalities); Joy Online on Tafo Pankrono = Old Tafo",
+   "got": [
+    "bantama",
+    "manhyia north",
+    "manhyia south",
+    "nhyiaeso",
+    "subin"
+   ],
+   "exact": false,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Tamle South",
+   "expected": "Tamale South",
+   "kind": "misspelling",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "tamale south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Bolgatanaga",
+   "expected": "Bolgatanga Central",
+   "kind": "misspelling",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "bolgatanga central"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Techimann",
+   "expected": "Techiman South",
+   "kind": "misspelling",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [
+    "techiman south"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Ejisu Juaben",
+   "expected": "Ejisu;Juaben",
+   "kind": "old name",
+   "checked": "web",
+   "source": "Wikipedia: Juaben (Ghana parliament constituency), split from Ejisu-Juaben 2012",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Lagos",
+   "expected": "",
+   "kind": "not in Ghana",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Zzyzx",
+   "expected": "",
+   "kind": "nonsense",
+   "checked": "web",
+   "source": "Wikipedia constituency / district pages (research 2026-12-05)",
+   "got": [],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Legon",
+   "expected": "Ayawaso West Wuogon",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Citi Newsroom 2024, Ayawaso West Wuogon",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "East Legon",
+   "expected": "Ayawaso West Wuogon",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "GNA 2024, Ayawaso West Wuogon result",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Teshie",
+   "expected": "Ledzokuku",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Teshie",
+   "got": [
+    "ledzokuku"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Nungua",
+   "expected": "Krowor",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Nungua",
+   "got": [
+    "krowor"
+   ],
+   "exact": true,
+   "hit": true,
+   "wrong": false
+  },
+  {
+   "place": "Labadi",
+   "expected": "Dade Kotopon",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Labadi",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Adabraka",
+   "expected": "Korle Klottey",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Daily Graphic: Klottey Korle article",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Asylum Down",
+   "expected": "Korle Klottey",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Daily Graphic: Klottey Korle article",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Jamestown",
+   "expected": "Odododiodio",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Daily Graphic: Odododiodio constituency",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Old Fadama",
+   "expected": "Odododiodio",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Daily Graphic constituency watch (medium)",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Maamobi",
+   "expected": "Ayawaso East",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Joy Online: Ayawaso East voters' voice",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Haatso",
+   "expected": "Dome-Kwabenya",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Haatso",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Frafraha",
+   "expected": "Adenta",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Frafraha (medium)",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Sakumono",
+   "expected": "Tema West",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "GNA: Tema West profile",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Lashibi",
+   "expected": "Tema West",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "GNA: Tema West profile",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Fiapre",
+   "expected": "Sunyani West",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Fiapre",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Ayeduase",
+   "expected": "Oforikrom",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "KNUST news; Oforikrom Municipal zonal councils",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Buduburam",
+   "expected": "Gomoa East",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Buduburam (medium)",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  },
+  {
+   "place": "Ablekuma",
+   "expected": "Anyaa-Sowutuom",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Ablekuma (medium)",
+   "got": [
+    "ablekuma central",
+    "ablekuma north",
+    "ablekuma south",
+    "ablekuma west"
+   ],
+   "exact": false,
+   "hit": false,
+   "wrong": true
+  },
+  {
+   "place": "Mallam",
+   "expected": "Weija-Gbawe",
+   "kind": "neighbourhood",
+   "checked": "web",
+   "source": "Wikipedia: Mallam, Ghana (medium)",
+   "got": [],
+   "exact": false,
+   "hit": false,
+   "wrong": false
+  }
+ ]
+}
