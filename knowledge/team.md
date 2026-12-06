@@ -11,12 +11,12 @@ ai-use: Claude wrote the tables from decisions 0001-0002; Joseph checked them
 | Person | GitHub | Slot |
 |---|---|---|
 | Bernard Marfo | `adjeibernardmarfo` | D: data, scraper, PDF → text, speaker → MP linking |
-| Michael Boadi | `1realMicheal` | R: retrieval; M: RAG vs MeMo experiment |
+| Michael Boadi | `1realMicheal` | joins where he can after Prosit 3 (R and M moved to Joseph, decision 0009) |
 | Alice Kara-Acquah | `thealiceiris` | G: cited answer writer and its faithfulness check |
 | Eric Sunu | `ElikplimSunu` | C: stance and topics over time |
-| Joseph Etse | `josetseph` | A: MP lists, location → MP, the app; also lead, setup and the day-1 contract |
+| Joseph Etse | `josetseph` | A: MP lists, location → MP, the app; R: retrieval; M: RAG vs MeMo (decision 0009); also lead, report assembly and slides |
 
-Bernard took data as he proposed; the other slots were drawn at random (decision 0002). If time runs short, Michael's R comes before M.
+Bernard took data as he proposed; the other slots were drawn at random (decision 0002). From 2026-12-06 Joseph holds R and M so nobody waits on anybody (decision 0009).
 
 | What | Where |
 |---|---|
