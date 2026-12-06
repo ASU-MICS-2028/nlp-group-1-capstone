@@ -12,5 +12,6 @@ Every saved result, one folder per run: predictions, `scores.json`, logs, and a 
 | [Place → MP lookup with old seat names (51 sourced renames and splits)](a-find-mp-old-names/run.md) | A | Joseph Etse | right seat in list 64.6% (was 62.5%); exact 50%; 1 wrong-only (48 sourced places) |
 | [Place → MP lookup on 48 web-verified places (baseline before old names and neighbourhoods)](a-find-mp-verified/run.md) | A | Joseph Etse | right seat in list 62.5%; exact 50%; 1 wrong-only (48 places, sourced labels) |
 | [Corpus speaker → MP link coverage (2005–2024)](d-corpus-linking/run.md) | D | Joseph Etse | 83.0% of named-member speeches linked; 60/60 spot-checked links correct |
+| [Cited answers from retrieved speeches (Claude Opus 5.5)](g-cited-answers/run.md) | G | Joseph Etse | 63/63 claims cite a retrieved speech; 58/63 (92%) supported by a Claude judge; 3/3 off-topic refused; US$0.58 |
 | [Claude API smoke test](llm-smoke-test/run.md) | G | Joseph Etse | 1 live call OK: claude-opus-5-5, 1.6 s, US$0.0017 |
 | [BM25 baseline search over the corpus table (speed and sample results)](r-bm25-baseline/run.md) | R | Joseph Etse | 326,637 speeches indexed in 21 s; median query 0.6 ms (quality not measured yet) |

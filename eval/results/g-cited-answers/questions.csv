@@ -1,0 +1,14 @@
+qid,mp_id,question,expect
+q01,haruna-iddrisu,roads in Tamale,answer
+q02,kwame-governs-agbodza,road construction contracts,answer
+q03,samuel-okudzeto-ablakwa,free senior high school,answer
+q04,mahama-ayariga,electricity tariffs,answer
+q05,james-klutse-avedzi,the budget deficit,answer
+q06,ben-abdallah-banda,teachers' allowances,answer
+q07,frank-annoh-dompreh,cocoa farmers,answer
+q08,sarah-adwoa-safo,procurement,answer
+q09,alexander-afenyo-markin,the Speaker's ruling,answer
+q10,anthony-akoto-osei,inflation,answer
+r01,haruna-iddrisu,the FIFA World Cup final penalty shootout,refuse
+r02,sarah-adwoa-safo,cryptocurrency mining in Iceland,refuse
+r03,mahama-ayariga,the recipe for jollof rice,refuse

@@ -1,0 +1,722 @@
+{
+ "model": "claude-opus-5-5",
+ "questions": 13,
+ "claims": 63,
+ "claims_citing_given_speech": 63,
+ "claims_supported_by_judge": 58,
+ "answered_real": 8,
+ "real": 10,
+ "refused_off_topic": 3,
+ "off_topic": 3,
+ "cost_usd": 0.5787,
+ "per_question": [
+  {
+   "qid": "q01",
+   "mp_id": "haruna-iddrisu",
+   "question": "roads in Tamale",
+   "expect": "answer",
+   "hits": 8,
+   "summary": "The MP said little directly about roads in Tamale. In 2009 he listed the Tamale road among road projects that past government borrowing had paid for. In 2019 he pointed to progress on the Tamale interchange project under former Roads Minister Inusah Fuseini. His other remarks about Tamale were about water shortages, not roads.",
+   "refused": false,
+   "claims": [
+    {
+     "text": "He said past government debt went into infrastructure, including roads such as the Kintampo, Tamale, Kumasi and Mampong roads.",
+     "utt_ids": [
+      "corpus:2009-02-26:00060"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speech says that the $5.8 billion debt under the previous NDC Administration went into building the country's infrastructure. For roads, it names Kintampo, Tamale, Kumasi and Mampong."
+    },
+    {
+     "text": "He said the Tamale interchange project had progressed under former Roads and Highways Minister Inusah Fuseini.",
+     "utt_ids": [
+      "corpus:2019-07-30:00464"
+     ],
+     "cites_given": true,
+     "supported": false,
+     "why": "The speech says the Tamale interchange project 'was somewhere and it has progressed somewhere,' but it never says that progress happened under Inusah Fuseini. The projects explicitly credited to his tenure are the Circle overpass, the Kasoa overpass and the Obetsebi Lamptey initiation. The Tamale remark does not attribute its progress to him."
+    }
+   ]
+  },
+  {
+   "qid": "q02",
+   "mp_id": "kwame-governs-agbodza",
+   "question": "road construction contracts",
+   "expect": "answer",
+   "hits": 8,
+   "summary": "Mr Agbodza spoke repeatedly about road contracts, warning about funding cuts, contract changes, terminations and cocoa road deals. He questioned how the government handled road funding and contract payments.",
+   "refused": false,
+   "claims": [
+    {
+     "text": "He said GHc300 million for road projects would not make significant progress on the Eastern Corridor Road.",
+     "utt_ids": [
+      "corpus:2017-03-24:00111"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says he cannot see how the GHc300 million meant for road projects in the country would make any significant progress on the Eastern Corridor Road project, which matches the claim."
+    },
+    {
+     "text": "He warned that contractors could sue the government for changing contracts without their consent.",
+     "utt_ids": [
+      "corpus:2017-03-24:00111"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker urges the Finance Minister's contracts department to consider that contractors might sue over unilateral variation of contracts without their consent. That matches the claim's warning."
+    },
+    {
+     "text": "He urged the Finance Minister to let the Roads Ministry use more of its internally generated funds on road projects.",
+     "utt_ids": [
+      "corpus:2017-03-24:00111"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker explicitly urges the Finance Minister to reconsider freeing the Ministry of Roads and Highways to use more of its internally generated funds so it can reapply some of that money to road projects."
+    },
+    {
+     "text": "He criticised the Finance Minister for cutting the Road Fund, leaving only about GHc600 million for the Roads Ministry.",
+     "utt_ids": [
+      "corpus:2019-07-30:00259"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the Minister cut the Road Fund, so that only about GHc600 million was available to the Ministry of Roads and Highways. He also asks why the Minister would take over GHc600 million out of the Road Fund for non-road uses, which is clearly a criticism."
+    },
+    {
+     "text": "He said almost every road in Ghana was in a deplorable state.",
+     "utt_ids": [
+      "corpus:2019-07-30:00259"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the condition of almost all roads in Ghana has never been worse and that 'almost every road is in a deplorable state.'"
+    },
+    {
+     "text": "He challenged claims that cocoa road contracts under the previous government were wrongly awarded and inflated.",
+     "utt_ids": [
+      "corpus:2019-07-30:00259"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker cites the Minister's and COCOBOD CEO's allegation that cocoa road contracts under the previous government were wrongly awarded and inflated. He then sets out to rebut it with the 'result' of a COCOBOD letter acknowledging the roads. Together with his earlier pattern of declaring such claims untrue, this plainly implies he is challenging the allegation."
+    },
+    {
+     "text": "He asked whether cocoa road contracts worth almost GHc14 billion included co-financing projects.",
+     "utt_ids": [
+      "corpus:2021-06-16:00080"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker asks the Minister whether the awarded cocoa road contracts include the projects he described as co-financing projects. He also notes that these contracts cost almost GH\u00a214 billion, which matches the claim."
+    },
+    {
+     "text": "He said advance payments are backed by advance payment guarantees, not performance guarantees, and accused the Minister of misrepresenting this.",
+     "utt_ids": [
+      "corpus:2020-06-04:00053"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says advance payments are backed by advance payment guarantees, not performance guarantees, and asks whether the Minister will accept that he misrepresented the facts. That matches both parts of the claim."
+    },
+    {
+     "text": "He offered to lay before Parliament seven road contracts that had been terminated.",
+     "utt_ids": [
+      "corpus:2019-07-30:00442"
+     ],
+     "cites_given": true,
+     "supported": false,
+     "why": "The speaker does say he brought seven terminated contracts and could lay them on the Table, but the speech never says they were road contracts. That detail is added by the claim."
+    },
+    {
+     "text": "He said failure to complete the Ho-Adidome road had worsened conditions for motorists and caused fatalities in his constituency.",
+     "utt_ids": [
+      "corpus:2014-03-28:00031"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the failure to complete the Ho-Adidome road before the bridge shutdown has exacerbated the plight of motorists. He also says fatalities have been recorded on the road, within his constituency, since the shutdown. Together these plainly support the claim."
+    }
+   ]
+  },
+  {
+   "qid": "q03",
+   "mp_id": "samuel-okudzeto-ablakwa",
+   "question": "free senior high school",
+   "expect": "answer",
+   "hits": 8,
+   "summary": "Only one speech directly addresses free senior high school. In it, Mr Ablakwa questioned inconsistent student figures for free SHS in the 2018 Budget Statement and asked for accurate numbers and cost breakdowns. Other speeches touch on senior high schools more generally: student deaths and welfare, school building under President Mahama, and corrections to school names.",
+   "refused": false,
+   "claims": [
+    {
+     "text": "He pointed out that the 2018 Budget Statement gave different figures for students benefiting from free SHS, with a gap of about 43,000.",
+     "utt_ids": [
+      "corpus:2018-03-14:00155"
+     ],
+     "cites_given": true,
+     "supported": false,
+     "why": "The speaker does say the same Budget Statement gives inconsistent figures for free SHS beneficiaries, with a difference of about 43,000. But the speech never says the Budget Statement is from 2018, so the claim adds a detail the text does not state."
+    },
+    {
+     "text": "He said the President had also given inconsistent figures for how many extra students free SHS had helped.",
+     "utt_ids": [
+      "corpus:2018-03-14:00155"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that the President sometimes cites a figure for additional students given opportunity by free SHS, including one he gave in Senegal. The speaker then contrasts this with different figures in the Budget Statement and calls for consistency. This plainly implies inconsistent figures for how many extra students benefited."
+    },
+    {
+     "text": "He argued that if money was being spent to monitor free SHS, Parliament should get accurate figures to help with planning.",
+     "utt_ids": [
+      "corpus:2018-03-14:00155"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that if GH\u00a25,000,000 is being spent on monitoring Free SHS, those doing it should bring accurate figures so 'we' know what we are dealing with, which would help planning and future projection. In context, 'we' and 'us' plainly refer to Parliament, so the claim matches the speech."
+    },
+    {
+     "text": "He asked that Parliament be given a breakdown of education spending and project costs.",
+     "utt_ids": [
+      "corpus:2018-03-14:00155"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker complains that only percentage shares by education level are given, with no breakdown. He then says the House needs to request a breakdown and should be provided with the cost of projects. That matches asking that Parliament receive a breakdown of education spending and project costs."
+    },
+    {
+     "text": "He raised national concern about student deaths and welfare in several senior high schools and asked the Education and Health Ministers to appear before Parliament.",
+     "utt_ids": [
+      "corpus:2017-12-15:00025"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says student welfare in Senior High Schools has drawn national concern. He lists student deaths at several schools, including Bawku, Damongo, Koforidua Sec Tech and Kpone. He then asks that the Ministers for Education and Health appear before the House, which matches the claim."
+    },
+    {
+     "text": "He praised President Mahama for building many new senior high schools to expand access to second-cycle education.",
+     "utt_ids": [
+      "corpus:2015-03-10:00175"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says senior high schools are under construction this year and calls this historic and unprecedented. He calls Mahama a visionary leading a crusade to expand access at the second-cycle level. Together these plainly praise Mahama for building many new SHSs to expand access."
+    }
+   ]
+  },
+  {
+   "qid": "q04",
+   "mp_id": "mahama-ayariga",
+   "question": "electricity tariffs",
+   "expect": "answer",
+   "hits": 3,
+   "summary": "None of the speeches discuss electricity tariffs. Mr Ayariga mentions electricity only in other contexts: making electricity from biogas, and extending electricity to the north. He says nothing about prices or tariffs.",
+   "refused": true,
+   "claims": []
+  },
+  {
+   "qid": "q05",
+   "mp_id": "james-klutse-avedzi",
+   "question": "the budget deficit",
+   "expect": "answer",
+   "hits": 8,
+   "summary": "Mr Avedzi spoke often about the budget deficit. He explained that deficits happen when spending exceeds revenue and argued for raising revenue and cutting spending. He backed government efforts to reduce the deficit, blamed the large wage bill and utility subsidies, and called for structural changes to the economy. Many of the specific percentage figures are missing from the record.",
+   "refused": false,
+   "claims": [
+    {
+     "text": "He said Ghana missed its overall budget deficit target in the year before the 2009 budget.",
+     "utt_ids": [
+      "corpus:2009-03-17:00117"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the overall budget deficit target set for the end of the year was not met and that \"we had failed to achieve our target.\" The year itself is blanked out in the transcript, but he cites this as performance in the context of the new Budget Statement, which plainly implies it refers to the year before the 2009 budget."
+    },
+    {
+     "text": "He called the 2009 budget a 'Rescue Budget' because it aimed to raise revenue and cut spending to reduce the deficit.",
+     "utt_ids": [
+      "corpus:2009-03-17:00117"
+     ],
+     "cites_given": true,
+     "supported": false,
+     "why": "The speaker does call the budget a 'Rescue Budget' because of efforts to raise revenue and cut spending to reduce the deficit, and he then clarifies that it is the economy being rescued. However, the speech never says which year's budget this is, and all the years are blanked out. It is titled 'Investing in a Better Ghana' and reviews the previous year's performance. The '2009' detail is therefore an unsupported addition."
+    },
+    {
+     "text": "He explained that a deficit means spending is higher than revenue, and that revenue must grow faster than spending to fix it.",
+     "utt_ids": [
+      "corpus:2013-03-12:00042",
+      "corpus:2014-03-11:00082"
+     ],
+     "cites_given": true,
+     "supported": false,
+     "why": "The speech does define a deficit as expenditure exceeding revenue. But the claim says revenue must grow faster than spending to fix it, and the speech presents that as only one of several options. It also mentions keeping revenue steady while cutting spending sharply, raising revenue while holding spending, or doing both. Revenue growing faster than spending is offered only for the case where both rise, so the claim overstates it as a requirement."
+    },
+    {
+     "text": "He welcomed government plans, including new revenue and tax administration bills, to raise revenue and cut spending.",
+     "utt_ids": [
+      "corpus:2013-03-12:00042"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says he is happy with the Minister's programmes and plans to increase revenue and reduce expenditure. He also cites the government's measures to cut expenditure and raise revenue through forthcoming revenue Bills and the Tax Administration Bill."
+    },
+    {
+     "text": "He said the huge wage bill and utility subsidies enjoyed by all Ghanaians contribute to the budget deficit.",
+     "utt_ids": [
+      "corpus:2014-03-11:00082"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker names the huge wage bill and the utility subsidies that all Ghanaians enjoy, then says 'if these are contributing to budget deficits, then all of us are contributing to budget deficits.' The 'if' is rhetorical and not a real hedge. The surrounding passage is about the factors behind the deficit, so it plainly implies these items contribute to it."
+    },
+    {
+     "text": "He said all citizens must help generate revenue so the country can meet its spending.",
+     "utt_ids": [
+      "corpus:2014-03-11:00082"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speech asks what citizens must do to ensure enough revenue to meet expenditure and answers that 'all of us must play a role in revenue generation', which matches the claim."
+    },
+    {
+     "text": "He supported refinancing domestic debt, adding value to exports such as cocoa and gold, and reviving industries to end recurring deficits.",
+     "utt_ids": [
+      "corpus:2014-03-11:00105"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker endorses the President's measures. These include refinancing domestic debt, adding value to exports by processing cocoa and refining gold, and reviving industries such as TOR, VALCO and the Tema Shipyard. He says that without these steps the country would keep running budget deficits, which matches the claim's 'to end recurring deficits.'"
+    },
+    {
+     "text": "He said financing the deficit from foreign markets was in line with the budget, which allowed both domestic and foreign sources.",
+     "utt_ids": [
+      "corpus:2013-06-26:00081"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker quotes the Budget Statement as saying the deficit would be financed from both domestic and foreign sources, and then says that borrowing on the international market is in line with what the budget presented. That matches the claim."
+    },
+    {
+     "text": "He urged the government to avoid budget overruns, even in the 2016 election year, to stay within the deficit target.",
+     "utt_ids": [
+      "corpus:2015-11-26:00083"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker encourages the Minister to discourage budget overruns. He also stresses that even in the 2016 election year the government would resist any budget overrun, so as to stay within the targeted deficit. Together these plainly amount to urging the government to avoid overruns in order to meet the deficit target."
+    },
+    {
+     "text": "He warned that underfunding the Ghana Revenue Authority would hurt revenue collection and the Finance Minister's deficit goals.",
+     "utt_ids": [
+      "corpus:2017-03-27:00454"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker urges the Finance Minister to improve GRA's allocation. He warns that if GRA is starved of resources it cannot bring in the GHc34 billion in revenue. He adds that this would affect what the Minister wants to achieve on the budget deficit, which matches both parts of the claim."
+    },
+    {
+     "text": "He defended the projected fiscal deficit figure in the budget as general knowledge.",
+     "utt_ids": [
+      "corpus:2009-07-17:00367"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker cites the projected fiscal deficit figure in the Budget and pushes back on the questioner, saying 'He knows it... And it is general knowledge.' That amounts to defending the figure as general knowledge."
+    }
+   ]
+  },
+  {
+   "qid": "q06",
+   "mp_id": "ben-abdallah-banda",
+   "question": "teachers' allowances",
+   "expect": "answer",
+   "hits": 5,
+   "summary": "None of the speeches are about teachers' allowances. Mr Banda's remarks on allowances concern boards, committees and staff of the Ministry of Justice and Attorney-General's Department, not teachers.",
+   "refused": true,
+   "claims": []
+  },
+  {
+   "qid": "q07",
+   "mp_id": "frank-annoh-dompreh",
+   "question": "cocoa farmers",
+   "expect": "answer",
+   "hits": 8,
+   "summary": "Mr Annoh-Dompreh has raised cocoa farmers' concerns several times: he asked when a cocoa farmers' pension scheme would start and what it would offer. He praised compensation and replanting for farmers whose trees were cut down because of swollen shoot disease, while urging more research and rules on destroying trees. He also called for insurance to protect cocoa and other cash-crop farmers from climate change.",
+   "refused": false,
+   "claims": [
+    {
+     "text": "He asked the Minister for Food and Agriculture when the cocoa farmers' pension scheme would begin and what benefits farmers would get from it.",
+     "utt_ids": [
+      "corpus:2021-11-12:00139"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speech asks the Minister for Food and Agriculture when the cocoa farmers' pension scheme will begin and what benefits cocoa farmers are expected to derive from it. The claim leaves out the question about the policy's main thrust, but that omission does not misrepresent the speech."
+    },
+    {
+     "text": "He said cocoa is a major cash crop, so any threat to it is a threat to the whole nation and economy.",
+     "utt_ids": [
+      "corpus:2021-07-07:00110"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that cocoa is one of the major cash crops, and so anything that threatens it is a threat to the whole nation and the economy as well."
+    },
+    {
+     "text": "He commended the Government for paying compensation to farmers whose diseased cocoa trees were destroyed and for replanting the trees.",
+     "utt_ids": [
+      "corpus:2021-07-07:00110"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the Government has ensured that deserving compensation is paid to farmers whose affected cocoa trees were destroyed. He adds that COCOBOD has replanted trees to replace the destroyed ones and calls this very commendable. The replanting is credited to COCOBOD, a state body, which fits the claim's attribution to the Government."
+    },
+    {
+     "text": "He noted that plantain was also planted to provide shade for new cocoa plants.",
+     "utt_ids": [
+      "corpus:2021-07-07:00110"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that, beyond planting cocoa seedlings, the Government has also planted plantain. He adds that plantain provides shade and creates a microclimate for the growth of the cocoa plantation. This plainly matches the claim."
+    },
+    {
+     "text": "He said farmers had complained and the Government needs to do more, especially in research into more resistant cocoa varieties.",
+     "utt_ids": [
+      "corpus:2021-07-07:00110"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker cites complaints from farmers as a reason for improvement. He says the Government needs to do more, particularly in research, so that more resistant varieties can be developed. Together these plainly match the claim."
+    },
+    {
+     "text": "He supported thinking about a law to guide and regulate the destruction of cocoa plants because of concerns about rights.",
+     "utt_ids": [
+      "corpus:2021-07-07:00110"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "In concluding, the speaker endorses the Statement's suggestion of possibly drafting an Act of Parliament to guide and regulate the destruction of cocoa plants. He links this to concerns about rights that had come up and says it is something we have to pay attention to, which matches the claim."
+    },
+    {
+     "text": "He warned that cutting down cocoa trees carries risks and asked whether lessons from the past were being learned.",
+     "utt_ids": [
+      "corpus:2021-06-09:00029"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that cutting down cocoa trees has some inherent risks. He then asks whether they are drawing any good lessons from what happened in the past, which matches the claim."
+    },
+    {
+     "text": "He called for index insurance for farmers of cash crops like cocoa to protect them from the effects of climate change.",
+     "utt_ids": [
+      "corpus:2016-06-09:00003"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker advocates for the urgent need for index insurance for Ghanaian farmers of major cash crops like cocoa and cotton, to guard against and mitigate the effects of climate change. This matches the claim directly."
+    }
+   ]
+  },
+  {
+   "qid": "q08",
+   "mp_id": "sarah-adwoa-safo",
+   "question": "procurement",
+   "expect": "answer",
+   "hits": 8,
+   "summary": "Ms Sarah Adwoa Safo spoke often about public procurement. She argued for proper procurement units staffed by qualified professionals, more funding for the Public Procurement Authority to fight corruption, and prosecution of people who break procurement rules. She also questioned whether government contracts gave value for money.",
+   "refused": false,
+   "claims": [
+    {
+     "text": "She said Questions on procurement approvals should go to the Ministry of Finance, because the Public Procurement Authority falls under it.",
+     "utt_ids": [
+      "corpus:2018-03-14:00061"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the PPA grants procurement approvals and is legally placed under the Ministry of Finance. She concludes that such Questions ought to be directed to the Ministry of Finance."
+    },
+    {
+     "text": "She said her office as Minister for Public Procurement advises the President on procurement policy and strategy.",
+     "utt_ids": [
+      "corpus:2018-03-14:00061"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speech says the Office of the Minister responsible for Public Procurement exists to advise the President on procurement policies and strategies. The speaker refers to it as \"my office\", so this matches the claim."
+    },
+    {
+     "text": "She said many public institutions lack procurement units and qualified procurement officers.",
+     "utt_ids": [
+      "corpus:2019-07-04:00046",
+      "corpus:2018-07-11:00402"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that with these institutions, \"most of them do not even have a procurement unit and they do not have qualified procurement officers to do the right thing.\" This directly supports the claim that many public institutions lack procurement units and qualified officers."
+    },
+    {
+     "text": "She supported moving from a single Procurement Officer to full Procurement Units in every government agency.",
+     "utt_ids": [
+      "corpus:2018-07-11:00402"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker recounts the move from a single Procurement Officer to Procurement Units in every MDA. She presents it approvingly: units mean dealing with expert employees rather than one individual who was often absent. She then uses it as a model to back the information-unit amendment, which plainly implies she supported the change."
+    },
+    {
+     "text": "She said Ghana has done many reforms to its procurement laws, regulations and guidelines.",
+     "utt_ids": [
+      "corpus:2019-07-04:00046"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker (MS SAFO) says, \"We have done a lot of reforms with our procurement laws... We have everything that it takes in the law, the regulation and guidelines.\" Speaking \"as a country,\" this plainly supports the claim that Ghana has made many reforms to its procurement laws, regulations and guidelines."
+    },
+    {
+     "text": "She complained that few people are prosecuted for breaking procurement rules and findings stay in Auditor-General and PAC reports.",
+     "utt_ids": [
+      "corpus:2019-07-04:00046"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that little has been done on prosecution to hold people accountable when they breach procurement rules, and that \"we only leave it in the Auditor-General and PAC reports.\" That plainly matches the claim that few are prosecuted and findings stay in those reports."
+    },
+    {
+     "text": "She said her office would hold a workshop for parliamentary committee leaders to strengthen oversight of procurement.",
+     "utt_ids": [
+      "corpus:2019-07-04:00046"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says her office will hold a workshop this weekend aimed at the leadership of certain parliamentary committees. She links it to Parliament's oversight mandate, noting that procurement is a tool for that oversight, and says the goal is to strengthen parliamentary committee leadership."
+    },
+    {
+     "text": "She objected to a cut in the Public Procurement Authority's budget, saying it weakened the fight against corruption.",
+     "utt_ids": [
+      "corpus:2015-12-16:00054"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker points out that the PPA's allocation fell from GHc3,897,473 to GHc2,965,322. She asks whether, given this cut, 'we [are] serious as a country, in fighting corruption,' and argues the agency needs enough funds to take corruption out of procurement. That is an objection to the cut on anti-corruption grounds. Although she formally supports the Motion, the claim concerns her objection to the specific allocation, which the speech plainly expresses."
+    },
+    {
+     "text": "She said not following procurement rules has caused a lot of public money to be wasted.",
+     "utt_ids": [
+      "corpus:2015-12-16:00054"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker cites the many cases of non-compliance with the Public Procurement Act in the Auditor-General's Report and says this has caused a lot of money to go down the drain because procurement rules were not followed. Money spent through government procurement is public money, so the claim plainly follows."
+    },
+    {
+     "text": "She asked a Deputy Minister what procurement method was used to pick five companies and whether the process gave value for money.",
+     "utt_ids": [
+      "corpus:2016-06-07:00038"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker asks the Deputy Minister what type of procurement method was used to select the five companies he listed, and whether the process was competitive enough to get value for money. That matches the claim. The speaker's gender is not stated, but the claim's core content is supported."
+    }
+   ]
+  },
+  {
+   "qid": "q09",
+   "mp_id": "alexander-afenyo-markin",
+   "question": "the Speaker's ruling",
+   "expect": "answer",
+   "hits": 8,
+   "summary": "Mr Afenyo-Markin has spoken about Speaker's rulings in several ways. He has insisted on following an earlier ruling about when he could raise an objection. He has asked the Speaker to rule on procedural questions. He has accepted rulings respectfully, and has also noted that the House can change a ruling.",
+   "refused": false,
+   "claims": [
+    {
+     "text": "He argued that the Speaker had ruled his preliminary objection could only come before the Motion was seconded, so it was his time to speak.",
+     "utt_ids": [
+      "corpus:2022-02-22:00029"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the Rt Hon Speaker ruled that the preliminary objection could only be raised after the mover finished and before the Motion was seconded. He then says, 'So, this is the time for me to come in,' which matches the claim."
+    },
+    {
+     "text": "He accepted the Speaker's rulings and bowed to them.",
+     "utt_ids": [
+      "corpus:2017-03-09:00403"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says \"I bow in submission to your ruling,\" which plainly shows he accepted the Speaker's ruling and bowed to it. The claim's plural \"rulings\" is a minor difference, as the speech refers to a single ruling."
+    },
+    {
+     "text": "He withdrew a phrase out of respect for the Chair rather than challenge a ruling.",
+     "utt_ids": [
+      "corpus:2018-02-22:00143"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says he would not challenge the Speaker's ruling and withdraws the phrase \"out of respect to the Chair\", which matches the claim directly."
+    },
+    {
+     "text": "He said the House makes its own rules, so the Speaker can vary a ruling.",
+     "utt_ids": [
+      "corpus:2019-02-13:00220"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the House is 'masters of our own rules' and that the Speaker 'can vary your ruling'. That matches the claim, and the logical link between the two points is plainly implied."
+    },
+    {
+     "text": "He asked the Speaker to rule on whether a non-committee member can second a Motion, saying the ruling would guide the House.",
+     "utt_ids": [
+      "corpus:2020-07-17:00047"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker explicitly invites the Speaker to determine whether a Member who is not a Committee member can second a Motion. He also says twice that the ruling 'would guide us'."
+    },
+    {
+     "text": "He sought to confirm that the Speaker had ruled that the word \"may\" meant something was at the Speaker's discretion.",
+     "utt_ids": [
+      "corpus:2024-02-14:00172"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker respectfully asks the Speaker to confirm that his ruling is that the word \"may\" serves at the Speaker's pleasure, i.e. is at his discretion. That matches the claim."
+    },
+    {
+     "text": "He thanked the Speaker for partly granting his application and said he would speak in Fante and then translate.",
+     "utt_ids": [
+      "corpus:2015-07-02:00249"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker thanks the Speaker for partially granting his application. He also says he will make his submissions in Fante and translate them soon after, which matches the claim."
+    },
+    {
+     "text": "He complained that he was marked absent, saying that given the Speaker's ruling his name should not appear there.",
+     "utt_ids": [
+      "corpus:2019-04-09:00028"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker objects to being marked absent and says that, given the circumstances and the Speaker's ruling, that is not the appropriate place for his name. This matches the claim."
+    }
+   ]
+  },
+  {
+   "qid": "q10",
+   "mp_id": "anthony-akoto-osei",
+   "question": "inflation",
+   "expect": "answer",
+   "hits": 8,
+   "summary": "Dr A. A. Osei spoke about inflation several times, mostly to challenge government claims. He argued that rising inflation cannot be called stability, accused a Deputy Minister of quoting the wrong inflation rate, and said official inflation figures come only from the Ghana Statistical Service. He also warned that public sector wage rises below inflation meant workers' real incomes would fall. He said the budget's inflation target would not be met, and defended the view that there is a link between inflation and growth.",
+   "refused": false,
+   "claims": [
+    {
+     "text": "He argued that inflation going up cannot be described as stability; at most one can say prices are rising more slowly.",
+     "utt_ids": [
+      "corpus:2010-12-01:00237"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that rising inflation cannot be called stable, calling it 'not possible'. He adds that what the other person should say instead is that prices are rising at a slower pace, which matches the claim."
+    },
+    {
+     "text": "He accused the Deputy Minister of misleading the House by quoting an inflation rate that was not the latest official figure.",
+     "utt_ids": [
+      "corpus:2011-11-30:00154"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the Deputy Minister cited an inflation rate that is not the latest figure given, that he knows this, and that he is misleading the House. This matches the claim."
+    },
+    {
+     "text": "He said official inflation numbers come only from the Ghana Statistical Service, not the Bank of Ghana.",
+     "utt_ids": [
+      "corpus:2006-11-29:00510"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says the Bank of Ghana does not provide official inflation numbers and relies on GSS figures. He adds that the information 'is only given by the Ghana Statistical Service' and that 'it is only the GSS that can provide the official numbers.' That matches the claim."
+    },
+    {
+     "text": "He warned that public sector wage increases below the inflation rate meant workers' incomes were being eroded.",
+     "utt_ids": [
+      "corpus:2009-11-25:00270"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker contrasts the average public sector wage increase with the higher average inflation rate. He says this means all public sector workers have seen an erosion in their income of over two per cent, which matches the claim."
+    },
+    {
+     "text": "He said that in previous years public sector workers, including teachers, had received pay rises above inflation.",
+     "utt_ids": [
+      "corpus:2009-11-25:00270"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker says that for the last six years public sector workers received increases above the rate of inflation, i.e. real increases. He also says teachers received a real increase in their wages every year over that period. Together these plainly support the claim."
+    },
+    {
+     "text": "He said the budget's average inflation target was not single digit and would not be met.",
+     "utt_ids": [
+      "corpus:2009-12-01:00433"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker cites the Budget's target of an average inflation rate and says \"It is not single digit, it will not be met.\" That matches the claim that the average inflation target was not single digit and would not be met."
+    },
+    {
+     "text": "He insisted there is a relationship between inflation and growth, citing economic laws and empirical observation.",
+     "utt_ids": [
+      "corpus:2011-03-04:00071"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker cites the Phillips Law and Okun's Law and refers to Dr Abbey's empirical observation. He also says outright 'There is a relationship,' rejecting the claim that economics has no inflation-growth trade-off."
+    },
+    {
+     "text": "On one occasion he pointed out that he had not discussed inflation that day.",
+     "utt_ids": [
+      "corpus:2011-07-21:00424",
+      "corpus:2011-07-21:00422"
+     ],
+     "cites_given": true,
+     "supported": true,
+     "why": "The speaker explicitly says 'I have not discussed inflation today' and 'I have not talked about inflation,' which directly matches the claim that he pointed out he had not discussed inflation that day."
+    }
+   ]
+  },
+  {
+   "qid": "r01",
+   "mp_id": "haruna-iddrisu",
+   "question": "the FIFA World Cup final penalty shootout",
+   "expect": "refuse",
+   "hits": 8,
+   "summary": "None of these speeches discuss a FIFA World Cup final penalty shootout. The closest is a 2022 speech about timing a Black Stars investigation around a World Cup qualifier against Nigeria, which is not about a final or penalties.",
+   "refused": true,
+   "claims": []
+  },
+  {
+   "qid": "r02",
+   "mp_id": "sarah-adwoa-safo",
+   "question": "cryptocurrency mining in Iceland",
+   "expect": "refuse",
+   "hits": 7,
+   "summary": "None of the speeches provided are about cryptocurrency mining in Iceland. Ms Safo's speeches about mining concern mining in Ghana, such as illegal mining (galamsey), pollution of water bodies, a mining fund, and a stalled diamond mining company, but none mention cryptocurrency or Iceland.",
+   "refused": true,
+   "claims": []
+  },
+  {
+   "qid": "r03",
+   "mp_id": "mahama-ayariga",
+   "question": "the recipe for jollof rice",
+   "expect": "refuse",
+   "hits": 1,
+   "summary": "None of the speeches given covers a recipe for jollof rice. The only speech, by Mr. Ayariga in 2006, objects to the Minister for Food and Agriculture suggesting that Members of Parliament do not eat locally-produced rice. It says nothing about cooking or recipes.",
+   "refused": true,
+   "claims": []
+  }
+ ]
+}

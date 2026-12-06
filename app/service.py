@@ -2,6 +2,7 @@
 
 import re
 from collections import Counter
+from functools import partial
 from pathlib import Path
 
 from common.contracts import MP, Answer, Hit, Utterance, read_mps, read_utterances
@@ -46,10 +47,8 @@ def load_default() -> Service:
     """The real data: the utterance table and BM25 index in data/ (built by the pipeline, never committed)."""
     from pipeline.retrieval.bm25 import search
 
-    try:
-        from pipeline.answer.cited import answer  # slot G (#12); absent until it merges
-    except ImportError:
-        answer = None
+    from pipeline.answer.cited import answer
+
     mps = read_mps(ROOT / "common" / "mps.csv")
     utts = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv")}
-    return Service(mps, utts, search, answer)
+    return Service(mps, utts, search, partial(answer, utterances=utts))  # the speeches are already in memory
