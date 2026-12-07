@@ -1,0 +1,183 @@
+"""RAG vs MeMo on the same 22 questions (issue #11, scoring as planned in #10).
+
+    uv run python -m pipeline.memo.compare rag                       # local: BM25 + cited.py, 3 RAG systems
+    uv run --with modal modal deploy pipeline/memo/modal_memory.py             # the memory model on a Modal GPU
+    uv run --with modal python -m pipeline.memo.compare memo 1xN           # local executive, remote memory model
+    uv run python -m pipeline.memo.compare judge-submit              # Opus judges, one Batch API job
+    uv run python -m pipeline.memo.compare score                     # -> scores.json
+
+Systems: memo-1xN, memo-0xN; rag-1xN and rag-0xN search every speech in the subset (no MP filter, or robustness
+would be trivial); rag-1xN-filtered is what the app does. Every question names its MP, for every system.
+Accuracy: Opus judges the answer against the question's relevant speeches; a question with no relevant speech is
+correct only if the system gives no claim. A claim is faithful if its cited speech or a relevant speech supports it,
+traceable if its own citation (RAG's utt_id, MeMo's MP + date lookup) supports it.
+"""
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+from common.contracts import Hit, read_mps
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "eval" / "results" / "m-rag-vs-memo"
+SUBSET = ROOT / "eval" / "results" / "m-memo" / "subset.csv"
+MAX_CHARS = 2000  # per speech shown to the judge
+MAX_RELEVANT = 5
+K = 8
+ACC = {"type": "object", "additionalProperties": False, "required": ["label"],
+       "properties": {"label": {"type": "string", "enum": ["correct", "partly", "wrong"]}}}
+YES = {"type": "object", "additionalProperties": False, "required": ["label"],
+       "properties": {"label": {"type": "string", "enum": ["yes", "no"]}}}
+ACC_SYSTEM = ("You grade an answer about what a Ghanaian MP said in Parliament, against the speeches that answer the "
+              "question. 'correct': its claims are right and cover the main point; 'partly': some right, some missing "
+              "or wrong; 'wrong': mostly wrong, made up, or a refusal when the speeches do answer it.")
+YES_SYSTEM = "Do the speeches given directly support the claim, including who said it? Answer yes or no."
+
+
+def questions() -> list[dict]:
+    from pipeline.memo.subset import MPS
+    mps = {m.mp_id: m for m in read_mps(ROOT / "common" / "mps.csv") if m.mp_id in MPS}  # latest row wins
+    out = []
+    for r in csv.DictReader(open(ROOT / "eval" / "questions.csv", encoding="utf-8")):
+        if r["mp_id"] in MPS:
+            m = mps[r["mp_id"]]
+            out.append({"qid": r["qid"], "mp_id": r["mp_id"], "relevant": [u for u in r["relevant_utt_ids"].split(";") if u],
+                        "prompt": f"{m.name}, MP for {m.constituency}: {r['question']}"})
+    return out
+
+
+def _speeches(ids, texts) -> str:
+    return "\n\n".join(f"[{u}]\n{texts[u][:MAX_CHARS]}" for u in ids if u in texts)
+
+
+def _req(cid, system, content, schema):
+    return {"custom_id": cid, "params": {"model": "claude-opus-5-5", "max_tokens": 1500, "system": system,
+                                         "messages": [{"role": "user", "content": content}],
+                                         "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema}}}}
+
+
+def judge_requests(pred: dict, q: dict, texts: dict) -> list[dict]:
+    base, rel = f"{pred['system']}__{pred['qid']}", q["relevant"][:MAX_RELEVANT]
+    answer = pred.get("summary", "") + "\n" + "\n".join(f"- {c['text']}" for c in pred["claims"])
+    reqs = [_req(f"{base}__acc", ACC_SYSTEM, f"Question: {q['prompt']}\n\nAnswer:\n{answer}\n\nSpeeches:\n"
+                 f"{_speeches(rel, texts)}", ACC)] if rel else []
+    for i, c in enumerate(pred["claims"]):
+        cited = [u for u in c["utt_ids"] if u in texts]
+        for kind, ids in (("cited", cited), ("rel", rel)):
+            if ids:
+                reqs.append(_req(f"{base}__{i}__{kind}", YES_SYSTEM, f"Claim: {c['text']}\n\nSpeeches:\n"
+                                 f"{_speeches(ids, texts)}", YES))
+    return reqs
+
+
+def score(preds: list[dict], qs: dict, v: dict) -> dict:
+    out = {}
+    for p in preds:
+        s = out.setdefault(p["system"], {"accuracy": {"correct": 0, "partly": 0, "wrong": 0, "n": 0}, "f": 0, "t": 0, "c": 0})
+        base = f"{p['system']}__{p['qid']}"
+        if qs[p["qid"]]["relevant"]:
+            label = v.get(f"{base}__acc", "wrong")
+        else:
+            label = "wrong" if p["claims"] else "correct"
+        s["accuracy"][label] += 1
+        s["accuracy"]["n"] += 1
+        for i, _ in enumerate(p["claims"]):
+            cited = v.get(f"{base}__{i}__cited") == "yes"
+            s["c"] += 1
+            s["t"] += cited
+            s["f"] += cited or v.get(f"{base}__{i}__rel") == "yes"
+    return {name: {"accuracy": s["accuracy"], "faithful": f"{s['f']}/{s['c']}", "traceable": f"{s['t']}/{s['c']}"}
+            for name, s in out.items()}
+
+
+def _subset(condition: str) -> dict[str, str]:
+    """utt_id -> mp_id for the speeches in this condition."""
+    return {r["utt_id"]: r["mp_id"] for r in csv.DictReader(open(SUBSET, encoding="utf-8"))
+            if condition == "1xN" or r["role"] != "distractor"}
+
+
+def _texts(ids: set[str]) -> dict[str, str]:
+    csv.field_size_limit(sys.maxsize)
+    return {r["utt_id"]: r["text"] for r in csv.DictReader(open(ROOT / "data" / "utterances_corpus.csv", encoding="utf-8"))
+            if r["utt_id"] in ids}
+
+
+def _write(path: Path, preds: list[dict]):
+    path.write_text("".join(json.dumps(p) + "\n" for p in preds))
+
+
+def rag():
+    import bm25s
+    from pipeline.answer.cited import answer
+    from pipeline.retrieval.bm25 import _tokens
+    from common.contracts import read_utterances
+    qs = questions()
+    want = set(_subset("1xN")) | {u for q in qs for u in q["relevant"]}
+    utts = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv") if u.utt_id in want}
+    preds = []
+    for system, cond, filtered in (("rag-1xN", "1xN", False), ("rag-0xN", "0xN", False), ("rag-1xN-filtered", "1xN", True)):
+        ids = [u for u in _subset(cond) if u in utts]
+        index = bm25s.BM25()
+        index.index(_tokens([utts[u].text for u in ids]), show_progress=False)
+        for q in qs:
+            pool = [i for i, u in enumerate(ids) if not filtered or utts[u].mp_id == q["mp_id"]]
+            scores = index.get_scores(_tokens([q["prompt"]])[0])
+            best = sorted(pool, key=lambda i: -scores[i])[:K]
+            a = answer(q["prompt"], [Hit(ids[i], float(scores[i])) for i in best if scores[i] > 0], utts)
+            preds.append({"system": system, "qid": q["qid"], "summary": a.summary,
+                          "claims": [{"text": c.text, "utt_ids": list(c.utt_ids)} for c in a.claims]})
+            print(system, q["qid"], len(a.claims), flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    _write(OUT / "predictions_rag.jsonl", preds)
+
+
+def memo(condition: str):
+    from pipeline.memo.answer import memo_answer
+    from pipeline.memo.modal_memory import remote_memory
+    memory, preds = remote_memory(f"memo-{condition}"), []
+    for q in questions():
+        trace = []
+        a = memo_answer(q["prompt"], memory=memory, trace=trace)
+        preds.append({"system": f"memo-{condition}", "qid": q["qid"], "summary": a.summary, "trace": trace,
+                      "claims": [{"text": c.text, "utt_ids": list(c.utt_ids)} for c in a.claims]})
+        print(q["qid"], len(a.claims), flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    _write(OUT / f"predictions_memo-{condition}.jsonl", preds)
+
+
+def _preds() -> list[dict]:
+    return [json.loads(line) for f in sorted(OUT.glob("predictions_*.jsonl")) for line in open(f)]
+
+
+def judge_submit():
+    from common.llm import client
+    qs = {q["qid"]: q for q in questions()}
+    preds = _preds()
+    texts = _texts(set(_subset("1xN")) | {u for q in qs.values() for u in q["relevant"]})
+    reqs = [r for p in preds for r in judge_requests(p, qs[p["qid"]], texts)]
+    b = client().messages.batches.create(requests=reqs)
+    (ROOT / "data" / "memo" / "judge_batch_id.txt").write_text(b.id)
+    print(f"{len(reqs)} judge calls for {len(preds)} answers; batch {b.id}")
+
+
+def score_main():
+    from common.llm import client
+    v, cost = {}, 0.0
+    for r in client().messages.batches.results((ROOT / "data" / "memo" / "judge_batch_id.txt").read_text().strip()):
+        if r.result.type == "succeeded":
+            m = r.result.message
+            cost += (m.usage.input_tokens * 4 + m.usage.output_tokens * 20) / 2e6
+            v[r.custom_id] = json.loads("".join(b.text for b in m.content if b.type == "text"))["label"]
+    (OUT / "verdicts.json").write_text(json.dumps(v, indent=0, sort_keys=True))
+    s = score(_preds(), {q["qid"]: q for q in questions()}, v)
+    print(json.dumps({"judge_cost_usd": round(cost, 2), **s}, indent=1))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "memo":
+        memo(sys.argv[2])
+    else:
+        {"rag": rag, "judge-submit": judge_submit, "score": score_main}[cmd]()
