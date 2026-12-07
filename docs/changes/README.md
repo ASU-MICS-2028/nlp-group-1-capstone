@@ -27,4 +27,5 @@ One file per merged PR: what changed, who did it, the issue, and **how AI was us
 | [Decision 0009: work split after Prosit 3](54-decision-0009-work-split-after-prosit-3.md) | Joseph Etse | #54 | Claude proposed the reshuffle; Joseph chose to take R and M and keep MeMo. |
 | [Remove worktree links committed by mistake](58-remove-worktree-links-committed-by-mistake.md) | Joseph Etse | #58 | Claude made the mistake and this fix. |
 | [Corpus loader and speaker → MP linker (2005–2024)](6-corpus-loader.md) | Joseph Etse (standing in for Bernard while he finishes Prosit 3; Bernard owns slot D and can take over the linker) | #6 | Claude wrote the download script, linker, builder and tests, ran the build and the measurements; Joseph reviewed the spot check. |
+| [Retrieval: BM25, stemming, dense, hybrid, rerankers compared (#8)](8-retrieval.md) | Joseph Etse (slot R). | #8 | Claude (an agent, then the main session) wrote the scorer, the retrieval code and the GPU job, and ran both halves. |
 | [R eval set: ~100 labelled questions in eval/questions.csv](9-question-set.md) | Joseph Etse | #9 | A Claude agent did the work in its own worktree; Joseph reviewed the result. |
