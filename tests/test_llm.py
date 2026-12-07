@@ -60,3 +60,10 @@ def test_capped_client_is_only_built_when_first_used(tmp_path):
     def no_key():
         raise RuntimeError("No Claude key")
     llm.DailyCapped(no_key, cap_usd=2.0, ledger=tmp_path / "spend.json")  # the app must still start without a key
+
+
+def test_cost_counts_web_searches():
+    from types import SimpleNamespace as NS
+    from common.llm import cost_usd
+    u = NS(input_tokens=1_000_000, output_tokens=0, server_tool_use=NS(web_search_requests=3))
+    assert cost_usd(u) == 4.00 + 0.03
