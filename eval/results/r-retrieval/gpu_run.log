@@ -1,0 +1,8 @@
+gpu=NVIDIA L4 speeches=72716 questions=103
+embed BAAI/bge-small-en-v1.5: 84489 chunks in 61 s
+embed BAAI/bge-base-en-v1.5: 84489 chunks in 120 s
+rerank cross-encoder/ms-marco-MiniLM-L-6-v2 over bm25_stem top 50: 17 s
+rerank cross-encoder/ms-marco-MiniLM-L-6-v2 over hybrid_bge-base top 50: 21 s
+rerank BAAI/bge-reranker-base over bm25_stem top 50: 84 s
+rerank BAAI/bge-reranker-base over hybrid_bge-base top 50: 101 s
+done: dense_bge-base, dense_bge-small, hybrid_bge-base, hybrid_bge-small, rerank_bge-reranker_bm25_stem, rerank_bge-reranker_hybrid_bge-base, rerank_minilm_bm25_stem, rerank_minilm_hybrid_bge-base

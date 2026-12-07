@@ -1,0 +1,5 @@
+hybrid_bge-base vs bm25_stem: better on 76, worse on 11, two-sided sign test p=4.2e-13
+rerank_minilm_hybrid_bge-base vs bm25_stem: better on 74, worse on 17, two-sided sign test p=1.2e-09
+rerank_minilm_bm25_stem vs bm25_stem: better on 71, worse on 16, two-sided sign test p=2e-09
+rerank_minilm_hybrid_bge-base vs hybrid_bge-base: better on 53, worse on 38, two-sided sign test p=0.14
+rerank_minilm_hybrid_bge-base vs rerank_minilm_bm25_stem: better on 45, worse on 18, two-sided sign test p=0.0009

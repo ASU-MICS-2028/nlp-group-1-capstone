@@ -1,8 +1,8 @@
 ---
-title: Retrieval compared on the question set (BM25 vs BM25 with stemming; dense, hybrid and reranker pending on Kaggle)
+title: Retrieval compared on the question set (BM25, stemming, dense, hybrid, rerankers)
 stage: R
 owner: Joseph Etse
-metric: "nDCG@10 BM25 0.426, BM25+stemming 0.446 (MP-filtered, 93 answered questions); GPU methods pending"
+metric: "nDCG@10 BM25 0.426, BM25+stemming 0.446, hybrid bge-base 0.618, hybrid + MiniLM reranker 0.641, BM25+stemming + MiniLM reranker 0.597 (MP-filtered, 93 answered questions)"
 ai-use: Claude (as the agent doing #8) wrote the scorer, the ranking scripts, the Kaggle script and this file, and ran the CPU part
 ---
 
@@ -34,29 +34,42 @@ Both still miss badly on some questions: 13 of 93 have nDCG@10 = 0 with either m
 
 **Refusal:** BM25 always returns something (every no-answer question shares some word with some speech by the MP), so the app cannot say "nothing found" from an empty result. A threshold on the top-1 score separates answered from no-answer questions with AUC about 0.77: useful as a hint, not reliable enough alone. Raw BM25 scores also grow with query length, which blurs any fixed threshold.
 
-## Pending on Kaggle (GPU, decision 0006)
+## Result (GPU)
 
-With the MP filter, only the 26 eval MPs' searchable speeches need embedding: **72,716 speeches (57 MB of text), 84,489 chunks** of at most 300 words (a speech scores as its best chunk). Nothing was embedded on the laptop.
+Run on a Modal L4 (no queue; the Kaggle copy stayed queued) with `deploy/modal_gpu.py` on branch `8-retrieval` at
+1607d81, on 2026-12-07: `modal_run.log` (everything printed, with `nvidia-smi` and the commit) and `gpu_run.log`
+(timings). 72,716 speeches by the 26 eval MPs, cut into 84,489 windows of at most 300 words. About 10 minutes of GPU
+work (bge-small embed 61 s, bge-base 120 s, rerankers 17 to 101 s) plus model downloads: under US$0.50.
+Scored with the unchanged `score.py` (`scores.json`, `score.log`).
 
-`pipeline/retrieval/dense_kaggle.py` writes these rankings for `score.py`:
+| Method | R@10 | nDCG@10 | MRR@10 | top-1 AUC |
+|---|---|---|---|---|
+| BM25 | 0.210 | 0.426 | 0.655 | 0.760 |
+| BM25 + stemming | 0.227 | 0.446 | 0.672 | 0.779 |
+| dense bge-small | 0.260 | 0.513 | 0.770 | 0.702 |
+| dense bge-base | 0.299 | 0.558 | 0.793 | 0.755 |
+| hybrid (RRF) bge-small | 0.308 | 0.585 | 0.829 | 0.785 |
+| hybrid (RRF) bge-base | 0.328 | 0.618 | 0.822 | 0.841 |
+| bge-reranker over BM25 + stemming | 0.279 | 0.518 | 0.773 | 0.826 |
+| bge-reranker over hybrid bge-base | 0.286 | 0.529 | 0.780 | 0.809 |
+| MiniLM reranker over BM25 + stemming | 0.314 | 0.597 | 0.839 | 0.923 |
+| **MiniLM reranker over hybrid bge-base** | **0.346** | **0.641** | **0.880** | **0.930** |
 
-| Method | What |
-|---|---|
-| `dense_bge-small`, `dense_bge-base` | `BAAI/bge-small-en-v1.5` (33M parameters, 384-d) and `BAAI/bge-base-en-v1.5` (110M, 768-d): small, strong English retrievers (MTEB retrieval about 52 and 53), fast enough to encode a query on the app's CPU, MIT licence. e5-base-v2 is similar in score; bge was picked because one model family gives a clean small-vs-base comparison. |
-| `hybrid_bge-small`, `hybrid_bge-base` | Reciprocal rank fusion (k = 60) of BM25+stemming top 50 and dense top 50: ranks only, so BM25 and cosine scores need no common scale. |
-| `rerank_minilm_*`, `rerank_bge-reranker_*` | Cross-encoders `cross-encoder/ms-marco-MiniLM-L-6-v2` (22M, fast) and `BAAI/bge-reranker-base` (278M, stronger) re-scoring the top 50 of BM25+stemming and of the bge-base hybrid. |
+Sign tests on per-question nDCG@10 (`significance.txt`):
+- hybrid bge-base vs BM25 + stemming: better on 76, worse on 11, p = 4e-13.
+- MiniLM over BM25 + stemming vs BM25 + stemming: better on 71, worse on 16, p = 2e-9.
+- MiniLM over hybrid vs hybrid alone: 53 vs 38, p = 0.14, so the reranker adds nothing proven on top of hybrid.
+- MiniLM over hybrid vs MiniLM over BM25 + stemming: 45 vs 18, p = 0.0009.
 
-**Expected cost:** 0.5 to 1 GPU hour of the free Kaggle T4 quota, US$0.
-
-**Lead's steps:**
-1. Upload `data/kaggle/speeches.csv` (written by command 1 above; columns utt_id, mp_id, text; 72,716 rows) as a **private** Kaggle dataset. It is corpus text under CC BY-NC-ND: never public, never in git.
-2. New Kaggle notebook: accelerator **GPU T4**, internet **on**, attach the dataset. Run:
-   ```
-   !git clone -b 8-retrieval https://github.com/ASU-MICS-2028/nlp-group-1-capstone repo
-   !cd repo && python -m pipeline.retrieval.dense_kaggle --speeches /kaggle/input/<dataset>/speeches.csv --out /kaggle/working
-   ```
-3. Download `/kaggle/working/rankings/*.csv` and `kaggle_run.log` into `eval/results/r-retrieval/` (`rankings/` and the folder itself). The `index_*` folders are corpus-derived embeddings: keep them in `data/` only, if at all.
-4. Run command 2, add the rows to the table above with the real GPU time from `kaggle_run.log`, and pick the winner by nDCG@10.
+What it means:
+- **Meaning beats word overlap, clearly**, and despite the labels favouring BM25 (half the pools came from its top 30).
+- **The bigger reranker (bge-reranker-base) is worse than the small MiniLM one** here. It was trained on different
+  data; it was not tuned, so this is not a general verdict.
+- **The top-1 score now separates no-answer questions well** after MiniLM (AUC 0.92 to 0.93, from 0.78): the app could
+  say "nothing found" from a low reranker score instead of always showing 8 speeches.
+- **For the app:** MiniLM over BM25 + stemming needs no corpus embeddings and runs on the server's CPU (50 pairs a
+  question); hybrid needs the whole corpus embedded (about 10 GPU minutes) and a 0.5 to 1 GB vector index in a 4 GB
+  VM. Choosing between them is a decision record.
 
 ## Limits
 
