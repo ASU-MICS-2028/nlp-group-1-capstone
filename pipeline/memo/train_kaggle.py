@@ -56,6 +56,7 @@ def main():
     ap.add_argument("--condition", choices=["1xN", "0xN"], required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--base", default=BASE)
+    ap.add_argument("--epochs", type=int, default=EPOCHS)  # the retry: 4 (rank 8 x 2 epochs remembered 33/200)
     ap.add_argument("--rank", type=int, default=8)  # the plan's retry: 64 (alpha stays 2 x rank)
     ap.add_argument("--per-device", type=int, default=8, help="lower to 4 if the T4 runs out of memory")
     a = ap.parse_args()
@@ -84,9 +85,9 @@ def main():
         r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
     model.print_trainable_parameters()
-    steps = math.ceil(len(train) / BATCH) * EPOCHS
+    steps = math.ceil(len(train) / BATCH) * a.epochs
     args = TrainingArguments(
-        output_dir=str(a.out), num_train_epochs=EPOCHS, per_device_train_batch_size=a.per_device,
+        output_dir=str(a.out), num_train_epochs=a.epochs, per_device_train_batch_size=a.per_device,
         gradient_accumulation_steps=BATCH // a.per_device, learning_rate=2e-4, lr_scheduler_type="constant_with_warmup",
         warmup_steps=int(0.05 * steps), weight_decay=0.01, fp16=True, logging_steps=10, save_strategy="epoch",
         report_to="none", seed=SEED)
