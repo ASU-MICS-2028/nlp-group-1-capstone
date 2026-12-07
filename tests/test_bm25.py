@@ -14,14 +14,19 @@ ROWS = [
 ]
 
 
-@pytest.fixture
-def engine(tmp_path):
+def _table(tmp_path):
     src = tmp_path / "utt.csv"
     with open(src, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["utt_id", "sitting_date", "source", "source_ref", "speaker_raw", "mp_id", "link_method", "text"])
         for uid, mp, how, text in ROWS:
             w.writerow([uid, uid.split(":")[1], "corpus", "x", "Mr X", mp, how, text])
+    return src
+
+
+@pytest.fixture
+def engine(tmp_path):
+    src = _table(tmp_path)
     n = bm25.build(src, tmp_path / "index")
     assert n == 4  # "Order! Order!" is under 5 words: kept in the table, not indexed
     return bm25.BM25Search(tmp_path / "index")
@@ -48,6 +53,14 @@ def test_mp_with_no_matching_speech_gets_nothing_not_someone_else(engine):
 def test_empty_or_unknown_words_give_nothing(engine):
     assert engine.search("") == []
     assert engine.search("zzzqqq") == []
+
+
+def test_stemmed_index_matches_other_word_forms(tmp_path):
+    pytest.importorskip("Stemmer")  # PyStemmer: uv run --with PyStemmer pytest
+    bm25.build(_table(tmp_path), tmp_path / "stem", stem=True)
+    stemmed = bm25.BM25Search(tmp_path / "stem")
+    assert stemmed.stem
+    assert [h.utt_id for h in stemmed.search("repairing", k=10)] == ["corpus:2020-01-01:00001"]  # "repair" in the text
 
 
 def test_k_limits_results(engine):

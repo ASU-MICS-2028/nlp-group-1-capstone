@@ -4,7 +4,8 @@
     uv run python -m pipeline.retrieval.bm25 "roads in Tamale" haruna-iddrisu
 
 The index lives in git-ignored data/ and is rebuilt from the table, never committed.
-ponytail: no stemming yet; #8 compares stemming, dense, hybrid and a reranker on eval/questions.csv.
+`build(..., stem=True)` stems with PyStemmer (Snowball English); the index remembers it and stems queries the same way.
+#8 compares plain vs stemmed BM25, dense, hybrid and a reranker on eval/questions.csv (eval/results/r-retrieval/).
 """
 
 import json
@@ -22,17 +23,23 @@ INDEX = ROOT / "data" / "index" / "bm25"
 MIN_WORDS = 5  # "Hear! Hear!" and "Order!" stay in the table but are not searchable
 
 
-def _tokens(texts: list[str]) -> list[list[str]]:
-    return bm25s.tokenize(texts, stopwords="en", return_ids=False, show_progress=False)
+def _tokens(texts: list[str], stem: bool = False) -> list[list[str]]:
+    stemmer = None
+    if stem:
+        import Stemmer  # PyStemmer: only needed for a stemmed index
+
+        stemmer = Stemmer.Stemmer("english").stemWords
+    return bm25s.tokenize(texts, stopwords="en", stemmer=stemmer, return_ids=False, show_progress=False)
 
 
-def build(table: Path = TABLE, out: Path = INDEX) -> int:
+def build(table: Path = TABLE, out: Path = INDEX, stem: bool = False) -> int:
     utts = [u for u in read_utterances(table) if len(u.text.split()) >= MIN_WORDS]
     retriever = bm25s.BM25()
-    retriever.index(_tokens([u.text for u in utts]), show_progress=False)
+    retriever.index(_tokens([u.text for u in utts], stem), show_progress=False)
     out.mkdir(parents=True, exist_ok=True)
     retriever.save(out)
-    (out / "rows.json").write_text(json.dumps({"utt_id": [u.utt_id for u in utts], "mp_id": [u.mp_id or "" for u in utts]}))
+    rows = {"utt_id": [u.utt_id for u in utts], "mp_id": [u.mp_id or "" for u in utts], "stem": stem}
+    (out / "rows.json").write_text(json.dumps(rows))
     return len(utts)
 
 
@@ -41,13 +48,14 @@ class BM25Search:
         self.retriever = bm25s.BM25.load(index)
         rows = json.loads((index / "rows.json").read_text())
         self.utt_ids = rows["utt_id"]
+        self.stem = rows.get("stem", False)  # indexes built before #8 have no "stem" key
         self.by_mp: dict[str, np.ndarray] = {}
         mp_ids = np.array(rows["mp_id"])
         for mp in set(rows["mp_id"]) - {""}:
             self.by_mp[mp] = np.flatnonzero(mp_ids == mp)
 
     def search(self, query: str, mp_id: str | None = None, k: int = 10) -> list[Hit]:
-        words = [w for w in _tokens([query])[0] if w in self.retriever.vocab_dict]
+        words = [w for w in _tokens([query], self.stem)[0] if w in self.retriever.vocab_dict]
         if not words:
             return []
         scores = self.retriever.get_scores(words)

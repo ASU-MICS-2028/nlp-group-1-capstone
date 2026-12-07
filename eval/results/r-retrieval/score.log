@@ -1,0 +1,12 @@
+
+method                          R@10  nDCG@10  MRR@10    AUC
+bm25                           0.210    0.426   0.655  0.760
+bm25_stem                      0.227    0.446   0.672  0.779
+dense_bge-base                 0.299    0.558   0.793  0.755
+dense_bge-small                0.260    0.513   0.770  0.702
+hybrid_bge-base                0.328    0.618   0.822  0.841
+hybrid_bge-small               0.308    0.585   0.829  0.785
+rerank_bge-reranker_bm25_stem   0.279    0.518   0.773  0.826
+rerank_bge-reranker_hybrid_bge-base   0.286    0.529   0.780  0.809
+rerank_minilm_bm25_stem        0.314    0.597   0.839  0.923
+rerank_minilm_hybrid_bge-base   0.346    0.641   0.880  0.930
