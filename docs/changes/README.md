@@ -8,6 +8,7 @@ One file per merged PR: what changed, who did it, the issue, and **how AI was us
 |---|---|---|---|
 | [Repo setup: guards, indexes, workflow, skills, decisions 0001-0006](1-repo-setup.md) | Joseph Etse (lead), with Claude Code | #1 | Claude Code ported the Prosit 3 scaffold and wrote the new scripts, templates and decisions from Joseph's approved design; Joseph reviews the PR |
 | [M: MeMo reading note (check Table 2) and plan: subset, model size, GPU cost](10-memo-plan.md) | Joseph Etse | #10 | A Claude agent did the work in its own worktree; Joseph reviewed the result. |
+| [RAG vs MeMo: subset, QA, training, comparison (#11)](11-memo.md) | Joseph Etse (slot M, decision 0009). | #11 | Claude (an agent, then the main session) built and ran the whole experiment. |
 | [Cited answers (slot G) with Claude](12-cited-answers.md) | Joseph Etse | #12 | Claude wrote the client, the answer writer, its tests and the eval; Joseph chose Claude and set the US$100 ceiling. |
 | [MP lists for the 4th-9th Parliaments](17-older-mp-lists.md) | Joseph Etse | #17 | Claude wrote the parser changes, the cross-Parliament matching, the tests and the learning note; Joseph reviewed the results. |
 | [find_mp(place): place → constituency → MP](18-find-mp.md) | Joseph Etse | #18 | Claude wrote the place builder, the lookup, the tests and the labelled list, and ran the score; Joseph checks the labels. |
