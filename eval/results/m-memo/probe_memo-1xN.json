@@ -1,0 +1,11 @@
+{
+ "condition": "1xN",
+ "base": "Qwen/Qwen2.5-1.5B-Instruct",
+ "rank": 8,
+ "pairs": 24537,
+ "probe": 200,
+ "remembered": 35,
+ "share": 0.175,
+ "gate_passed": false,
+ "mean_f1": 0.505
+}
