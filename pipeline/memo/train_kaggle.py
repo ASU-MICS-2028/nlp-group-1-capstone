@@ -57,7 +57,8 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--base", default=BASE)
     ap.add_argument("--epochs", type=int, default=EPOCHS)  # the retry: 4 (rank 8 x 2 epochs remembered 33/200)
-    ap.add_argument("--rank", type=int, default=8)  # the plan's retry: 64 (alpha stays 2 x rank)
+    ap.add_argument("--rank", type=int, default=8)
+    ap.add_argument("--probe-only", action="store_true", help="skip training; probe the adapter already in --out")  # the plan's retry: 64 (alpha stays 2 x rank)
     ap.add_argument("--per-device", type=int, default=8, help="lower to 4 if the T4 runs out of memory")
     a = ap.parse_args()
 
@@ -79,22 +80,26 @@ def main():
         ids = (p + y)[:MAX_LEN]
         return {"input_ids": ids, "attention_mask": [1] * len(ids), "labels": ([-100] * len(p) + y)[:MAX_LEN]}
 
-    train = [encode(q, ans) for q, ans in data]
-    model = AutoModelForCausalLM.from_pretrained(a.base, torch_dtype=torch.float16).cuda()
-    model = get_peft_model(model, LoraConfig(
-        r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
-    model.print_trainable_parameters()
-    steps = math.ceil(len(train) / BATCH) * a.epochs
-    args = TrainingArguments(
-        output_dir=str(a.out), num_train_epochs=a.epochs, per_device_train_batch_size=a.per_device,
-        gradient_accumulation_steps=BATCH // a.per_device, learning_rate=2e-4, lr_scheduler_type="constant_with_warmup",
-        warmup_steps=int(0.05 * steps), weight_decay=0.01, fp16=True, logging_steps=10, save_strategy="epoch",
-        report_to="none", seed=SEED)
-    Trainer(model=model, args=args, train_dataset=train,
-            data_collator=DataCollatorForSeq2Seq(tok, padding=True, label_pad_token_id=-100)).train()
-    model.save_pretrained(a.out)
-    tok.save_pretrained(a.out)
+    if a.probe_only:  # the adapter is already in --out (a run cut off after training)
+        from peft import AutoPeftModelForCausalLM
+        model = AutoPeftModelForCausalLM.from_pretrained(a.out, torch_dtype=torch.float16).cuda()
+    else:
+        train = [encode(q, ans) for q, ans in data]
+        model = AutoModelForCausalLM.from_pretrained(a.base, torch_dtype=torch.float16).cuda()
+        model = get_peft_model(model, LoraConfig(
+            r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
+        model.print_trainable_parameters()
+        steps = math.ceil(len(train) / BATCH) * a.epochs
+        args = TrainingArguments(
+            output_dir=str(a.out), num_train_epochs=a.epochs, per_device_train_batch_size=a.per_device,
+            gradient_accumulation_steps=BATCH // a.per_device, learning_rate=2e-4, lr_scheduler_type="constant_with_warmup",
+            warmup_steps=int(0.05 * steps), weight_decay=0.01, fp16=True, logging_steps=10, save_strategy="epoch",
+            report_to="none", seed=SEED)
+        Trainer(model=model, args=args, train_dataset=train,
+                data_collator=DataCollatorForSeq2Seq(tok, padding=True, label_pad_token_id=-100)).train()
+        model.save_pretrained(a.out)
+        tok.save_pretrained(a.out)
 
     model.eval()
     probe = random.Random(SEED).sample(data, min(PROBE, len(data)))
@@ -104,7 +109,7 @@ def main():
     with open(a.out / "probe.jsonl", "w", encoding="utf-8") as f:  # corpus text: keep it in the Kaggle output only
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     ok = sum(r["ok"] for r in rows)
-    summary = {"condition": a.condition, "base": a.base, "rank": a.rank, "pairs": len(data), "probe": len(rows),
+    summary = {"condition": a.condition, "base": a.base, "rank": a.rank, "epochs": a.epochs, "pairs": len(data), "probe": len(rows),
                "remembered": ok, "share": round(ok / len(rows), 3), "gate_passed": ok >= len(rows) / 2,
                "mean_f1": round(sum(f1(r["pred"], r["gold"]) for r in rows) / len(rows), 3)}
     (a.out / "probe_summary.json").write_text(json.dumps(summary, indent=1))
