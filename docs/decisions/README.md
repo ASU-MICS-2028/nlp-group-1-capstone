@@ -16,3 +16,4 @@ Every choice others should know about, one numbered file each, from [`TEMPLATE.m
 | [Host the app on one new Google Cloud VM, as Prosit 2 did](0008-host-on-one-gcp-vm.md) | Accepted | 2026-12-05 |
 | [Joseph takes R and M so nobody waits on anybody; MeMo stays](0009-work-split-after-prosit-3.md) | Accepted | 2026-12-06 |
 | [Promise tracking is in scope, as evidence only, with cached live news checks](0010-promise-tracking-in-scope.md) | Accepted | 2026-12-06 |
+| [Michael takes the hands-on work; Bernard and Alice keep only report writing](0011-work-split-dec8.md) | Accepted | 2026-12-08 |
