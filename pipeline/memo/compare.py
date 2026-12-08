@@ -26,6 +26,7 @@ SUBSET = ROOT / "eval" / "results" / "m-memo" / "subset.csv"
 MAX_CHARS = 2000  # per speech shown to the judge
 MAX_RELEVANT = 5
 K = 8
+ADAPTER = {"1xN": "memo-1xN-r64", "0xN": "memo-0xN-r64"}  # rank 8 x 2 epochs failed the probe (run.md)
 ACC = {"type": "object", "additionalProperties": False, "required": ["label"],
        "properties": {"label": {"type": "string", "enum": ["correct", "partly", "wrong"]}}}
 YES = {"type": "object", "additionalProperties": False, "required": ["label"],
@@ -136,7 +137,7 @@ def rag():
 def memo(condition: str):
     from pipeline.memo.answer import memo_answer
     from pipeline.memo.modal_memory import remote_memory
-    memory, preds = remote_memory(f"memo-{condition}"), []
+    memory, preds = remote_memory(ADAPTER[condition]), []
     for q in questions():
         trace = []
         a = memo_answer(q["prompt"], memory=memory, trace=trace)
