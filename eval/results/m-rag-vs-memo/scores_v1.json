@@ -1,0 +1,53 @@
+{
+ "judge_cost_usd": 3.86,
+ "memo-0xN": {
+  "accuracy": {
+   "correct": 0,
+   "partly": 3,
+   "wrong": 19,
+   "n": 22
+  },
+  "faithful": "2/110",
+  "traceable": "1/110"
+ },
+ "memo-1xN": {
+  "accuracy": {
+   "correct": 0,
+   "partly": 3,
+   "wrong": 19,
+   "n": 22
+  },
+  "faithful": "1/117",
+  "traceable": "1/117"
+ },
+ "rag-1xN": {
+  "accuracy": {
+   "correct": 2,
+   "partly": 3,
+   "wrong": 17,
+   "n": 22
+  },
+  "faithful": "51/68",
+  "traceable": "51/68"
+ },
+ "rag-0xN": {
+  "accuracy": {
+   "correct": 2,
+   "partly": 4,
+   "wrong": 16,
+   "n": 22
+  },
+  "faithful": "62/76",
+  "traceable": "62/76"
+ },
+ "rag-1xN-filtered": {
+  "accuracy": {
+   "correct": 2,
+   "partly": 6,
+   "wrong": 14,
+   "n": 22
+  },
+  "faithful": "81/103",
+  "traceable": "81/103"
+ }
+}

@@ -82,3 +82,21 @@ Code is ready; nothing has run on Kaggle and no data has been uploaded.
 4. Then the same command with `--condition 0xN --out /kaggle/working/memo-0xN`.
 5. Save the output (adapters, `probe_summary.json`) as a private Kaggle dataset; copy only `probe_summary.json` numbers into this repo (`probe.jsonl` holds corpus text).
 6. **Still to write in #11:** the eval runner (`eval/results/m-rag-vs-memo/`): prepend "<name>, MP for <seat>:" to each of the 22 questions, call `pipeline.memo.answer.memo_answer` on Kaggle (`MEMO_ADAPTER=<adapter dir>`, `LLM_API_KEY` as a Kaggle Secret), RAG via BM25 + `cited.py` on the same subset, then the judges.
+
+## Training (Modal L4, 2026-12-07/08)
+
+Run with `deploy/modal_gpu.py` (on main), logs `train_*.log`, probe summaries `probe_*.json` (probe answers stay on
+the volume: they quote the corpus).
+
+| Run | Rank | Epochs | Final train loss | Probe remembered | Mean F1 | Gate |
+|---|---|---|---|---|---|---|
+| 0xN | 8 | 2 | 1.12 | 33/200 | 0.54 | fail |
+| 1xN | 8 | 2 | 1.18 | 35/200 | 0.51 | fail |
+| 0xN | 64 | 4 | 0.74 | 115/200 | 0.71 | pass |
+| 1xN | 64 | 4 | see log | 115/200 | 0.64 | pass |
+
+- **Why rank 8 failed:** 55 of 200 answers had the right date; the gist was often right. The loss had flattened at a
+  constant learning rate.
+- **The retry:** the plan allowed one change (rank 64); the epochs were also doubled. That is a deviation, recorded here.
+- **The rank-64 1xN probe:** the laptop's connection dropped after training, which stopped the detached job before
+  its probe. `--probe-only` re-ran the probe on the saved adapter.
