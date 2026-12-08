@@ -23,8 +23,8 @@ from common.contracts import Hit, read_mps
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "eval" / "results" / "m-rag-vs-memo"
 SUBSET = ROOT / "eval" / "results" / "m-memo" / "subset.csv"
-MAX_CHARS = 2000  # per speech shown to the judge
-MAX_RELEVANT = 5
+MAX_CHARS = 1500  # per speech shown to the judge
+MAX_RELEVANT = 6  # the ones the answer used come first (v1 took the first 5 by date: run.md)
 K = 8
 ADAPTER = {"1xN": "memo-1xN-r64", "0xN": "memo-0xN-r64"}  # rank 8 x 2 epochs failed the probe (run.md)
 ACC = {"type": "object", "additionalProperties": False, "required": ["label"],
@@ -60,13 +60,17 @@ def _req(cid, system, content, schema):
 
 
 def judge_requests(pred: dict, q: dict, texts: dict) -> list[dict]:
-    base, rel = f"{pred['system']}__{pred['qid']}", q["relevant"][:MAX_RELEVANT]
+    base = f"{pred['system']}__{pred['qid']}"
+
+    def rel_for(used):
+        return ([u for u in q["relevant"] if u in used] + [u for u in q["relevant"] if u not in used])[:MAX_RELEVANT]
+    rel = rel_for({u for c in pred["claims"] for u in c["utt_ids"]})
     answer = pred.get("summary", "") + "\n" + "\n".join(f"- {c['text']}" for c in pred["claims"])
     reqs = [_req(f"{base}__acc", ACC_SYSTEM, f"Question: {q['prompt']}\n\nAnswer:\n{answer}\n\nSpeeches:\n"
                  f"{_speeches(rel, texts)}", ACC)] if rel else []
     for i, c in enumerate(pred["claims"]):
         cited = [u for u in c["utt_ids"] if u in texts]
-        for kind, ids in (("cited", cited), ("rel", rel)):
+        for kind, ids in (("cited", cited), ("rel", rel_for(set(cited)) if rel else [])):
             if ids:
                 reqs.append(_req(f"{base}__{i}__{kind}", YES_SYSTEM, f"Claim: {c['text']}\n\nSpeeches:\n"
                                  f"{_speeches(ids, texts)}", YES))
@@ -152,21 +156,30 @@ def _preds() -> list[dict]:
     return [json.loads(line) for f in sorted(OUT.glob("predictions_*.jsonl")) for line in open(f)]
 
 
-def judge_submit():
+def judge_submit(rejudge: bool = False):
     from common.llm import client
     qs = {q["qid"]: q for q in questions()}
     preds = _preds()
     texts = _texts(set(_subset("1xN")) | {u for q in qs.values() for u in q["relevant"]})
-    reqs = [r for p in preds for r in judge_requests(p, qs[p["qid"]], texts)]
+    reqs = [r for p in preds for r in judge_requests(p, qs[p["qid"]], texts)
+            if not (rejudge and r["custom_id"].endswith("__cited"))]  # citation checks were unaffected
+    chars = sum(len(r["params"]["messages"][0]["content"]) + len(r["params"]["system"]) for r in reqs)
+    print(f"about {chars / 4 / 1e6:.2f}M input tokens, about US${chars / 4 / 1e6 * 2 + len(reqs) * 300 * 10 / 1e6:.2f} "
+          "at batch prices", flush=True)
+    if "--dry-run" in sys.argv:
+        return
     b = client().messages.batches.create(requests=reqs)
-    (ROOT / "data" / "memo" / "judge_batch_id.txt").write_text(b.id)
+    ids = ROOT / "data" / "memo" / "judge_batch_id.txt"
+    ids.write_text((ids.read_text() + "\n" if rejudge and ids.exists() else "") + b.id)
     print(f"{len(reqs)} judge calls for {len(preds)} answers; batch {b.id}")
 
 
 def score_main():
     from common.llm import client
     v, cost = {}, 0.0
-    for r in client().messages.batches.results((ROOT / "data" / "memo" / "judge_batch_id.txt").read_text().strip()):
+    api = client()
+    for r in (r for bid in (ROOT / "data" / "memo" / "judge_batch_id.txt").read_text().split()
+              for r in api.messages.batches.results(bid)):  # later batches win
         if r.result.type == "succeeded":
             m = r.result.message
             cost += (m.usage.input_tokens * 4 + m.usage.output_tokens * 20) / 2e6
@@ -181,4 +194,4 @@ if __name__ == "__main__":
     if cmd == "memo":
         memo(sys.argv[2])
     else:
-        {"rag": rag, "judge-submit": judge_submit, "score": score_main}[cmd]()
+        {"rag": rag, "judge-submit": judge_submit, "rejudge": lambda: judge_submit(True), "score": score_main}[cmd]()

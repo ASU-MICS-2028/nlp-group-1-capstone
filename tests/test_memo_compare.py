@@ -37,3 +37,12 @@ def test_score_counts_accuracy_faithfulness_and_traceability():
     s = score(preds, qs, v)["s"]
     assert s["accuracy"] == {"correct": 1, "partly": 1, "wrong": 1, "n": 3}
     assert s["faithful"] == "2/3" and s["traceable"] == "1/3"
+
+
+def test_judge_sees_the_relevant_speeches_the_answer_used_first():
+    many = {**Q, "relevant": [f"corpus:2020-01-{d:02d}:00001" for d in range(1, 12)]}
+    texts = {u: f"speech {u}" for u in many["relevant"]}
+    used = many["relevant"][-1]  # the newest: past the cap if relevant speeches were taken in order
+    pred = {"system": "s", "qid": "q001", "summary": "", "claims": [{"text": "x", "utt_ids": [used]}]}
+    acc = judge_requests(pred, many, texts)[0]
+    assert used in acc["params"]["messages"][0]["content"]
