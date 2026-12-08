@@ -1,0 +1,2225 @@
+utt_id,mp_id,role,topic
+corpus:2005-02-01:00027,frederick-worsemao-armah-blay,distractor,security and policing
+corpus:2005-02-16:00020,john-akologu-tia,distractor,foreign affairs and trade
+corpus:2005-02-22:00024,osei-kyei-mensah-bonsu,memo,
+corpus:2005-02-22:00083,joseph-yieleh-chireh,memo,
+corpus:2005-02-23:00161,kobina-tahir-hammond,distractor,sports and culture
+corpus:2005-02-25:00079,collins-dauda,distractor,security and policing
+corpus:2005-02-25:00080,angelina-baiden-amissah,distractor,security and policing
+corpus:2005-03-02:00031,kojo-armah,distractor,housing
+corpus:2005-03-02:00148,anthony-akoto-osei,memo,
+corpus:2005-03-02:00205,kojo-armah,distractor,health
+corpus:2005-03-03:00024,nkrabeah-effah-dartey,distractor,foreign affairs and trade
+corpus:2005-03-03:00143,david-oppon-kusi,distractor,security and policing
+corpus:2005-03-04:00046,osei-kyei-mensah-bonsu,memo,
+corpus:2005-03-08:00004,frederick-worsemao-armah-blay,distractor,foreign affairs and trade
+corpus:2005-03-08:00051,anthony-akoto-osei,memo,economy and budget
+corpus:2005-03-09:00040,moses-asaga,distractor,energy and electricity
+corpus:2005-03-09:00048,anthony-akoto-osei,memo,economy and budget
+corpus:2005-03-09:00081,anthony-akoto-osei,memo,
+corpus:2005-03-09:00219,osei-kyei-mensah-bonsu,memo,
+corpus:2005-03-09:00238,stephen-kwaku-balado-manu,distractor,health
+corpus:2005-03-09:00345,kwame-osei-prempeh,distractor,housing
+corpus:2005-03-10:00052,charles-binipom-bintin,distractor,water and sanitation
+corpus:2005-03-10:00070,joseph-yieleh-chireh,memo,
+corpus:2005-03-10:00091,samuel-owusu-agyei,distractor,roads and transport
+corpus:2005-03-15:00134,alhassan-wayo-seini,distractor,sports and culture
+corpus:2005-03-15:00237,albert-kwaku-obbin,distractor,security and policing
+corpus:2005-03-16:00011,joe-kingsley-hackman,distractor,housing
+corpus:2005-03-16:00076,enoch-teye-mensah,distractor,housing
+corpus:2005-03-16:00078,ernest-akobuor-debrah,distractor,housing
+corpus:2005-03-16:00085,osei-kyei-mensah-bonsu,memo,
+corpus:2005-03-16:00121,kwadwo-baah-wiredu,distractor,local government and decentralisation
+corpus:2005-03-16:00172,francis-osafo-mensah,distractor,health
+corpus:2005-03-16:00177,moses-dani-baah,distractor,health
+corpus:2005-03-18:00165,frederick-worsemao-armah-blay,distractor,security and policing
+corpus:2005-05-10:00016,enoch-teye-mensah,distractor,economy and budget
+corpus:2005-05-18:00010,nkrabeah-effah-dartey,distractor,roads and transport
+corpus:2005-06-01:00065,alhassan-wayo-seini,distractor,health
+corpus:2005-06-03:00054,richard-winfred-anane,distractor,economy and budget
+corpus:2005-06-07:00115,papa-owusu-ankomah,distractor,local government and decentralisation
+corpus:2005-06-07:00148,samuel-owusu-agyei,distractor,health
+corpus:2005-06-07:00151,anthony-akoto-osei,memo,health
+corpus:2005-06-07:00164,malik-al-hassan-yakubu,distractor,health
+corpus:2005-06-08:00051,yaw-osafo-maafo,distractor,sports and culture
+corpus:2005-06-08:00061,yaw-osafo-maafo,distractor,sports and culture
+corpus:2005-06-09:00150,moses-asaga,distractor,energy and electricity
+corpus:2005-06-16:00107,james-klutse-avedzi,distractor,local government and decentralisation
+corpus:2005-06-21:00070,mustapha-ahmed,distractor,sports and culture
+corpus:2005-06-23:00064,john-akparibo-ndebugre,distractor,security and policing
+corpus:2005-06-24:00116,samuel-sallas-mensah,distractor,local government and decentralisation
+corpus:2005-06-29:00035,joseph-yieleh-chireh,memo,
+corpus:2005-06-29:00061,joseph-yaani-labik,distractor,water and sanitation
+corpus:2005-07-05:00028,dominic-kwaku-fobih,distractor,galamsey and environment
+corpus:2005-07-06:00023,dan-kwasi-abodakpi,distractor,foreign affairs and trade
+corpus:2005-07-06:00067,gladys-asmah,distractor,sports and culture
+corpus:2005-07-06:00094,gladys-asmah,distractor,health
+corpus:2005-07-08:00095,yaw-effah-baafi,distractor,security and policing
+corpus:2005-07-12:00071,yaw-osafo-maafo,distractor,sports and culture
+corpus:2005-07-12:00094,joseph-yieleh-chireh,memo,
+corpus:2005-07-14:00133,osei-kyei-mensah-bonsu,memo,
+corpus:2005-07-19:00129,alima-mahama,distractor,galamsey and environment
+corpus:2005-07-21:00103,akua-sena-dansua,distractor,health
+corpus:2005-07-22:00164,kofi-osei-ameyaw,distractor,foreign affairs and trade
+corpus:2005-07-22:00173,kofi-osei-ameyaw,distractor,foreign affairs and trade
+corpus:2005-07-26:00040,enoch-teye-mensah,distractor,local government and decentralisation
+corpus:2005-07-26:00124,simon-osei-mensah,distractor,sports and culture
+corpus:2005-10-27:00077,edward-kojo-salia,distractor,foreign affairs and trade
+corpus:2005-11-08:00120,samuel-sallas-mensah,distractor,health
+corpus:2005-11-09:00057,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2005-11-09:00116,dominic-kwaku-fobih,distractor,sports and culture
+corpus:2005-11-10:00090,kwadwo-baah-wiredu,distractor,housing
+corpus:2005-11-15:00128,anthony-akoto-osei,memo,health
+corpus:2005-11-15:00131,anthony-akoto-osei,memo,health
+corpus:2005-11-16:00417,simon-osei-mensah,distractor,health
+corpus:2005-11-17:00040,osei-kyei-mensah-bonsu,memo,
+corpus:2005-11-17:00043,osei-kyei-mensah-bonsu,memo,
+corpus:2005-11-17:00311,anthony-akoto-osei,memo,health
+corpus:2005-11-17:00323,anthony-akoto-osei,memo,health
+corpus:2005-11-17:00327,anthony-akoto-osei,memo,housing
+corpus:2005-11-17:00347,yaw-baah,distractor,housing
+corpus:2005-11-29:00101,joseph-yieleh-chireh,memo,
+corpus:2005-12-01:00036,lee-ocran,distractor,health
+corpus:2005-12-01:00097,stephen-asamoah-boateng,distractor,health
+corpus:2005-12-01:00145,joseph-yieleh-chireh,memo,
+corpus:2005-12-06:00021,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2005-12-06:00147,grace-coleman,distractor,sports and culture
+corpus:2005-12-07:00034,paul-okoh,distractor,sports and culture
+corpus:2005-12-07:00130,akomea,distractor,water and sanitation
+corpus:2005-12-08:00015,samuel-johnfiah,distractor,housing
+corpus:2005-12-08:00047,osei-kyei-mensah-bonsu,memo,
+corpus:2005-12-08:00227,osei-kyei-mensah-bonsu,memo,
+corpus:2005-12-08:00258,enoch-teye-mensah,distractor,economy and budget
+corpus:2005-12-08:00259,john-gyetuah,distractor,water and sanitation
+corpus:2005-12-09:00006,joseph-yieleh-chireh,memo,
+corpus:2005-12-13:00086,anthony-akoto-osei,memo,economy and budget
+corpus:2005-12-13:00095,joseph-yieleh-chireh,memo,health
+corpus:2005-12-13:00097,joseph-yieleh-chireh,memo,health
+corpus:2005-12-14:00174,albert-kan-dapaah,distractor,foreign affairs and trade
+corpus:2005-12-14:00362,alban-bagbin,distractor,housing
+corpus:2006-01-20:00009,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2006-01-20:00016,alima-mahama,distractor,roads and transport
+corpus:2006-02-07:00022,osei-kyei-mensah-bonsu,memo,sports and culture
+corpus:2006-02-08:00097,anthony-akoto-osei,memo,
+corpus:2006-02-08:00156,osei-kyei-mensah-bonsu,memo,
+corpus:2006-02-10:00041,stephen-asamoah-boateng,distractor,sports and culture
+corpus:2006-02-10:00052,esther-obeng-dapaah,distractor,sports and culture
+corpus:2006-02-14:00092,anna-nyamekye,distractor,health
+corpus:2006-02-15:00024,kwadwo-adjei-darko,distractor,housing
+corpus:2006-02-15:00030,emmanuel-akwasi-gyamfi,distractor,housing
+corpus:2006-02-15:00109,kwame-ampofo-twumasi,distractor,housing
+corpus:2006-02-17:00030,osei-kyei-mensah-bonsu,memo,
+corpus:2006-02-17:00038,benjamin-bimpong-donkor,distractor,sports and culture
+corpus:2006-03-02:00054,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2006-03-08:00054,joseph-yieleh-chireh,memo,
+corpus:2006-03-15:00097,nkrabeah-effah-dartey,distractor,security and policing
+corpus:2006-03-16:00397,john-akparibo-ndebugre,distractor,sports and culture
+corpus:2006-05-17:00026,michael-teye-nyaunu,distractor,local government and decentralisation
+corpus:2006-05-17:00030,anthony-akoto-osei,memo,
+corpus:2006-05-24:00018,akwasi-osei-adjei,distractor,foreign affairs and trade
+corpus:2006-05-26:00149,albert-kan-dapaah,distractor,sports and culture
+corpus:2006-06-01:00092,edward-korbly-doe-adjaho,distractor,roads and transport
+corpus:2006-06-06:00002,lee-ocran,distractor,sports and culture
+corpus:2006-06-06:00006,john-akparibo-ndebugre,distractor,water and sanitation
+corpus:2006-06-07:00018,simon-osei-mensah,distractor,sports and culture
+corpus:2006-06-07:00022,frederick-worsemao-armah-blay,distractor,galamsey and environment
+corpus:2006-06-08:00119,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2006-06-13:00173,joseph-kofi-adda,distractor,housing
+corpus:2006-06-13:00191,joseph-kofi-adda,distractor,foreign affairs and trade
+corpus:2006-06-13:00273,gifty-eugenia-kusi,distractor,security and policing
+corpus:2006-06-16:00076,osei-kyei-mensah-bonsu,memo,
+corpus:2006-06-16:00172,joseph-yieleh-chireh,memo,
+corpus:2006-06-20:00117,osei-kyei-mensah-bonsu,memo,
+corpus:2006-06-21:00078,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2006-06-21:00100,stephen-kwaku-balado-manu,distractor,roads and transport
+corpus:2006-06-21:00112,john-dramani-mahama,distractor,security and policing
+corpus:2006-06-23:00003,james-klutse-avedzi,distractor,water and sanitation
+corpus:2006-06-23:00090,kwamena-bartels,distractor,water and sanitation
+corpus:2006-06-27:00024,enoch-teye-mensah,distractor,sports and culture
+corpus:2006-06-28:00019,enoch-teye-mensah,distractor,sports and culture
+corpus:2006-06-28:00057,isaac-kwame-asiamah,distractor,sports and culture
+corpus:2006-07-05:00002,osei-kyei-mensah-bonsu,memo,
+corpus:2006-07-05:00017,simon-osei-mensah,distractor,health
+corpus:2006-07-06:00046,addo-dankwa-akufo-addo,distractor,foreign affairs and trade
+corpus:2006-07-06:00066,addo-dankwa-akufo-addo,distractor,foreign affairs and trade
+corpus:2006-07-06:00069,nii-amasah-namoale,distractor,foreign affairs and trade
+corpus:2006-07-11:00031,samuel-owusu-agyei,distractor,health
+corpus:2006-07-18:00021,papa-owusu-ankomah,distractor,sports and culture
+corpus:2006-07-18:00074,simon-osei-mensah,distractor,sports and culture
+corpus:2006-07-18:00168,stephen-kwaku-balado-manu,distractor,security and policing
+corpus:2006-07-19:00236,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2006-07-19:00299,kwadwo-adjei-darko,distractor,security and policing
+corpus:2006-07-20:00156,edward-korbly-doe-adjaho,distractor,energy and electricity
+corpus:2006-07-21:00008,john-akologu-tia,distractor,foreign affairs and trade
+corpus:2006-07-26:00054,kobina-tahir-hammond,distractor,energy and electricity
+corpus:2006-07-26:00254,kojo-armah,distractor,security and policing
+corpus:2006-07-26:00256,joseph-yieleh-chireh,memo,
+corpus:2006-07-26:00286,stephen-kwaku-balado-manu,distractor,security and policing
+corpus:2006-07-28:00030,richard-winfred-anane,distractor,sports and culture
+corpus:2006-07-28:00164,stephen-kwaku-balado-manu,distractor,sports and culture
+corpus:2006-07-28:00184,samuel-johnfiah,distractor,economy and budget
+corpus:2006-07-28:00289,felix-owusu-adjapong,distractor,security and policing
+corpus:2006-07-28:00872,kwadwo-baah-wiredu,distractor,energy and electricity
+corpus:2006-11-02:00019,albert-kan-dapaah,distractor,health
+corpus:2006-11-07:00022,stephen-asamoah-boateng,distractor,security and policing
+corpus:2006-11-07:00155,joseph-yieleh-chireh,memo,
+corpus:2006-11-07:00188,joseph-yieleh-chireh,memo,
+corpus:2006-11-08:00030,samuel-sallas-mensah,distractor,health
+corpus:2006-11-16:00158,kwadwo-baah-wiredu,distractor,roads and transport
+corpus:2006-11-17:00086,nii-adu-daku-mante,distractor,health
+corpus:2006-11-21:00057,felix-twumasi-appiah,distractor,health
+corpus:2006-11-23:00380,anthony-akoto-osei,memo,
+corpus:2006-11-24:00069,felix-owusu-adjapong,distractor,health
+corpus:2006-11-28:00074,anthony-akoto-osei,memo,
+corpus:2006-11-28:00302,joseph-boahen-aidoo,distractor,roads and transport
+corpus:2006-11-29:00117,francis-osafo-mensah,distractor,health
+corpus:2006-11-29:00146,richard-sam-quarm,distractor,water and sanitation
+corpus:2006-11-29:00295,anthony-akoto-osei,memo,health
+corpus:2006-11-29:00576,joseph-yieleh-chireh,memo,
+corpus:2006-11-30:00452,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2006-11-30:00454,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2006-11-30:00455,anthony-akoto-osei,memo,
+corpus:2006-11-30:00472,joseph-yieleh-chireh,memo,health
+corpus:2006-11-30:00476,joseph-yieleh-chireh,memo,health
+corpus:2006-12-06:00011,felix-owusu-adjapong,distractor,local government and decentralisation
+corpus:2006-12-11:00011,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2006-12-11:00195,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2006-12-11:00213,stephen-kwaku-balado-manu,distractor,local government and decentralisation
+corpus:2006-12-11:00217,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2006-12-12:00008,isaac-kwame-asiamah,distractor,health
+corpus:2006-12-12:00040,charles-hodogbey,distractor,housing
+corpus:2006-12-12:00099,collins-dauda,distractor,housing
+corpus:2006-12-12:00184,angelina-baiden-amissah,distractor,sports and culture
+corpus:2006-12-13:00092,osei-kyei-mensah-bonsu,memo,
+corpus:2006-12-13:00246,benjamin-bewa-nyog-kunbuor,distractor,foreign affairs and trade
+corpus:2006-12-14:00098,frederick-opare-ansah,distractor,security and policing
+corpus:2006-12-14:00178,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2006-12-15:00019,lee-ocran,distractor,galamsey and environment
+corpus:2007-02-07:00013,felix-owusu-adjapong,distractor,security and policing
+corpus:2007-02-07:00015,felix-owusu-adjapong,distractor,security and policing
+corpus:2007-03-01:00104,nii-adu-daku-mante,distractor,foreign affairs and trade
+corpus:2007-03-01:00106,john-gyetuah,distractor,foreign affairs and trade
+corpus:2007-03-02:00050,kwamena-bartels,distractor,sports and culture
+corpus:2007-03-08:00122,joseph-yieleh-chireh,memo,
+corpus:2007-03-14:00216,kwadwo-adjei-darko,distractor,sports and culture
+corpus:2007-03-21:00101,nkrabeah-effah-dartey,distractor,security and policing
+corpus:2007-03-22:00059,abraham-ossei-aidooh,distractor,local government and decentralisation
+corpus:2007-03-22:00198,benjamin-bewa-nyog-kunbuor,distractor,foreign affairs and trade
+corpus:2007-03-22:00218,joseph-yieleh-chireh,memo,
+corpus:2007-03-23:00198,osei-kyei-mensah-bonsu,memo,
+corpus:2007-03-23:00221,osei-kyei-mensah-bonsu,memo,
+corpus:2007-05-24:00025,joseph-yieleh-chireh,memo,
+corpus:2007-05-24:00030,joseph-yieleh-chireh,memo,
+corpus:2007-05-24:00072,papa-owusu-ankomah,distractor,housing
+corpus:2007-05-24:00110,joe-kwashie-gidisu,distractor,sports and culture
+corpus:2007-06-01:00084,samuel-kweku-obodai,distractor,roads and transport
+corpus:2007-06-01:00086,kojo-armah,distractor,roads and transport
+corpus:2007-06-01:00087,kenneth-dzirasah,distractor,roads and transport
+corpus:2007-06-01:00096,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2007-06-14:00055,anthony-akoto-osei,memo,
+corpus:2007-06-19:00208,anthony-akoto-osei,memo,
+corpus:2007-06-19:00247,albert-kan-dapaah,distractor,energy and electricity
+corpus:2007-07-06:00003,joseph-yieleh-chireh,memo,
+corpus:2007-07-11:00053,samuel-owusu-agyei,distractor,health
+corpus:2007-07-11:00089,joseph-yieleh-chireh,memo,health
+corpus:2007-07-20:00163,nii-adu-daku-mante,distractor,health
+corpus:2007-07-25:00068,nii-adu-daku-mante,distractor,economy and budget
+corpus:2007-07-25:00135,anthony-akoto-osei,memo,economy and budget
+corpus:2007-07-25:00137,anthony-akoto-osei,memo,economy and budget
+corpus:2007-07-25:00215,anthony-akoto-osei,memo,health
+corpus:2007-07-25:00219,anthony-akoto-osei,memo,health
+corpus:2007-07-25:00232,anthony-akoto-osei,memo,health
+corpus:2007-07-25:00235,anthony-akoto-osei,memo,health
+corpus:2007-07-25:00258,kwadwo-baah-wiredu,distractor,health
+corpus:2007-07-25:00282,edward-korbly-doe-adjaho,distractor,water and sanitation
+corpus:2007-07-30:00012,kwadwo-baah-wiredu,distractor,foreign affairs and trade
+corpus:2007-07-30:00298,nii-adu-daku-mante,distractor,economy and budget
+corpus:2007-10-26:00095,joseph-yieleh-chireh,memo,health
+corpus:2007-10-26:00120,edward-kojo-salia,distractor,security and policing
+corpus:2007-10-30:00037,joseph-yieleh-chireh,memo,
+corpus:2007-10-30:00078,joseph-yieleh-chireh,memo,health
+corpus:2007-10-31:00003,kwamena-bartels,distractor,foreign affairs and trade
+corpus:2007-10-31:00096,joseph-yieleh-chireh,memo,
+corpus:2007-11-01:00067,stephen-asamoah-boateng,distractor,water and sanitation
+corpus:2007-11-01:00079,seidu-amadu,distractor,sports and culture
+corpus:2007-11-01:00128,joseph-kofi-adda,distractor,foreign affairs and trade
+corpus:2007-11-06:00093,kwamena-bartels,distractor,security and policing
+corpus:2007-11-06:00104,benjamin-bewa-nyog-kunbuor,distractor,security and policing
+corpus:2007-11-09:00034,kwadwo-adjei-darko,distractor,health
+corpus:2007-11-23:00082,dominic-kwaku-fobih,distractor,sports and culture
+corpus:2007-11-28:00137,akomea,distractor,health
+corpus:2007-11-28:00201,anthony-akoto-osei,memo,health
+corpus:2007-11-28:00211,anthony-akoto-osei,memo,
+corpus:2008-02-05:00068,isaac-kwame-asiamah,distractor,sports and culture
+corpus:2008-02-12:00020,sampson-kwaku-boafo,distractor,security and policing
+corpus:2008-02-12:00094,kwamena-bartels,distractor,security and policing
+corpus:2008-02-12:00118,christine-churcher,distractor,sports and culture
+corpus:2008-02-13:00077,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2008-02-13:00094,joseph-yieleh-chireh,memo,
+corpus:2008-02-21:00069,felix-owusu-adjapong,distractor,foreign affairs and trade
+corpus:2008-02-21:00198,edward-korbly-doe-adjaho,distractor,security and policing
+corpus:2008-02-26:00003,joseph-yieleh-chireh,memo,
+corpus:2008-02-26:00063,albert-kwasi-zigah,distractor,foreign affairs and trade
+corpus:2008-02-26:00096,mahama-ayariga,distractor,security and policing
+corpus:2008-02-26:00098,kwame-osei-prempeh,distractor,security and policing
+corpus:2008-02-26:00100,mahama-ayariga,distractor,security and policing
+corpus:2008-02-27:00068,dominic-kwaku-fobih,distractor,economy and budget
+corpus:2008-02-27:00131,josephine-hilda-addoh,distractor,security and policing
+corpus:2008-02-29:00026,akua-sena-dansua,distractor,foreign affairs and trade
+corpus:2008-03-12:00010,gladys-asmah,distractor,foreign affairs and trade
+corpus:2008-03-12:00019,joe-danquah,distractor,local government and decentralisation
+corpus:2008-03-12:00094,kwamena-bartels,distractor,security and policing
+corpus:2008-03-12:00102,mark-anthony-awuni,distractor,security and policing
+corpus:2008-03-12:00103,malik-al-hassan-yakubu,distractor,security and policing
+corpus:2008-03-18:00108,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2008-03-18:00114,abdul-rashid-hassan-pelpuo,distractor,local government and decentralisation
+corpus:2008-03-18:00200,malik-al-hassan-yakubu,distractor,security and policing
+corpus:2008-03-18:00255,joseph-yieleh-chireh,memo,health
+corpus:2008-03-18:00532,isaac-kwame-asiamah,distractor,security and policing
+corpus:2008-05-23:00310,anthony-akoto-osei,memo,
+corpus:2008-05-28:00016,william-ofori-boafo,distractor,foreign affairs and trade
+corpus:2008-06-03:00193,joseph-yieleh-chireh,memo,health
+corpus:2008-06-12:00076,dominic-kwaku-fobih,distractor,security and policing
+corpus:2008-06-19:00015,abraham-ossei-aidooh,distractor,foreign affairs and trade
+corpus:2008-07-18:00066,kojo-armah,distractor,housing
+corpus:2008-07-18:00242,joseph-yieleh-chireh,memo,health
+corpus:2008-07-18:00418,kwadwo-adjei-darko,distractor,security and policing
+corpus:2008-08-14:00034,kwadwo-baah-wiredu,distractor,water and sanitation
+corpus:2008-08-14:00253,kwadwo-baah-wiredu,distractor,energy and electricity
+corpus:2008-10-21:00294,anthony-akoto-osei,memo,
+corpus:2008-10-22:00104,osei-kyei-mensah-bonsu,memo,
+corpus:2008-10-22:00262,joseph-yieleh-chireh,memo,
+corpus:2008-10-22:00402,joseph-yieleh-chireh,memo,
+corpus:2008-10-27:00041,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2008-10-27:00171,lee-ocran,distractor,security and policing
+corpus:2008-10-28:00133,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2008-10-28:00203,anthony-akoto-osei,memo,
+corpus:2008-11-03:00068,anthony-akoto-osei,memo,
+corpus:2008-11-03:00338,joseph-yieleh-chireh,memo,
+corpus:2008-11-04:00017,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2008-11-04:00296,osei-kyei-mensah-bonsu,memo,
+corpus:2008-11-11:00075,kenneth-dzirasah,distractor,water and sanitation
+corpus:2009-01-28:00008,osei-kyei-mensah-bonsu,memo,
+corpus:2009-02-12:00045,osei-kyei-mensah-bonsu,memo,
+corpus:2009-02-13:00036,anthony-akoto-osei,memo,
+corpus:2009-02-19:00012,osei-kyei-mensah-bonsu,memo,
+corpus:2009-02-20:00033,enoch-teye-mensah,distractor,health
+corpus:2009-02-20:00062,clement-kofi-humado,distractor,security and policing
+corpus:2009-02-20:00092,enoch-teye-mensah,distractor,health
+corpus:2009-02-20:00155,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2009-02-24:00030,osei-kyei-mensah-bonsu,memo,
+corpus:2009-02-25:00039,enoch-teye-mensah,distractor,housing
+corpus:2009-02-25:00070,anthony-akoto-osei,memo,
+corpus:2009-02-25:00078,anthony-akoto-osei,memo,
+corpus:2009-02-25:00110,anthony-akoto-osei,memo,
+corpus:2009-02-26:00101,akosua-frema-osei-opare,distractor,health
+corpus:2009-03-11:00211,mike-allen-hammah,distractor,energy and electricity
+corpus:2009-03-13:00047,anthony-akoto-osei,memo,health
+corpus:2009-03-17:00041,kwame-osei-prempeh,distractor,health
+corpus:2009-03-17:00043,kwame-osei-prempeh,distractor,water and sanitation
+corpus:2009-03-17:00097,anthony-akoto-osei,memo,economy and budget
+corpus:2009-03-17:00159,enoch-teye-mensah,distractor,security and policing
+corpus:2009-03-23:00027,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2009-06-04:00099,shirley-ayorkor-botchway,distractor,foreign affairs and trade
+corpus:2009-07-02:00150,osei-kyei-mensah-bonsu,memo,
+corpus:2009-07-06:00043,cletus-apul-avoka,memo,
+corpus:2009-07-06:00077,cletus-apul-avoka,memo,security and policing
+corpus:2009-07-06:00078,cletus-apul-avoka,memo,security and policing
+corpus:2009-07-06:00079,william-ofori-boafo,distractor,security and policing
+corpus:2009-07-06:00080,cletus-apul-avoka,memo,security and policing
+corpus:2009-07-06:00082,cletus-apul-avoka,memo,security and policing
+corpus:2009-07-06:00084,cletus-apul-avoka,memo,
+corpus:2009-07-06:00090,cletus-apul-avoka,memo,security and policing
+corpus:2009-07-06:00114,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2009-07-07:00100,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2009-07-07:00102,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2009-07-08:00051,joseph-yieleh-chireh,memo,health
+corpus:2009-07-09:00010,juliana-azumah-mensah,distractor,sports and culture
+corpus:2009-07-09:00116,ignatius-baffour-awuah,distractor,sports and culture
+corpus:2009-07-14:00173,yaw-baah,distractor,security and policing
+corpus:2009-07-14:00177,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2009-07-15:00201,joseph-yieleh-chireh,memo,
+corpus:2009-07-17:00035,anthony-akoto-osei,memo,
+corpus:2009-07-17:00111,joe-kwashie-gidisu,distractor,security and policing
+corpus:2009-07-17:00113,joe-kwashie-gidisu,distractor,security and policing
+corpus:2009-07-17:00223,james-klutse-avedzi,distractor,energy and electricity
+corpus:2009-08-27:00133,moses-aduku-asaga,distractor,economy and budget
+corpus:2009-08-27:00242,osei-kyei-mensah-bonsu,memo,
+corpus:2009-08-28:00049,joseph-yieleh-chireh,memo,
+corpus:2009-08-28:00132,osei-kyei-mensah-bonsu,memo,
+corpus:2009-10-28:00094,isaac-kwame-asiamah,distractor,housing
+corpus:2009-10-28:00115,cletus-apul-avoka,memo,sports and culture
+corpus:2009-10-28:00137,cletus-apul-avoka,memo,sports and culture
+corpus:2009-10-28:00141,cletus-apul-avoka,memo,sports and culture
+corpus:2009-10-30:00059,osei-kyei-mensah-bonsu,memo,
+corpus:2009-11-10:00382,osei-kyei-mensah-bonsu,memo,
+corpus:2009-11-11:00071,anthony-akoto-osei,memo,
+corpus:2009-11-18:00040,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2009-11-19:00026,cletus-apul-avoka,memo,water and sanitation
+corpus:2009-11-19:00042,cletus-apul-avoka,memo,housing
+corpus:2009-11-19:00044,cletus-apul-avoka,memo,sports and culture
+corpus:2009-11-19:00169,cletus-apul-avoka,memo,
+corpus:2009-11-19:00171,cletus-apul-avoka,memo,
+corpus:2009-11-24:00269,joseph-yieleh-chireh,memo,
+corpus:2009-11-25:00208,anthony-akoto-osei,memo,economy and budget
+corpus:2009-11-25:00239,anthony-akoto-osei,memo,economy and budget
+corpus:2009-11-25:00270,anthony-akoto-osei,memo,health
+corpus:2009-11-25:00289,anthony-akoto-osei,memo,economy and budget
+corpus:2009-11-25:00330,anthony-akoto-osei,memo,
+corpus:2009-11-26:00054,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2009-11-26:00088,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2009-11-26:00096,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2009-11-26:00100,joseph-yieleh-chireh,memo,energy and electricity
+corpus:2009-11-26:00216,mustapha-ahmed,distractor,health
+corpus:2009-11-30:00075,alfred-kwame-agbesi,distractor,foreign affairs and trade
+corpus:2009-12-01:00006,joseph-yieleh-chireh,memo,
+corpus:2009-12-01:00112,william-ofori-boafo,distractor,security and policing
+corpus:2009-12-01:00256,anthony-akoto-osei,memo,economy and budget
+corpus:2009-12-01:00377,joseph-samuel-annan,distractor,energy and electricity
+corpus:2009-12-01:00390,kwabena-owusu-aduomi,distractor,roads and transport
+corpus:2009-12-08:00117,osei-kyei-mensah-bonsu,memo,
+corpus:2009-12-11:00192,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2009-12-11:00205,joseph-yieleh-chireh,memo,health
+corpus:2009-12-14:00250,joseph-yieleh-chireh,memo,
+corpus:2009-12-14:00266,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2009-12-14:00277,puozaa-mathias-asuma,distractor,water and sanitation
+corpus:2009-12-15:00106,cletus-apul-avoka,memo,
+corpus:2009-12-15:00112,cletus-apul-avoka,memo,
+corpus:2009-12-15:00146,cletus-apul-avoka,memo,housing
+corpus:2009-12-15:00151,cletus-apul-avoka,memo,
+corpus:2009-12-15:00159,cletus-apul-avoka,memo,security and policing
+corpus:2009-12-15:00187,albert-abongo,distractor,housing
+corpus:2009-12-15:00392,prince-jacob-hayibor,distractor,housing
+corpus:2009-12-16:00264,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2009-12-16:00278,stephen-kunsu,distractor,foreign affairs and trade
+corpus:2009-12-17:00066,alban-sumana-kingsford-bagbin,distractor,foreign affairs and trade
+corpus:2009-12-17:00168,joseph-yieleh-chireh,memo,
+corpus:2009-12-17:00332,joseph-osei-owusu,distractor,energy and electricity
+corpus:2009-12-17:00336,james-klutse-avedzi,distractor,health
+corpus:2009-12-17:00368,kwame-osei-prempeh,distractor,energy and electricity
+corpus:2009-12-21:00389,anthony-akoto-osei,memo,
+corpus:2009-12-21:00463,anthony-akoto-osei,memo,
+corpus:2010-02-02:00197,dominic-azimbe-azumah,distractor,local government and decentralisation
+corpus:2010-02-03:00588,osei-kyei-mensah-bonsu,memo,
+corpus:2010-02-03:00591,osei-kyei-mensah-bonsu,memo,
+corpus:2010-02-04:00010,major-derrick-oduro,distractor,housing
+corpus:2010-02-04:00069,osei-kyei-mensah-bonsu,memo,
+corpus:2010-02-04:00237,james-klutse-avedzi,distractor,water and sanitation
+corpus:2010-02-05:00039,anthony-akoto-osei,memo,economy and budget
+corpus:2010-02-05:00042,anthony-akoto-osei,memo,economy and budget
+corpus:2010-02-05:00161,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2010-02-10:00232,anthony-akoto-osei,memo,economy and budget
+corpus:2010-02-11:00086,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2010-02-11:00088,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2010-02-11:00094,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2010-02-11:00098,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2010-02-11:00192,alban-sumana-kingsford-bagbin,distractor,foreign affairs and trade
+corpus:2010-02-23:00047,anthony-akoto-osei,memo,economy and budget
+corpus:2010-02-23:00117,emmanuel-armah-kofi-buah,distractor,housing
+corpus:2010-02-26:00234,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-03-03:00088,masoud-baba-abdul-rahman,distractor,water and sanitation
+corpus:2010-03-03:00101,cletus-apul-avoka,memo,
+corpus:2010-03-03:00121,cletus-apul-avoka,memo,
+corpus:2010-03-03:00209,osei-kyei-mensah-bonsu,memo,
+corpus:2010-03-03:00255,cletus-apul-avoka,memo,
+corpus:2010-03-03:00306,james-klutse-avedzi,distractor,housing
+corpus:2010-03-03:00308,dominic-azimbe-azumah,distractor,energy and electricity
+corpus:2010-03-03:00309,alban-sumana-kingsford-bagbin,distractor,energy and electricity
+corpus:2010-03-03:00343,cletus-apul-avoka,memo,sports and culture
+corpus:2010-03-05:00283,samuel-kweku-obodai,distractor,housing
+corpus:2010-03-05:00309,joseph-yieleh-chireh,memo,
+corpus:2010-03-09:00145,anthony-akoto-osei,memo,
+corpus:2010-03-23:00064,christopher-ameyaw-akumfi,distractor,galamsey and environment
+corpus:2010-03-23:00110,gershon-kofi-bediako-gbediame,distractor,housing
+corpus:2010-03-23:00285,joseph-yieleh-chireh,memo,
+corpus:2010-03-24:00176,cletus-apul-avoka,memo,
+corpus:2010-05-04:00004,cletus-apul-avoka,memo,housing
+corpus:2010-05-04:00154,anthony-akoto-osei,memo,
+corpus:2010-05-06:00018,ignatius-baffour-awuah,distractor,economy and budget
+corpus:2010-05-06:00067,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2010-05-06:00070,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2010-05-06:00086,cletus-apul-avoka,memo,
+corpus:2010-05-06:00117,cletus-apul-avoka,memo,
+corpus:2010-05-06:00239,joseph-yieleh-chireh,memo,
+corpus:2010-05-06:00244,joseph-yieleh-chireh,memo,
+corpus:2010-05-28:00043,cletus-apul-avoka,memo,
+corpus:2010-05-28:00109,joe-kwashie-gidisu,distractor,roads and transport
+corpus:2010-06-04:00058,cletus-apul-avoka,memo,
+corpus:2010-06-08:00102,osei-kyei-mensah-bonsu,memo,
+corpus:2010-06-09:00063,cletus-apul-avoka,memo,
+corpus:2010-06-09:00075,cletus-apul-avoka,memo,
+corpus:2010-06-09:00234,moses-aduku-asaga,distractor,foreign affairs and trade
+corpus:2010-06-10:00055,anthony-akoto-osei,memo,
+corpus:2010-06-17:00150,osei-kyei-mensah-bonsu,memo,
+corpus:2010-06-18:00081,mathew-opoku-prempeh,distractor,sports and culture
+corpus:2010-06-23:00125,joseph-yieleh-chireh,memo,
+corpus:2010-06-23:00138,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2010-06-23:00140,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2010-06-23:00147,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2010-06-23:00149,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2010-06-23:00151,joseph-yieleh-chireh,memo,
+corpus:2010-06-23:00227,osei-kyei-mensah-bonsu,memo,
+corpus:2010-06-24:00153,cletus-apul-avoka,memo,
+corpus:2010-06-24:00184,cletus-apul-avoka,memo,
+corpus:2010-07-02:00012,stephen-kunsu,distractor,security and policing
+corpus:2010-07-02:00048,cletus-apul-avoka,memo,
+corpus:2010-07-02:00084,osei-kyei-mensah-bonsu,memo,
+corpus:2010-07-05:00107,joseph-yieleh-chireh,memo,
+corpus:2010-07-06:00040,cletus-apul-avoka,memo,sports and culture
+corpus:2010-07-07:00002,cletus-apul-avoka,memo,sports and culture
+corpus:2010-07-07:00097,osei-kyei-mensah-bonsu,memo,
+corpus:2010-07-08:00102,cletus-apul-avoka,memo,sports and culture
+corpus:2010-07-09:00008,justice-joe-appiah,distractor,housing
+corpus:2010-07-09:00123,osei-kyei-mensah-bonsu,memo,
+corpus:2010-07-12:00012,cletus-apul-avoka,memo,sports and culture
+corpus:2010-07-12:00125,osei-kyei-mensah-bonsu,memo,
+corpus:2010-07-12:00152,cletus-apul-avoka,memo,
+corpus:2010-07-13:00440,muntaka-mohammed-mabarak,distractor,roads and transport
+corpus:2010-07-13:00453,kobina-tahir-hammond,distractor,economy and budget
+corpus:2010-07-14:00048,prince-jacob-hayibor,distractor,water and sanitation
+corpus:2010-07-14:00127,david-tetteh-assumeng,distractor,housing
+corpus:2010-07-14:00148,osei-kyei-mensah-bonsu,memo,
+corpus:2010-07-14:00197,anthony-akoto-osei,memo,
+corpus:2010-07-14:00225,anthony-akoto-osei,memo,
+corpus:2010-07-14:00229,anthony-akoto-osei,memo,economy and budget
+corpus:2010-07-14:00322,anthony-akoto-osei,memo,
+corpus:2010-07-20:00012,joseph-yieleh-chireh,memo,health
+corpus:2010-07-20:00014,joseph-yieleh-chireh,memo,health
+corpus:2010-07-20:00019,joseph-yieleh-chireh,memo,health
+corpus:2010-07-20:00035,joseph-yieleh-chireh,memo,health
+corpus:2010-07-20:00037,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2010-07-20:00039,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2010-07-20:00054,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2010-07-20:00327,cletus-apul-avoka,memo,
+corpus:2010-07-22:00143,cletus-apul-avoka,memo,
+corpus:2010-07-28:00074,albert-kan-dapaah,distractor,sports and culture
+corpus:2010-07-29:00302,anthony-akoto-osei,memo,
+corpus:2010-10-27:00096,cletus-apul-avoka,memo,
+corpus:2010-10-28:00387,cletus-apul-avoka,memo,energy and electricity
+corpus:2010-10-29:00145,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-10-29:00147,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-10-29:00173,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-02:00055,osei-kyei-mensah-bonsu,memo,housing
+corpus:2010-11-02:00163,cletus-apul-avoka,memo,sports and culture
+corpus:2010-11-02:00166,cletus-apul-avoka,memo,
+corpus:2010-11-02:00355,osei-kyei-mensah-bonsu,memo,
+corpus:2010-11-03:00089,kojo-adu-asare,distractor,foreign affairs and trade
+corpus:2010-11-03:00127,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-03:00130,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-03:00134,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-03:00150,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-03:00173,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-03:00176,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-03:00190,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-03:00206,cletus-apul-avoka,memo,
+corpus:2010-11-04:00123,akua-sena-dansua,distractor,housing
+corpus:2010-11-04:00316,christopher-ameyaw-akumfi,distractor,health
+corpus:2010-11-04:00333,cletus-apul-avoka,memo,
+corpus:2010-11-04:00440,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-05:00034,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2010-11-09:00031,alban-sumana-kingsford-bagbin,distractor,water and sanitation
+corpus:2010-11-09:00050,osei-kyei-mensah-bonsu,memo,
+corpus:2010-11-09:00080,alban-sumana-kingsford-bagbin,distractor,security and policing
+corpus:2010-11-09:00142,osei-kyei-mensah-bonsu,memo,
+corpus:2010-11-10:00121,cletus-apul-avoka,memo,
+corpus:2010-11-11:00045,james-klutse-avedzi,distractor,housing
+corpus:2010-11-11:00053,ambrose-p-dery,distractor,health
+corpus:2010-11-12:00022,simon-atingban-akunye,distractor,energy and electricity
+corpus:2010-11-12:00066,cletus-apul-avoka,memo,energy and electricity
+corpus:2010-11-12:00082,cletus-apul-avoka,memo,
+corpus:2010-11-17:00165,anthony-akoto-osei,memo,
+corpus:2010-11-17:00205,cletus-apul-avoka,memo,
+corpus:2010-11-18:00074,cletus-apul-avoka,memo,
+corpus:2010-11-19:00043,anthony-akoto-osei,memo,
+corpus:2010-11-19:00076,aaron-michael-oquaye,distractor,health
+corpus:2010-11-19:00077,kojo-adu-asare,distractor,health
+corpus:2010-11-23:00025,papa-owusu-ankomah,distractor,water and sanitation
+corpus:2010-11-23:00035,osei-kyei-mensah-bonsu,memo,
+corpus:2010-11-23:00150,papa-owusu-ankomah,distractor,energy and electricity
+corpus:2010-11-23:00249,anthony-akoto-osei,memo,health
+corpus:2010-11-24:00054,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2010-11-24:00057,joseph-yieleh-chireh,memo,
+corpus:2010-11-24:00064,joseph-yieleh-chireh,memo,
+corpus:2010-11-24:00136,osei-kyei-mensah-bonsu,memo,
+corpus:2010-11-24:00152,osei-kyei-mensah-bonsu,memo,
+corpus:2010-11-26:00022,anthony-akoto-osei,memo,
+corpus:2010-11-26:00040,simon-osei-mensah,distractor,local government and decentralisation
+corpus:2010-11-26:00063,cletus-apul-avoka,memo,
+corpus:2010-11-30:00057,papa-owusu-ankomah,distractor,energy and electricity
+corpus:2010-12-01:00041,cletus-apul-avoka,memo,
+corpus:2010-12-01:00099,anthony-akoto-osei,memo,economy and budget
+corpus:2010-12-01:00116,ignatius-baffour-awuah,distractor,economy and budget
+corpus:2010-12-01:00188,theophilus-tettey-chaie,distractor,water and sanitation
+corpus:2010-12-01:00202,akomea,distractor,roads and transport
+corpus:2010-12-01:00314,cletus-apul-avoka,memo,
+corpus:2010-12-02:00016,cletus-apul-avoka,memo,sports and culture
+corpus:2010-12-02:00098,joseph-yieleh-chireh,memo,
+corpus:2010-12-02:00116,cletus-apul-avoka,memo,sports and culture
+corpus:2010-12-02:00249,anthony-akoto-osei,memo,economy and budget
+corpus:2010-12-02:00304,stephen-kunsu,distractor,security and policing
+corpus:2010-12-02:00330,david-tetteh-assumeng,distractor,housing
+corpus:2010-12-02:00343,justice-joe-appiah,distractor,galamsey and environment
+corpus:2010-12-07:00020,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2010-12-09:00111,albert-kan-dapaah,distractor,energy and electricity
+corpus:2010-12-10:00004,cletus-apul-avoka,memo,health
+corpus:2010-12-10:00036,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2010-12-10:00056,joseph-yieleh-chireh,memo,
+corpus:2010-12-13:00027,joseph-yieleh-chireh,memo,
+corpus:2010-12-13:00196,samuel-kweku-obodai,distractor,roads and transport
+corpus:2010-12-14:00065,cletus-apul-avoka,memo,
+corpus:2010-12-14:00121,cecilia-abena-dapaah,distractor,housing
+corpus:2010-12-14:00126,kwame-anyimadu-antwi,distractor,housing
+corpus:2010-12-14:00127,simon-edem-asimah,distractor,housing
+corpus:2010-12-14:00162,cletus-apul-avoka,memo,
+corpus:2010-12-14:00187,cletus-apul-avoka,memo,
+corpus:2010-12-15:00019,osei-kyei-mensah-bonsu,memo,
+corpus:2010-12-15:00021,cletus-apul-avoka,memo,sports and culture
+corpus:2010-12-15:00343,charles-hodogbey,distractor,health
+corpus:2010-12-15:00385,anthony-akoto-osei,memo,
+corpus:2010-12-16:00081,cletus-apul-avoka,memo,
+corpus:2010-12-16:00145,simon-osei-mensah,distractor,housing
+corpus:2010-12-16:00197,joseph-kofi-adda,distractor,economy and budget
+corpus:2010-12-17:00006,cletus-apul-avoka,memo,sports and culture
+corpus:2010-12-17:00017,cletus-apul-avoka,memo,
+corpus:2010-12-17:00075,dominic-azimbe-azumah,distractor,security and policing
+corpus:2010-12-20:00061,cletus-apul-avoka,memo,sports and culture
+corpus:2010-12-20:00134,joseph-yieleh-chireh,memo,
+corpus:2010-12-20:00310,james-klutse-avedzi,distractor,energy and electricity
+corpus:2010-12-20:00377,osei-kyei-mensah-bonsu,memo,
+corpus:2010-12-20:00383,osei-kyei-mensah-bonsu,memo,
+corpus:2011-01-18:00020,cletus-apul-avoka,memo,
+corpus:2011-01-19:00052,cletus-apul-avoka,memo,
+corpus:2011-01-19:00082,cletus-apul-avoka,memo,
+corpus:2011-01-26:00373,abdul-rashid-hassan-pelpuo,distractor,energy and electricity
+corpus:2011-01-27:00046,cletus-apul-avoka,memo,
+corpus:2011-01-27:00100,anthony-akoto-osei,memo,
+corpus:2011-01-27:00291,anthony-akoto-osei,memo,
+corpus:2011-01-28:00037,anthony-akoto-osei,memo,health
+corpus:2011-02-02:00309,cletus-apul-avoka,memo,
+corpus:2011-02-03:00186,anthony-akoto-osei,memo,
+corpus:2011-02-04:00156,anthony-akoto-osei,memo,health
+corpus:2011-02-08:00045,cletus-apul-avoka,memo,
+corpus:2011-02-08:00074,anthony-akoto-osei,memo,
+corpus:2011-02-08:00214,osei-kyei-mensah-bonsu,memo,
+corpus:2011-02-08:00595,cletus-apul-avoka,memo,
+corpus:2011-02-08:00735,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2011-02-09:00060,cletus-apul-avoka,memo,sports and culture
+corpus:2011-02-11:00155,cletus-apul-avoka,memo,
+corpus:2011-02-15:00094,joseph-yieleh-chireh,memo,
+corpus:2011-02-15:00151,joseph-yieleh-chireh,memo,
+corpus:2011-02-15:00225,cletus-apul-avoka,memo,
+corpus:2011-02-22:00081,cletus-apul-avoka,memo,
+corpus:2011-02-23:00269,cletus-apul-avoka,memo,
+corpus:2011-02-23:00271,cletus-apul-avoka,memo,
+corpus:2011-02-23:00437,cletus-apul-avoka,memo,
+corpus:2011-02-24:00080,anthony-akoto-osei,memo,
+corpus:2011-02-25:00012,anthony-akoto-osei,memo,economy and budget
+corpus:2011-03-03:00430,anthony-akoto-osei,memo,
+corpus:2011-03-04:00071,anthony-akoto-osei,memo,
+corpus:2011-03-04:00116,cletus-apul-avoka,memo,sports and culture
+corpus:2011-03-04:00122,cletus-apul-avoka,memo,health
+corpus:2011-03-08:00065,akosua-frema-osei-opare,distractor,health
+corpus:2011-03-09:00463,anthony-akoto-osei,memo,
+corpus:2011-03-14:00065,gershon-kofi-bediako-gbediame,distractor,foreign affairs and trade
+corpus:2011-03-14:00069,kwame-osei-prempeh,distractor,water and sanitation
+corpus:2011-03-17:00080,james-klutse-avedzi,distractor,health
+corpus:2011-03-18:00008,gershon-kofi-bediako-gbediame,distractor,local government and decentralisation
+corpus:2011-03-18:00031,anthony-akoto-osei,memo,health
+corpus:2011-03-22:00010,joseph-yieleh-chireh,memo,health
+corpus:2011-03-22:00012,joseph-yieleh-chireh,memo,health
+corpus:2011-03-22:00094,haruna-iddrisu,distractor,security and policing
+corpus:2011-03-22:00104,cletus-apul-avoka,memo,security and policing
+corpus:2011-03-24:00121,anthony-akoto-osei,memo,
+corpus:2011-03-25:00035,abdul-rashid-hassan-pelpuo,distractor,foreign affairs and trade
+corpus:2011-03-25:00107,imoro-yakubu-kakpagu,distractor,health
+corpus:2011-03-29:00021,edward-korbly-doe-adjaho,distractor,galamsey and environment
+corpus:2011-03-29:00080,edward-korbly-doe-adjaho,distractor,local government and decentralisation
+corpus:2011-03-29:00163,dominic-azimbe-azumah,distractor,security and policing
+corpus:2011-03-30:00003,osei-kyei-mensah-bonsu,memo,
+corpus:2011-03-30:00128,osei-kyei-mensah-bonsu,memo,
+corpus:2011-03-30:00142,osei-kyei-mensah-bonsu,memo,
+corpus:2011-03-30:00295,cletus-apul-avoka,memo,
+corpus:2011-03-30:00296,cletus-apul-avoka,memo,
+corpus:2011-03-30:00305,cletus-apul-avoka,memo,
+corpus:2011-03-30:00310,anthony-akoto-osei,memo,
+corpus:2011-03-31:00041,mathias-kwame-ntow,distractor,housing
+corpus:2011-03-31:00104,joseph-yieleh-chireh,memo,energy and electricity
+corpus:2011-03-31:00146,osei-kyei-mensah-bonsu,memo,housing
+corpus:2011-03-31:00150,cletus-apul-avoka,memo,health
+corpus:2011-05-18:00058,grace-addo,distractor,galamsey and environment
+corpus:2011-05-18:00066,albert-abongo,distractor,security and policing
+corpus:2011-05-20:00030,cletus-apul-avoka,memo,
+corpus:2011-05-20:00131,cletus-apul-avoka,memo,
+corpus:2011-05-20:00154,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2011-05-24:00105,aaron-michael-oquaye,distractor,foreign affairs and trade
+corpus:2011-05-24:00114,joe-ghartey,distractor,foreign affairs and trade
+corpus:2011-06-03:00109,albert-kan-dapaah,distractor,local government and decentralisation
+corpus:2011-06-07:00118,haruna-iddrisu,distractor,health
+corpus:2011-06-07:00122,joseph-yieleh-chireh,memo,health
+corpus:2011-06-07:00131,abdul-rashid-hassan-pelpuo,distractor,health
+corpus:2011-06-09:00006,joseph-yieleh-chireh,memo,health
+corpus:2011-06-09:00008,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2011-06-09:00012,joseph-yieleh-chireh,memo,health
+corpus:2011-06-09:00014,joseph-yieleh-chireh,memo,health
+corpus:2011-06-09:00017,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2011-06-09:00019,joseph-yieleh-chireh,memo,health
+corpus:2011-06-09:00024,joseph-yieleh-chireh,memo,health
+corpus:2011-06-09:00035,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2011-06-09:00081,joseph-yieleh-chireh,memo,health
+corpus:2011-06-09:00084,joseph-yieleh-chireh,memo,health
+corpus:2011-06-09:00157,joseph-yieleh-chireh,memo,health
+corpus:2011-06-09:00203,joseph-yieleh-chireh,memo,sports and culture
+corpus:2011-06-10:00239,mustapha-ahmed,distractor,housing
+corpus:2011-06-14:00051,ernest-akobuor-debrah,distractor,housing
+corpus:2011-06-14:00096,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2011-06-17:00055,abdul-rashid-hassan-pelpuo,distractor,sports and culture
+corpus:2011-06-23:00073,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2011-06-28:00334,richard-winfred-anane,distractor,health
+corpus:2011-06-30:00075,kwabena-owusu-aduomi,distractor,roads and transport
+corpus:2011-06-30:00088,anthony-akoto-osei,memo,
+corpus:2011-06-30:00120,albert-kan-dapaah,distractor,energy and electricity
+corpus:2011-06-30:00130,stephen-kwaku-balado-manu,distractor,energy and electricity
+corpus:2011-06-30:00294,anthony-akoto-osei,memo,health
+corpus:2011-07-05:00132,cletus-apul-avoka,memo,
+corpus:2011-07-05:00209,cletus-apul-avoka,memo,sports and culture
+corpus:2011-07-06:00214,joseph-yieleh-chireh,memo,
+corpus:2011-07-12:00020,cletus-apul-avoka,memo,
+corpus:2011-07-12:00139,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2011-07-12:00143,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2011-07-12:00154,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2011-07-14:00165,anthony-akoto-osei,memo,
+corpus:2011-07-15:00025,justice-joe-appiah,distractor,roads and transport
+corpus:2011-07-19:00073,joseph-yieleh-chireh,memo,
+corpus:2011-07-20:00002,isaac-osei,distractor,sports and culture
+corpus:2011-07-20:00186,joseph-yieleh-chireh,memo,
+corpus:2011-07-21:00037,joseph-yieleh-chireh,memo,
+corpus:2011-07-21:00050,cletus-apul-avoka,memo,
+corpus:2011-07-21:00145,anthony-akoto-osei,memo,economy and budget
+corpus:2011-07-21:00218,cletus-apul-avoka,memo,
+corpus:2011-07-21:00231,anthony-akoto-osei,memo,
+corpus:2011-07-21:00234,anthony-akoto-osei,memo,
+corpus:2011-07-21:00289,cletus-apul-avoka,memo,
+corpus:2011-07-21:00320,cletus-apul-avoka,memo,
+corpus:2011-07-21:00478,anthony-akoto-osei,memo,economy and budget
+corpus:2011-07-22:00064,cletus-apul-avoka,memo,
+corpus:2011-07-22:00085,cletus-apul-avoka,memo,
+corpus:2011-07-22:00497,cletus-apul-avoka,memo,sports and culture
+corpus:2011-08-23:00054,joseph-yieleh-chireh,memo,health
+corpus:2011-08-23:00066,joseph-yieleh-chireh,memo,health
+corpus:2011-08-23:00102,cletus-apul-avoka,memo,
+corpus:2011-08-25:00052,cletus-apul-avoka,memo,
+corpus:2011-08-25:00068,cletus-apul-avoka,memo,
+corpus:2011-08-26:00026,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2011-08-26:00178,cletus-apul-avoka,memo,
+corpus:2011-10-26:00051,cletus-apul-avoka,memo,
+corpus:2011-10-27:00121,joseph-yieleh-chireh,memo,
+corpus:2011-11-02:00354,muntaka-mohammed-mabarak,distractor,health
+corpus:2011-11-02:00377,osei-kyei-mensah-bonsu,memo,health
+corpus:2011-11-02:00385,papa-owusu-ankomah,distractor,health
+corpus:2011-11-04:00110,osei-kyei-mensah-bonsu,memo,
+corpus:2011-11-16:00057,cletus-apul-avoka,memo,
+corpus:2011-11-17:00013,joseph-yieleh-chireh,memo,
+corpus:2011-11-17:00072,joseph-yieleh-chireh,memo,
+corpus:2011-11-17:00105,joseph-yieleh-chireh,memo,health
+corpus:2011-11-17:00135,joseph-yieleh-chireh,memo,health
+corpus:2011-11-17:00398,osei-kyei-mensah-bonsu,memo,
+corpus:2011-11-18:00021,cletus-apul-avoka,memo,
+corpus:2011-11-18:00155,frederick-opare-ansah,distractor,roads and transport
+corpus:2011-11-18:00166,joe-kwashie-gidisu,distractor,roads and transport
+corpus:2011-11-18:00168,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2011-11-18:00429,cletus-apul-avoka,memo,
+corpus:2011-11-18:00452,osei-kyei-mensah-bonsu,memo,
+corpus:2011-11-23:00158,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2011-11-23:00164,anthony-akoto-osei,memo,economy and budget
+corpus:2011-11-23:00170,anthony-akoto-osei,memo,
+corpus:2011-11-24:00052,ernest-akobuor-debrah,distractor,housing
+corpus:2011-11-24:00139,osei-kyei-mensah-bonsu,memo,
+corpus:2011-11-24:00228,osei-kyei-mensah-bonsu,memo,
+corpus:2011-11-24:00280,cletus-apul-avoka,memo,
+corpus:2011-11-25:00085,cletus-apul-avoka,memo,security and policing
+corpus:2011-11-25:00165,osei-kyei-mensah-bonsu,memo,
+corpus:2011-11-29:00025,cletus-apul-avoka,memo,
+corpus:2011-11-29:00198,joseph-kofi-adda,distractor,foreign affairs and trade
+corpus:2011-11-29:00202,joseph-kwadwo-ofori,distractor,security and policing
+corpus:2011-11-30:00057,anthony-akoto-osei,memo,
+corpus:2011-11-30:00103,osei-kyei-mensah-bonsu,memo,
+corpus:2011-11-30:00253,cletus-apul-avoka,memo,
+corpus:2011-12-01:00011,cletus-apul-avoka,memo,local government and decentralisation
+corpus:2011-12-01:00116,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2011-12-01:00151,maxwell-kofi-jumah,distractor,water and sanitation
+corpus:2011-12-01:00199,osei-kyei-mensah-bonsu,memo,
+corpus:2011-12-01:00204,osei-kyei-mensah-bonsu,memo,
+corpus:2011-12-01:00299,cletus-apul-avoka,memo,
+corpus:2011-12-01:00580,cletus-apul-avoka,memo,
+corpus:2011-12-07:00256,cletus-apul-avoka,memo,
+corpus:2011-12-07:00505,cletus-apul-avoka,memo,
+corpus:2011-12-09:00022,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2011-12-09:00093,alex-narh-tettey-enyo,distractor,foreign affairs and trade
+corpus:2011-12-09:00152,cletus-apul-avoka,memo,
+corpus:2011-12-12:00024,cletus-apul-avoka,memo,
+corpus:2011-12-13:00076,sampson-ahi,distractor,foreign affairs and trade
+corpus:2011-12-14:00017,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2011-12-14:00291,anthony-akoto-osei,memo,
+corpus:2011-12-14:00379,cletus-apul-avoka,memo,
+corpus:2011-12-14:00383,david-tetteh-assumeng,distractor,housing
+corpus:2011-12-14:00391,osei-kyei-mensah-bonsu,memo,housing
+corpus:2011-12-15:00086,herod-cobbina,distractor,housing
+corpus:2011-12-15:00102,moses-aduku-asaga,distractor,energy and electricity
+corpus:2011-12-15:00159,osei-kyei-mensah-bonsu,memo,housing
+corpus:2011-12-16:00275,mike-allen-hammah,distractor,galamsey and environment
+corpus:2011-12-19:00141,cletus-apul-avoka,memo,
+corpus:2011-12-20:00056,cletus-apul-avoka,memo,
+corpus:2011-12-20:00080,kwame-osei-prempeh,distractor,foreign affairs and trade
+corpus:2011-12-20:00116,osei-kyei-mensah-bonsu,memo,
+corpus:2011-12-20:00119,cletus-apul-avoka,memo,
+corpus:2011-12-20:00121,cletus-apul-avoka,memo,
+corpus:2011-12-20:00133,cletus-apul-avoka,memo,
+corpus:2011-12-20:00178,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2011-12-20:00245,anthony-akoto-osei,memo,
+corpus:2011-12-21:00240,anthony-akoto-osei,memo,
+corpus:2011-12-21:00371,osei-kyei-mensah-bonsu,memo,
+corpus:2011-12-21:00441,james-klutse-avedzi,distractor,roads and transport
+corpus:2012-01-03:00038,cletus-apul-avoka,memo,
+corpus:2012-01-03:00049,cletus-apul-avoka,memo,
+corpus:2012-01-03:00065,anthony-akoto-osei,memo,
+corpus:2012-01-24:00082,raphael-kofi-ahaligah,distractor,sports and culture
+corpus:2012-01-24:00085,cletus-apul-avoka,memo,
+corpus:2012-01-27:00072,cletus-apul-avoka,memo,
+corpus:2012-02-01:00004,joe-kwashie-gidisu,distractor,water and sanitation
+corpus:2012-02-01:00175,joseph-yieleh-chireh,memo,
+corpus:2012-02-03:00259,joseph-yieleh-chireh,memo,health
+corpus:2012-02-08:00310,cletus-apul-avoka,memo,
+corpus:2012-02-09:00023,cletus-apul-avoka,memo,
+corpus:2012-02-09:00028,anthony-akoto-osei,memo,
+corpus:2012-02-10:00096,anthony-akoto-osei,memo,
+corpus:2012-02-14:00049,joseph-yieleh-chireh,memo,health
+corpus:2012-02-15:00028,cletus-apul-avoka,memo,
+corpus:2012-02-17:00029,anthony-akoto-osei,memo,health
+corpus:2012-02-17:00030,cletus-apul-avoka,memo,
+corpus:2012-02-17:00202,cletus-apul-avoka,memo,
+corpus:2012-02-21:00161,cletus-apul-avoka,memo,
+corpus:2012-02-22:00121,cletus-apul-avoka,memo,
+corpus:2012-02-23:00021,cletus-apul-avoka,memo,
+corpus:2012-02-23:00055,edward-korbly-doe-adjaho,distractor,security and policing
+corpus:2012-02-23:00100,cletus-apul-avoka,memo,
+corpus:2012-02-23:00251,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-02-23:00302,papa-owusu-ankomah,distractor,foreign affairs and trade
+corpus:2012-02-24:00002,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-02-24:00017,anthony-akoto-osei,memo,
+corpus:2012-02-24:00021,cletus-apul-avoka,memo,
+corpus:2012-02-24:00027,cletus-apul-avoka,memo,
+corpus:2012-02-24:00058,simon-osei-mensah,distractor,housing
+corpus:2012-02-24:00061,cletus-apul-avoka,memo,
+corpus:2012-02-27:00081,simon-osei-mensah,distractor,housing
+corpus:2012-02-27:00249,joseph-yieleh-chireh,memo,health
+corpus:2012-02-27:00294,joseph-yieleh-chireh,memo,
+corpus:2012-02-27:00353,joseph-yieleh-chireh,memo,
+corpus:2012-02-28:00157,cletus-apul-avoka,memo,
+corpus:2012-02-28:00206,cletus-apul-avoka,memo,
+corpus:2012-02-28:00347,joseph-yieleh-chireh,memo,
+corpus:2012-02-29:00052,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-02-29:00054,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-02-29:00057,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-02-29:00059,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-02-29:00064,anthony-akoto-osei,memo,
+corpus:2012-02-29:00073,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-02-29:00125,dominic-aduna-bingab-nitiwul,distractor,foreign affairs and trade
+corpus:2012-02-29:00397,joseph-yieleh-chireh,memo,health
+corpus:2012-03-01:00117,isaac-kwame-asiamah,distractor,sports and culture
+corpus:2012-03-01:00354,mathew-opoku-prempeh,distractor,health
+corpus:2012-03-01:00356,mathew-opoku-prempeh,distractor,health
+corpus:2012-03-01:00376,anthony-akoto-osei,memo,health
+corpus:2012-03-01:00382,anthony-akoto-osei,memo,health
+corpus:2012-03-02:00003,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-03-02:00017,joseph-yieleh-chireh,memo,health
+corpus:2012-03-02:00019,joseph-yieleh-chireh,memo,health
+corpus:2012-03-02:00039,cletus-apul-avoka,memo,
+corpus:2012-03-02:00271,cletus-apul-avoka,memo,
+corpus:2012-03-02:00305,richard-winfred-anane,distractor,health
+corpus:2012-03-03:00014,cletus-apul-avoka,memo,
+corpus:2012-03-03:00207,david-tetteh-assumeng,distractor,foreign affairs and trade
+corpus:2012-03-03:00332,cletus-apul-avoka,memo,
+corpus:2012-03-07:00086,akomea,distractor,security and policing
+corpus:2012-03-07:00150,cletus-apul-avoka,memo,
+corpus:2012-03-08:00014,akosua-frema-osei-opare,distractor,health
+corpus:2012-03-08:00060,william-ofori-boafo,distractor,foreign affairs and trade
+corpus:2012-03-08:00094,cletus-apul-avoka,memo,health
+corpus:2012-03-08:00099,cletus-apul-avoka,memo,security and policing
+corpus:2012-03-08:00139,osei-kyei-mensah-bonsu,memo,
+corpus:2012-03-08:00140,cletus-apul-avoka,memo,
+corpus:2012-03-08:00147,cletus-apul-avoka,memo,
+corpus:2012-03-09:00018,cletus-apul-avoka,memo,sports and culture
+corpus:2012-03-12:00009,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-03-12:00402,cletus-apul-avoka,memo,
+corpus:2012-03-12:00421,anthony-akoto-osei,memo,
+corpus:2012-03-12:00447,cletus-apul-avoka,memo,
+corpus:2012-03-19:00119,anthony-akoto-osei,memo,
+corpus:2012-03-20:00260,joseph-yieleh-chireh,memo,health
+corpus:2012-03-20:00263,gershon-kofi-bediako-gbediame,distractor,health
+corpus:2012-03-21:00093,anthony-akoto-osei,memo,health
+corpus:2012-03-21:00196,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2012-03-21:00200,joseph-yieleh-chireh,memo,
+corpus:2012-03-21:00239,anthony-akoto-osei,memo,health
+corpus:2012-03-22:00119,anthony-akoto-osei,memo,
+corpus:2012-03-22:00183,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-03-22:00185,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-03-22:00193,papa-owusu-ankomah,distractor,foreign affairs and trade
+corpus:2012-03-22:00199,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-03-22:00204,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-03-22:00225,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-03-22:00377,anthony-akoto-osei,memo,health
+corpus:2012-03-22:00390,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-03-22:00402,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-03-22:00481,cletus-apul-avoka,memo,
+corpus:2012-03-22:00541,joseph-yieleh-chireh,memo,
+corpus:2012-03-22:00565,joseph-yieleh-chireh,memo,
+corpus:2012-03-22:00675,ofosu-asamoah,distractor,galamsey and environment
+corpus:2012-05-17:00236,osei-kyei-mensah-bonsu,memo,
+corpus:2012-05-31:00050,anthony-akoto-osei,memo,
+corpus:2012-06-07:00163,anthony-akoto-osei,memo,health
+corpus:2012-06-08:00013,albert-kwasi-zigah,distractor,sports and culture
+corpus:2012-06-08:00149,anthony-akoto-osei,memo,
+corpus:2012-06-12:00216,muntaka-mohammed-mabarak,distractor,security and policing
+corpus:2012-06-13:00097,osei-kyei-mensah-bonsu,memo,
+corpus:2012-06-14:00016,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-06-14:00026,james-klutse-avedzi,distractor,sports and culture
+corpus:2012-06-14:00052,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-06-14:00056,anthony-akoto-osei,memo,
+corpus:2012-06-14:00086,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-06-15:00058,ambrose-p-dery,distractor,sports and culture
+corpus:2012-06-15:00147,cletus-apul-avoka,memo,
+corpus:2012-06-19:00235,anthony-akoto-osei,memo,
+corpus:2012-06-21:00007,joseph-yieleh-chireh,memo,
+corpus:2012-06-26:00007,amadu-bukari-sorogho,distractor,health
+corpus:2012-06-26:00265,joseph-yieleh-chireh,memo,
+corpus:2012-07-04:00311,alfred-wallace-gbordzor-abayateye,distractor,foreign affairs and trade
+corpus:2012-07-11:00141,enoch-teye-mensah,distractor,health
+corpus:2012-07-11:00169,frederick-opare-ansah,distractor,housing
+corpus:2012-07-11:00324,anthony-akoto-osei,memo,health
+corpus:2012-07-12:00237,cletus-apul-avoka,memo,
+corpus:2012-07-13:00021,stephen-yakubu,distractor,health
+corpus:2012-07-13:00191,osei-kyei-mensah-bonsu,memo,
+corpus:2012-07-17:00032,richard-winfred-anane,distractor,health
+corpus:2012-07-17:00092,amadu-seidu,distractor,local government and decentralisation
+corpus:2012-07-18:00198,cletus-apul-avoka,memo,
+corpus:2012-07-20:00167,cletus-apul-avoka,memo,
+corpus:2012-07-23:00230,richard-winfred-anane,distractor,health
+corpus:2012-07-23:00364,anthony-akoto-osei,memo,health
+corpus:2012-08-13:00132,anthony-akoto-osei,memo,
+corpus:2012-08-14:00100,james-klutse-avedzi,distractor,security and policing
+corpus:2012-08-15:00137,cletus-apul-avoka,memo,
+corpus:2012-08-15:00259,james-klutse-avedzi,distractor,energy and electricity
+corpus:2012-08-15:00281,kwabena-okyere-darko-mensah,distractor,health
+corpus:2012-08-15:00303,anthony-akoto-osei,memo,
+corpus:2012-08-15:00349,osei-kyei-mensah-bonsu,memo,
+corpus:2012-08-16:00201,anthony-akoto-osei,memo,sports and culture
+corpus:2012-08-16:00221,stephen-kwaku-balado-manu,distractor,housing
+corpus:2012-08-16:00243,james-klutse-avedzi,distractor,security and policing
+corpus:2012-08-16:00245,haruna-iddrisu,distractor,security and policing
+corpus:2012-08-16:00272,osei-kyei-mensah-bonsu,memo,
+corpus:2012-08-16:00426,anthony-akoto-osei,memo,
+corpus:2012-08-16:00512,cletus-apul-avoka,memo,security and policing
+corpus:2012-09-03:00064,cletus-apul-avoka,memo,housing
+corpus:2012-09-03:00088,osei-kyei-mensah-bonsu,memo,
+corpus:2012-09-03:00220,cletus-apul-avoka,memo,
+corpus:2012-09-03:00403,cletus-apul-avoka,memo,health
+corpus:2012-09-06:00137,muntaka-mohammed-mabarak,distractor,health
+corpus:2012-09-10:00015,muntaka-mohammed-mabarak,distractor,health
+corpus:2012-09-17:00035,anthony-akoto-osei,memo,
+corpus:2012-09-18:00044,joseph-yieleh-chireh,memo,
+corpus:2012-09-18:00119,osei-kyei-mensah-bonsu,memo,housing
+corpus:2012-09-20:00078,cletus-apul-avoka,memo,
+corpus:2012-09-20:00143,cletus-apul-avoka,memo,
+corpus:2012-09-20:00170,cletus-apul-avoka,memo,
+corpus:2012-09-24:00087,alfred-wallace-gbordzor-abayateye,distractor,foreign affairs and trade
+corpus:2012-09-24:00111,anthony-akoto-osei,memo,
+corpus:2012-09-24:00166,cletus-apul-avoka,memo,
+corpus:2012-09-24:00196,cletus-apul-avoka,memo,
+corpus:2012-09-24:00200,anthony-akoto-osei,memo,
+corpus:2012-09-25:00011,cletus-apul-avoka,memo,
+corpus:2012-09-26:00004,cletus-apul-avoka,memo,security and policing
+corpus:2012-09-26:00012,mathias-kwame-ntow,distractor,security and policing
+corpus:2012-09-26:00015,yaw-baah,distractor,security and policing
+corpus:2012-09-26:00175,muntaka-mohammed-mabarak,distractor,health
+corpus:2012-09-27:00024,cletus-apul-avoka,memo,
+corpus:2012-09-27:00040,cletus-apul-avoka,memo,
+corpus:2012-09-27:00111,anthony-akoto-osei,memo,health
+corpus:2012-09-27:00144,anthony-akoto-osei,memo,health
+corpus:2012-09-27:00161,anthony-akoto-osei,memo,health
+corpus:2012-09-27:00167,cletus-apul-avoka,memo,sports and culture
+corpus:2012-09-28:00028,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-09-28:00130,anthony-akoto-osei,memo,
+corpus:2012-09-28:00201,anthony-akoto-osei,memo,health
+corpus:2012-09-28:00276,joseph-yieleh-chireh,memo,
+corpus:2012-09-28:00306,anthony-akoto-osei,memo,health
+corpus:2012-09-28:00328,joseph-yieleh-chireh,memo,energy and electricity
+corpus:2012-10-01:00218,cletus-apul-avoka,memo,
+corpus:2012-10-01:00309,cletus-apul-avoka,memo,
+corpus:2012-10-01:00314,cletus-apul-avoka,memo,
+corpus:2012-10-01:00316,cletus-apul-avoka,memo,
+corpus:2012-10-01:00336,cletus-apul-avoka,memo,
+corpus:2012-10-02:00137,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2012-10-02:00138,kwabena-owusu-aduomi,distractor,security and policing
+corpus:2012-10-29:00034,cletus-apul-avoka,memo,
+corpus:2012-10-29:00105,cletus-apul-avoka,memo,
+corpus:2012-10-30:00144,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2012-10-30:00190,cletus-apul-avoka,memo,
+corpus:2012-10-30:00201,osei-kyei-mensah-bonsu,memo,
+corpus:2012-10-31:00044,cletus-apul-avoka,memo,
+corpus:2012-10-31:00100,anthony-akoto-osei,memo,
+corpus:2012-10-31:00106,cletus-apul-avoka,memo,foreign affairs and trade
+corpus:2012-10-31:00120,cletus-apul-avoka,memo,
+corpus:2012-10-31:00141,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-10-31:00143,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-10-31:00329,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2012-10-31:00436,joseph-yieleh-chireh,memo,
+corpus:2012-10-31:00571,james-klutse-avedzi,distractor,sports and culture
+corpus:2012-10-31:00614,anthony-akoto-osei,memo,
+corpus:2012-12-19:00027,anthony-akoto-osei,memo,
+corpus:2012-12-19:00240,joseph-yieleh-chireh,memo,
+corpus:2012-12-19:00303,joseph-yieleh-chireh,memo,health
+corpus:2012-12-19:00326,muntaka-mohammed-mabarak,distractor,health
+corpus:2012-12-19:00331,joseph-yieleh-chireh,memo,health
+corpus:2012-12-20:00008,cletus-apul-avoka,memo,
+corpus:2012-12-20:00032,joseph-yieleh-chireh,memo,health
+corpus:2012-12-21:00047,anthony-akoto-osei,memo,
+corpus:2012-12-21:00145,joseph-yieleh-chireh,memo,
+corpus:2012-12-21:00304,joseph-yieleh-chireh,memo,
+corpus:2012-12-21:00367,osei-kyei-mensah-bonsu,memo,
+corpus:2012-12-21:00551,joseph-yieleh-chireh,memo,health
+corpus:2013-01-29:00013,ibrahim-murtala-muhammed,distractor,sports and culture
+corpus:2013-02-12:00016,anthony-osei-boakye,distractor,health
+corpus:2013-02-19:00031,joseph-yieleh-chireh,memo,health
+corpus:2013-02-19:00034,joseph-yieleh-chireh,memo,health
+corpus:2013-02-20:00021,samuel-okudzeto-ablakwa,memo,
+corpus:2013-02-22:00096,osei-kyei-mensah-bonsu,memo,
+corpus:2013-02-26:00007,anthony-akoto-osei,memo,
+corpus:2013-02-26:00012,emmanuel-kwasi-bandua,distractor,housing
+corpus:2013-02-26:00017,simon-edem-asimah,distractor,housing
+corpus:2013-02-28:00062,augustine-collins-ntim,distractor,health
+corpus:2013-02-28:00085,haruna-iddrisu,distractor,foreign affairs and trade
+corpus:2013-03-07:00055,john-majisi,distractor,security and policing
+corpus:2013-03-07:00058,albert-abongo,distractor,galamsey and environment
+corpus:2013-03-12:00071,anthony-akoto-osei,memo,economy and budget
+corpus:2013-03-12:00120,fifi-fiavi-franklin-kwetey,distractor,health
+corpus:2013-03-12:00154,muntaka-mohammed-mabarak,distractor,health
+corpus:2013-03-14:00111,amadu-bukari-sorogho,distractor,sports and culture
+corpus:2013-03-15:00097,alfred-kwame-agbesi,distractor,water and sanitation
+corpus:2013-03-15:00210,anthony-akoto-osei,memo,
+corpus:2013-03-19:00072,anthony-akoto-osei,memo,economy and budget
+corpus:2013-03-19:00074,papa-owusu-ankomah,distractor,economy and budget
+corpus:2013-03-19:00142,dominic-azimbe-azumah,distractor,security and policing
+corpus:2013-03-20:00132,amadu-bukari-sorogho,distractor,water and sanitation
+corpus:2013-03-20:00209,joseph-yieleh-chireh,memo,health
+corpus:2013-03-20:00303,kwabena-donkor,distractor,energy and electricity
+corpus:2013-03-20:00442,anthony-akoto-osei,memo,
+corpus:2013-03-21:00010,james-klutse-avedzi,distractor,economy and budget
+corpus:2013-03-21:00099,anthony-akoto-osei,memo,
+corpus:2013-03-21:00184,anthony-akoto-osei,memo,
+corpus:2013-03-21:00239,emmanuel-kwasi-bandua,distractor,housing
+corpus:2013-03-21:00483,herod-cobbina,distractor,health
+corpus:2013-03-25:00048,james-klutse-avedzi,distractor,sports and culture
+corpus:2013-03-26:00263,george-yaw-gyan-baffour,distractor,local government and decentralisation
+corpus:2013-03-26:00318,anthony-akoto-osei,memo,health
+corpus:2013-03-26:00518,joseph-yieleh-chireh,memo,
+corpus:2013-03-27:00063,anthony-akoto-osei,memo,health
+corpus:2013-04-29:00010,anthony-akoto-osei,memo,health
+corpus:2013-04-29:00060,david-tetteh-assumeng,distractor,sports and culture
+corpus:2013-04-30:00208,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2013-04-30:00212,mahama-ayariga,distractor,local government and decentralisation
+corpus:2013-05-29:00055,alfred-kwame-agbesi,distractor,foreign affairs and trade
+corpus:2013-06-14:00057,anthony-akoto-osei,memo,
+corpus:2013-06-14:00161,kwabena-okyere-darko-mensah,distractor,galamsey and environment
+corpus:2013-06-18:00189,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2013-06-18:00191,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2013-06-18:00193,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2013-06-18:00195,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2013-06-25:00005,anthony-akoto-osei,memo,
+corpus:2013-06-25:00459,mahama-ayariga,distractor,health
+corpus:2013-06-26:00108,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2013-06-27:00085,anthony-akoto-osei,memo,health
+corpus:2013-07-02:00067,anthony-akoto-osei,memo,
+corpus:2013-07-04:00085,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2013-07-04:00158,anthony-akoto-osei,memo,health
+corpus:2013-07-05:00114,william-owuraku-aidoo,distractor,sports and culture
+corpus:2013-07-10:00174,osei-kyei-mensah-bonsu,memo,
+corpus:2013-07-10:00176,osei-kyei-mensah-bonsu,memo,
+corpus:2013-07-10:00194,haruna-iddrisu,distractor,water and sanitation
+corpus:2013-07-19:00080,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2013-07-19:00085,cletus-apul-avoka,memo,sports and culture
+corpus:2013-07-19:00229,osei-kyei-mensah-bonsu,memo,housing
+corpus:2014-02-05:00077,joseph-yieleh-chireh,memo,health
+corpus:2014-02-05:00113,richard-quashigah,distractor,health
+corpus:2014-02-13:00185,kwabena-twum-nuamah,distractor,health
+corpus:2014-02-19:00047,emmanuel-akwasi-gyamfi,distractor,galamsey and environment
+corpus:2014-02-19:00050,emmanuel-akwasi-gyamfi,distractor,galamsey and environment
+corpus:2014-02-19:00052,emmanuel-akwasi-gyamfi,distractor,galamsey and environment
+corpus:2014-02-19:00086,osei-kyei-mensah-bonsu,memo,
+corpus:2014-02-26:00010,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2014-02-28:00131,joseph-yieleh-chireh,memo,health
+corpus:2014-02-28:00136,joseph-yieleh-chireh,memo,
+corpus:2014-03-04:00097,anthony-akoto-osei,memo,
+corpus:2014-03-04:00107,joe-kwashie-gidisu,distractor,security and policing
+corpus:2014-03-04:00221,edward-k-dery,distractor,education
+corpus:2014-03-05:00063,mark-assibey-yeboah,distractor,health
+corpus:2014-03-07:00017,anthony-akoto-osei,memo,health
+corpus:2014-03-07:00073,sampson-ahi,distractor,foreign affairs and trade
+corpus:2014-03-07:00247,frank-annoh-dompreh,distractor,education
+corpus:2014-03-11:00038,cletus-apul-avoka,memo,security and policing
+corpus:2014-03-11:00219,anthony-akoto-osei,memo,economy and budget
+corpus:2014-03-12:00197,samuel-okudzeto-ablakwa,memo,
+corpus:2014-03-12:00203,samuel-okudzeto-ablakwa,memo,housing
+corpus:2014-03-12:00233,samuel-okudzeto-ablakwa,memo,
+corpus:2014-03-12:00239,samuel-okudzeto-ablakwa,memo,
+corpus:2014-03-13:00010,samuel-okudzeto-ablakwa,memo,
+corpus:2014-03-13:00014,samuel-okudzeto-ablakwa,memo,
+corpus:2014-03-13:00112,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2014-03-13:00116,samuel-okudzeto-ablakwa,memo,education
+corpus:2014-03-14:00078,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2014-03-20:00058,amadu-seidu,distractor,health
+corpus:2014-03-21:00081,kwabena-donkor,distractor,energy and electricity
+corpus:2014-03-25:00049,joseph-yieleh-chireh,memo,health
+corpus:2014-03-25:00057,osei-kyei-mensah-bonsu,memo,
+corpus:2014-03-26:00120,joseph-yieleh-chireh,memo,health
+corpus:2014-03-27:00054,joseph-yieleh-chireh,memo,health
+corpus:2014-03-28:00103,cletus-apul-avoka,memo,security and policing
+corpus:2014-03-31:00107,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2014-03-31:00377,osei-kyei-mensah-bonsu,memo,
+corpus:2014-04-01:00032,anthony-akoto-osei,memo,economy and budget
+corpus:2014-04-01:00034,anthony-akoto-osei,memo,
+corpus:2014-04-01:00059,anthony-akoto-osei,memo,economy and budget
+corpus:2014-04-01:00276,kwasi-ameyaw-cheremeh,distractor,local government and decentralisation
+corpus:2014-12-09:00108,dominic-azimbe-azumah,distractor,health
+corpus:2014-12-10:00088,joseph-yieleh-chireh,memo,roads and transport
+corpus:2014-12-10:00094,joseph-yieleh-chireh,memo,health
+corpus:2014-12-10:00099,joseph-yieleh-chireh,memo,health
+corpus:2015-02-04:00095,joseph-yieleh-chireh,memo,
+corpus:2015-02-04:00107,joseph-yieleh-chireh,memo,
+corpus:2015-02-04:00125,joseph-yieleh-chireh,memo,health
+corpus:2015-02-04:00130,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2015-02-06:00127,joseph-yieleh-chireh,memo,
+corpus:2015-02-06:00136,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2015-02-06:00140,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2015-02-06:00146,haruna-iddrisu,distractor,local government and decentralisation
+corpus:2015-02-06:00175,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2015-02-11:00021,edward-k-dery,distractor,sports and culture
+corpus:2015-02-11:00126,joseph-yieleh-chireh,memo,
+corpus:2015-02-12:00178,osei-kyei-mensah-bonsu,memo,
+corpus:2015-02-12:00304,osei-kyei-mensah-bonsu,memo,
+corpus:2015-02-12:00584,osei-kyei-mensah-bonsu,memo,
+corpus:2015-02-13:00130,simon-edem-asimah,distractor,foreign affairs and trade
+corpus:2015-02-13:00178,anthony-akoto-osei,memo,economy and budget
+corpus:2015-02-17:00280,joseph-yieleh-chireh,memo,
+corpus:2015-02-17:00381,osei-kyei-mensah-bonsu,memo,
+corpus:2015-02-18:00104,simon-edem-asimah,distractor,galamsey and environment
+corpus:2015-02-18:00124,joseph-yieleh-chireh,memo,galamsey and environment
+corpus:2015-02-24:00049,hanna-serwaa-tetteh,distractor,foreign affairs and trade
+corpus:2015-02-24:00050,isaac-osei,distractor,foreign affairs and trade
+corpus:2015-02-27:00174,osei-kyei-mensah-bonsu,memo,
+corpus:2015-03-03:00022,joseph-yieleh-chireh,memo,
+corpus:2015-03-10:00175,samuel-okudzeto-ablakwa,memo,
+corpus:2015-03-10:00234,osei-kyei-mensah-bonsu,memo,
+corpus:2015-03-11:00006,osei-kyei-mensah-bonsu,memo,
+corpus:2015-03-11:00025,osei-kyei-mensah-bonsu,memo,
+corpus:2015-03-11:00131,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-11:00136,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-11:00138,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-11:00140,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-11:00150,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-11:00152,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-11:00399,osei-kyei-mensah-bonsu,memo,
+corpus:2015-03-12:00051,alban-sumana-kingsford-bagbin,distractor,economy and budget
+corpus:2015-03-12:00056,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-12:00061,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-12:00065,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-12:00079,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-12:00109,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-12:00111,anthony-akoto-osei,memo,economy and budget
+corpus:2015-03-13:00054,joseph-yieleh-chireh,memo,
+corpus:2015-03-17:00045,sampson-ahi,distractor,water and sanitation
+corpus:2015-03-18:00079,ignatius-baffour-awuah,distractor,local government and decentralisation
+corpus:2015-03-18:00143,anthony-akoto-osei,memo,
+corpus:2015-03-25:00123,joseph-yieleh-chireh,memo,health
+corpus:2015-03-25:00178,james-klutse-avedzi,distractor,energy and electricity
+corpus:2015-03-26:00175,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2015-03-26:00233,anthony-akoto-osei,memo,health
+corpus:2015-03-26:00235,anthony-akoto-osei,memo,health
+corpus:2015-03-26:00333,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2015-03-26:00335,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2015-03-26:00418,anthony-akoto-osei,memo,
+corpus:2015-03-26:00535,alban-sumana-kingsford-bagbin,distractor,health
+corpus:2015-05-03:00117,osei-kyei-mensah-bonsu,memo,
+corpus:2015-05-03:00222,joseph-yieleh-chireh,memo,
+corpus:2015-05-15:00024,moses-anim,distractor,foreign affairs and trade
+corpus:2015-05-15:00048,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2015-05-22:00152,frank-annoh-dompreh,distractor,foreign affairs and trade
+corpus:2015-05-27:00056,osei-kyei-mensah-bonsu,memo,
+corpus:2015-05-28:00060,samuel-ayeh-paye,distractor,local government and decentralisation
+corpus:2015-05-29:00120,samuel-okudzeto-ablakwa,memo,
+corpus:2015-05-29:00133,joseph-yieleh-chireh,memo,health
+corpus:2015-06-02:00124,alexander-afenyo-markin,distractor,economy and budget
+corpus:2015-06-02:00174,anthony-akoto-osei,memo,
+corpus:2015-06-02:00191,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2015-06-03:00122,cletus-apul-avoka,memo,
+corpus:2015-06-03:00168,matthew-opoku-prempeh,distractor,health
+corpus:2015-06-10:00102,cletus-apul-avoka,memo,
+corpus:2015-06-11:00037,samuel-okudzeto-ablakwa,memo,
+corpus:2015-06-12:00059,osei-bonsu-amoah,distractor,water and sanitation
+corpus:2015-06-17:00096,matthew-opoku-prempeh,distractor,energy and electricity
+corpus:2015-06-17:00179,anthony-akoto-osei,memo,water and sanitation
+corpus:2015-06-19:00017,joseph-yieleh-chireh,memo,
+corpus:2015-06-23:00064,anthony-akoto-osei,memo,energy and electricity
+corpus:2015-06-23:00219,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2015-06-23:00231,sampson-ahi,distractor,local government and decentralisation
+corpus:2015-06-23:00299,george-kofi-arthur,distractor,housing
+corpus:2015-06-30:00209,laadi-ayii-ayamba,distractor,water and sanitation
+corpus:2015-07-07:00071,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2015-07-08:00131,anthony-akoto-osei,memo,
+corpus:2015-07-08:00198,anthony-akoto-osei,memo,economy and budget
+corpus:2015-07-09:00071,amadu-bukari-sorogho,distractor,galamsey and environment
+corpus:2015-07-09:00082,haruna-iddrisu,distractor,galamsey and environment
+corpus:2015-07-09:00087,amadu-bukari-sorogho,distractor,galamsey and environment
+corpus:2015-07-09:00094,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2015-07-09:00108,haruna-iddrisu,distractor,galamsey and environment
+corpus:2015-07-09:00117,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2015-07-09:00119,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2015-07-09:00121,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2015-07-09:00137,anthony-akoto-osei,memo,
+corpus:2015-07-09:00156,anthony-akoto-osei,memo,
+corpus:2015-07-14:00091,gabriel-kodwo-essilfie,distractor,health
+corpus:2015-07-15:00360,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2015-07-16:00147,joseph-yieleh-chireh,memo,
+corpus:2015-07-16:00176,joseph-yieleh-chireh,memo,
+corpus:2015-07-16:00385,anthony-akoto-osei,memo,
+corpus:2015-07-16:00416,osei-kyei-mensah-bonsu,memo,health
+corpus:2015-07-16:00439,amadu-bukari-sorogho,distractor,water and sanitation
+corpus:2015-07-16:00465,anthony-akoto-osei,memo,
+corpus:2015-07-17:00069,isaac-adjei-mensah,distractor,water and sanitation
+corpus:2015-07-21:00009,joseph-yieleh-chireh,memo,
+corpus:2015-07-21:00041,anthony-akoto-osei,memo,economy and budget
+corpus:2015-07-21:00045,anthony-akoto-osei,memo,economy and budget
+corpus:2015-07-21:00099,anthony-akoto-osei,memo,economy and budget
+corpus:2015-07-22:00073,alban-sumana-kingsford-bagbin,distractor,economy and budget
+corpus:2015-07-22:00075,anthony-akoto-osei,memo,economy and budget
+corpus:2015-07-22:00077,anthony-akoto-osei,memo,economy and budget
+corpus:2015-07-22:00090,anthony-akoto-osei,memo,economy and budget
+corpus:2015-07-22:00149,alban-sumana-kingsford-bagbin,distractor,health
+corpus:2015-07-22:00270,joseph-yieleh-chireh,memo,
+corpus:2015-07-23:00039,ahmed-ibrahim,distractor,galamsey and environment
+corpus:2015-07-23:00536,anthony-akoto-osei,memo,
+corpus:2015-07-23:00644,osei-kyei-mensah-bonsu,memo,
+corpus:2015-07-24:00143,matthew-opoku-prempeh,distractor,galamsey and environment
+corpus:2015-07-24:00149,baba-jamal-mohammed-ahmed,distractor,galamsey and environment
+corpus:2015-07-24:00385,joseph-yieleh-chireh,memo,
+corpus:2015-07-24:00635,james-klutse-avedzi,distractor,water and sanitation
+corpus:2015-10-27:00025,alban-sumana-kingsford-bagbin,distractor,foreign affairs and trade
+corpus:2015-10-30:00068,anthony-akoto-osei,memo,
+corpus:2015-10-30:00133,baba-jamal-mohammed-ahmed,distractor,galamsey and environment
+corpus:2015-11-03:00042,haruna-iddrisu,distractor,local government and decentralisation
+corpus:2015-11-05:00031,cletus-apul-avoka,memo,
+corpus:2015-11-05:00308,osei-kyei-mensah-bonsu,memo,
+corpus:2015-11-12:00039,papa-owusu-ankomah,distractor,health
+corpus:2015-11-26:00083,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2015-11-26:00140,anthony-akoto-osei,memo,economy and budget
+corpus:2015-11-26:00236,kwabena-okyere-darko-mensah,distractor,galamsey and environment
+corpus:2015-12-03:00051,isaac-osei,distractor,sports and culture
+corpus:2015-12-03:00055,kwabena-okyere-darko-mensah,distractor,roads and transport
+corpus:2015-12-03:00179,kwabena-okyere-darko-mensah,distractor,economy and budget
+corpus:2015-12-03:00347,cassiel-ato-baah-forson,distractor,housing
+corpus:2015-12-07:00062,joseph-yieleh-chireh,memo,
+corpus:2015-12-08:00073,richard-quashigah,distractor,security and policing
+corpus:2015-12-08:00138,joseph-yieleh-chireh,memo,
+corpus:2015-12-08:00263,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2015-12-15:00047,theophilus-tetteh-chaie,distractor,energy and electricity
+corpus:2015-12-15:00065,anthony-akoto-osei,memo,economy and budget
+corpus:2015-12-16:00087,joseph-yieleh-chireh,memo,health
+corpus:2015-12-16:00308,papa-owusu-ankomah,distractor,sports and culture
+corpus:2015-12-17:00190,george-yaw-gyan-baffour,distractor,energy and electricity
+corpus:2015-12-17:00206,dominic-azimbe-azumah,distractor,sports and culture
+corpus:2015-12-17:00275,simon-edem-asimah,distractor,security and policing
+corpus:2015-12-18:00201,daniel-titus-glover,distractor,sports and culture
+corpus:2015-12-21:00193,osei-kyei-mensah-bonsu,memo,
+corpus:2015-12-21:00229,sampson-ahi,distractor,housing
+corpus:2015-12-21:00253,richard-winfred-anane,distractor,galamsey and environment
+corpus:2015-12-21:00320,james-klutse-avedzi,distractor,security and policing
+corpus:2015-12-21:00359,osei-kyei-mensah-bonsu,memo,
+corpus:2015-12-21:00503,joseph-yieleh-chireh,memo,health
+corpus:2015-12-22:00163,anthony-akoto-osei,memo,economy and budget
+corpus:2015-12-22:00165,anthony-akoto-osei,memo,economy and budget
+corpus:2015-12-22:00167,anthony-akoto-osei,memo,economy and budget
+corpus:2015-12-22:00172,anthony-akoto-osei,memo,economy and budget
+corpus:2015-12-22:00174,anthony-akoto-osei,memo,economy and budget
+corpus:2015-12-23:00005,alban-sumana-kingsford-bagbin,distractor,foreign affairs and trade
+corpus:2015-12-23:00040,anthony-akoto-osei,memo,
+corpus:2015-12-23:00044,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2015-12-23:00119,osei-kyei-mensah-bonsu,memo,
+corpus:2015-12-23:00121,osei-kyei-mensah-bonsu,memo,
+corpus:2015-12-23:00308,joseph-yieleh-chireh,memo,
+corpus:2015-12-23:00423,amadu-bukari-sorogho,distractor,energy and electricity
+corpus:2016-05-19:00315,joseph-yieleh-chireh,memo,
+corpus:2016-05-26:00094,kobina-tahir-hammond,distractor,energy and electricity
+corpus:2016-05-27:00234,anthony-akoto-osei,memo,
+corpus:2016-05-31:00196,joseph-yieleh-chireh,memo,
+corpus:2016-06-03:00005,justice-joe-appiah,distractor,foreign affairs and trade
+corpus:2016-06-03:00247,magnus-kofi-amoatey,distractor,water and sanitation
+corpus:2016-06-03:00259,joseph-yieleh-chireh,memo,health
+corpus:2016-06-07:00100,james-klutse-avedzi,distractor,health
+corpus:2016-06-15:00020,cletus-apul-avoka,memo,sports and culture
+corpus:2016-06-21:00030,osei-kyei-mensah-bonsu,memo,
+corpus:2016-06-21:00208,anthony-akoto-osei,memo,
+corpus:2016-06-21:00282,anthony-akoto-osei,memo,
+corpus:2016-06-21:00488,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2016-06-22:00047,osei-kyei-mensah-bonsu,memo,
+corpus:2016-06-28:00171,osei-kyei-mensah-bonsu,memo,
+corpus:2016-06-28:00231,joseph-yieleh-chireh,memo,
+corpus:2016-06-30:00163,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2016-07-18:00060,joseph-yieleh-chireh,memo,health
+corpus:2016-07-18:00153,joseph-yieleh-chireh,memo,
+corpus:2016-07-18:00171,joseph-yieleh-chireh,memo,health
+corpus:2016-07-18:00232,magnus-kofi-amoatey,distractor,health
+corpus:2016-07-18:00255,joseph-yieleh-chireh,memo,health
+corpus:2016-07-19:00073,samuel-okudzeto-ablakwa,memo,
+corpus:2016-07-19:00077,anthony-akoto-osei,memo,
+corpus:2016-07-22:00013,osei-kyei-mensah-bonsu,memo,
+corpus:2016-07-22:00083,dominc-aduna-bingab-nitiwul,distractor,health
+corpus:2016-07-27:00021,samuel-okudzeto-ablakwa,memo,
+corpus:2016-07-27:00413,cassiel-ato-baah-forson,distractor,foreign affairs and trade
+corpus:2016-07-27:00421,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2016-07-27:00532,joseph-yieleh-chireh,memo,
+corpus:2016-07-27:00564,cassiel-ato-baah-forson,distractor,water and sanitation
+corpus:2016-07-27:00597,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2016-07-27:00632,anthony-akoto-osei,memo,economy and budget
+corpus:2016-07-27:00633,alfred-kwame-agbesi,distractor,economy and budget
+corpus:2016-07-27:00634,anthony-akoto-osei,memo,economy and budget
+corpus:2016-07-27:00652,anthony-akoto-osei,memo,economy and budget
+corpus:2016-07-27:00655,anthony-akoto-osei,memo,economy and budget
+corpus:2016-07-27:00739,anthony-akoto-osei,memo,economy and budget
+corpus:2016-07-27:00816,cassiel-ato-baah-forson,distractor,economy and budget
+corpus:2016-07-29:00336,anthony-akoto-osei,memo,
+corpus:2016-07-29:00376,james-klutse-avedzi,distractor,local government and decentralisation
+corpus:2016-07-29:00458,anthony-akoto-osei,memo,
+corpus:2016-08-03:00147,joseph-yieleh-chireh,memo,health
+corpus:2016-08-03:00157,joseph-yieleh-chireh,memo,
+corpus:2016-08-03:00344,james-klutse-avedzi,distractor,economy and budget
+corpus:2016-08-03:00354,osei-kyei-mensah-bonsu,memo,
+corpus:2016-10-11:00130,joseph-yieleh-chireh,memo,health
+corpus:2016-10-11:00133,joseph-yieleh-chireh,memo,health
+corpus:2016-10-11:00138,matthew-opoku-prempeh,distractor,health
+corpus:2016-10-12:00141,joseph-yieleh-chireh,memo,health
+corpus:2016-10-12:00216,joseph-yieleh-chireh,memo,
+corpus:2016-10-13:00121,emmanuel-kwasi-bandua,distractor,galamsey and environment
+corpus:2016-10-24:00141,osei-bonsu-amoah,distractor,sports and culture
+corpus:2016-10-24:00256,matthew-opoku-prempeh,distractor,sports and culture
+corpus:2016-10-27:00101,osei-kyei-mensah-bonsu,memo,
+corpus:2016-10-27:00118,joseph-yieleh-chireh,memo,
+corpus:2016-10-27:00218,joseph-yieleh-chireh,memo,
+corpus:2016-10-27:00263,osei-bonsu-amoah,distractor,water and sanitation
+corpus:2016-10-27:00421,muntaka-mohammed-mabarak,distractor,sports and culture
+corpus:2016-10-27:00590,benjamin-komla-kpodo,distractor,water and sanitation
+corpus:2016-10-28:00071,osei-kyei-mensah-bonsu,memo,
+corpus:2016-10-28:00162,simon-edem-asimah,distractor,galamsey and environment
+corpus:2016-10-31:00117,alfred-kwame-agbesi,distractor,foreign affairs and trade
+corpus:2016-10-31:00424,joseph-yieleh-chireh,memo,
+corpus:2016-10-31:00531,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2016-10-31:00545,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2016-11-01:00135,anthony-akoto-osei,memo,economy and budget
+corpus:2016-11-01:00147,anthony-akoto-osei,memo,economy and budget
+corpus:2016-11-01:00151,anthony-akoto-osei,memo,economy and budget
+corpus:2016-11-01:00231,james-klutse-avedzi,distractor,energy and electricity
+corpus:2016-11-01:00329,anthony-akoto-osei,memo,
+corpus:2016-11-01:00524,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2016-11-02:00320,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2016-11-02:00342,osei-kyei-mensah-bonsu,memo,
+corpus:2016-11-03:00446,joseph-yieleh-chireh,memo,
+corpus:2016-11-03:00520,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2016-11-03:00522,ahmed-ibrahim,distractor,foreign affairs and trade
+corpus:2016-11-03:00579,osei-kyei-mensah-bonsu,memo,sports and culture
+corpus:2016-12-21:00079,james-klutse-avedzi,distractor,energy and electricity
+corpus:2016-12-23:00256,james-klutse-avedzi,distractor,foreign affairs and trade
+corpus:2017-01-25:00045,kwabena-donkor,distractor,foreign affairs and trade
+corpus:2017-01-26:00041,joseph-osei-owusu,distractor,health
+corpus:2017-01-26:00060,patricia-appiagyei,distractor,health
+corpus:2017-01-26:00163,anthony-akoto-osei,memo,economy and budget
+corpus:2017-01-27:00101,joseph-osei-owusu,distractor,economy and budget
+corpus:2017-02-03:00075,kojo-oppong-nkrumah,distractor,water and sanitation
+corpus:2017-02-07:00070,haruna-iddrisu,distractor,security and policing
+corpus:2017-02-10:00092,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2017-02-14:00004,emmanuel-akwasi-gyamfi,distractor,foreign affairs and trade
+corpus:2017-02-14:00088,james-agalga,distractor,security and policing
+corpus:2017-02-14:00091,samuel-abdulai-jabanyite,distractor,foreign affairs and trade
+corpus:2017-02-17:00117,joseph-osei-owusu,distractor,galamsey and environment
+corpus:2017-02-17:00131,zenator-agyeman-rawlings,distractor,sports and culture
+corpus:2017-02-22:00035,kobena-mensah-wisdom-woyome,distractor,sports and culture
+corpus:2017-02-23:00002,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2017-02-23:00043,anthony-akoto-osei,memo,economy and budget
+corpus:2017-02-23:00047,anthony-akoto-osei,memo,economy and budget
+corpus:2017-02-23:00113,anthony-akoto-osei,memo,economy and budget
+corpus:2017-02-23:00189,osei-kyei-mensah-bonsu,memo,
+corpus:2017-02-24:00052,alexander-afenyo-markin,distractor,education
+corpus:2017-02-24:00094,samuel-okudzeto-ablakwa,memo,education
+corpus:2017-02-24:00233,samuel-okudzeto-ablakwa,memo,education
+corpus:2017-02-28:00119,samuel-okudzeto-ablakwa,memo,education
+corpus:2017-02-28:00122,samuel-okudzeto-ablakwa,memo,education
+corpus:2017-02-28:00208,alexander-r-hottordze,distractor,health
+corpus:2017-03-01:00006,joseph-yieleh-chireh,memo,health
+corpus:2017-03-01:00059,muntaka-mohammed-mubarak,distractor,health
+corpus:2017-03-01:00070,muntaka-mohammed-mubarak,distractor,education
+corpus:2017-03-03:00030,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2017-03-03:00053,george-mireku-duker,distractor,galamsey and environment
+corpus:2017-03-03:00061,kwabena-mintah-akandoh,distractor,galamsey and environment
+corpus:2017-03-03:00063,ben-abdallah-banda,distractor,galamsey and environment
+corpus:2017-03-07:00045,george-nenyi-kojo-andah,distractor,roads and transport
+corpus:2017-03-08:00109,fifi-fiavi-franklin-kwetey,distractor,foreign affairs and trade
+corpus:2017-03-08:00118,fifi-fiavi-franklin-kwetey,distractor,education
+corpus:2017-03-08:00123,abena-osei-asare,distractor,local government and decentralisation
+corpus:2017-03-09:00057,samuel-okudzeto-ablakwa,memo,education
+corpus:2017-03-09:00061,samuel-okudzeto-ablakwa,memo,
+corpus:2017-03-09:00068,alexander-afenyo-markin,distractor,education
+corpus:2017-03-09:00235,joseph-yieleh-chireh,memo,
+corpus:2017-03-10:00139,laadi-ayii-ayamba,distractor,roads and transport
+corpus:2017-03-10:00153,richard-quashigah,distractor,local government and decentralisation
+corpus:2017-03-14:00032,anthony-akoto-osei,memo,economy and budget
+corpus:2017-03-14:00078,emmanuel-akwasi-gyamfi,distractor,education
+corpus:2017-03-14:00181,kwabena-owusu-aduomi,distractor,roads and transport
+corpus:2017-03-14:00223,osei-kyei-mensah-bonsu,memo,
+corpus:2017-03-14:00374,isaac-adjei-mensah,distractor,security and policing
+corpus:2017-03-15:00140,cassiel-ato-baah-forson,distractor,economy and budget
+corpus:2017-03-15:00142,anthony-akoto-osei,memo,economy and budget
+corpus:2017-03-15:00242,anthony-akoto-osei,memo,economy and budget
+corpus:2017-03-21:00162,joseph-osei-owusu,distractor,security and policing
+corpus:2017-03-21:00206,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2017-03-22:00041,samuel-okudzeto-ablakwa,memo,
+corpus:2017-03-22:00172,alfred-okoe-vanderpuije,distractor,security and policing
+corpus:2017-03-23:00115,emmanuel-nii-okai-laryea,distractor,security and policing
+corpus:2017-03-24:00032,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2017-03-24:00034,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2017-03-24:00038,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2017-03-24:00129,haruna-iddrisu,distractor,roads and transport
+corpus:2017-03-24:00131,haruna-iddrisu,distractor,roads and transport
+corpus:2017-03-24:00166,anthony-akoto-osei,memo,health
+corpus:2017-03-24:00207,muntaka-mohammed-mubarak,distractor,health
+corpus:2017-03-24:00259,haruna-iddrisu,distractor,local government and decentralisation
+corpus:2017-03-24:00275,daniel-nii-kwartey-titus-glover,distractor,energy and electricity
+corpus:2017-03-27:00064,kwabena-okyere-darko-mensah,distractor,sports and culture
+corpus:2017-03-27:00129,catherine-abelema-afeku,distractor,water and sanitation
+corpus:2017-03-27:00386,collins-dauda,distractor,galamsey and environment
+corpus:2017-03-27:00412,siaka-stevens,distractor,water and sanitation
+corpus:2017-03-28:00378,anthony-akoto-osei,memo,economy and budget
+corpus:2017-03-30:00065,joe-ghartey,distractor,security and policing
+corpus:2017-03-30:00073,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2017-03-31:00015,samuel-okudzeto-ablakwa,memo,
+corpus:2017-03-31:00077,joseph-yieleh-chireh,memo,
+corpus:2017-03-31:00382,james-klutse-avedzi,distractor,local government and decentralisation
+corpus:2017-04-03:00074,haruna-iddrisu,distractor,health
+corpus:2017-04-06:00093,sarah-adwoa-safo,distractor,roads and transport
+corpus:2017-04-06:00105,haruna-iddrisu,distractor,galamsey and environment
+corpus:2017-04-06:00135,haruna-iddrisu,distractor,health
+corpus:2017-04-07:00043,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2017-04-07:00062,osei-kyei-mensah-bonsu,memo,
+corpus:2017-04-07:00106,joseph-osei-owusu,distractor,galamsey and environment
+corpus:2017-04-07:00191,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2017-06-01:00057,samuel-okudzeto-ablakwa,memo,
+corpus:2017-06-02:00006,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2017-06-06:00015,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2017-06-06:00021,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2017-06-08:00022,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2017-06-08:00048,frank-annoh-dompreh,distractor,galamsey and environment
+corpus:2017-06-08:00064,benito-owusu-bio,distractor,galamsey and environment
+corpus:2017-06-08:00082,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2017-06-13:00074,peter-nortsu-kotoe,distractor,education
+corpus:2017-06-13:00087,samuel-okudzeto-ablakwa,memo,education
+corpus:2017-06-14:00144,fifi-fiavi-franklin-kwetey,distractor,sports and culture
+corpus:2017-06-15:00036,joseph-kofi-adda,distractor,local government and decentralisation
+corpus:2017-06-19:00019,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2017-06-20:00102,yusif-sulemana,distractor,galamsey and environment
+corpus:2017-06-22:00029,emmanuel-akwasi-gyamfi,distractor,local government and decentralisation
+corpus:2017-06-28:00067,samuel-atta-mills,distractor,galamsey and environment
+corpus:2017-06-29:00014,anthony-akoto-osei,memo,
+corpus:2017-06-29:00051,frank-annoh-dompreh,distractor,galamsey and environment
+corpus:2017-06-30:00033,haruna-iddrisu,distractor,foreign affairs and trade
+corpus:2017-06-30:00043,osei-kyei-mensah-bonsu,memo,
+corpus:2017-06-30:00122,samuel-okudzeto-ablakwa,memo,
+corpus:2017-07-04:00033,helen-adjoa-ntoso,distractor,galamsey and environment
+corpus:2017-07-04:00044,joseph-osei-owusu,distractor,health
+corpus:2017-07-05:00093,k-e-rockson-nelson-dafeamekpor,distractor,sports and culture
+corpus:2017-07-06:00060,joseph-yieleh-chireh,memo,
+corpus:2017-07-06:00117,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2017-07-07:00012,samuel-okudzeto-ablakwa,memo,
+corpus:2017-07-07:00013,samuel-okudzeto-ablakwa,memo,
+corpus:2017-07-07:00020,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2017-07-12:00126,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2017-07-14:00006,samuel-okudzeto-ablakwa,memo,
+corpus:2017-07-14:00021,robert-baba-kuganab-lem,distractor,security and policing
+corpus:2017-07-14:00073,osei-kyei-mensah-bonsu,memo,housing
+corpus:2017-07-19:00040,osei-kyei-mensah-bonsu,memo,
+corpus:2017-07-20:00094,haruna-iddrisu,distractor,health
+corpus:2017-07-21:00018,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2017-07-21:00070,joseph-yieleh-chireh,memo,
+corpus:2017-07-26:00024,samuel-okudzeto-ablakwa,memo,
+corpus:2017-07-28:00048,samuel-okudzeto-ablakwa,memo,
+corpus:2017-07-31:00065,anthony-akoto-osei,memo,
+corpus:2017-08-02:00085,osei-kyei-mensah-bonsu,memo,
+corpus:2017-08-02:00157,anthony-akoto-osei,memo,
+corpus:2017-08-02:00230,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2017-08-02:00288,abena-osei-asare,distractor,water and sanitation
+corpus:2017-10-03:00025,augustine-tawiah,distractor,health
+corpus:2017-10-04:00072,samuel-atta-akyea,distractor,housing
+corpus:2017-10-04:00094,mohammed-hardi-tuferu,distractor,housing
+corpus:2017-10-04:00100,samuel-atta-akyea,distractor,housing
+corpus:2017-10-06:00139,osei-kyei-mensah-bonsu,memo,
+corpus:2017-10-10:00089,abdul-rashid-hassan-pelpuo,distractor,galamsey and environment
+corpus:2017-10-10:00095,isaac-adongo,distractor,galamsey and environment
+corpus:2017-10-11:00214,anthony-akoto-osei,memo,
+corpus:2017-10-17:00060,sarah-adwoa-safo,distractor,health
+corpus:2017-10-20:00027,robert-baba-kuganab-lem,distractor,security and policing
+corpus:2017-10-20:00252,joseph-yieleh-chireh,memo,
+corpus:2017-10-20:00305,joseph-yieleh-chireh,memo,
+corpus:2017-10-24:00019,patrick-yaw-boamah,distractor,education
+corpus:2017-10-24:00050,william-owuraku-aidoo,distractor,security and policing
+corpus:2017-10-26:00055,samuel-okudzeto-ablakwa,memo,
+corpus:2017-10-26:00059,samuel-okudzeto-ablakwa,memo,
+corpus:2017-10-26:00064,samuel-okudzeto-ablakwa,memo,
+corpus:2017-10-27:00041,samuel-okudzeto-ablakwa,memo,
+corpus:2017-10-27:00099,kwesi-amoako-atta,distractor,security and policing
+corpus:2017-10-27:00100,mahama-ayariga,distractor,security and policing
+corpus:2017-10-27:00101,kwesi-amoako-atta,distractor,security and policing
+corpus:2017-10-27:00200,frank-annoh-dompreh,distractor,foreign affairs and trade
+corpus:2017-10-27:00206,samuel-okudzeto-ablakwa,memo,roads and transport
+corpus:2017-10-31:00514,anthony-akoto-osei,memo,
+corpus:2017-11-01:00387,joseph-yieleh-chireh,memo,
+corpus:2017-11-02:00324,anthony-akoto-osei,memo,
+corpus:2017-11-02:00489,joseph-yieleh-chireh,memo,
+corpus:2017-11-08:00198,joseph-yieleh-chireh,memo,
+corpus:2017-11-08:00286,joseph-yieleh-chireh,memo,
+corpus:2017-11-09:00402,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2017-11-10:00495,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2017-11-13:00180,osei-kyei-mensah-bonsu,memo,
+corpus:2017-11-13:00194,joseph-yieleh-chireh,memo,health
+corpus:2017-11-13:00396,osei-kyei-mensah-bonsu,memo,
+corpus:2017-11-13:00437,haruna-iddrisu,distractor,security and policing
+corpus:2017-11-13:00611,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2017-11-16:00069,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2017-11-16:00075,haruna-iddrisu,distractor,foreign affairs and trade
+corpus:2017-11-21:00063,george-yaw-gyan-baffour,distractor,water and sanitation
+corpus:2017-11-21:00064,cassiel-ato-baah-forson,distractor,local government and decentralisation
+corpus:2017-11-21:00084,fifi-fiavi-franklin-kwetey,distractor,education
+corpus:2017-11-21:00098,kwaku-agyemang-kwarteng,distractor,economy and budget
+corpus:2017-11-21:00131,kweku-george-ricketts-hagan,distractor,economy and budget
+corpus:2017-11-22:00107,kwame-governs-agbodza,distractor,education
+corpus:2017-11-23:00153,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2017-11-23:00156,samuel-okudzeto-ablakwa,memo,education
+corpus:2017-11-23:00170,ato-panford,distractor,energy and electricity
+corpus:2017-11-23:00173,edward-kaale-ewola-dery,distractor,education
+corpus:2017-11-23:00177,edward-kaale-ewola-dery,distractor,education
+corpus:2017-11-23:00180,amaniampong-marfo,distractor,education
+corpus:2017-11-23:00214,alfred-okoe-vanderpuije,distractor,sports and culture
+corpus:2017-11-23:00232,elvis-morris-donkoh,distractor,local government and decentralisation
+corpus:2017-11-24:00117,kwabena-donkor,distractor,water and sanitation
+corpus:2017-11-28:00053,frank-annoh-dompreh,distractor,education
+corpus:2017-11-28:00156,patricia-appiagyei,distractor,galamsey and environment
+corpus:2017-11-29:00045,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2017-11-29:00130,kwaku-agyeman-manu,distractor,health
+corpus:2017-11-29:00135,kwabena-mintah-akandoh,distractor,galamsey and environment
+corpus:2017-11-29:00143,seth-kwame-acheampong,distractor,galamsey and environment
+corpus:2017-11-29:00145,joseph-yieleh-chireh,memo,health
+corpus:2017-11-29:00155,robert-baba-kuganab-lem,distractor,education
+corpus:2017-11-29:00194,akua-owusu-afriyie,distractor,health
+corpus:2017-11-29:00221,daniel-kosi-ashiamah,distractor,security and policing
+corpus:2017-11-30:00074,abdul-rashid-hassan-pelpuo,distractor,water and sanitation
+corpus:2017-11-30:00090,shirley-ayorkor-botchwey,distractor,foreign affairs and trade
+corpus:2017-11-30:00155,peter-nortsu-kotoe,distractor,education
+corpus:2017-11-30:00166,samuel-okudzeto-ablakwa,memo,
+corpus:2017-11-30:00168,samuel-okudzeto-ablakwa,memo,education
+corpus:2017-12-05:00023,joseph-yieleh-chireh,memo,health
+corpus:2017-12-05:00044,haruna-iddrisu,distractor,education
+corpus:2017-12-08:00047,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2017-12-12:00154,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2017-12-12:00165,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2017-12-12:00215,collins-dauda,distractor,housing
+corpus:2017-12-12:00217,haruna-iddrisu,distractor,housing
+corpus:2017-12-12:00218,osei-kyei-mensah-bonsu,memo,housing
+corpus:2017-12-12:00220,osei-kyei-mensah-bonsu,memo,
+corpus:2017-12-12:00222,samuel-atta-akyea,distractor,housing
+corpus:2017-12-12:00277,abdul-rashid-hassan-pelpuo,distractor,galamsey and environment
+corpus:2017-12-12:00300,kwabena-twum-nuamah,distractor,sports and culture
+corpus:2017-12-15:00025,samuel-okudzeto-ablakwa,memo,security and policing
+corpus:2017-12-15:00282,osei-kyei-mensah-bonsu,memo,
+corpus:2017-12-15:00413,osei-kyei-mensah-bonsu,memo,
+corpus:2017-12-18:00021,kwame-anyimadu-antwi,distractor,local government and decentralisation
+corpus:2017-12-18:00025,anthony-akoto-osei,memo,
+corpus:2017-12-18:00346,anthony-akoto-osei,memo,economy and budget
+corpus:2017-12-19:00154,seth-kwame-acheampong,distractor,galamsey and environment
+corpus:2017-12-19:00230,kwabena-okyere-darko-mensah,distractor,roads and transport
+corpus:2017-12-19:00232,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2017-12-21:00168,kojo-oppong-nkrumah,distractor,education
+corpus:2017-12-21:00308,anthony-akoto-osei,memo,health
+corpus:2017-12-21:00315,joseph-yieleh-chireh,memo,health
+corpus:2017-12-21:00386,kwaku-agyemang-kwarteng,distractor,foreign affairs and trade
+corpus:2018-01-23:00013,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2018-01-23:00069,patrick-yaw-boamah,distractor,security and policing
+corpus:2018-01-24:00045,samuel-okudzeto-ablakwa,memo,
+corpus:2018-01-30:00051,samuel-okudzeto-ablakwa,memo,health
+corpus:2018-02-01:00102,eric-opoku,distractor,foreign affairs and trade
+corpus:2018-02-01:00138,osei-kyei-mensah-bonsu,memo,
+corpus:2018-02-06:00022,samuel-okudzeto-ablakwa,memo,
+corpus:2018-02-06:00033,osei-kyei-mensah-bonsu,memo,
+corpus:2018-02-08:00002,haruna-iddrisu,distractor,security and policing
+corpus:2018-02-13:00054,k-e-rockson-nelson-dafeamekpor,distractor,security and policing
+corpus:2018-02-13:00059,ahmed-ibrahim,distractor,foreign affairs and trade
+corpus:2018-02-15:00197,anthony-akoto-osei,memo,economy and budget
+corpus:2018-02-15:00200,anthony-akoto-osei,memo,economy and budget
+corpus:2018-02-21:00076,zenator-agyeman-rawlings,distractor,galamsey and environment
+corpus:2018-02-22:00008,joseph-yieleh-chireh,memo,health
+corpus:2018-02-22:00165,augustine-tawiah,distractor,education
+corpus:2018-02-27:00132,haruna-iddrisu,distractor,health
+corpus:2018-02-27:00134,haruna-iddrisu,distractor,security and policing
+corpus:2018-02-27:00140,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2018-03-07:00006,samuel-atta-akyea,distractor,water and sanitation
+corpus:2018-03-07:00014,samuel-atta-akyea,distractor,water and sanitation
+corpus:2018-03-09:00010,samuel-okudzeto-ablakwa,memo,
+corpus:2018-03-09:00011,samuel-okudzeto-ablakwa,memo,
+corpus:2018-03-09:00140,anthony-akoto-osei,memo,
+corpus:2018-03-13:00074,alban-sumana-kingsford-bagbin,distractor,galamsey and environment
+corpus:2018-03-13:00108,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2018-03-14:00149,samuel-okudzeto-ablakwa,memo,education
+corpus:2018-03-14:00153,samuel-okudzeto-ablakwa,memo,education
+corpus:2018-03-14:00155,samuel-okudzeto-ablakwa,memo,education
+corpus:2018-03-15:00053,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2018-03-16:00096,kojo-oppong-nkrumah,distractor,education
+corpus:2018-03-16:00108,augustine-tawiah,distractor,education
+corpus:2018-03-20:00114,joseph-yieleh-chireh,memo,health
+corpus:2018-03-20:00172,anthony-akoto-osei,memo,
+corpus:2018-03-21:00144,mark-assibey-yeboah,distractor,energy and electricity
+corpus:2018-03-22:00008,samuel-okudzeto-ablakwa,memo,
+corpus:2018-03-22:00255,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2018-03-22:00276,haruna-iddrisu,distractor,health
+corpus:2018-03-23:00008,haruna-iddrisu,distractor,local government and decentralisation
+corpus:2018-04-26:00066,ato-panford,distractor,sports and culture
+corpus:2018-05-15:00004,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2018-05-15:00012,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2018-05-22:00141,samuel-okudzeto-ablakwa,memo,
+corpus:2018-05-23:00003,samuel-okudzeto-ablakwa,memo,
+corpus:2018-05-24:00163,george-nenyi-kojo-andah,distractor,security and policing
+corpus:2018-05-29:00108,augustine-tawiah,distractor,roads and transport
+corpus:2018-05-30:00187,osei-kyei-mensah-bonsu,memo,
+corpus:2018-05-31:00130,osei-kyei-mensah-bonsu,memo,
+corpus:2018-06-05:00018,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2018-06-05:00020,sarah-adwoa-safo,distractor,water and sanitation
+corpus:2018-06-06:00311,haruna-iddrisu,distractor,education
+corpus:2018-06-07:00032,william-agyapong-quaittoo,distractor,roads and transport
+corpus:2018-06-07:00061,muntaka-mohammed-mubarak,distractor,foreign affairs and trade
+corpus:2018-06-07:00122,frederick-opare-ansah,distractor,roads and transport
+corpus:2018-06-07:00125,kojo-oppong-nkrumah,distractor,water and sanitation
+corpus:2018-06-12:00074,osei-kyei-mensah-bonsu,memo,
+corpus:2018-06-13:00093,osei-kyei-mensah-bonsu,memo,
+corpus:2018-06-13:00189,joseph-yieleh-chireh,memo,
+corpus:2018-06-14:00130,joseph-yieleh-chireh,memo,
+corpus:2018-06-19:00031,sarah-adwoa-safo,distractor,education
+corpus:2018-06-19:00113,anthony-akoto-osei,memo,
+corpus:2018-06-19:00136,joseph-yieleh-chireh,memo,
+corpus:2018-06-20:00157,osei-kyei-mensah-bonsu,memo,housing
+corpus:2018-06-21:00053,collins-dauda,distractor,galamsey and environment
+corpus:2018-06-21:00067,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2018-06-22:00068,mark-assibey-yeboah,distractor,water and sanitation
+corpus:2018-06-22:00070,benjamin-komla-kpodo,distractor,foreign affairs and trade
+corpus:2018-06-22:00075,issah-fuseini,distractor,galamsey and environment
+corpus:2018-06-22:00090,kwaku-agyemang-kwarteng,distractor,foreign affairs and trade
+corpus:2018-07-09:00108,mahama-ayariga,distractor,health
+corpus:2018-07-12:00036,asamoa-yaw-buaben,distractor,foreign affairs and trade
+corpus:2018-07-13:00070,k-e-rockson-nelson-dafeamekpor,distractor,foreign affairs and trade
+corpus:2018-07-13:00091,samuel-okudzeto-ablakwa,memo,
+corpus:2018-07-18:00148,osei-kyei-mensah-bonsu,memo,foreign affairs and trade
+corpus:2018-07-20:00025,kobena-mensah-wisdom-woyome,distractor,foreign affairs and trade
+corpus:2018-07-20:00118,emmanuel-akwasi-gyamfi,distractor,water and sanitation
+corpus:2018-07-24:00038,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2018-07-24:00173,mark-assibey-yeboah,distractor,roads and transport
+corpus:2018-07-24:00366,samuel-okudzeto-ablakwa,memo,
+corpus:2018-07-25:00025,samuel-okudzeto-ablakwa,memo,
+corpus:2018-07-25:00125,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2018-07-26:00163,haruna-iddrisu,distractor,health
+corpus:2018-07-26:00241,kwaku-agyemang-kwarteng,distractor,economy and budget
+corpus:2018-07-27:00241,mark-assibey-yeboah,distractor,health
+corpus:2018-07-28:00091,osei-kyei-mensah-bonsu,memo,housing
+corpus:2018-07-28:00190,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2018-09-24:00024,samuel-okudzeto-ablakwa,memo,
+corpus:2018-09-26:00106,joseph-yieleh-chireh,memo,
+corpus:2018-09-26:00176,joseph-yieleh-chireh,memo,
+corpus:2018-10-30:00026,samuel-okudzeto-ablakwa,memo,
+corpus:2018-11-01:00094,catherine-abelema-afeku,distractor,health
+corpus:2018-11-01:00098,osei-kyei-mensah-bonsu,memo,
+corpus:2018-11-01:00115,james-klutse-avedzi,distractor,roads and transport
+corpus:2018-11-06:00028,abdul-rashid-hassan-pelpuo,distractor,foreign affairs and trade
+corpus:2018-11-06:00069,osei-kyei-mensah-bonsu,memo,
+corpus:2018-11-07:00108,mahama-ayariga,distractor,security and policing
+corpus:2018-11-07:00250,joseph-yieleh-chireh,memo,
+corpus:2018-11-09:00042,samuel-okudzeto-ablakwa,memo,
+corpus:2018-11-09:00102,samuel-okudzeto-ablakwa,memo,
+corpus:2018-11-09:00159,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2018-11-14:00025,joseph-yieleh-chireh,memo,
+corpus:2018-11-14:00080,kwabena-donkor,distractor,sports and culture
+corpus:2018-11-14:00082,anthony-akoto-osei,memo,economy and budget
+corpus:2018-11-14:00238,osei-kyei-mensah-bonsu,memo,
+corpus:2018-11-17:00031,joseph-yieleh-chireh,memo,
+corpus:2018-11-20:00112,kwame-asafu-adjei,distractor,foreign affairs and trade
+corpus:2018-11-23:00020,anthony-akoto-osei,memo,health
+corpus:2018-11-23:00111,benjamin-yeboah-sekyere,distractor,local government and decentralisation
+corpus:2018-11-26:00037,kobena-mensah-wisdom-woyome,distractor,local government and decentralisation
+corpus:2018-11-26:00062,alfred-okoe-vanderpuije,distractor,education
+corpus:2018-11-27:00026,samuel-okudzeto-ablakwa,memo,
+corpus:2018-11-27:00040,collins-owusu-amankwah,distractor,housing
+corpus:2018-11-27:00144,ebenezer-gilbert-nii-narh-nartey,distractor,galamsey and environment
+corpus:2018-11-28:00077,kojo-appiah-kubi,distractor,education
+corpus:2018-11-29:00021,samuel-okudzeto-ablakwa,memo,
+corpus:2018-11-29:00046,haruna-iddrisu,distractor,foreign affairs and trade
+corpus:2018-11-30:00003,samuel-okudzeto-ablakwa,memo,
+corpus:2018-12-03:00130,anthony-akoto-osei,memo,
+corpus:2018-12-04:00019,joseph-yieleh-chireh,memo,
+corpus:2018-12-04:00031,kwaku-agyeman-manu,distractor,health
+corpus:2018-12-04:00060,helen-adjoa-ntoso,distractor,health
+corpus:2018-12-05:00176,alexander-afenyo-markin,distractor,foreign affairs and trade
+corpus:2018-12-05:00235,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2018-12-05:00241,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2018-12-05:00244,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2018-12-05:00247,anthony-akoto-osei,memo,
+corpus:2018-12-05:00293,osei-kyei-mensah-bonsu,memo,
+corpus:2018-12-05:00326,joseph-yieleh-chireh,memo,
+corpus:2018-12-06:00020,eric-afful,distractor,foreign affairs and trade
+corpus:2018-12-14:00221,abdul-rauf-tanko-ibrahim,distractor,security and policing
+corpus:2018-12-14:00231,haruna-iddrisu,distractor,education
+corpus:2018-12-14:00255,richard-acheampong,distractor,education
+corpus:2018-12-14:00315,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2019-01-03:00117,anthony-akoto-osei,memo,
+corpus:2019-01-03:00131,mark-assibey-yeboah,distractor,security and policing
+corpus:2019-01-03:00291,osei-kyei-mensah-bonsu,memo,housing
+corpus:2019-01-03:00305,osei-kyei-mensah-bonsu,memo,housing
+corpus:2019-01-29:00254,joseph-yieleh-chireh,memo,health
+corpus:2019-01-31:00008,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2019-02-05:00130,francis-manu-adabor,distractor,foreign affairs and trade
+corpus:2019-02-06:00032,samuel-atta-akyea,distractor,water and sanitation
+corpus:2019-02-06:00383,joseph-yieleh-chireh,memo,
+corpus:2019-02-12:00048,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2019-02-15:00056,kwaku-agyeman-manu,distractor,health
+corpus:2019-02-26:00073,joseph-yieleh-chireh,memo,
+corpus:2019-02-26:00195,emmanuel-armah-kofi-buah,distractor,energy and electricity
+corpus:2019-02-26:00201,andrew-kofi-egyapa-mercer,distractor,energy and electricity
+corpus:2019-02-26:00405,anthony-akoto-osei,memo,health
+corpus:2019-02-28:00108,samuel-okudzeto-ablakwa,memo,
+corpus:2019-02-28:00286,osei-kyei-mensah-bonsu,memo,
+corpus:2019-02-28:00320,osei-kyei-mensah-bonsu,memo,
+corpus:2019-02-28:00340,samuel-okudzeto-ablakwa,memo,health
+corpus:2019-03-05:00040,haruna-iddrisu,distractor,galamsey and environment
+corpus:2019-03-08:00052,isaac-kwame-asiamah,distractor,sports and culture
+corpus:2019-03-08:00090,sarah-adwoa-safo,distractor,education
+corpus:2019-03-12:00067,joseph-yieleh-chireh,memo,
+corpus:2019-03-14:00148,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2019-03-14:00162,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2019-03-14:00172,haruna-iddrisu,distractor,sports and culture
+corpus:2019-03-14:00185,moses-anim,distractor,galamsey and environment
+corpus:2019-03-14:00205,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2019-03-21:00090,joseph-yieleh-chireh,memo,
+corpus:2019-03-21:00257,joseph-yieleh-chireh,memo,
+corpus:2019-03-21:00276,joseph-yieleh-chireh,memo,
+corpus:2019-03-25:00011,samuel-okudzeto-ablakwa,memo,roads and transport
+corpus:2019-03-25:00050,joseph-yieleh-chireh,memo,health
+corpus:2019-03-25:00157,ben-abdallah-banda,distractor,security and policing
+corpus:2019-03-25:00222,mahama-ayariga,distractor,security and policing
+corpus:2019-03-26:00038,joseph-osei-owusu,distractor,galamsey and environment
+corpus:2019-03-27:00008,ama-pomaa-boateng,distractor,foreign affairs and trade
+corpus:2019-03-28:00118,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2019-03-29:00048,dominic-napare,distractor,foreign affairs and trade
+corpus:2019-03-29:00134,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2019-03-29:00140,anthony-akoto-osei,memo,
+corpus:2019-04-01:00020,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2019-04-01:00198,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2019-04-01:00215,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2019-04-01:00219,anthony-akoto-osei,memo,
+corpus:2019-04-02:00028,moses-anim,distractor,galamsey and environment
+corpus:2019-04-02:00143,anthony-akoto-osei,memo,health
+corpus:2019-04-09:00134,william-kwasi-sabi,distractor,housing
+corpus:2019-04-09:00240,moses-anim,distractor,housing
+corpus:2019-04-10:00054,moses-anim,distractor,galamsey and environment
+corpus:2019-04-11:00014,joseph-mensah,distractor,water and sanitation
+corpus:2019-04-11:00098,anthony-akoto-osei,memo,
+corpus:2019-04-11:00128,alex-adomako-mensah,distractor,economy and budget
+corpus:2019-05-29:00007,emmanuel-marfo,distractor,economy and budget
+corpus:2019-05-30:00051,samuel-okudzeto-ablakwa,memo,
+corpus:2019-05-30:00076,joseph-yieleh-chireh,memo,
+corpus:2019-05-30:00160,joseph-yieleh-chireh,memo,
+corpus:2019-06-04:00103,joseph-yieleh-chireh,memo,
+corpus:2019-06-04:00147,joseph-yieleh-chireh,memo,
+corpus:2019-06-06:00050,sarah-adwoa-safo,distractor,roads and transport
+corpus:2019-06-06:00059,osei-kyei-mensah-bonsu,memo,
+corpus:2019-06-06:00123,ambrose-dery,distractor,galamsey and environment
+corpus:2019-06-07:00059,osei-kyei-mensah-bonsu,memo,
+corpus:2019-06-07:00094,ben-abdallah-banda,distractor,galamsey and environment
+corpus:2019-06-07:00123,ambrose-dery,distractor,galamsey and environment
+corpus:2019-06-18:00011,frank-annoh-dompreh,distractor,security and policing
+corpus:2019-06-19:00144,alexander-afenyo-markin,distractor,education
+corpus:2019-06-20:00003,samuel-okudzeto-ablakwa,memo,
+corpus:2019-06-26:00023,james-klutse-avedzi,distractor,security and policing
+corpus:2019-06-27:00036,haruna-iddrisu,distractor,local government and decentralisation
+corpus:2019-06-28:00103,kwabena-owusu-aduomi,distractor,security and policing
+corpus:2019-06-28:00208,matthew-nyindam,distractor,sports and culture
+corpus:2019-07-03:00113,alexander-afenyo-markin,distractor,foreign affairs and trade
+corpus:2019-07-03:00115,alexander-afenyo-markin,distractor,education
+corpus:2019-07-11:00031,daniel-okyem-aboagye,distractor,health
+corpus:2019-07-15:00060,osei-kyei-mensah-bonsu,memo,housing
+corpus:2019-07-16:00051,osei-kyei-mensah-bonsu,memo,
+corpus:2019-07-17:00347,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2019-07-18:00046,sarah-adwoa-safo,distractor,sports and culture
+corpus:2019-07-18:00048,collins-owusu-amankwah,distractor,foreign affairs and trade
+corpus:2019-07-18:00052,ebenezer-gilbert-nii-narh-nartey,distractor,foreign affairs and trade
+corpus:2019-07-18:00054,ebenezer-gilbert-nii-narh-nartey,distractor,foreign affairs and trade
+corpus:2019-07-18:00099,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2019-07-24:00076,mahama-ayariga,distractor,sports and culture
+corpus:2019-07-24:00176,osei-kyei-mensah-bonsu,memo,
+corpus:2019-07-29:00016,samuel-okudzeto-ablakwa,memo,
+corpus:2019-07-29:00056,alima-mahama,distractor,security and policing
+corpus:2019-07-30:00066,kwaku-agyeman-manu,distractor,health
+corpus:2019-07-30:00614,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2019-07-31:00012,samuel-okudzeto-ablakwa,memo,
+corpus:2019-07-31:00046,osei-kyei-mensah-bonsu,memo,
+corpus:2019-08-01:00527,osei-kyei-mensah-bonsu,memo,
+corpus:2019-08-02:00121,haruna-iddrisu,distractor,galamsey and environment
+corpus:2019-08-02:00155,bernard-ahiafor,distractor,galamsey and environment
+corpus:2019-08-02:00191,cassiel-ato-baah-forson,distractor,local government and decentralisation
+corpus:2019-08-02:00264,mark-assibey-yeboah,distractor,health
+corpus:2019-08-02:00315,haruna-iddrisu,distractor,water and sanitation
+corpus:2019-08-02:00405,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2019-10-23:00020,kwame-governs-agbodza,distractor,health
+corpus:2019-10-23:00047,kwaku-agyeman-manu,distractor,health
+corpus:2019-10-23:00053,sarah-adwoa-safo,distractor,health
+corpus:2019-10-23:00081,kojo-appiah-kubi,distractor,foreign affairs and trade
+corpus:2019-10-29:00068,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2019-11-06:00065,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2019-11-06:00067,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2019-11-07:00124,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2019-11-07:00235,joseph-yieleh-chireh,memo,
+corpus:2019-11-12:00014,samuel-okudzeto-ablakwa,memo,health
+corpus:2019-11-12:00022,samuel-okudzeto-ablakwa,memo,
+corpus:2019-11-12:00093,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2019-11-13:00023,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2019-11-15:00002,samuel-okudzeto-ablakwa,memo,
+corpus:2019-11-18:00052,mark-assibey-yeboah,distractor,economy and budget
+corpus:2019-11-18:00078,fifi-fiavi-franklin-kwetey,distractor,economy and budget
+corpus:2019-11-19:00115,joseph-cudjoe,distractor,education
+corpus:2019-11-19:00158,andy-kwame-appiah-kubi,distractor,foreign affairs and trade
+corpus:2019-11-22:00024,francis-manu-adabor,distractor,sports and culture
+corpus:2019-11-25:00124,benjamin-komla-kpodo,distractor,water and sanitation
+corpus:2019-11-25:00200,joseph-yieleh-chireh,memo,
+corpus:2019-11-25:00214,joseph-yieleh-chireh,memo,
+corpus:2019-11-25:00218,joseph-yieleh-chireh,memo,
+corpus:2019-11-25:00229,joseph-yieleh-chireh,memo,
+corpus:2019-11-25:00245,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2019-11-26:00018,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2019-11-27:00060,osei-kyei-mensah-bonsu,memo,
+corpus:2019-11-29:00027,frank-annoh-dompreh,distractor,sports and culture
+corpus:2019-12-02:00171,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2019-12-03:00032,samuel-okudzeto-ablakwa,memo,
+corpus:2019-12-03:00038,samuel-okudzeto-ablakwa,memo,
+corpus:2019-12-03:00291,edwin-nii-lantey-vanderpuye,distractor,local government and decentralisation
+corpus:2019-12-05:00004,samuel-okudzeto-ablakwa,memo,
+corpus:2019-12-05:00084,osei-kyei-mensah-bonsu,memo,housing
+corpus:2019-12-10:00012,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2019-12-11:00054,emmanuel-marfo,distractor,foreign affairs and trade
+corpus:2019-12-11:00145,mark-assibey-yeboah,distractor,water and sanitation
+corpus:2019-12-11:00232,joseph-yieleh-chireh,memo,
+corpus:2020-01-15:00079,samuel-okudzeto-ablakwa,memo,
+corpus:2020-01-15:00083,samuel-okudzeto-ablakwa,memo,
+corpus:2020-01-28:00022,samuel-okudzeto-ablakwa,memo,
+corpus:2020-02-05:00142,joseph-yieleh-chireh,memo,
+corpus:2020-02-05:00144,joseph-yieleh-chireh,memo,
+corpus:2020-02-07:00072,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2020-02-07:00107,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2020-02-14:00016,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2020-02-18:00018,francis-kingsley-ato-codjoe,distractor,galamsey and environment
+corpus:2020-02-18:00023,clement-apaak,distractor,galamsey and environment
+corpus:2020-02-18:00060,kwaku-afriyie,distractor,galamsey and environment
+corpus:2020-02-19:00029,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2020-02-19:00030,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2020-02-20:00003,samuel-okudzeto-ablakwa,memo,
+corpus:2020-02-26:00017,yaw-osei-adutwum,distractor,energy and electricity
+corpus:2020-02-26:00021,alima-mahama,distractor,water and sanitation
+corpus:2020-02-26:00178,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2020-02-26:00305,joseph-yieleh-chireh,memo,health
+corpus:2020-02-27:00013,samuel-okudzeto-ablakwa,memo,
+corpus:2020-02-27:00048,kwame-asafu-adjei,distractor,housing
+corpus:2020-02-28:00021,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2020-02-28:00082,george-nenyi-kojo-andah,distractor,roads and transport
+corpus:2020-02-28:00104,andrew-kofi-egyapa-mercer,distractor,security and policing
+corpus:2020-03-10:00036,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2020-03-12:00025,joseph-yieleh-chireh,memo,
+corpus:2020-03-17:00177,joseph-yieleh-chireh,memo,
+corpus:2020-03-19:00233,benjamin-komla-kpodo,distractor,water and sanitation
+corpus:2020-03-19:00248,osei-kyei-mensah-bonsu,memo,
+corpus:2020-03-20:00005,osei-kyei-mensah-bonsu,memo,housing
+corpus:2020-03-20:00095,mark-assibey-yeboah,distractor,water and sanitation
+corpus:2020-03-20:00224,joseph-yieleh-chireh,memo,local government and decentralisation
+corpus:2020-03-20:00564,ben-abdallah-banda,distractor,health
+corpus:2020-03-24:00068,joseph-yieleh-chireh,memo,
+corpus:2020-03-24:00199,joseph-yieleh-chireh,memo,
+corpus:2020-03-25:00053,osei-kyei-mensah-bonsu,memo,health
+corpus:2020-03-27:00013,samuel-okudzeto-ablakwa,memo,
+corpus:2020-03-27:00048,kwame-asafu-adjei,distractor,housing
+corpus:2020-03-27:00221,joseph-yieleh-chireh,memo,
+corpus:2020-04-01:00048,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2020-04-01:00092,abdul-rashid-hassan-pelpuo,distractor,security and policing
+corpus:2020-04-01:00093,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2020-04-02:00143,samuel-okudzeto-ablakwa,memo,
+corpus:2020-04-30:00084,samuel-okudzeto-ablakwa,memo,
+corpus:2020-05-20:00013,frank-annoh-dompreh,distractor,roads and transport
+corpus:2020-05-20:00026,joseph-osei-owusu,distractor,water and sanitation
+corpus:2020-05-20:00096,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2020-05-26:00008,samuel-okudzeto-ablakwa,memo,
+corpus:2020-05-27:00015,joseph-yieleh-chireh,memo,
+corpus:2020-05-27:00083,osei-kyei-mensah-bonsu,memo,
+corpus:2020-05-27:00327,mark-kurt-nawaane,distractor,water and sanitation
+corpus:2020-05-28:00010,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2020-05-28:00015,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2020-05-28:00052,mahama-ayariga,distractor,foreign affairs and trade
+corpus:2020-05-28:00056,shirley-ayorkor-botchwey,distractor,foreign affairs and trade
+corpus:2020-05-28:00193,joseph-yieleh-chireh,memo,
+corpus:2020-05-29:00075,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2020-05-29:00163,k-e-rockson-nelson-dafeamekpor,distractor,health
+corpus:2020-05-29:00189,joseph-yieleh-chireh,memo,health
+corpus:2020-06-04:00042,frank-annoh-dompreh,distractor,housing
+corpus:2020-06-04:00070,osei-kyei-mensah-bonsu,memo,housing
+corpus:2020-06-05:00015,samuel-okudzeto-ablakwa,memo,
+corpus:2020-06-05:00031,shirley-ayorkor-botchwey,distractor,foreign affairs and trade
+corpus:2020-06-05:00037,samuel-okudzeto-ablakwa,memo,
+corpus:2020-06-10:00113,joseph-yieleh-chireh,memo,health
+corpus:2020-06-11:00015,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2020-06-11:00073,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2020-06-11:00151,kwame-governs-agbodza,distractor,water and sanitation
+corpus:2020-06-12:00042,samuel-atta-akyea,distractor,housing
+corpus:2020-06-12:00044,samuel-atta-akyea,distractor,housing
+corpus:2020-06-12:00069,osei-kyei-mensah-bonsu,memo,
+corpus:2020-06-12:00071,osei-kyei-mensah-bonsu,memo,housing
+corpus:2020-06-12:00074,osei-kyei-mensah-bonsu,memo,housing
+corpus:2020-06-26:00079,patrick-yaw-boamah,distractor,foreign affairs and trade
+corpus:2020-07-02:00074,samuel-atta-akyea,distractor,local government and decentralisation
+corpus:2020-07-02:00107,osei-kyei-mensah-bonsu,memo,housing
+corpus:2020-07-07:00046,joseph-yieleh-chireh,memo,health
+corpus:2020-07-13:00183,osei-kyei-mensah-bonsu,memo,housing
+corpus:2020-07-14:00087,emmanuel-akwasi-gyamfi,distractor,energy and electricity
+corpus:2020-07-20:00150,joseph-yieleh-chireh,memo,
+corpus:2020-07-22:00168,anthony-akoto-osei,memo,
+corpus:2020-07-24:00014,eric-afful,distractor,galamsey and environment
+corpus:2020-07-27:00011,joseph-yieleh-chireh,memo,health
+corpus:2020-07-27:00028,osei-kyei-mensah-bonsu,memo,
+corpus:2020-07-27:00110,anthony-akoto-osei,memo,
+corpus:2020-07-27:00135,isaac-adongo,distractor,economy and budget
+corpus:2020-07-27:00138,anthony-akoto-osei,memo,economy and budget
+corpus:2020-07-27:00148,john-abdulai-jinapor,distractor,economy and budget
+corpus:2020-07-27:00173,benjamin-komla-kpodo,distractor,economy and budget
+corpus:2020-07-27:00175,anthony-akoto-osei,memo,economy and budget
+corpus:2020-07-29:00029,anthony-akoto-osei,memo,
+corpus:2020-07-29:00057,anthony-akoto-osei,memo,
+corpus:2020-07-29:00071,haruna-iddrisu,distractor,education
+corpus:2020-07-29:00073,haruna-iddrisu,distractor,foreign affairs and trade
+corpus:2020-07-29:00209,joseph-yieleh-chireh,memo,
+corpus:2020-07-30:00088,amoakoh,distractor,water and sanitation
+corpus:2020-07-30:00100,moses-anim,distractor,water and sanitation
+corpus:2020-08-06:00055,kwaku-afriyie,distractor,health
+corpus:2020-08-06:00082,anthony-akoto-osei,memo,economy and budget
+corpus:2020-08-13:00103,joseph-yieleh-chireh,memo,
+corpus:2020-08-14:00326,osei-kyei-mensah-bonsu,memo,
+corpus:2020-10-08:00066,samuel-atta-akyea,distractor,housing
+corpus:2020-10-08:00071,samuel-atta-akyea,distractor,housing
+corpus:2020-10-14:00181,samuel-atta-akyea,distractor,housing
+corpus:2020-10-14:00186,samuel-atta-akyea,distractor,housing
+corpus:2020-10-16:00077,osei-kyei-mensah-bonsu,memo,
+corpus:2020-10-20:00017,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2020-10-26:00014,joseph-yieleh-chireh,memo,water and sanitation
+corpus:2020-10-26:00054,bernard-ahiafor,distractor,housing
+corpus:2020-10-26:00092,joseph-yieleh-chireh,memo,
+corpus:2020-10-26:00211,joseph-yieleh-chireh,memo,
+corpus:2020-10-26:00242,osei-kyei-mensah-bonsu,memo,
+corpus:2020-10-29:00014,amaniampong-marfo,distractor,sports and culture
+corpus:2020-11-03:00158,joseph-yieleh-chireh,memo,
+corpus:2020-11-04:00155,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2020-11-05:00146,mark-assibey-yeboah,distractor,roads and transport
+corpus:2020-11-05:00192,emmanuel-akwasi-gyamfi,distractor,security and policing
+corpus:2020-11-06:00213,benito-owusu-bio,distractor,foreign affairs and trade
+corpus:2020-11-06:00245,mark-assibey-yeboah,distractor,foreign affairs and trade
+corpus:2020-11-07:00164,anthony-akoto-osei,memo,foreign affairs and trade
+corpus:2020-12-18:00021,frimpong-yaw-addo,distractor,security and policing
+corpus:2020-12-18:00125,osei-kyei-mensah-bonsu,memo,
+corpus:2021-01-04:00132,francis-kingsley-ato-codjoe,distractor,foreign affairs and trade
+corpus:2021-01-06:00127,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2021-01-19:00014,samuel-okudzeto-ablakwa,memo,
+corpus:2021-01-19:00075,kobina-tahir-hammond,distractor,security and policing
+corpus:2021-01-21:00015,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2021-01-22:00045,cletus-apul-avoka,memo,security and policing
+corpus:2021-01-26:00052,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2021-01-29:00024,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2021-01-29:00026,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2021-02-02:00004,samuel-okudzeto-ablakwa,memo,housing
+corpus:2021-02-02:00020,samuel-okudzeto-ablakwa,memo,
+corpus:2021-02-02:00074,kwaku-afriyie,distractor,galamsey and environment
+corpus:2021-02-05:00017,samuel-okudzeto-ablakwa,memo,
+corpus:2021-03-03:00082,joseph-osei-owusu,distractor,housing
+corpus:2021-03-03:00126,samuel-okudzeto-ablakwa,memo,
+corpus:2021-03-10:00036,eric-opoku,distractor,economy and budget
+corpus:2021-03-10:00123,emmanuel-armah-kofi-buah,distractor,energy and electricity
+corpus:2021-03-10:00128,habib-iddrisu,distractor,sports and culture
+corpus:2021-03-11:00114,alexander-afenyo-markin,distractor,galamsey and environment
+corpus:2021-03-11:00136,kwabena-mintah-akandoh,distractor,economy and budget
+corpus:2021-03-11:00148,kennedy-ohene-agyapong,distractor,education
+corpus:2021-03-12:00048,samuel-okudzeto-ablakwa,memo,
+corpus:2021-03-12:00093,alexander-afenyo-markin,distractor,water and sanitation
+corpus:2021-03-12:00100,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2021-03-12:00126,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2021-03-16:00040,samuel-okudzeto-ablakwa,memo,
+corpus:2021-03-16:00061,kojo-oppong-nkrumah,distractor,water and sanitation
+corpus:2021-03-16:00075,abena-osei-asare,distractor,education
+corpus:2021-03-16:00151,sampson-tangombu-chiragia,distractor,roads and transport
+corpus:2021-03-17:00072,kwame-governs-agbodza,distractor,health
+corpus:2021-03-17:00200,stephen-amoah,distractor,health
+corpus:2021-03-18:00015,samuel-okudzeto-ablakwa,memo,
+corpus:2021-03-18:00034,samuel-atta-akyea,distractor,economy and budget
+corpus:2021-03-18:00196,james-agalga,distractor,security and policing
+corpus:2021-03-18:00219,kwesi-amoako-atta,distractor,security and policing
+corpus:2021-03-22:00017,sylvester-tetteh,distractor,roads and transport
+corpus:2021-03-23:00126,kwame-governs-agbodza,distractor,roads and transport
+corpus:2021-03-23:00127,alex-tetteh-djornobuah,distractor,roads and transport
+corpus:2021-03-23:00143,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2021-03-25:00012,samuel-okudzeto-ablakwa,memo,
+corpus:2021-03-25:00062,samuel-okudzeto-ablakwa,memo,
+corpus:2021-03-26:00007,abdul-rashid-hassan-pelpuo,distractor,galamsey and environment
+corpus:2021-03-26:00106,isaac-kwame-asiamah,distractor,housing
+corpus:2021-03-26:00116,emmanuel-akwasi-gyamfi,distractor,education
+corpus:2021-03-26:00183,philip-basoah,distractor,health
+corpus:2021-03-27:00075,emmanuel-armah-kofi-buah,distractor,foreign affairs and trade
+corpus:2021-05-25:00007,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2021-05-25:00009,haruna-iddrisu,distractor,economy and budget
+corpus:2021-05-25:00010,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2021-05-26:00013,samuel-okudzeto-ablakwa,memo,
+corpus:2021-05-26:00058,patrick-yaw-boamah,distractor,sports and culture
+corpus:2021-06-01:00005,kwaku-agyeman-manu,distractor,foreign affairs and trade
+corpus:2021-06-01:00158,mark-kurt-nawaane,distractor,health
+corpus:2021-06-02:00029,samuel-okudzeto-ablakwa,memo,
+corpus:2021-06-02:00064,hamza-adam,distractor,housing
+corpus:2021-06-03:00023,samuel-atta-akyea,distractor,galamsey and environment
+corpus:2021-06-15:00141,freda-prempeh,distractor,water and sanitation
+corpus:2021-06-16:00221,joseph-osei-owusu,distractor,galamsey and environment
+corpus:2021-06-16:00225,patricia-appiagyei,distractor,health
+corpus:2021-06-22:00006,samuel-okudzeto-ablakwa,memo,
+corpus:2021-06-22:00104,joseph-osei-owusu,distractor,foreign affairs and trade
+corpus:2021-06-24:00011,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2021-06-24:00065,wisdom-kobena-mensah-woyome,distractor,sports and culture
+corpus:2021-06-24:00084,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2021-06-29:00072,wisdom-kobena-mensah-woyome,distractor,water and sanitation
+corpus:2021-06-29:00089,peter-kwasi-nortsu-kotoe,distractor,foreign affairs and trade
+corpus:2021-06-30:00050,samuel-okudzeto-ablakwa,memo,galamsey and environment
+corpus:2021-06-30:00052,samuel-abu-jinapor,distractor,galamsey and environment
+corpus:2021-07-01:00096,mark-kurt-nawaane,distractor,health
+corpus:2021-07-01:00104,joseph-osei-owusu,distractor,health
+corpus:2021-07-01:00170,frank-annoh-dompreh,distractor,water and sanitation
+corpus:2021-07-01:00198,zanetor-agyeman-rawlings,distractor,galamsey and environment
+corpus:2021-07-02:00025,samuel-okudzeto-ablakwa,memo,
+corpus:2021-07-02:00044,samuel-okudzeto-ablakwa,memo,
+corpus:2021-07-02:00046,samuel-okudzeto-ablakwa,memo,
+corpus:2021-07-02:00257,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2021-07-02:00261,cletus-apul-avoka,memo,sports and culture
+corpus:2021-07-02:00297,abdul-rashid-hassan-pelpuo,distractor,sports and culture
+corpus:2021-07-02:00303,benito-owusu-bio,distractor,sports and culture
+corpus:2021-07-08:00013,haruna-iddrisu,distractor,housing
+corpus:2021-07-14:00228,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2021-07-15:00006,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2021-07-15:00085,benjamin-komla-kpodo,distractor,health
+corpus:2021-07-22:00068,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2021-07-22:00076,samuel-okudzeto-ablakwa,memo,
+corpus:2021-07-23:00037,zanetor-agyeman-rawlings,distractor,foreign affairs and trade
+corpus:2021-07-23:00248,kingsley-nyarko,distractor,foreign affairs and trade
+corpus:2021-07-23:00251,ahmed-ibrahim,distractor,foreign affairs and trade
+corpus:2021-07-28:00147,ahmed-ibrahim,distractor,sports and culture
+corpus:2021-07-28:00184,osei-kyei-mensah-bonsu,memo,
+corpus:2021-08-02:00353,samuel-abu-jinapor,distractor,water and sanitation
+corpus:2021-08-03:00023,samuel-okudzeto-ablakwa,memo,
+corpus:2021-08-05:00355,james-klutse-avedzi,distractor,health
+corpus:2021-08-06:00257,emmanuel-kwasi-bedzrah,distractor,foreign affairs and trade
+corpus:2021-08-06:00269,alexander-afenyo-markin,distractor,foreign affairs and trade
+corpus:2021-08-06:00427,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2021-10-28:00078,emmanuel-kwasi-bedzrah,distractor,water and sanitation
+corpus:2021-11-03:00075,alexander-afenyo-markin,distractor,water and sanitation
+corpus:2021-11-04:00054,samuel-okudzeto-ablakwa,memo,health
+corpus:2021-11-04:00216,kwaku-agyemang-kwarteng,distractor,economy and budget
+corpus:2021-11-04:00217,cassiel-ato-baah-forson,distractor,economy and budget
+corpus:2021-11-10:00002,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2021-11-10:00004,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2021-11-12:00214,samuel-atta-akyea,distractor,housing
+corpus:2021-11-16:00114,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2021-11-24:00281,sylvester-tetteh,distractor,energy and electricity
+corpus:2021-11-25:00035,kwabena-amankwa-asiamah,distractor,education
+corpus:2021-11-25:00095,akwasi-konadu,distractor,security and policing
+corpus:2021-11-26:00021,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2021-12-01:00030,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2021-12-07:00056,samuel-okudzeto-ablakwa,memo,
+corpus:2021-12-07:00334,gifty-twum-ampofo,distractor,energy and electricity
+corpus:2021-12-08:00002,samuel-okudzeto-ablakwa,memo,
+corpus:2021-12-08:00035,alfred-okoe-vanderpuije,distractor,foreign affairs and trade
+corpus:2021-12-08:00256,emmanuel-marfo,distractor,health
+corpus:2021-12-10:00047,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2021-12-10:00053,samuel-okudzeto-ablakwa,memo,
+corpus:2021-12-10:00243,james-klutse-avedzi,distractor,education
+corpus:2021-12-14:00103,samuel-okudzeto-ablakwa,memo,
+corpus:2021-12-16:00152,adama-sulemana,distractor,housing
+corpus:2021-12-20:00064,haruna-iddrisu,distractor,galamsey and environment
+corpus:2021-12-20:00080,abena-osei-asare,distractor,galamsey and environment
+corpus:2021-12-20:00089,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2022-01-25:00016,samuel-okudzeto-ablakwa,memo,
+corpus:2022-01-25:00032,samuel-okudzeto-ablakwa,memo,
+corpus:2022-02-02:00035,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2022-02-04:00058,habib-iddrisu,distractor,health
+corpus:2022-02-04:00222,samuel-okudzeto-ablakwa,memo,
+corpus:2022-02-09:00012,yaw-osei-adutwum,distractor,security and policing
+corpus:2022-02-09:00095,samuel-okudzeto-ablakwa,memo,
+corpus:2022-02-16:00177,kwaku-agyeman-manu,distractor,health
+corpus:2022-02-16:00247,charles-akwesi-agbeve,distractor,health
+corpus:2022-02-16:00249,laadi-ayii-ayamba,distractor,health
+corpus:2022-02-17:00020,zanetor-agyeman-rawlings,distractor,security and policing
+corpus:2022-02-18:00081,akuka-albert-alalzuuga,distractor,security and policing
+corpus:2022-02-18:00157,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2022-02-18:00170,ahmed-ibrahim,distractor,local government and decentralisation
+corpus:2022-02-18:00254,mustapha-ussif,distractor,water and sanitation
+corpus:2022-02-22:00091,samuel-atta-akyea,distractor,health
+corpus:2022-02-23:00091,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2022-02-23:00122,ambrose-dery,distractor,foreign affairs and trade
+corpus:2022-02-23:00281,sophia-karen-edem-ackuaku,distractor,water and sanitation
+corpus:2022-03-01:00174,john-abdulai-jinapor,distractor,energy and electricity
+corpus:2022-03-02:00024,haruna-iddrisu,distractor,security and policing
+corpus:2022-03-02:00137,cletus-apul-avoka,memo,
+corpus:2022-03-02:00166,abdul-rashid-hassan-pelpuo,distractor,education
+corpus:2022-03-09:00090,bismark-tetteh-nyarko,distractor,sports and culture
+corpus:2022-03-09:00102,ignatius-baffour-awuah,distractor,economy and budget
+corpus:2022-03-15:00124,kwame-dzudzorli-gakpey,distractor,water and sanitation
+corpus:2022-03-16:00168,suhuyini-alhassan-sayibu,distractor,sports and culture
+corpus:2022-03-22:00007,frank-annoh-dompreh,distractor,water and sanitation
+corpus:2022-05-26:00017,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2022-05-27:00052,cletus-apul-avoka,memo,
+corpus:2022-06-01:00035,haruna-iddrisu,distractor,housing
+corpus:2022-06-01:00060,kwame-dzudzorli-gakpey,distractor,housing
+corpus:2022-06-01:00081,francis-asenso-boakye,distractor,housing
+corpus:2022-06-01:00083,kwame-dzudzorli-gakpey,distractor,housing
+corpus:2022-06-01:00086,haruna-iddrisu,distractor,housing
+corpus:2022-06-01:00097,francis-asenso-boakye,distractor,housing
+corpus:2022-06-01:00224,cletus-apul-avoka,memo,housing
+corpus:2022-06-08:00076,mubarak-mohammed-muntaka,distractor,local government and decentralisation
+corpus:2022-06-08:00130,alexander-afenyo-markin,distractor,galamsey and environment
+corpus:2022-06-08:00186,ambrose-dery,distractor,galamsey and environment
+corpus:2022-06-08:00198,ambrose-dery,distractor,security and policing
+corpus:2022-06-08:00201,ambrose-dery,distractor,security and policing
+corpus:2022-06-14:00006,samuel-okudzeto-ablakwa,memo,
+corpus:2022-06-14:00040,samuel-okudzeto-ablakwa,memo,
+corpus:2022-06-21:00035,eric-afful,distractor,water and sanitation
+corpus:2022-06-28:00266,samuel-okudzeto-ablakwa,memo,
+corpus:2022-06-28:00267,ahmed-ibrahim,distractor,security and policing
+corpus:2022-06-30:00156,samuel-okudzeto-ablakwa,memo,
+corpus:2022-07-12:00026,samuel-okudzeto-ablakwa,memo,
+corpus:2022-07-12:00043,cassiel-ato-baah-forson,distractor,economy and budget
+corpus:2022-07-25:00087,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2022-08-03:00068,kwame-governs-agbodza,distractor,roads and transport
+corpus:2022-08-03:00112,kwesi-amoako-atta,distractor,roads and transport
+corpus:2022-10-26:00010,osei-kyei-mensah-bonsu,memo,
+corpus:2022-10-26:00061,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2022-10-26:00063,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2022-10-26:00065,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2022-11-08:00065,mustapha-ussif,distractor,sports and culture
+corpus:2022-11-08:00168,kwame-governs-agbodza,distractor,water and sanitation
+corpus:2022-11-08:00175,henry-quartey,distractor,housing
+corpus:2022-11-10:00287,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2022-11-10:00299,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2022-11-11:00048,haruna-iddrisu,distractor,galamsey and environment
+corpus:2022-11-11:00058,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2022-11-16:00080,kwaku-agyeman-manu,distractor,health
+corpus:2022-11-16:00085,kwaku-agyeman-manu,distractor,health
+corpus:2022-11-16:00242,kingsley-nyarko,distractor,water and sanitation
+corpus:2022-12-06:00009,haruna-iddrisu,distractor,roads and transport
+corpus:2022-12-06:00017,osei-kyei-mensah-bonsu,memo,roads and transport
+corpus:2023-02-08:00026,laadi-ayii-ayamba,distractor,security and policing
+corpus:2023-02-08:00028,cletus-apul-avoka,memo,security and policing
+corpus:2023-02-08:00055,mahama-ayariga,distractor,security and policing
+corpus:2023-02-08:00057,dominc-aduna-bingab-nitiwul,distractor,security and policing
+corpus:2023-02-08:00059,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2023-02-17:00147,osei-kyei-mensah-bonsu,memo,
+corpus:2023-02-17:00204,ibrahim-murtala-muhammed,distractor,foreign affairs and trade
+corpus:2023-02-21:00008,kwaku-agyeman-manu,distractor,health
+corpus:2023-03-14:00038,kwabena-mintah-akandoh,distractor,security and policing
+corpus:2023-03-23:00144,samuel-okudzeto-ablakwa,memo,economy and budget
+corpus:2023-03-31:00028,samuel-okudzeto-ablakwa,memo,
+corpus:2023-03-31:00217,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2023-06-06:00060,gizella-tetteh-agbotui,distractor,galamsey and environment
+corpus:2023-06-06:00061,emmanuel-armah-kofi-buah,distractor,galamsey and environment
+corpus:2023-06-08:00008,cletus-apul-avoka,memo,security and policing
+corpus:2023-06-08:00028,osei-kyei-mensah-bonsu,memo,galamsey and environment
+corpus:2023-06-08:00160,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2023-06-14:00036,zanetor-agyeman-rawlings,distractor,security and policing
+corpus:2023-06-14:00091,samuel-okudzeto-ablakwa,memo,
+corpus:2023-06-29:00212,emmanuel-kwasi-bedzrah,distractor,local government and decentralisation
+corpus:2023-06-29:00213,isaac-kwame-asiamah,distractor,roads and transport
+corpus:2023-06-29:00230,kwame-governs-agbodza,distractor,water and sanitation
+corpus:2023-06-29:00232,kwame-governs-agbodza,distractor,water and sanitation
+corpus:2023-07-04:00099,samuel-okudzeto-ablakwa,memo,
+corpus:2023-07-04:00150,mohammed-amin-adam,distractor,education
+corpus:2023-07-04:00164,clement-apaak,distractor,education
+corpus:2024-02-06:00012,mahama-ayariga,distractor,foreign affairs and trade
+corpus:2024-02-07:00139,osei-kyei-mensah-bonsu,memo,
+corpus:2024-02-13:00030,sampson-ahi,distractor,water and sanitation
+corpus:2024-02-13:00038,kwame-governs-agbodza,distractor,water and sanitation
+corpus:2024-02-14:00035,haruna-iddrisu,distractor,economy and budget
+corpus:2024-02-14:00083,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2024-02-15:00046,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2024-02-16:00027,samuel-okudzeto-ablakwa,memo,
+corpus:2024-02-16:00089,ahmed-ibrahim,distractor,local government and decentralisation
+corpus:2024-02-20:00399,samuel-okudzeto-ablakwa,memo,health
+corpus:2024-02-20:00417,emmanuel-armah-kofi-buah,distractor,water and sanitation
+corpus:2024-02-20:00420,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2024-02-21:00153,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2024-02-22:00068,patrick-yaw-boamah,distractor,water and sanitation
+corpus:2024-02-22:00134,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2024-02-23:00040,alexander-gyan,distractor,sports and culture
+corpus:2024-02-23:00104,cletus-apul-avoka,memo,security and policing
+corpus:2024-02-28:00174,cassiel-ato-baah-forson,distractor,foreign affairs and trade
+corpus:2024-02-29:00010,samuel-okudzeto-ablakwa,memo,
+corpus:2024-02-29:00025,samuel-okudzeto-ablakwa,memo,galamsey and environment
+corpus:2024-02-29:00037,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2024-02-29:00050,stephen-amoah,distractor,health
+corpus:2024-02-29:00071,john-abdulai-jinapor,distractor,economy and budget
+corpus:2024-02-29:00101,mahama-ayariga,distractor,galamsey and environment
+corpus:2024-03-01:00119,yaw-osei-adutwum,distractor,education
+corpus:2024-03-01:00156,kingsley-nyarko,distractor,security and policing
+corpus:2024-03-04:00294,laadi-ayii-ayamba,distractor,security and policing
+corpus:2024-03-05:00058,patrick-yaw-boamah,distractor,sports and culture
+corpus:2024-03-08:00148,samuel-okudzeto-ablakwa,memo,housing
+corpus:2024-03-11:00087,alexander-afenyo-markin,distractor,economy and budget
+corpus:2024-03-11:00197,haruna-iddrisu,distractor,water and sanitation
+corpus:2024-03-14:00006,samuel-okudzeto-ablakwa,memo,
+corpus:2024-03-14:00016,samuel-okudzeto-ablakwa,memo,
+corpus:2024-03-14:00025,wisdom-kobena-mensah-woyome,distractor,health
+corpus:2024-03-14:00029,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2024-03-14:00055,samuel-okudzeto-ablakwa,memo,housing
+corpus:2024-03-14:00056,kojo-oppong-nkrumah,distractor,water and sanitation
+corpus:2024-03-14:00062,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2024-03-14:00064,samuel-okudzeto-ablakwa,memo,
+corpus:2024-03-14:00079,kojo-oppong-nkrumah,distractor,housing
+corpus:2024-03-14:00082,kojo-oppong-nkrumah,distractor,housing
+corpus:2024-03-15:00042,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2024-03-15:00132,samuel-okudzeto-ablakwa,memo,
+corpus:2024-03-18:00005,samuel-okudzeto-ablakwa,memo,
+corpus:2024-03-19:00119,kwame-governs-agbodza,distractor,health
+corpus:2024-03-20:00080,emmanuel-kwasi-bedzrah,distractor,roads and transport
+corpus:2024-03-20:00101,sampson-tangombu-chiragia,distractor,security and policing
+corpus:2024-03-20:00124,cletus-apul-avoka,memo,security and policing
+corpus:2024-07-04:00003,samuel-okudzeto-ablakwa,memo,
+corpus:2024-07-05:00104,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2024-07-05:00119,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2024-07-05:00437,kwame-governs-agbodza,distractor,education
+corpus:2024-07-12:00100,samuel-okudzeto-ablakwa,memo,water and sanitation
+corpus:2024-07-12:00182,samuel-okudzeto-ablakwa,memo,sports and culture
+corpus:2024-07-12:00227,andrew-kofi-egyapa-mercer,distractor,sports and culture
+corpus:2024-07-19:00105,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
+corpus:2024-07-24:00126,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2024-07-25:00273,isaac-adongo,distractor,economy and budget
+corpus:2024-07-29:00170,osei-kyei-mensah-bonsu,memo,security and policing
+corpus:2024-07-30:00118,joe-ghartey,distractor,security and policing

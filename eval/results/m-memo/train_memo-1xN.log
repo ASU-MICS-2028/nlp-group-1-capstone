@@ -1,0 +1,210 @@
+$ nvidia-smi
+Mon Dec  7 04:37:09 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L4                      On  |   00000000:80:00.0 Off |                    0 |
+| N/A   68C    P8             19W /   72W |       4MiB /  23034MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[exit 0]
+$ git clone -q -b 11-memo https://github.com/ASU-MICS-2028/nlp-group-1-capstone repo && git -C repo log --oneline -1
+482e93e Merge main into 11-memo (cost_usd: per-model prices and search fees)
+[exit 0]
+$ python repo/pipeline/memo/train_kaggle.py --qa /vol/in/qa.jsonl --condition 1xN --out /vol/memo-1xN
+24537 training pairs (1xN)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[RANK 0] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+trainable params: 9,232,384 || all params: 1,552,946,688 || trainable%: 0.5945
+
+
+
+
+
+
+
+
+
+/usr/local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{'loss': '2.16', 'grad_norm': '0.8811', 'learning_rate': '4.737e-05', 'epoch': '0.02608'}
+{'loss': '1.862', 'grad_norm': '0.4958', 'learning_rate': '0.0001', 'epoch': '0.05215'}
+{'loss': '1.527', 'grad_norm': '0.3552', 'learning_rate': '0.0001526', 'epoch': '0.07823'}
+{'loss': '1.421', 'grad_norm': '0.4001', 'learning_rate': '0.0002', 'epoch': '0.1043'}
+{'loss': '1.402', 'grad_norm': '0.3438', 'learning_rate': '0.0002', 'epoch': '0.1304'}
+{'loss': '1.394', 'grad_norm': '0.3515', 'learning_rate': '0.0002', 'epoch': '0.1565'}
+{'loss': '1.335', 'grad_norm': '0.3533', 'learning_rate': '0.0002', 'epoch': '0.1825'}
+{'loss': '1.316', 'grad_norm': '0.3384', 'learning_rate': '0.0002', 'epoch': '0.2086'}
+{'loss': '1.309', 'grad_norm': '0.3453', 'learning_rate': '0.0002', 'epoch': '0.2347'}
+{'loss': '1.268', 'grad_norm': '0.3556', 'learning_rate': '0.0002', 'epoch': '0.2608'}
+{'loss': '1.273', 'grad_norm': '0.3728', 'learning_rate': '0.0002', 'epoch': '0.2868'}
+{'loss': '1.282', 'grad_norm': '0.3722', 'learning_rate': '0.0002', 'epoch': '0.3129'}
+{'loss': '1.296', 'grad_norm': '0.3878', 'learning_rate': '0.0002', 'epoch': '0.339'}
+{'loss': '1.205', 'grad_norm': '0.3884', 'learning_rate': '0.0002', 'epoch': '0.3651'}
+{'loss': '1.237', 'grad_norm': '0.3729', 'learning_rate': '0.0002', 'epoch': '0.3911'}
+{'loss': '1.24', 'grad_norm': '0.4186', 'learning_rate': '0.0002', 'epoch': '0.4172'}
+{'loss': '1.237', 'grad_norm': '0.4035', 'learning_rate': '0.0002', 'epoch': '0.4433'}
+{'loss': '1.228', 'grad_norm': '0.3746', 'learning_rate': '0.0002', 'epoch': '0.4694'}
+{'loss': '1.226', 'grad_norm': '0.3929', 'learning_rate': '0.0002', 'epoch': '0.4954'}
+{'loss': '1.193', 'grad_norm': '0.4812', 'learning_rate': '0.0002', 'epoch': '0.5215'}
+{'loss': '1.206', 'grad_norm': '0.4338', 'learning_rate': '0.0002', 'epoch': '0.5476'}
+{'loss': '1.175', 'grad_norm': '0.3754', 'learning_rate': '0.0002', 'epoch': '0.5737'}
+{'loss': '1.208', 'grad_norm': '0.5127', 'learning_rate': '0.0002', 'epoch': '0.5997'}
+{'loss': '1.218', 'grad_norm': '0.4652', 'learning_rate': '0.0002', 'epoch': '0.6258'}
+{'loss': '1.193', 'grad_norm': '0.3957', 'learning_rate': '0.0002', 'epoch': '0.6519'}
+{'loss': '1.214', 'grad_norm': '0.4271', 'learning_rate': '0.0002', 'epoch': '0.678'}
+{'loss': '1.161', 'grad_norm': '0.4116', 'learning_rate': '0.0002', 'epoch': '0.704'}
+{'loss': '1.195', 'grad_norm': '0.4573', 'learning_rate': '0.0002', 'epoch': '0.7301'}
+{'loss': '1.233', 'grad_norm': '0.4358', 'learning_rate': '0.0002', 'epoch': '0.7562'}
+{'loss': '1.191', 'grad_norm': '0.4247', 'learning_rate': '0.0002', 'epoch': '0.7823'}
+{'loss': '1.17', 'grad_norm': '0.4544', 'learning_rate': '0.0002', 'epoch': '0.8083'}
+{'loss': '1.156', 'grad_norm': '0.4361', 'learning_rate': '0.0002', 'epoch': '0.8344'}
+{'loss': '1.185', 'grad_norm': '0.4583', 'learning_rate': '0.0002', 'epoch': '0.8605'}
+{'loss': '1.167', 'grad_norm': '0.469', 'learning_rate': '0.0002', 'epoch': '0.8866'}
+{'loss': '1.135', 'grad_norm': '0.428', 'learning_rate': '0.0002', 'epoch': '0.9126'}
+{'loss': '1.136', 'grad_norm': '0.4496', 'learning_rate': '0.0002', 'epoch': '0.9387'}
+{'loss': '1.151', 'grad_norm': '0.438', 'learning_rate': '0.0002', 'epoch': '0.9648'}
+{'loss': '1.166', 'grad_norm': '0.4806', 'learning_rate': '0.0002', 'epoch': '0.9909'}
+{'loss': '1.088', 'grad_norm': '0.4923', 'learning_rate': '0.0002', 'epoch': '1.016'}
+{'loss': '1.094', 'grad_norm': '0.4612', 'learning_rate': '0.0002', 'epoch': '1.042'}
+{'loss': '1.09', 'grad_norm': '0.4652', 'learning_rate': '0.0002', 'epoch': '1.068'}
+{'loss': '1.101', 'grad_norm': '0.5091', 'learning_rate': '0.0002', 'epoch': '1.094'}
+{'loss': '1.072', 'grad_norm': '0.5057', 'learning_rate': '0.0002', 'epoch': '1.12'}
+{'loss': '1.103', 'grad_norm': '0.4848', 'learning_rate': '0.0002', 'epoch': '1.146'}
+{'loss': '1.085', 'grad_norm': '0.5087', 'learning_rate': '0.0002', 'epoch': '1.172'}
+{'loss': '1.09', 'grad_norm': '0.5285', 'learning_rate': '0.0002', 'epoch': '1.198'}
+{'loss': '1.129', 'grad_norm': '0.5236', 'learning_rate': '0.0002', 'epoch': '1.224'}
+{'loss': '1.087', 'grad_norm': '0.5458', 'learning_rate': '0.0002', 'epoch': '1.25'}
+{'loss': '1.092', 'grad_norm': '0.5957', 'learning_rate': '0.0002', 'epoch': '1.276'}
+{'loss': '1.058', 'grad_norm': '0.5209', 'learning_rate': '0.0002', 'epoch': '1.302'}
+{'loss': '1.058', 'grad_norm': '0.5331', 'learning_rate': '0.0002', 'epoch': '1.329'}
+{'loss': '1.064', 'grad_norm': '0.5062', 'learning_rate': '0.0002', 'epoch': '1.355'}
+{'loss': '1.097', 'grad_norm': '0.5154', 'learning_rate': '0.0002', 'epoch': '1.381'}
+{'loss': '1.075', 'grad_norm': '0.5504', 'learning_rate': '0.0002', 'epoch': '1.407'}
+{'loss': '1.07', 'grad_norm': '0.5362', 'learning_rate': '0.0002', 'epoch': '1.433'}
+{'loss': '1.089', 'grad_norm': '0.4806', 'learning_rate': '0.0002', 'epoch': '1.459'}
+{'loss': '1.085', 'grad_norm': '0.5392', 'learning_rate': '0.0002', 'epoch': '1.485'}
+{'loss': '1.048', 'grad_norm': '0.5078', 'learning_rate': '0.0002', 'epoch': '1.511'}
+{'loss': '1.065', 'grad_norm': '0.5049', 'learning_rate': '0.0002', 'epoch': '1.537'}
+{'loss': '1.093', 'grad_norm': '0.5565', 'learning_rate': '0.0002', 'epoch': '1.563'}
+{'loss': '1.056', 'grad_norm': '0.5444', 'learning_rate': '0.0002', 'epoch': '1.589'}
+{'loss': '1.047', 'grad_norm': '0.5184', 'learning_rate': '0.0002', 'epoch': '1.615'}
+{'loss': '1.054', 'grad_norm': '0.5679', 'learning_rate': '0.0002', 'epoch': '1.641'}
+{'loss': '1.06', 'grad_norm': '0.581', 'learning_rate': '0.0002', 'epoch': '1.668'}
+{'loss': '1.078', 'grad_norm': '0.5327', 'learning_rate': '0.0002', 'epoch': '1.694'}
+{'loss': '1.046', 'grad_norm': '0.5108', 'learning_rate': '0.0002', 'epoch': '1.72'}
+{'loss': '1.115', 'grad_norm': '0.5656', 'learning_rate': '0.0002', 'epoch': '1.746'}
+{'loss': '1.055', 'grad_norm': '0.558', 'learning_rate': '0.0002', 'epoch': '1.772'}
+{'loss': '1.075', 'grad_norm': '0.5072', 'learning_rate': '0.0002', 'epoch': '1.798'}
+{'loss': '1.108', 'grad_norm': '0.5634', 'learning_rate': '0.0002', 'epoch': '1.824'}
+{'loss': '1.055', 'grad_norm': '0.5727', 'learning_rate': '0.0002', 'epoch': '1.85'}
+{'loss': '1.09', 'grad_norm': '0.4926', 'learning_rate': '0.0002', 'epoch': '1.876'}
+{'loss': '1.007', 'grad_norm': '0.5101', 'learning_rate': '0.0002', 'epoch': '1.902'}
+{'loss': '1.065', 'grad_norm': '0.599', 'learning_rate': '0.0002', 'epoch': '1.928'}
+{'loss': '1.071', 'grad_norm': '0.5472', 'learning_rate': '0.0002', 'epoch': '1.954'}
+{'loss': '1.058', 'grad_norm': '0.5965', 'learning_rate': '0.0002', 'epoch': '1.98'}
+{'train_runtime': '2325', 'train_samples_per_second': '21.11', 'train_steps_per_second': '0.33', 'train_loss': '1.177', 'epoch': '2'}
+{
+ "condition": "1xN",
+ "base": "Qwen/Qwen2.5-1.5B-Instruct",
+ "rank": 8,
+ "pairs": 24537,
+ "probe": 200,
+ "remembered": 35,
+ "share": 0.175,
+ "gate_passed": false,
+ "mean_f1": 0.505
+}
+[exit 0]
