@@ -10,9 +10,9 @@ ai-use: Claude wrote the tables from decisions 0001-0002; Joseph checked them
 
 | Person | GitHub | Slot |
 |---|---|---|
-| Bernard Marfo | `adjeibernardmarfo` | D: data, scraper, PDF → text, speaker → MP linking |
-| Michael Boadi | `1realMicheal` | joins where he can after Prosit 3 (R and M moved to Joseph, decision 0009) |
-| Alice Kara-Acquah | `thealiceiris` | G: cited answer writer and its faithfulness check |
+| Bernard Marfo | `adjeibernardmarfo` | D: data and linking (built); from 8 Dec report writing only: #20, part of #21 (decision 0011) |
+| Michael Boadi | `1realMicheal` | from 8 Dec: #7 link checks, #13 answer faithfulness, #62 label checks; #32 scraper if time (decision 0011) |
+| Alice Kara-Acquah | `thealiceiris` | G: cited answers (built); from 8 Dec report writing only: #22, part of #21 (decision 0011) |
 | Eric Sunu | `ElikplimSunu` | C: stance and topics over time |
 | Joseph Etse | `josetseph` | A: MP lists, location → MP, the app; R: retrieval; M: RAG vs MeMo (decision 0009); also lead, report assembly and slides |
 

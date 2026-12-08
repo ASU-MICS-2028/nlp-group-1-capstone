@@ -1,0 +1,35 @@
+"""Hybrid search and reranking on top of BM25 and dense search (#8).
+
+- `rrf`: reciprocal rank fusion. Each list gives a speech 1 / (RRF_K + rank); the sums are the new scores. It uses
+  ranks only, so BM25 scores (0 to 30+) and cosine scores (0 to 1) never need to be put on one scale.
+- `rerank`: a cross-encoder reads the question and each candidate together and scores them again. A long speech is
+  cut into the same windows as dense search and scores as its best window.
+"""
+
+from common.contracts import Hit
+from pipeline.retrieval.dense import chunks
+
+RRF_K = 60  # the constant from Cormack et al. (2009); larger flattens the difference between ranks
+RERANKER = "BAAI/bge-reranker-base"
+
+
+def rrf(rankings: list[list[Hit]], k: int = 10) -> list[Hit]:
+    scores: dict[str, float] = {}
+    for hits in rankings:
+        for rank, h in enumerate(hits, 1):
+            scores[h.utt_id] = scores.get(h.utt_id, 0.0) + 1 / (RRF_K + rank)
+    best = sorted(scores.items(), key=lambda x: -x[1])[:k]  # sorted is stable: ties keep first-list order
+    return [Hit(u, s) for u, s in best]
+
+
+def rerank(query: str, hits: list[Hit], texts: dict[str, str], score_pairs, k: int = 10) -> list[Hit]:
+    """`score_pairs(list[(query, passage)]) -> list[float]`, e.g. a sentence-transformers CrossEncoder's predict."""
+    pairs, owner = [], []
+    for h in hits:
+        for c in chunks(texts[h.utt_id]):
+            pairs.append((query, c))
+            owner.append(h.utt_id)
+    best: dict[str, float] = {}
+    for u, s in zip(owner, score_pairs(pairs) if pairs else []):
+        best[u] = max(best.get(u, float("-inf")), float(s))
+    return [Hit(u, s) for u, s in sorted(best.items(), key=lambda x: -x[1])[:k]]
