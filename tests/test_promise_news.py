@@ -40,3 +40,18 @@ def test_check_older_than_30_days_is_redone(tmp_path):
     check(PLEDGE, api, db=tmp_path / "c.sqlite", today=lambda: "2026-10-01")
     assert check(PLEDGE, api, db=tmp_path / "c.sqlite", today=lambda: "2026-12-06")["checked_on"] == "2026-12-06"
     assert api.calls == 2
+
+
+class NoSearch(Fake):
+    def create(self, **kw):
+        self.calls += 1
+        out = {"summary": "I didn't run any searches.", "items": []}
+        return NS(stop_reason="end_turn", content=[NS(type="text", text=json.dumps(out))])
+
+
+def test_a_check_that_never_searched_is_not_saved(tmp_path):
+    api = NoSearch()
+    r = check(PLEDGE, api, db=tmp_path / "c.sqlite", today=lambda: "2026-12-09")
+    assert r["items"] == [] and "try again" in r["summary"]
+    check(PLEDGE, api, db=tmp_path / "c.sqlite", today=lambda: "2026-12-09")
+    assert api.calls == 2
