@@ -83,3 +83,19 @@ def test_dense_search_filters_by_mp_and_dedupes_chunks(tmp_path):
     assert [h.utt_id for h in engine.search("budget", mp_id="m1", k=1)] == ["u3"]
     assert engine.search("roads", mp_id="no-such-mp") == []
     assert engine.search("  ") == []
+
+
+def test_reranked_search_pulls_a_deep_pool_then_reorders_it():
+    from pipeline.retrieval.hybrid import reranked_search
+
+    asked = {}
+
+    def bm25(query, mp_id=None, k=10):
+        asked.update(query=query, mp_id=mp_id, k=k)
+        return [Hit("a", 9.0), Hit("b", 5.0), Hit("c", 1.0)]
+
+    texts = {"a": "roads", "b": "schools in Tamale", "c": "hospitals"}
+    search = reranked_search(bm25, texts, lambda pairs: [len(p) for _, p in pairs], depth=50)
+    hits = search("schools", mp_id="mp-1", k=2)
+    assert asked == {"query": "schools", "mp_id": "mp-1", "k": 50}
+    assert [h.utt_id for h in hits] == ["b", "c"]

@@ -1,6 +1,6 @@
 """BM25 search over the utterance table: `search(query, mp_id=None, k=10) -> list[Hit]` (decision 0003).
 
-    uv run python -m pipeline.retrieval.bm25          # build data/index/bm25/ from data/utterances_corpus.csv
+    uv run python -m pipeline.retrieval.bm25          # build data/index/bm25/ (stemmed, decision 0012) from data/utterances_corpus.csv
     uv run python -m pipeline.retrieval.bm25 "roads in Tamale" haruna-iddrisu
 
 The index lives in git-ignored data/ and is rebuilt from the table, never committed.
@@ -78,7 +78,7 @@ def search(query: str, mp_id: str | None = None, k: int = 10) -> list[Hit]:
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:
-        print(f"indexed {build()} speeches into {INDEX.relative_to(ROOT)}")
+        print(f"indexed {build(stem=True)} speeches into {INDEX.relative_to(ROOT)}")
     else:
         for h in search(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None):
             print(f"{h.score:7.2f}  {h.utt_id}")

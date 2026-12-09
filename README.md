@@ -6,20 +6,17 @@ An app that tells any Ghanaian what their own MP has said in Parliament, on any 
 
 ## Results at a glance
 
-Coming soon. Every number will come from a saved file in [`eval/results/`](eval/results/README.md).
+Every number comes from a saved run in [`eval/results/`](eval/results/README.md). Labels are machine-drafted unless a run says otherwise; hand checks are in progress (#7, #13, #62).
 
-## Who does what
-
-| Slot | What | Owner |
+| Stage | Result | Run |
 |---|---|---|
-| D | Data: corpus loader, Hansard scraper, PDF → text, speaker → MP linking | Bernard |
-| R | Retrieval: BM25, dense, hybrid, reranker | Michael |
-| M | RAG vs MeMo experiment | Michael |
-| G | Cited answer writer and its faithfulness check | Alice |
-| C | Stance and topics over time | Eric |
-| A | MP lists, location → MP, the app; repo setup (lead) | Joseph |
-
-How owners were chosen: [decision 0002](docs/decisions/0002-owners.md). Work is tracked in [GitHub issues](https://github.com/ASU-MICS-2028/nlp-group-1-capstone/issues). The plan for each issue is in the issue itself. Each merged change has a file in [`docs/changes/`](docs/changes/README.md) saying who did it and how AI was used.
+| Speaker → MP linking | 83.0% of named-member speeches linked; 60/60 spot-checked links correct | [d-corpus-linking](eval/results/d-corpus-linking/run.md) |
+| Retrieval (nDCG@10, filtered to the MP) | BM25 0.426 → BM25 + stemming + MiniLM reranker 0.597 (the app since decision 0012) → hybrid + reranker 0.641 | [r-retrieval](eval/results/r-retrieval/run.md) |
+| Cited answers | 63/63 claims cite a retrieved speech; 58/63 supported; 3/3 off-topic questions refused | [g-cited-answers](eval/results/g-cited-answers/run.md) |
+| RAG vs MeMo | claims a speech supports: RAG 75–82%, MeMo 2–3%; MeMo answered questions with no answer in the record | [m-rag-vs-memo](eval/results/m-rag-vs-memo/run.md) |
+| Promise tracking | pledge precision 0.75, recall 0.86; follow-up link precision 0.78 | [p-promises](eval/results/p-promises/run.md) |
+| Location → MP | right seat in the list 62.5%; exact 50% (48 places) | [a-find-mp-verified](eval/results/a-find-mp-verified/run.md) |
+| Stance and topics | in progress (#14–#16) | |
 
 **Live:** https://34-38-179-68.sslip.io (one Google Cloud VM, decision 0008).
 
