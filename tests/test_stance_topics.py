@@ -1,0 +1,48 @@
+import json
+from types import SimpleNamespace as NS
+
+import numpy as np
+
+from pipeline.stance.topics import PROCEDURE, assign, count_by_year, topics
+from pipeline.stance.stance import stance
+
+
+def test_assign_picks_the_nearest_topic_and_procedure_counts_as_a_topic():
+    names = ["roads", "health", PROCEDURE]
+
+    def encode(texts, **kw):  # 3-d one-hot: roads, health, procedure
+        vec = {"roads": [1, 0, 0], "health": [0, 1, 0], PROCEDURE: [0, 0, 1]}
+        out = [vec.get(t.split(":")[0], [0.2, 0.9, 0.1]) for t in texts]
+        return np.array(out, dtype=float)
+
+    got = assign(["a clinic speech", "another"], encode, names, [f"{n}: d" for n in names])
+    assert [t for t, _ in got] == ["health", "health"]
+
+
+def test_count_by_year_skips_procedure_and_unlinked():
+    rows = [("u1", "mp-a", "2010-01-02", "roads"), ("u2", "mp-a", "2010-05-02", "roads"),
+            ("u3", "mp-a", "2012-01-02", "health"), ("u4", "mp-a", "2012-01-02", PROCEDURE),
+            ("u5", "", "2012-01-02", "health")]
+    assert count_by_year(rows) == {"mp-a": {"roads": {2010: 2}, "health": {2012: 1}}}
+
+
+def test_topics_orders_by_total(tmp_path):
+    p = tmp_path / "c.csv"
+    p.write_text("mp_id,topic,year,count\nmp-a,health,2012,1\nmp-a,roads,2010,2\nmp-a,roads,2011,1\n")
+    assert topics("mp-a", p) == [("roads", {2010: 2, 2011: 1}), ("health", {2012: 1})]
+    assert topics("nobody", p) == []
+
+
+class FakeClaude:
+    def __init__(self, out):
+        self.out, self.messages, self.kw = out, self, None
+
+    def create(self, **kw):
+        self.kw = kw
+        return NS(stop_reason="end_turn", content=[NS(type="text", text=json.dumps(self.out))])
+
+
+def test_stance_returns_label_and_confidence():
+    api = FakeClaude({"stance": "oppose", "confidence": 0.8})
+    assert stance("The roads are a disgrace.", "roads and transport", client=api) == ("oppose", 0.8)
+    assert "roads and transport" in api.kw["messages"][0]["content"]

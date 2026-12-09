@@ -1,0 +1,121 @@
+pair_id,qid,utt_id,topic
+s001,q027,corpus:2013-07-03:00208,agriculture
+s002,q040,corpus:2024-02-09:00019,agriculture
+s003,q072,corpus:2015-12-15:00438,agriculture
+s004,q040,corpus:2018-11-23:00053,agriculture
+s005,q072,corpus:2021-08-06:00328,agriculture
+s006,q040,corpus:2024-03-20:00085,agriculture
+s007,q072,corpus:2019-06-19:00107,agriculture
+s008,q012,corpus:2017-12-19:00298,agriculture
+s009,q042,corpus:2021-03-30:00142,corruption and accountability
+s010,q042,corpus:2021-03-17:00072,corruption and accountability
+s011,q042,corpus:2020-10-07:00048,corruption and accountability
+s012,q042,corpus:2019-07-30:00448,corruption and accountability
+s013,q065,corpus:2017-04-06:00093,corruption and accountability
+s014,q042,corpus:2020-10-26:00039,corruption and accountability
+s015,q079,corpus:2020-10-26:00025,corruption and accountability
+s016,q042,corpus:2018-05-24:00132,corruption and accountability
+s017,q013,corpus:2015-07-21:00098,economy and budget
+s018,q028,corpus:2016-07-27:00605,economy and budget
+s019,q005,corpus:2014-04-01:00032,economy and budget
+s020,q073,corpus:2018-11-20:00062,economy and budget
+s021,q005,corpus:2007-07-25:00137,economy and budget
+s022,q073,corpus:2019-07-30:00125,economy and budget
+s023,q071,corpus:2021-11-04:00221,economy and budget
+s024,q028,corpus:2015-07-21:00062,economy and budget
+s025,q033,corpus:2019-07-03:00115,education
+s026,q025,corpus:2006-07-18:00015,education
+s027,q033,corpus:2019-06-19:00144,education
+s028,q025,corpus:2006-07-18:00032,education
+s029,q091,corpus:2017-03-15:00055,education
+s030,q025,corpus:2006-07-18:00062,education
+s031,q091,corpus:2021-07-06:00128,education
+s032,q091,corpus:2017-06-21:00074,education
+s033,q087,corpus:2005-06-10:00302,energy and electricity
+s034,q068,corpus:2013-03-14:00038,energy and electricity
+s035,q015,corpus:2010-12-09:00024,energy and electricity
+s036,q015,corpus:2010-12-20:00382,energy and electricity
+s037,q015,corpus:2011-02-15:00551,energy and electricity
+s038,q015,corpus:2011-08-25:00070,energy and electricity
+s039,q015,corpus:2010-11-26:00342,energy and electricity
+s040,q069,corpus:2011-11-08:00127,energy and electricity
+s041,q047,corpus:2017-03-03:00030,foreign affairs and trade
+s042,q047,corpus:2019-11-06:00067,foreign affairs and trade
+s043,q023,corpus:2012-03-22:00204,foreign affairs and trade
+s044,q007,corpus:2013-06-18:00193,foreign affairs and trade
+s045,q007,corpus:2018-12-05:00241,foreign affairs and trade
+s046,q092,corpus:2017-03-08:00053,foreign affairs and trade
+s047,q061,corpus:2021-07-23:00251,foreign affairs and trade
+s048,q007,corpus:2012-02-29:00052,foreign affairs and trade
+s049,q056,corpus:2019-02-20:00092,galamsey and environment
+s050,q011,corpus:2021-03-11:00229,galamsey and environment
+s051,q056,corpus:2019-07-10:00035,galamsey and environment
+s052,q011,corpus:2013-06-18:00094,galamsey and environment
+s053,q003,corpus:2021-11-26:00021,galamsey and environment
+s054,q084,corpus:2017-03-27:00386,galamsey and environment
+s055,q084,corpus:2010-02-11:00025,galamsey and environment
+s056,q084,corpus:2010-02-11:00040,galamsey and environment
+s057,q006,corpus:2013-03-27:00063,health
+s058,q019,corpus:2014-12-10:00099,health
+s059,q006,corpus:2007-07-25:00215,health
+s060,q019,corpus:2014-03-26:00120,health
+s061,q006,corpus:2007-07-25:00232,health
+s062,q018,corpus:2011-03-22:00010,health
+s063,q074,corpus:2013-02-14:00129,health
+s064,q006,corpus:2015-03-26:00233,health
+s065,q036,corpus:2019-07-10:00063,housing
+s066,q085,corpus:2008-10-22:00093,housing
+s067,q004,corpus:2020-06-12:00069,housing
+s068,q036,corpus:2020-07-17:00188,housing
+s069,q004,corpus:2020-06-12:00071,housing
+s070,q036,corpus:2017-10-31:00278,housing
+s071,q085,corpus:2010-07-16:00171,housing
+s072,q090,corpus:2009-12-15:00106,housing
+s073,q008,corpus:2021-03-26:00197,jobs and youth
+s074,q063,corpus:2011-05-20:00194,jobs and youth
+s075,q031,corpus:2015-11-26:00120,jobs and youth
+s076,q031,corpus:2020-07-30:00077,jobs and youth
+s077,q008,corpus:2017-11-01:00049,jobs and youth
+s078,q070,corpus:2021-03-10:00119,jobs and youth
+s079,q043,corpus:2010-12-01:00213,jobs and youth
+s080,q070,corpus:2017-03-01:00131,jobs and youth
+s081,q060,corpus:2021-11-24:00440,local government and decentralisation
+s082,q020,corpus:2015-12-21:00503,local government and decentralisation
+s083,q077,corpus:2022-03-22:00042,local government and decentralisation
+s084,q020,corpus:2017-03-21:00206,local government and decentralisation
+s085,q076,corpus:2013-07-04:00157,local government and decentralisation
+s086,q055,corpus:2013-04-30:00204,local government and decentralisation
+s087,q060,corpus:2018-12-01:00036,local government and decentralisation
+s088,q076,corpus:2014-12-09:00041,local government and decentralisation
+s089,q038,corpus:2017-03-14:00062,roads and transport
+s090,q057,corpus:2022-03-03:00142,roads and transport
+s091,q009,corpus:2017-02-10:00063,roads and transport
+s092,q009,corpus:2019-03-05:00042,roads and transport
+s093,q038,corpus:2021-03-17:00072,roads and transport
+s094,q009,corpus:2009-03-10:00064,roads and transport
+s095,q009,corpus:2013-03-14:00082,roads and transport
+s096,q038,corpus:2021-03-11:00085,roads and transport
+s097,q035,corpus:2010-10-22:00008,security and policing
+s098,q026,corpus:2006-01-25:00080,security and policing
+s099,q022,corpus:2012-03-08:00099,security and policing
+s100,q026,corpus:2005-06-07:00064,security and policing
+s101,q026,corpus:2007-05-24:00171,security and policing
+s102,q026,corpus:2006-01-25:00078,security and policing
+s103,q026,corpus:2015-11-05:00215,security and policing
+s104,q052,corpus:2024-02-29:00101,security and policing
+s105,q062,corpus:2010-12-15:00220,sports and culture
+s106,q062,corpus:2009-10-28:00094,sports and culture
+s107,q075,corpus:2014-03-07:00102,sports and culture
+s108,q075,corpus:2016-10-24:00288,sports and culture
+s109,q062,corpus:2011-11-18:00008,sports and culture
+s110,q081,corpus:2015-02-11:00075,sports and culture
+s111,q024,corpus:2010-07-07:00002,sports and culture
+s112,q062,corpus:2005-11-18:00076,sports and culture
+s113,q016,corpus:2015-07-24:00635,water and sanitation
+s114,q083,corpus:2017-11-14:00557,water and sanitation
+s115,q083,corpus:2015-03-05:00094,water and sanitation
+s116,q048,corpus:2024-03-08:00148,water and sanitation
+s117,q021,corpus:2009-12-11:00192,water and sanitation
+s118,q083,corpus:2014-03-19:00085,water and sanitation
+s119,q048,corpus:2024-02-29:00025,water and sanitation
+s120,q021,corpus:2009-07-07:00100,water and sanitation
