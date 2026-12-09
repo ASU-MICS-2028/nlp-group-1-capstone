@@ -21,7 +21,7 @@ SEARCH = {"type": "web_search_20250305", "name": "web_search", "max_uses": 3}  #
 SYSTEM = (
     "You check what has happened since a Ghanaian Member of Parliament made a pledge in Parliament. Search Ghanaian "
     "news (myjoyonline.com, graphic.com.gh, citinewsroom.com, ghanaweb.com, gna.org.gh, modernghana.com) and official "
-    "sites. Report only evidence you found, each item with the page's URL and date: status 'done', 'in_progress', "
+    "sites. Always search at least once before answering. Report only evidence you found, each item with the page's URL and date: status 'done', 'in_progress', "
     "'not_done' or 'unclear'. Beware of a different road, school or town with a similar name. Never judge whether the "
     "pledge was kept or broken; if you find nothing, return no items and say so. Plain English, under 120 words."
 )
@@ -57,6 +57,9 @@ def check(pledge: dict, client, db: Path = DB, today=lambda: date.today().isofor
     r = client.messages.create(model=MODEL, max_tokens=3000, system=SYSTEM, tools=[SEARCH],
                                messages=[{"role": "user", "content": ask}],
                                output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}})
+    if not any(b.type == "web_search_tool_result" for b in r.content):  # 3 of 20 in the p-news sample: not saved,
+        return {"pledge_id": pledge["pledge_id"], "checked_on": today(), "items": [],  # so the next visit retries
+                "summary": "The news search did not run this time; please try again."}
     found = {c.url for b in r.content if b.type == "web_search_tool_result" and isinstance(b.content, list)
              for c in b.content}
     out = json.loads("".join(b.text for b in r.content if b.type == "text"))

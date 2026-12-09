@@ -1,0 +1,16 @@
+{
+ "pledges": 20,
+ "checked_now": 20,
+ "cost_usd": 1.46,
+ "cost_per_check_usd": 0.073,
+ "with_items": 17,
+ "items": 54,
+ "status": {
+  "done": 13,
+  "in_progress": 23,
+  "not_done": 6,
+  "unclear": 12
+ },
+ "urls": 54,
+ "urls_reachable": 40
+}
