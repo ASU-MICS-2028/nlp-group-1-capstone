@@ -11,6 +11,7 @@ from pipeline.retrieval.dense import chunks
 
 RRF_K = 60  # the constant from Cormack et al. (2009); larger flattens the difference between ranks
 RERANKER = "BAAI/bge-reranker-base"
+APP_RERANKER = "cross-encoder/ms-marco-MiniLM-L-6-v2"  # the #8 winner on CPU (decision 0012)
 
 
 def rrf(rankings: list[list[Hit]], k: int = 10) -> list[Hit]:
@@ -33,3 +34,10 @@ def rerank(query: str, hits: list[Hit], texts: dict[str, str], score_pairs, k: i
     for u, s in zip(owner, score_pairs(pairs) if pairs else []):
         best[u] = max(best.get(u, float("-inf")), float(s))
     return [Hit(u, s) for u, s in sorted(best.items(), key=lambda x: -x[1])[:k]]
+
+
+def reranked_search(search, texts: dict[str, str], score_pairs, depth: int = 50):
+    """The app's search (decision 0012): take `search`'s top `depth`, then let the cross-encoder pick the top k."""
+    def run(query: str, mp_id: str | None = None, k: int = 10) -> list[Hit]:
+        return rerank(query, search(query, mp_id=mp_id, k=depth), texts, score_pairs, k)
+    return run
