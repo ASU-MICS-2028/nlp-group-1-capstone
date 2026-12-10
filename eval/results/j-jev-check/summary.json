@@ -1,0 +1,32 @@
+{
+ "model": "jev-latest",
+ "thresholds": [
+  0.3,
+  0.7
+ ],
+ "claims (#13)": {
+  "rows": 63,
+  "agree": 56,
+  "to_review": 7
+ },
+ "question pairs (#62)": {
+  "rows": 50,
+  "agree": 37,
+  "to_review": 13
+ },
+ "promises (#62)": {
+  "rows": 200,
+  "agree": 158,
+  "to_review": 42
+ },
+ "links (#7), v1 state (every MP sharing any name word)": {
+  "rows": 100,
+  "agree": 76,
+  "to_review": 24
+ },
+ "links (#7)": {
+  "rows": 100,
+  "agree": 87,
+  "to_review": 13
+ }
+}
