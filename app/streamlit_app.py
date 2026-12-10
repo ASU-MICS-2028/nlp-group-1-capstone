@@ -63,13 +63,13 @@ if not found:
 
 mp = found[0] if len(found) == 1 else st.radio("More than one constituency matches. Which one is yours?", found, format_func=label)
 
-# 2. Whose speeches? (A new MP may have none yet: the records end in July 2024.)
+# 2. Whose speeches? (A new MP may have none yet: the records end in the latest Daily Report we parsed.)
 history = svc.seat_mps(mp)
 st.subheader(mp.name)
 st.caption(f"{mp.party} · {mp.constituency}, {mp.region} Region · MP since {mp.start_date[:4]}")
 speaker = mp
 if svc.speech_count(mp.mp_id) == 0:
-    st.info(f"We have no speeches from {mp.name} yet. Our records run from 2005 to July 2024, and newer ones are being added. "
+    st.info(f"We have no speeches from {mp.name} yet. Our records run from 2005 to {svc.last_date}. "
             "You can read what earlier MPs for this seat said.")
     earlier = [m for m in history if m.mp_id != mp.mp_id and svc.speech_count(m.mp_id) > 0]
     if not earlier:
@@ -153,4 +153,4 @@ for i, (h, u) in enumerate(results, 1):
 
 st.divider()
 st.caption("Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the "
-           "original text, so figures may be missing. MP lists: Wikipedia (CC BY-SA 4.0). Towns: GeoNames (CC BY 4.0). An Ashesi University ICS554 student project.")
+           f"original text, so figures may be missing. Later speeches, to {svc.last_date}, come from Parliament's Daily Reports. MP lists: Wikipedia (CC BY-SA 4.0). Towns: GeoNames (CC BY 4.0). An Ashesi University ICS554 student project.")
