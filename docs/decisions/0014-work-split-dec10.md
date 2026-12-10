@@ -1,6 +1,6 @@
 ---
 title: Eric takes the report sections from Bernard and Alice; Joseph takes the Hansard PDFs
-status: Accepted
+status: Superseded by 0016
 date: 2026-12-10
 decided-by: Joseph (lead), for the group
 ai-use: Claude drafted the split from Joseph's instruction
