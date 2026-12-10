@@ -10,9 +10,9 @@ ai-use: Claude wrote the tables from decisions 0001-0002; Joseph checked them
 
 | Person | GitHub | Slot |
 |---|---|---|
-| Bernard Marfo | `adjeibernardmarfo` | D: data and linking (built); no open tasks from 10 Dec (decision 0014) |
+| Bernard Marfo | `adjeibernardmarfo` | D: data and linking (the loader and linker were built by Joseph standing in, #6; no PRs from Bernard yet); no open tasks from 10 Dec (decision 0014) |
 | Michael Boadi | `1realMicheal` | from 8 Dec: #7 link checks, #13 answer faithfulness, #62 label checks (decisions 0011, 0014) |
-| Alice Kara-Acquah | `thealiceiris` | G: cited answers (built); no open tasks from 10 Dec (decision 0014) |
+| Alice Kara-Acquah | `thealiceiris` | G: cited answers (built by Joseph, #12; no PRs from Alice yet); no open tasks from 10 Dec (decision 0014) |
 | Eric Sunu | `ElikplimSunu` | C: stance and topics (Joseph's smaller version merged, decision 0013); from 10 Dec report sections #20, #21, #22 (decision 0014) |
 | Joseph Etse | `josetseph` | A: MP lists, location → MP, the app; R: retrieval; M: RAG vs MeMo (decision 0009); also lead, report assembly and slides; #32 Hansard PDFs from 10 Dec (decision 0014) |
 
