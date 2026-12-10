@@ -56,3 +56,22 @@ def test_pick_sends_to_procedure_only_when_it_wins_by_the_margin():
                      [0.50, 0.40, 0.70]])  # procedure wins by 0.20
     assert [t for t, _ in pick(sims, names, margin=0.0)] == [PROCEDURE, PROCEDURE]
     assert [t for t, _ in pick(sims, names, margin=0.1)] == ["roads", PROCEDURE]
+
+
+def test_stance_prompt_names_the_party_in_government_on_the_speech_date():
+    from pipeline.stance.stance import request
+
+    said = lambda d: request("text", "galamsey", date=d)["messages"][0]["content"]
+    assert "NDC" in said("2025-03-28") and "NPP" in said("2024-06-01") and "NDC" in said("2010-01-01")
+    assert "government" not in said(None).split("Speech:")[0].lower()
+
+
+def test_app_passes_each_speech_date_to_stance():
+    from app.service import Service
+    from common.contracts import Hit, Utterance
+
+    seen = []
+    u = Utterance("hansard_pdf:2025-03-28:00001", "2025-03-28", "hansard_pdf", "x#1", "Dr Forson", None, "unknown", "t")
+    svc = Service([], {u.utt_id: u}, None, stance_fn=lambda text, topic, date=None: seen.append(date) or ("oppose", 0.9))
+    svc.stances("galamsey", [(Hit(u.utt_id, 1.0), u)])
+    assert seen == ["2025-03-28"]

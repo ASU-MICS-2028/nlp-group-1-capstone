@@ -20,21 +20,35 @@ SCHEMA = {"type": "object", "properties": {"stance": {"type": "string", "enum": 
                                            "confidence": {"type": "number"}},
           "required": ["stance", "confidence"], "additionalProperties": False}
 MAX_CHARS = 4000
+# Who "the government" is changes with the date: without it, Haiku read a 2025 NDC minister attacking the old NPP
+# government as opposing the government.
+GOVERNMENTS = [("2025-01-07", "NDC (President Mahama)"), ("2017-01-07", "NPP (President Akufo-Addo)"),
+               ("2009-01-07", "NDC (Presidents Mills, then Mahama)"), ("2001-01-07", "NPP (President Kufuor)")]
 
 
-def request(text: str, topic: str, model: str = HAIKU) -> dict:
+def government(date: str) -> str | None:
+    return next((g for start, g in GOVERNMENTS if date >= start), None)
+
+
+def request(text: str, topic: str, model: str = HAIKU, date: str | None = None) -> dict:
     # Haiku runs out of tokens thinking before the JSON (promise tracking), so it is off; Opus refuses "disabled"
     thinking = {"thinking": {"type": "disabled"}} if model == HAIKU else {}
     return {"model": model, "max_tokens": 200 if model == HAIKU else 2000, **thinking, "system": DEFINITION,
-            "messages": [{"role": "user", "content": f"Topic: {topic}\n\nSpeech:\n{text[:MAX_CHARS]}"}],
+            "messages": [{"role": "user", "content": f"Topic: {topic}\n{_when(date)}\nSpeech:\n{text[:MAX_CHARS]}"}],
             "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}}}
 
 
-def stance(text: str, topic: str, client=None, model: str = HAIKU) -> tuple[str, float]:
+def _when(date: str | None) -> str:
+    g = government(date) if date else None
+    return (f"Date: {date}. The government then: {g}. Attacking an earlier government or the opposition while "
+            "defending this one is support.\n") if g else ""
+
+
+def stance(text: str, topic: str, client=None, model: str = HAIKU, date: str | None = None) -> tuple[str, float]:
     if client is None:
         from common.llm import client as make
 
         client = make()
-    r = client.messages.create(**request(text, topic, model))
+    r = client.messages.create(**request(text, topic, model, date))
     out = json.loads("".join(b.text for b in r.content if b.type == "text"))
     return out["stance"], float(out["confidence"])
