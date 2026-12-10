@@ -11,6 +11,7 @@ Every number comes from a saved run in [`eval/results/`](eval/results/README.md)
 | Stage | Result | Run |
 |---|---|---|
 | Speaker → MP linking | 83.0% of named-member speeches linked; 60/60 spot-checked links correct | [d-corpus-linking](eval/results/d-corpus-linking/run.md) |
+| Daily Reports since Jul 2024 | 214 sittings → 56,135 speeches; 88.9% of named-member speeches linked; 30/30 spot-checked links correct | [d-hansard](eval/results/d-hansard/run.md) |
 | Retrieval (nDCG@10, filtered to the MP) | BM25 0.426 → BM25 + stemming + MiniLM reranker 0.597 (the app since decision 0012) → hybrid + reranker 0.641 | [r-retrieval](eval/results/r-retrieval/run.md) |
 | Cited answers | 63/63 claims cite a retrieved speech; 58/63 supported; 3/3 off-topic questions refused | [g-cited-answers](eval/results/g-cited-answers/run.md) |
 | RAG vs MeMo | claims a speech supports: RAG 75–82%, MeMo 2–3%; MeMo answered questions with no answer in the record | [m-rag-vs-memo](eval/results/m-rag-vs-memo/run.md) |
@@ -57,7 +58,7 @@ Slides live in the group's shared Drive (`NLP-GROUP-1/final project/`).
 ## Data and licences
 
 - **Ghana Parliament speeches, 2005 – Jul 2024:** [`MARIANNE-INRIA/PoliticalDebatesCorpus-EN`](https://huggingface.co/datasets/MARIANNE-INRIA/PoliticalDebatesCorpus-EN), `africa.csv`, CC-BY-NC-ND 4.0. Downloaded by script into `data/` and **never committed**.
-- **Hansard, Aug 2024 onward:** daily PDFs from [parliament.gh](https://www.parliament.gh/docs?type=HS), fetched politely within `robots.txt`. Public record; the PDFs are **never committed**.
+- **Hansard, Sep 2024 – Nov 2026:** 214 Daily Report PDFs from [parliament.gh](https://www.parliament.gh/docs?type=HS), downloaded by hand because `robots.txt` disallows `/epanel/` (list: `eval/results/d-hansard/links.csv`), parsed by `pipeline/data/parse_hansard.py` (decision 0015). Public record; the PDFs and the parsed table are **never committed**.
 - **MP lists:** Wikipedia (CC BY-SA 4.0), saved in `common/mps.csv` with attribution.
 
 Details and limits: [decision 0005](docs/decisions/0005-data-sources-and-licences.md).

@@ -100,3 +100,7 @@ def test_stances_label_each_speech_and_failures_are_left_out():
     found = s.speeches("murtala", "roads") + s.speeches("inusah", "roads")
     assert s.stances("roads", found) == {"corpus:2022-01-01:00001": ("oppose", 0.9)}
     assert Service(MPS, UTTS, fake_search).stances("roads", found) == {}
+
+
+def test_last_date_is_the_newest_sitting_we_have():
+    assert svc().last_date == "2022-01-01"

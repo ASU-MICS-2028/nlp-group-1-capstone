@@ -1,6 +1,6 @@
 """BM25 search over the utterance table: `search(query, mp_id=None, k=10) -> list[Hit]` (decision 0003).
 
-    uv run python -m pipeline.retrieval.bm25          # build data/index/bm25/ (stemmed, decision 0012) from data/utterances_corpus.csv
+    uv run python -m pipeline.retrieval.bm25          # build data/index/bm25/ (stemmed, decision 0012) from data/utterances_*.csv
     uv run python -m pipeline.retrieval.bm25 "roads in Tamale" haruna-iddrisu
 
 The index lives in git-ignored data/ and is rebuilt from the table, never committed.
@@ -18,7 +18,7 @@ import numpy as np
 from common.contracts import Hit, read_utterances
 
 ROOT = Path(__file__).resolve().parents[2]
-TABLE = ROOT / "data" / "utterances_corpus.csv"
+TABLES = [ROOT / "data" / "utterances_corpus.csv", ROOT / "data" / "utterances_hansard.csv"]  # Hansard (#32) is optional
 INDEX = ROOT / "data" / "index" / "bm25"
 MIN_WORDS = 5  # "Hear! Hear!" and "Order!" stay in the table but are not searchable
 
@@ -32,8 +32,13 @@ def _tokens(texts: list[str], stem: bool = False) -> list[list[str]]:
     return bm25s.tokenize(texts, stopwords="en", stemmer=stemmer, return_ids=False, show_progress=False)
 
 
-def build(table: Path = TABLE, out: Path = INDEX, stem: bool = False) -> int:
-    utts = [u for u in read_utterances(table) if len(u.text.split()) >= MIN_WORDS]
+def read_tables(tables: list[Path] = TABLES) -> list:
+    """Every utterance table that exists: the corpus to July 2024, then the Daily Report PDFs if parsed."""
+    return [u for t in tables if t.exists() for u in read_utterances(t)]
+
+
+def build(table: Path | None = None, out: Path = INDEX, stem: bool = False) -> int:
+    utts = [u for u in (read_utterances(table) if table else read_tables()) if len(u.text.split()) >= MIN_WORDS]
     retriever = bm25s.BM25()
     retriever.index(_tokens([u.text for u in utts], stem), show_progress=False)
     out.mkdir(parents=True, exist_ok=True)

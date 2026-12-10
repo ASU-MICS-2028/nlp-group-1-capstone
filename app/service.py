@@ -24,6 +24,7 @@ class Service:
         self.mps, self.utts, self.search_fn, self.answer_fn = mps, utterances, search_fn, answer_fn
         self.promises, self.news_fn, self.stance_fn = promises or {}, news_fn, stance_fn
         self.counts = Counter(u.mp_id for u in utterances.values() if u.mp_id)
+        self.last_date = max((u.sitting_date for u in utterances.values()), default="")
 
     def seat_mps(self, mp: MP) -> list[MP]:
         """Everyone who has held this seat since 2005, newest first, one row (their latest) per person."""
@@ -96,7 +97,7 @@ def load_default() -> Service:
     Search is stemmed BM25's top 50 reranked by MiniLM on the CPU (decision 0012)."""
     from sentence_transformers import CrossEncoder
 
-    from pipeline.retrieval.bm25 import search as bm25
+    from pipeline.retrieval.bm25 import read_tables, search as bm25
     from pipeline.retrieval.hybrid import APP_RERANKER, reranked_search
 
     from pipeline.answer.cited import answer
@@ -104,7 +105,7 @@ def load_default() -> Service:
     from pipeline.stance.stance import stance
 
     mps = read_mps(ROOT / "common" / "mps.csv")
-    utts = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv")}
+    utts = {u.utt_id: u for u in read_tables()}
     texts = {u: x.text for u, x in utts.items()}
     search = reranked_search(bm25, texts, CrossEncoder(APP_RERANKER, device="cpu").predict)
     capped = DailyCapped(client, DAILY_CAP_USD, ROOT / "data" / "spend.json")

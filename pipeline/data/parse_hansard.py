@@ -1,0 +1,115 @@
+"""Turn the Daily Report PDFs since August 2024 into a second utterance table (#32, decision 0003).
+
+    uv run python -m pipeline.data.parse_hansard    # reads data/hansard/pdfs/<date>.pdf, writes data/utterances_hansard.csv
+
+The PDFs are downloaded by hand (parliament.gh's robots.txt disallows /epanel/, decision 0005; the list is
+data/hansard/links.csv). Needs poppler's `pdftotext` (brew install poppler / apt install poppler-utils).
+Never commit the PDFs or the table: they stay in git-ignored data/.
+"""
+
+import csv
+import re
+import subprocess
+from pathlib import Path
+
+from common.contracts import MP, Utterance, read_mps
+from pipeline.data.build_corpus import COLUMNS
+from pipeline.data.link_speakers import Linker
+
+ROOT = Path(__file__).resolve().parents[2]
+PDFS = ROOT / "data" / "hansard" / "pdfs"
+OUT = ROOT / "data" / "utterances_hansard.csv"
+
+# A heading starts with a title or a role and ends at the first colon, at most 4 lines down:
+# "Minority Leader (Dr Cassiel Ato\nBaah Forson): Mr Speaker, ..."
+FIRST = ("Mr Mrs Ms Miss Madam Dr Prof Alhaji Hajia Nana Rev Hon Ing Lt Col Maj Capt Brig Gen Some The An "
+         "Minority Majority Chairman Chairperson Deputy First Second Minister Attorney Leader").split()
+PERSONAL = set(FIRST[:16])  # Mr ... Maj: a heading that starts with one names the member directly
+SMALL ={"of", "the", "for", "and", "on", "in", "to", "/", "-", "–"}
+DATE_HEADER = re.compile(r"\d{1,2}(st|nd|rd|th) [A-Z][a-z]+,? \d{4}")
+TIME = re.compile(r"\d{1,2}[.:]\d{2} ?[ap]\.? ?m\.?")
+
+
+def _heading(lines: list[str], i: int) -> tuple[str, str, int] | None:
+    """(speaker, rest of the line after the colon, last line used) if a heading starts at line i."""
+    if not lines[i].split() or lines[i].split()[0] not in FIRST:
+        return None
+    joined = ""
+    for j in range(i, min(i + 4, len(lines))):
+        joined = f"{joined} {lines[j]}".strip()
+        if ":" in lines[j]:
+            who, rest = joined.split(":", 1)
+            outside = re.sub(r"\([^)]*\)", " ", who).split()
+            ok = (len(who) <= 150 and not re.search(r"[,.;?!\"“”]", who) and len(who.split()) <= 16
+                  and all(w[0].isupper() or w in SMALL for w in outside))
+            return (" ".join(who.split()), rest.strip(), j) if ok else None
+    return None
+
+
+def speeches(text: str) -> list[tuple[str, str]]:
+    """(speaker heading, speech) in order. Text before the first heading (contents, front matter) is dropped."""
+    lines = [ln.strip() for ln in text.splitlines()]
+    out, i, skip_title = [], 0, False
+    while i < len(lines):
+        ln = lines[i]
+        h = _heading(lines, i)
+        if h:
+            out.append([h[0], [h[1]] if h[1] else []])
+            i = h[2] + 1
+            continue
+        i += 1
+        if DATE_HEADER.fullmatch(ln):
+            skip_title = True  # the running header: the date, then the section title
+            continue
+        if skip_title and ln:
+            skip_title = False
+            if not re.search(r"[.,;:?!]$", ln):
+                continue
+        # page furniture: column numbers, times, ALL-CAPS section headings
+        if not out or not ln or ln.isdigit() or TIME.fullmatch(ln) or not re.search(r"[a-z]", ln):
+            continue
+        out[-1][1].append(ln)
+    result = []
+    for who, body in out:
+        s = re.sub(r"(\w)- (\w)", r"\1-\2", " ".join(body))  # "Afenyo-\nMarkin"
+        if s:
+            result.append((who, s))
+    return result
+
+
+def who(heading: str) -> str:
+    """The name the linker should see: the one in brackets after a role ("Minority Leader (Dr ...)").
+    The chair stays as it is, so it links as `unknown` like the corpus's "Speaker"."""
+    role = heading.split("(")[0]
+    if role.split() and role.split()[0] in PERSONAL or re.search(r"speaker|chair", role, re.I):
+        return heading  # a named member ("Dr X (NPP — Walewale)"): the linker drops the brackets itself
+    names = [g.strip() for g in re.findall(r"\(([^)]*)\)", heading) if "—" not in g and g.strip() != "MP"]
+    return names[0] if names else heading
+
+
+def build(sittings: dict[str, str], out: Path, mps: list[MP]) -> int:
+    """sittings: ISO date -> the sitting's text."""
+    linker, n = Linker(mps), 0
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(COLUMNS)
+        for day in sorted(sittings):
+            rows = speeches(sittings[day])
+            links = linker.link_sitting(day, [who(s) for s, _ in rows])
+            for seq, ((speaker, text), (mp_id, method)) in enumerate(zip(rows, links), 1):
+                u = Utterance(f"hansard_pdf:{day}:{seq:05d}", day, "hansard_pdf", f"{day}.pdf#{seq}", speaker, mp_id, method, text)
+                w.writerow([u.utt_id, u.sitting_date, u.source, u.source_ref, u.speaker_raw, u.mp_id or "", u.link_method, u.text])
+                n += 1
+    return n
+
+
+def main() -> None:
+    sittings = {p.stem: subprocess.run(["pdftotext", str(p), "-"], capture_output=True, text=True, check=True).stdout
+                for p in sorted(PDFS.glob("*.pdf"))}
+    n = build(sittings, OUT, read_mps(ROOT / "common" / "mps.csv"))
+    print(f"wrote {n} utterances from {len(sittings)} sittings to {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

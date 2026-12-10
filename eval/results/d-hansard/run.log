@@ -1,0 +1,11 @@
+wrote 56135 utterances from 214 sittings to data/utterances_hansard.csv
+indexed 377774 speeches into data/index/bm25
+uv run python -m pipeline.retrieval.bm25  24.75s user 0.79s system 97% cpu 26.202 total
+  11.08  hansard_pdf:2026-11-06:00015
+  10.74  hansard_pdf:2026-06-24:00136
+  10.43  hansard_pdf:2025-03-12:00012
+  10.42  hansard_pdf:2026-02-06:00046
+  10.22  hansard_pdf:2025-03-07:00211
+   5.20  hansard_pdf:2025-03-28:00338
+   3.32  hansard_pdf:2025-03-28:00340
+   3.16  hansard_pdf:2024-09-03:00055

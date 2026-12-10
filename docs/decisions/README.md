@@ -20,3 +20,4 @@ Every choice others should know about, one numbered file each, from [`TEMPLATE.m
 | [The app searches with stemmed BM25 reranked by MiniLM](0012-app-search-bm25-stem-minilm.md) | Accepted | 2026-12-09 |
 | [A smaller, zero-shot stance and topics stage, built by Joseph](0013-zero-shot-stance-and-topics.md) | Accepted | 2026-12-10 |
 | [Eric takes the report sections from Bernard and Alice; Joseph takes the Hansard PDFs](0014-work-split-dec10.md) | Accepted | 2026-12-10 |
+| [Add the Daily Report PDFs since July 2024, and move the VM to e2-standard-2](0015-daily-reports-and-bigger-vm.md) | Accepted | 2026-12-10 |
