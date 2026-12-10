@@ -104,3 +104,14 @@ def test_stances_label_each_speech_and_failures_are_left_out():
 
 def test_last_date_is_the_newest_sitting_we_have():
     assert svc().last_date == "2022-01-01"
+
+
+def test_promises_from_corpus_and_daily_reports_merge_newest_first(tmp_path):
+    import json
+    from app.service import load_promises
+    for folder, date in (("promises", "2019-03-05"), ("promises_hansard", "2025-06-01")):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "pledges.jsonl").write_text(json.dumps(
+            {"pledge_id": f"x:{date}:00001#1", "utt_id": f"x:{date}:00001", "mp_id": "murtala", "date": date}) + "\n")
+    got = load_promises(tmp_path / "promises", tmp_path / "promises_hansard", tmp_path / "missing")
+    assert [p["date"] for p in got["murtala"]] == ["2025-06-01", "2019-03-05"]

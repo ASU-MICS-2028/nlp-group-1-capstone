@@ -38,3 +38,14 @@ def test_sonnet_checks_with_its_own_way_of_turning_thinking_off():
     from pipeline.promises.extract import VERIFY
     p = request(find([U])[0], VERIFY)["params"]
     assert p["model"] == "claude-sonnet-5-5" and p["thinking"] == {"type": "between_tools"}
+
+
+def test_source_picks_the_table_and_output_folder(monkeypatch):
+    import importlib
+    import pipeline.promises.extract as ex
+    monkeypatch.setenv("PROMISES_SOURCE", "hansard")
+    ex = importlib.reload(ex)
+    assert ex.OUT.name == "promises_hansard" and ex.TABLE.name == "utterances_hansard.csv"
+    monkeypatch.delenv("PROMISES_SOURCE")
+    ex = importlib.reload(ex)
+    assert ex.OUT.name == "promises" and ex.TABLE.name == "utterances_corpus.csv"

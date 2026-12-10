@@ -16,6 +16,7 @@ Every number comes from a saved run in [`eval/results/`](eval/results/README.md)
 | Cited answers | 63/63 claims cite a retrieved speech; 58/63 supported; 3/3 off-topic questions refused | [g-cited-answers](eval/results/g-cited-answers/run.md) |
 | RAG vs MeMo | claims a speech supports: RAG 75–82%, MeMo 2–3%; MeMo answered questions with no answer in the record | [m-rag-vs-memo](eval/results/m-rag-vs-memo/run.md) |
 | Promise tracking | pledge precision 0.75, recall 0.86; follow-up link precision 0.78 | [p-promises](eval/results/p-promises/run.md) |
+| Promises in the Daily Reports | 819 candidates → 119 pledges from 38 MPs (Sonnet-confirmed), 114 later mentions; US$0.44 | [p-promises-hansard](eval/results/p-promises-hansard/run.md) |
 | Location → MP | right seat in the list 62.5%; exact 50% (48 places) | [a-find-mp-verified](eval/results/a-find-mp-verified/run.md) |
 | Stance toward the government | macro-F1 vs Opus labels: Haiku zero-shot 0.85 (0.79 before it was told who governed on the date), DeBERTa NLI zero-shot 0.54 (120 speeches) | [c-stance](eval/results/c-stance/run.md) |
 | Topics over time | zero-shot bge-base: a named topic is right about 6 in 10 times | [c-topics](eval/results/c-topics/run.md) |
