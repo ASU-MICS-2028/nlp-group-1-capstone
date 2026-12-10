@@ -149,7 +149,7 @@ for i, (h, u) in enumerate(results, 1):
     lean = f" · {STANCE[leans[u.utt_id][0]]}" if u.utt_id in leans else ""
     with st.expander(f"[{i}] {u.sitting_date} · {u.speaker_raw}{lean}", expanded=i <= 2):
         st.write(u.text if len(u.text) < 1500 else u.text[:1500] + "…")
-        st.caption(f"Source: Parliament of Ghana Hansard, sitting of {u.sitting_date} (corpus record {u.source_ref})")
+        st.caption(f"Source: Parliament of Ghana Hansard, sitting of {u.sitting_date} ({'Daily Report' if u.source == 'hansard_pdf' else 'corpus record'} {u.source_ref})")
 
 st.divider()
 st.caption("Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the "
