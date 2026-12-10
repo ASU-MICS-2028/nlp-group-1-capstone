@@ -39,4 +39,5 @@ One file per merged PR: what changed, who did it, the issue, and **how AI was us
 | [team.md: say who built slots D and G](74-team-md-say-who-built-slots-d-and-g.md) | Joseph Etse. | #74 | Claude Code checked the change files and PR authors and reworded two rows. |
 | [#74 Work split 10 Dec (decision 0014)](74-work-split-dec10.md) | Joseph (lead), with Claude. | #74 | Claude drafted the decision from Joseph's instruction. |
 | [Retrieval: BM25, stemming, dense, hybrid, rerankers compared (#8)](8-retrieval.md) | Joseph Etse (slot R). | #8 | Claude (an agent, then the main session) wrote the scorer, the retrieval code and the GPU job, and ran both halves. |
+| [Decision 0016: one extension per member, deadline 18 Dec](85-extensions-split.md) | Joseph Etse (chose the extensions and the split). Claude drafted the options, issues and protocol. | #85 | Claude Code proposed extension options, drafted issues #80–#84, decision 0016 and the study protocol. |
 | [R eval set: ~100 labelled questions in eval/questions.csv](9-question-set.md) | Joseph Etse | #9 | A Claude agent did the work in its own worktree; Joseph reviewed the result. |
