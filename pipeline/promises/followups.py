@@ -48,7 +48,8 @@ def parse(text: str) -> dict | None:
 
 def _texts(want: set[str]) -> dict[str, str]:
     csv.field_size_limit(sys.maxsize)
-    return {r["utt_id"]: r["text"] for r in csv.DictReader(open(OUT.parent / "utterances_corpus.csv")) if r["utt_id"] in want}
+    return {r["utt_id"]: r["text"] for t in sorted(OUT.parent.glob("utterances_*.csv"))  # later speeches can be in either table
+            for r in csv.DictReader(open(t)) if r["utt_id"] in want}
 
 
 def submit():

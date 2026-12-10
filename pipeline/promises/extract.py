@@ -5,12 +5,14 @@
     uv run python -m pipeline.promises.extract collect   # results of every batch -> data/promises/pledges.jsonl
     uv run python -m pipeline.promises.extract verify    # Sonnet re-checks Haiku's pledges (pledges_haiku.jsonl kept)
     uv run python -m pipeline.promises.extract collect-verified
+Set PROMISES_SOURCE=hansard to run every step on the Daily Reports (#87): data/utterances_hansard.csv -> data/promises_hansard/.
 
 Output stays in data/ (git-ignored): it quotes the corpus, which is CC BY-NC-ND.
 """
 
 import csv
 import json
+import os
 import sys
 
 from common.contracts import Utterance
@@ -20,7 +22,9 @@ from pipeline.promises.candidates import candidates, sentences
 MODEL = "claude-haiku-5-5"  # $0.10 / $0.50 per million tokens; batch halves it
 VERIFY = "claude-sonnet-5-5"  # $2 / $10: re-checks only what Haiku kept (Haiku alone: 54% precision, run.md)
 PRICE = {MODEL: (0.10, 0.50), VERIFY: (2.00, 10.00)}
-OUT = ROOT / "data" / "promises"
+SOURCE = os.environ.get("PROMISES_SOURCE", "corpus")  # or "hansard": the Daily Reports (#87)
+OUT = ROOT / "data" / ("promises" if SOURCE == "corpus" else f"promises_{SOURCE}")
+TABLE = ROOT / "data" / f"utterances_{SOURCE}.csv"
 SYSTEM = (
     "You read one sentence from a speech in Ghana's Parliament, with the sentences around it. Decide if the sentence "
     "is a concrete pledge: a promise that a specific, checkable thing will be done, such as a named road, school, "
@@ -80,7 +84,7 @@ def parse(text: str) -> dict | None:
 
 def _linked():
     csv.field_size_limit(sys.maxsize)
-    for r in csv.DictReader(open(ROOT / "data" / "utterances_corpus.csv")):
+    for r in csv.DictReader(open(TABLE)):
         if r["mp_id"]:
             yield Utterance(**r)
 

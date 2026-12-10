@@ -77,18 +77,20 @@ class Service:
             return None, f"The news check failed this time ({type(e).__name__})."
 
 
-def load_promises(folder: Path) -> dict[str, list[dict]]:
-    """Pledges by MP, newest first, each with its later mentions in Parliament (issue #25). Empty if not built."""
-    if not (folder / "pledges.jsonl").exists():
-        return {}
-    later: dict[str, list[dict]] = {}
-    if (folder / "followups.jsonl").exists():
-        for f in map(json.loads, open(folder / "followups.jsonl")):
-            later.setdefault(f["pledge_id"], []).append(f)
+def load_promises(*folders: Path) -> dict[str, list[dict]]:
+    """Pledges by MP, newest first, each with its later mentions in Parliament (issue #25). Each folder is one run
+    (the corpus, the Daily Reports, #87); a folder not built yet is skipped."""
     out: dict[str, list[dict]] = {}
-    for p in map(json.loads, open(folder / "pledges.jsonl")):
-        p["followups"] = sorted(later.get(p["pledge_id"], []), key=lambda f: f["utt_id"].split(":")[1])
-        out.setdefault(p["mp_id"], []).append(p)
+    for folder in folders:
+        if not (folder / "pledges.jsonl").exists():
+            continue
+        later: dict[str, list[dict]] = {}
+        if (folder / "followups.jsonl").exists():
+            for f in map(json.loads, open(folder / "followups.jsonl")):
+                later.setdefault(f["pledge_id"], []).append(f)
+        for p in map(json.loads, open(folder / "pledges.jsonl")):
+            p["followups"] = sorted(later.get(p["pledge_id"], []), key=lambda f: f["utt_id"].split(":")[1])
+            out.setdefault(p["mp_id"], []).append(p)
     return {mp: sorted(ps, key=lambda p: p["date"], reverse=True) for mp, ps in out.items()}
 
 
@@ -110,5 +112,5 @@ def load_default() -> Service:
     search = reranked_search(bm25, texts, CrossEncoder(APP_RERANKER, device="cpu").predict)
     capped = DailyCapped(client, DAILY_CAP_USD, ROOT / "data" / "spend.json")
     return Service(mps, utts, search, partial(answer, utterances=utts, client=capped),  # the speeches are already in memory
-                   load_promises(ROOT / "data" / "promises"), partial(check, client=capped),
+                   load_promises(ROOT / "data" / "promises", ROOT / "data" / "promises_hansard"), partial(check, client=capped),
                    partial(stance, client=capped))
