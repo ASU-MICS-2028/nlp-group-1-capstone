@@ -10,11 +10,11 @@ ai-use: Claude wrote the tables from decisions 0001-0002; Joseph checked them
 
 | Person | GitHub | Slot |
 |---|---|---|
-| Bernard Marfo | `adjeibernardmarfo` | D: data and linking (built); from 8 Dec report writing only: #20, part of #21 (decision 0011) |
-| Michael Boadi | `1realMicheal` | from 8 Dec: #7 link checks, #13 answer faithfulness, #62 label checks; #32 scraper if time (decision 0011) |
-| Alice Kara-Acquah | `thealiceiris` | G: cited answers (built); from 8 Dec report writing only: #22, part of #21 (decision 0011) |
-| Eric Sunu | `ElikplimSunu` | C: stance and topics over time |
-| Joseph Etse | `josetseph` | A: MP lists, location → MP, the app; R: retrieval; M: RAG vs MeMo (decision 0009); also lead, report assembly and slides |
+| Bernard Marfo | `adjeibernardmarfo` | D: data and linking (built); no open tasks from 10 Dec (decision 0014) |
+| Michael Boadi | `1realMicheal` | from 8 Dec: #7 link checks, #13 answer faithfulness, #62 label checks (decisions 0011, 0014) |
+| Alice Kara-Acquah | `thealiceiris` | G: cited answers (built); no open tasks from 10 Dec (decision 0014) |
+| Eric Sunu | `ElikplimSunu` | C: stance and topics (Joseph's smaller version merged, decision 0013); from 10 Dec report sections #20, #21, #22 (decision 0014) |
+| Joseph Etse | `josetseph` | A: MP lists, location → MP, the app; R: retrieval; M: RAG vs MeMo (decision 0009); also lead, report assembly and slides; #32 Hansard PDFs from 10 Dec (decision 0014) |
 
 Bernard took data as he proposed; the other slots were drawn at random (decision 0002). From 2026-12-06 Joseph holds R and M so nobody waits on anybody (decision 0009).
 
