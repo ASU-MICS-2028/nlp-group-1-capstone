@@ -15,7 +15,7 @@
 
 We also ran a research comparison the app does not use: **RAG against MeMo** ("Memory as a Model", 2026), which stores a corpus in a fine-tuned small model instead of a search index.
 
-*[Stance and topics over time (Eric, #14–#16) goes here when it lands.]*
+7. **Stance and topics** (decision 0013). Haiku 5.5 labels each speech an answer shows as backing, criticising or taking no side on the government's handling of the question. A bge-base embedding sorts every linked speech into the nearest of 15 fixed topics (or "procedure") for a per-MP chart by year.
 
 ## 3.2 How we evaluated
 
@@ -55,6 +55,10 @@ The reranker beats stemmed BM25 on 71 questions and loses on 16 (sign test, p = 
 | RAG 1xN, filtered to the MP (as the app) | 16 | 81/103 (79%) |
 
 At this scale, MeMo makes things up fluently. It gives every answer a date and quote-like detail, often with the right MP and topic, but the content is blended or invented. It answered both questions that have no answer in the record, which every RAG system refused. Passing the memory gate did not predict usefulness, because new wording got confident inventions anyway. Distractor speeches cut RAG's support rate from 82% to 75%. The MP filter matters most: 16 of 22 correct or partly correct against 10 without it. Our MeMo is much smaller than the paper's (1.5B with LoRA), so this is a result about MeMo at coursework scale, not a refutation. The size of the gap, 2–3% against 75–82%, is still far outside what 22 questions could produce by chance.
+
+**Stance** (`c-stance`, 120 on-topic speeches, 8 per topic, labelled by Opus). Haiku zero-shot reaches macro-F1 0.79. Zero-shot DeBERTa-v3-large NLI reaches 0.52, and always answering "neutral" 0.17. Haiku never confuses backing with criticising; its main error is reading criticism into neutral speeches (11 of 41). The NLI model mixes support and opposition both ways, because parliamentary speech is long and indirect.
+
+**Topics** (`c-topics`, 1,808 speeches labelled by question topic). bge-base gives the right topic for 42.5% of them, bge-small for 27.5%. Seventy per cent of all speeches go to "procedure". When a real topic is named, it is right 60% of the time. Tuning a margin for "procedure" on half the questions raised accuracy on the other half to 56.5%, but it pushed party leaders' procedural remarks into one topic. The test set has no procedural speeches, so it rewarded never choosing "procedure". The app therefore keeps the untuned rule, and the chart is labelled as rough.
 
 **Promise tracking** (`p-promises`, 200 rows judged by Opus). The keyword filter found 2,569 candidate sentences. Haiku alone had a precision of only 0.55, and stricter prompts did not help. Adding Sonnet to re-check only what Haiku kept raised it to 0.75, with recall 0.86 within the candidates, for US$0.90. The filter missed none of 50 real pledges drawn from the sentences it dropped. Later speeches linked to the same pledge reached a precision of 0.78. One finding shaped the page: **226 of the 229 pledges are made on behalf of the government**, by ministers presenting budgets or answering questions. Backbench MPs almost never pledge in the House.
 

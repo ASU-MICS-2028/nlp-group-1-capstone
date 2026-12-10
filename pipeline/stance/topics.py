@@ -5,7 +5,7 @@ common/topics.csv, or to "procedure", by embedding similarity. No training and n
 
 The GPU half runs on Modal (deploy/modal_gpu.py):
     python repo/pipeline/stance/topics.py --table /vol/in/utterances_corpus.csv --out /vol/topics
-Then, locally: uv run python -m pipeline.stance.topics --counts data/topics/assign_bge-base.csv
+Then, locally: uv run python -m pipeline.stance.topics --counts data/topics --margin <from c-topics/margin.json>
 """
 
 import argparse
@@ -95,10 +95,14 @@ def _gpu(table: Path, out: Path) -> None:
         print(short, len(got), "speeches", flush=True)
 
 
-def _write_counts(assignments: Path, table: Path, out: Path = COUNTS) -> None:
+def _write_counts(folder: Path, model: str, margin: float, table: Path, out: Path = COUNTS) -> None:
+    import numpy as np
+
     from common.contracts import read_utterances
 
-    topic = {r["utt_id"]: r["topic"] for r in csv.DictReader(open(assignments))}
+    ids = [r["utt_id"] for r in csv.DictReader(open(folder / f"assign_{model}.csv"))]
+    got = pick(np.load(folder / f"sims_{model}.npy").astype(np.float32), topic_texts()[0], margin)
+    topic = {u: t for u, (t, _) in zip(ids, got)}
     counts = count_by_year((u.utt_id, u.mp_id, u.sitting_date, topic[u.utt_id])
                            for u in read_utterances(table) if u.utt_id in topic)
     with open(out, "w", newline="") as f:
@@ -114,6 +118,8 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--table", type=Path, default=ROOT / "data" / "utterances_corpus.csv")
     a.add_argument("--out", type=Path)
-    a.add_argument("--counts", type=Path, help="an assign_*.csv: write common/topic_counts.csv from it")
+    a.add_argument("--counts", type=Path, help="folder with the GPU output: write common/topic_counts.csv from it")
+    a.add_argument("--model", default="bge-base")
+    a.add_argument("--margin", type=float, default=0.0, help="chosen in eval/results/c-topics/margin.json")
     args = a.parse_args()
-    _write_counts(args.counts, args.table) if args.counts else _gpu(args.table, args.out)
+    _write_counts(args.counts, args.model, args.margin, args.table) if args.counts else _gpu(args.table, args.out)
