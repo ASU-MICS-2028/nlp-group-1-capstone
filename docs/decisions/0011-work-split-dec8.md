@@ -1,6 +1,6 @@
 ---
 title: Michael takes the hands-on work; Bernard and Alice keep only report writing
-status: Accepted
+status: Superseded by 0014
 date: 2026-12-08
 decided-by: Joseph (lead), for the group
 ai-use: Claude proposed the split from the open issues; Joseph asked for it

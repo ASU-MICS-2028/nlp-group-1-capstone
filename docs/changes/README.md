@@ -33,5 +33,6 @@ One file per merged PR: what changed, who did it, the issue, and **how AI was us
 | [#68 News-check sample on 20 pledges; fix checks that never searched](68-news-sample.md) | Joseph (lead), with Claude. | #68 | Claude ran the sample, found and fixed the failure, and wrote the run record. |
 | [#70 Report outline and Solution and Evaluation draft](70-report-solution.md) | Joseph (lead), with Claude. | #70 | Claude drafted the section from the saved run records; Joseph reviews before assembly. |
 | [#72 Zero-shot stance and topics (smaller C stage)](72-stance-topics.md) | Joseph (lead), with Claude. | #72 | Claude built and evaluated the stage; Joseph chose to build the smaller version on 9 Dec. |
+| [#74 Work split 10 Dec (decision 0014)](74-work-split-dec10.md) | Joseph (lead), with Claude. | #74 | Claude drafted the decision from Joseph's instruction. |
 | [Retrieval: BM25, stemming, dense, hybrid, rerankers compared (#8)](8-retrieval.md) | Joseph Etse (slot R). | #8 | Claude (an agent, then the main session) wrote the scorer, the retrieval code and the GPU job, and ran both halves. |
 | [R eval set: ~100 labelled questions in eval/questions.csv](9-question-set.md) | Joseph Etse | #9 | A Claude agent did the work in its own worktree; Joseph reviewed the result. |
