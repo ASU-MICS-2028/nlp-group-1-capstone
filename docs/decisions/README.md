@@ -18,3 +18,4 @@ Every choice others should know about, one numbered file each, from [`TEMPLATE.m
 | [Promise tracking is in scope, as evidence only, with cached live news checks](0010-promise-tracking-in-scope.md) | Accepted | 2026-12-06 |
 | [Michael takes the hands-on work; Bernard and Alice keep only report writing](0011-work-split-dec8.md) | Accepted | 2026-12-08 |
 | [The app searches with stemmed BM25 reranked by MiniLM](0012-app-search-bm25-stem-minilm.md) | Accepted | 2026-12-09 |
+| [A smaller, zero-shot stance and topics stage, built by Joseph](0013-zero-shot-stance-and-topics.md) | Accepted | 2026-12-10 |

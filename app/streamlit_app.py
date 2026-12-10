@@ -17,6 +17,7 @@ from app.find_mp import find_mp  # noqa: E402
 from app.service import ROOT, load_default  # noqa: E402
 from common.contracts import read_topics  # noqa: E402
 from pipeline.promises.news import saved  # noqa: E402
+from pipeline.stance.topics import COUNTS, topics  # noqa: E402
 
 st.set_page_config(page_title="What Did My MP Say?", page_icon="🇬🇭", layout="centered")
 
@@ -77,6 +78,16 @@ if svc.speech_count(mp.mp_id) == 0:
                            format_func=lambda m: f"{m.name} ({m.party}), until {(m.end_date or 'now')[:4]}")
 st.caption(f"{svc.speech_count(speaker.mp_id):,} speeches on record from {speaker.name}.")
 
+# Most-discussed topics by year (decision 0013): counts only, from common/topic_counts.csv
+top = topics(speaker.mp_id)[:5] if COUNTS.exists() else []
+if top:
+    with st.expander(f"What {speaker.name.split()[0]} spoke about most, year by year"):
+        years = sorted({y for _, c in top for y in c})
+        st.bar_chart({t: [c.get(y, 0) for y in years] for t, c in top} | {"year": [str(y) for y in years]}, x="year")
+        st.caption("Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines "
+                   "and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, "
+                   "so read this as a rough picture.")
+
 # 3. Promises made in Parliament, and the evidence since (issue #25, decision 0010). Evidence only, never a verdict.
 STATUS = {"done": "✅ reported done", "in_progress": "🚧 reported in progress", "not_done": "⛔ reported not done",
           "repeated": "🔁 promised again", "unclear": "❔ unclear"}
@@ -128,9 +139,15 @@ if answer:
 elif note:
     st.caption(note)
 
+STANCE = {"support": "🟢 backs the government", "oppose": "🔴 criticises the government", "neutral": "⚪ no clear side"}
+leans = svc.stances(question, results)
 st.markdown("#### What they said")
+if leans:
+    st.caption("Next to each speech: where the speaker stands on the government's handling of your question, as read by AI. "
+               "It agrees with a stronger AI model on about 8 in 10 speeches; read the speech to be sure.")
 for i, (h, u) in enumerate(results, 1):
-    with st.expander(f"[{i}] {u.sitting_date} · {u.speaker_raw}", expanded=i <= 2):
+    lean = f" · {STANCE[leans[u.utt_id][0]]}" if u.utt_id in leans else ""
+    with st.expander(f"[{i}] {u.sitting_date} · {u.speaker_raw}{lean}", expanded=i <= 2):
         st.write(u.text if len(u.text) < 1500 else u.text[:1500] + "…")
         st.caption(f"Source: Parliament of Ghana Hansard, sitting of {u.sitting_date} (corpus record {u.source_ref})")
 

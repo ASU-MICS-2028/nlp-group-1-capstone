@@ -3,6 +3,7 @@
 import json
 import re
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 
@@ -19,9 +20,9 @@ def _seat(name: str) -> str:
 
 class Service:
     def __init__(self, mps: list[MP], utterances: dict[str, Utterance], search_fn, answer_fn=None,
-                 promises: dict[str, list[dict]] | None = None, news_fn=None):
+                 promises: dict[str, list[dict]] | None = None, news_fn=None, stance_fn=None):
         self.mps, self.utts, self.search_fn, self.answer_fn = mps, utterances, search_fn, answer_fn
-        self.promises, self.news_fn = promises or {}, news_fn
+        self.promises, self.news_fn, self.stance_fn = promises or {}, news_fn, stance_fn
         self.counts = Counter(u.mp_id for u in utterances.values() if u.mp_id)
 
     def seat_mps(self, mp: MP) -> list[MP]:
@@ -49,6 +50,19 @@ class Service:
         except Exception as e:  # a bad key, a timeout, a refusal: show the speeches anyway
             return None, f"The summary could not be written this time ({type(e).__name__}). The speeches below are the source."
 
+    def stances(self, question: str, found: list[tuple[Hit, Utterance]]) -> dict[str, tuple[str, float]]:
+        """Stance of each speech toward the government on the question (decision 0013); a failed one is left out."""
+        if self.stance_fn is None:
+            return {}
+
+        def one(u):
+            try:
+                return u.utt_id, self.stance_fn(u.text, question)
+            except Exception:  # the cap, a timeout: the speech is still shown, just without a label
+                return u.utt_id, None
+
+        with ThreadPoolExecutor(8) as pool:
+            return {k: v for k, v in pool.map(one, [u for _, u in found]) if v}
 
     def news(self, pledge: dict) -> tuple[dict | None, str]:
         """(saved or fresh news check, note for the reader). Never raises, like cited_answer."""
@@ -87,6 +101,7 @@ def load_default() -> Service:
 
     from pipeline.answer.cited import answer
     from pipeline.promises.news import check
+    from pipeline.stance.stance import stance
 
     mps = read_mps(ROOT / "common" / "mps.csv")
     utts = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv")}
@@ -94,4 +109,5 @@ def load_default() -> Service:
     search = reranked_search(bm25, texts, CrossEncoder(APP_RERANKER, device="cpu").predict)
     capped = DailyCapped(client, DAILY_CAP_USD, ROOT / "data" / "spend.json")
     return Service(mps, utts, search, partial(answer, utterances=utts, client=capped),  # the speeches are already in memory
-                   load_promises(ROOT / "data" / "promises"), partial(check, client=capped))
+                   load_promises(ROOT / "data" / "promises"), partial(check, client=capped),
+                   partial(stance, client=capped))

@@ -74,3 +74,10 @@ def test_cost_counts_web_searches():
     from common.llm import cost_usd
     u = NS(input_tokens=1_000_000, output_tokens=0, server_tool_use=NS(web_search_requests=3))
     assert cost_usd(u) == 4.00 + 0.03
+
+
+def test_daily_cap_prices_haiku_calls_at_haiku_rates(tmp_path):
+    inner = __import__("types").SimpleNamespace(messages=FakeMessages())
+    capped = llm.DailyCapped(lambda: inner, cap_usd=1.0, ledger=tmp_path / "spend.json", today=lambda: "2026-12-09")
+    capped.messages.create(model=llm.HAIKU)
+    assert __import__("json").loads((tmp_path / "spend.json").read_text()) == {"2026-12-09": pytest.approx(0.01)}
