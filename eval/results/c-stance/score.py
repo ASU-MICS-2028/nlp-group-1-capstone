@@ -1,5 +1,5 @@
 """Score stance methods against the reference labels in labels.csv (#72): Opus 5.5. Where a person filled the
-`person` column (#80), `vs_person` also scores Opus, Haiku and NLI against the person. Macro-F1 over support / oppose / neutral, plus accuracy and the confusion matrix.
+`person` column, `vs_person` also scores Opus, Haiku and NLI against the person. Macro-F1 over support / oppose / neutral, plus accuracy and the confusion matrix.
 
     uv run python eval/results/c-stance/score.py > eval/results/c-stance/scores.json
 """
@@ -33,7 +33,7 @@ for name, pred in {"haiku": [r["haiku"] for r in rows], "deberta_nli": [nli[r["p
                  "accuracy": round(sum(g == p for g, p in zip(gold, pred)) / len(gold), 3),
                  "confusion (reference -> predicted)": {g: {p: sum(a == g and b == p for a, b in zip(gold, pred))
                                                             for p in LABELS} for g in LABELS}}
-# A person's labels (#80, the `person` column) check the machines, Opus included, on the rows they filled
+# A person's labels (the `person` column) check the machines, Opus included, on the rows they filled
 had = [r for r in rows if r["person"]]
 if had:
     person = [r["person"] for r in had]
