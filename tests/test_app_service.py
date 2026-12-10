@@ -88,3 +88,15 @@ def test_news_check_out_of_budget_says_so():
     s = Service(MPS, UTTS, fake_search, news_fn=broke)
     result, note = s.news({"pledge_id": "x"})
     assert result is None and "tomorrow" in note
+
+
+def test_stances_label_each_speech_and_failures_are_left_out():
+    def stance_fn(text, topic):
+        if "again" in text:
+            raise RuntimeError("timeout")
+        return ("oppose", 0.9) if "bad" in text else ("neutral", 0.5)
+
+    s = Service(MPS, UTTS, fake_search, stance_fn=stance_fn)
+    found = s.speeches("murtala", "roads") + s.speeches("inusah", "roads")
+    assert s.stances("roads", found) == {"corpus:2022-01-01:00001": ("oppose", 0.9)}
+    assert Service(MPS, UTTS, fake_search).stances("roads", found) == {}

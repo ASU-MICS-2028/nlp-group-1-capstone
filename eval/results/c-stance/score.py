@@ -1,0 +1,36 @@
+"""Score stance methods against the reference labels in labels.csv (#72): Opus 5.5, or a person's label in the
+`person` column where filled. Macro-F1 over support / oppose / neutral, plus accuracy and the confusion matrix.
+
+    uv run python eval/results/c-stance/score.py > eval/results/c-stance/scores.json
+"""
+
+import csv
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LABELS = ("support", "oppose", "neutral")
+
+
+def macro_f1(gold: list[str], pred: list[str]) -> float:
+    f1s = []
+    for c in LABELS:
+        tp = sum(g == c and p == c for g, p in zip(gold, pred))
+        fp = sum(g != c and p == c for g, p in zip(gold, pred))
+        fn = sum(g == c and p != c for g, p in zip(gold, pred))
+        f1s.append(2 * tp / (2 * tp + fp + fn) if tp else 0.0)
+    return sum(f1s) / len(f1s)
+
+
+rows = list(csv.DictReader(open(HERE / "labels.csv")))
+nli = {r["pair_id"]: r["stance"] for r in csv.DictReader(open(HERE / "nli.csv"))}
+gold = [r["person"] or r["opus"] for r in rows]
+out = {"pairs": len(rows), "reference": {c: gold.count(c) for c in LABELS},
+       "person_labels": sum(bool(r["person"]) for r in rows)}
+for name, pred in {"haiku": [r["haiku"] for r in rows], "deberta_nli": [nli[r["pair_id"]] for r in rows],
+                   "always_neutral": ["neutral"] * len(rows)}.items():
+    out[name] = {"macro_f1": round(macro_f1(gold, pred), 3),
+                 "accuracy": round(sum(g == p for g, p in zip(gold, pred)) / len(gold), 3),
+                 "confusion (reference -> predicted)": {g: {p: sum(a == g and b == p for a, b in zip(gold, pred))
+                                                            for p in LABELS} for g in LABELS}}
+print(json.dumps(out, indent=1))

@@ -33,15 +33,27 @@ def topic_texts() -> tuple[list[str], list[str]]:
             [QUERY + f"{r['topic']}: {r['description']}" for r in rows] + [QUERY + PROCEDURE_TEXT])
 
 
-def assign(texts: list[str], encode, names: list[str], descriptions: list[str]) -> list[tuple[str, float]]:
-    """`encode(list[str], normalize_embeddings=True) -> array`, e.g. a SentenceTransformer's encode."""
+def similarities(texts: list[str], encode, descriptions: list[str]):
+    """Cosine of each speech's opening to each topic. `encode(list[str], normalize_embeddings=True) -> array`."""
     import numpy as np
 
     t = np.asarray(encode(descriptions, normalize_embeddings=True))
     s = np.asarray(encode([" ".join(x.split()[:WORDS]) for x in texts], normalize_embeddings=True, batch_size=256))
-    sims = s @ t.T
-    best = sims.argmax(1)
-    return [(names[i], float(sims[r, i])) for r, i in enumerate(best)]
+    return s @ t.T
+
+
+def pick(sims, names: list[str], margin: float = 0.0) -> list[tuple[str, float]]:
+    """The nearest topic; "procedure" (the last column) only if it beats the best real topic by more than margin."""
+    best = sims[:, :-1].argmax(1)
+    out = []
+    for r, i in enumerate(best):
+        proc = sims[r, -1] - sims[r, i] > margin
+        out.append((names[-1], float(sims[r, -1])) if proc else (names[i], float(sims[r, i])))
+    return out
+
+
+def assign(texts: list[str], encode, names: list[str], descriptions: list[str], margin: float = 0.0):
+    return pick(similarities(texts, encode, descriptions), names, margin)
 
 
 def count_by_year(rows) -> dict:
@@ -70,8 +82,12 @@ def _gpu(table: Path, out: Path) -> None:
     names, desc = topic_texts()
     assert names[:-1] == read_topics(ROOT / "common" / "topics.csv")
     out.mkdir(parents=True, exist_ok=True)
+    import numpy as np
+
     for short, name in MODELS.items():
-        got = assign([u.text for u in utts], SentenceTransformer(name, device="cuda").encode, names, desc)
+        sims = similarities([u.text for u in utts], SentenceTransformer(name, device="cuda").encode, desc)
+        np.save(out / f"sims_{short}.npy", sims.astype(np.float16))  # for choosing the procedure margin (c-topics)
+        got = pick(sims, names)
         with open(out / f"assign_{short}.csv", "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["utt_id", "topic", "score"])

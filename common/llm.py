@@ -70,7 +70,7 @@ class DailyCapped:
         r = self.inner.messages.create(**kw)
         with self.lock:
             spent = self._spent()
-            spent[self.today()] = spent.get(self.today(), 0.0) + cost_usd(r.usage)
+            spent[self.today()] = spent.get(self.today(), 0.0) + cost_usd(r.usage, kw.get("model") if kw.get("model") in PRICE_PER_MTOK else MODEL)
             self.ledger.parent.mkdir(parents=True, exist_ok=True)
             self.ledger.write_text(json.dumps(spent, indent=1))
         return r

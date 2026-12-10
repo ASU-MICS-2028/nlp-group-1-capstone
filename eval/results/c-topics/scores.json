@@ -1,0 +1,176 @@
+{
+ "bge-base": {
+  "labelled_speeches": 1808,
+  "accuracy": 0.425,
+  "labelled_sent_to_procedure": 534,
+  "all_speeches": 168289,
+  "share_procedure": 0.699,
+  "per_topic": {
+   "agriculture": {
+    "n": 159,
+    "accuracy": 0.591
+   },
+   "corruption and accountability": {
+    "n": 121,
+    "accuracy": 0.066
+   },
+   "economy and budget": {
+    "n": 220,
+    "accuracy": 0.686
+   },
+   "education": {
+    "n": 71,
+    "accuracy": 0.239
+   },
+   "energy and electricity": {
+    "n": 172,
+    "accuracy": 0.483
+   },
+   "foreign affairs and trade": {
+    "n": 100,
+    "accuracy": 0.07
+   },
+   "galamsey and environment": {
+    "n": 132,
+    "accuracy": 0.424
+   },
+   "health": {
+    "n": 95,
+    "accuracy": 0.379
+   },
+   "housing": {
+    "n": 79,
+    "accuracy": 0.316
+   },
+   "jobs and youth": {
+    "n": 134,
+    "accuracy": 0.291
+   },
+   "local government and decentralisation": {
+    "n": 100,
+    "accuracy": 0.67
+   },
+   "roads and transport": {
+    "n": 111,
+    "accuracy": 0.315
+   },
+   "security and policing": {
+    "n": 111,
+    "accuracy": 0.468
+   },
+   "sports and culture": {
+    "n": 147,
+    "accuracy": 0.381
+   },
+   "water and sanitation": {
+    "n": 122,
+    "accuracy": 0.352
+   }
+  },
+  "assigned_overall": {
+   "procedure": 117583,
+   "agriculture": 10170,
+   "economy and budget": 8516,
+   "local government and decentralisation": 6757,
+   "energy and electricity": 5778,
+   "roads and transport": 4754,
+   "health": 2707,
+   "galamsey and environment": 2470,
+   "security and policing": 1872,
+   "water and sanitation": 1667,
+   "jobs and youth": 1332,
+   "housing": 1101,
+   "education": 1093,
+   "corruption and accountability": 955,
+   "foreign affairs and trade": 784,
+   "sports and culture": 750
+  }
+ },
+ "bge-small": {
+  "labelled_speeches": 1808,
+  "accuracy": 0.275,
+  "labelled_sent_to_procedure": 225,
+  "all_speeches": 168289,
+  "share_procedure": 0.559,
+  "per_topic": {
+   "agriculture": {
+    "n": 159,
+    "accuracy": 0.258
+   },
+   "corruption and accountability": {
+    "n": 121,
+    "accuracy": 0.14
+   },
+   "economy and budget": {
+    "n": 220,
+    "accuracy": 0.295
+   },
+   "education": {
+    "n": 71,
+    "accuracy": 0.169
+   },
+   "energy and electricity": {
+    "n": 172,
+    "accuracy": 0.413
+   },
+   "foreign affairs and trade": {
+    "n": 100,
+    "accuracy": 0.05
+   },
+   "galamsey and environment": {
+    "n": 132,
+    "accuracy": 0.341
+   },
+   "health": {
+    "n": 95,
+    "accuracy": 0.2
+   },
+   "housing": {
+    "n": 79,
+    "accuracy": 0.253
+   },
+   "jobs and youth": {
+    "n": 134,
+    "accuracy": 0.276
+   },
+   "local government and decentralisation": {
+    "n": 100,
+    "accuracy": 0.98
+   },
+   "roads and transport": {
+    "n": 111,
+    "accuracy": 0.072
+   },
+   "security and policing": {
+    "n": 111,
+    "accuracy": 0.171
+   },
+   "sports and culture": {
+    "n": 147,
+    "accuracy": 0.068
+   },
+   "water and sanitation": {
+    "n": 122,
+    "accuracy": 0.246
+   }
+  },
+  "assigned_overall": {
+   "procedure": 94093,
+   "local government and decentralisation": 49193,
+   "corruption and accountability": 3931,
+   "energy and electricity": 3916,
+   "economy and budget": 2518,
+   "agriculture": 2321,
+   "housing": 1957,
+   "galamsey and environment": 1874,
+   "jobs and youth": 1712,
+   "health": 1385,
+   "water and sanitation": 1233,
+   "foreign affairs and trade": 1208,
+   "roads and transport": 1074,
+   "education": 978,
+   "security and policing": 732,
+   "sports and culture": 164
+  }
+ }
+}

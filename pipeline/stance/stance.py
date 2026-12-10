@@ -23,7 +23,9 @@ MAX_CHARS = 4000
 
 
 def request(text: str, topic: str, model: str = HAIKU) -> dict:
-    return {"model": model, "max_tokens": 200, "thinking": {"type": "disabled"}, "system": DEFINITION,
+    # Haiku runs out of tokens thinking before the JSON (promise tracking), so it is off; Opus refuses "disabled"
+    thinking = {"thinking": {"type": "disabled"}} if model == HAIKU else {}
+    return {"model": model, "max_tokens": 200 if model == HAIKU else 2000, **thinking, "system": DEFINITION,
             "messages": [{"role": "user", "content": f"Topic: {topic}\n\nSpeech:\n{text[:MAX_CHARS]}"}],
             "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}}}
 

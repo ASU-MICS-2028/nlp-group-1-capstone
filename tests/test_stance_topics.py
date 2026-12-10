@@ -46,3 +46,13 @@ def test_stance_returns_label_and_confidence():
     api = FakeClaude({"stance": "oppose", "confidence": 0.8})
     assert stance("The roads are a disgrace.", "roads and transport", client=api) == ("oppose", 0.8)
     assert "roads and transport" in api.kw["messages"][0]["content"]
+
+
+def test_pick_sends_to_procedure_only_when_it_wins_by_the_margin():
+    from pipeline.stance.topics import pick
+
+    names = ["roads", "health", PROCEDURE]
+    sims = np.array([[0.50, 0.40, 0.55],   # procedure wins by 0.05
+                     [0.50, 0.40, 0.70]])  # procedure wins by 0.20
+    assert [t for t, _ in pick(sims, names, margin=0.0)] == [PROCEDURE, PROCEDURE]
+    assert [t for t, _ in pick(sims, names, margin=0.1)] == ["roads", PROCEDURE]
