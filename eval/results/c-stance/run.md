@@ -2,13 +2,13 @@
 title: Zero-shot stance toward the government, Haiku vs DeBERTa NLI
 stage: C
 owner: Joseph (run by Claude)
-metric: "macro-F1 vs Opus labels on 120 speeches: Haiku 5.5 zero-shot 0.792, DeBERTa-v3-large zero-shot NLI 0.522, always-neutral 0.170"
+metric: "macro-F1 vs Opus labels on 120 speeches, both told the date and the party in government: Haiku 5.5 zero-shot 0.849, DeBERTa-v3-large zero-shot NLI 0.538, always-neutral 0.154"
 ---
 
 # Zero-shot stance toward the government
 
 - **Issue:** #72 (the smaller version of #14/#15, decision 0013)
-- **Commands:** `uv run python eval/results/c-stance/sample.py` (seed 72) → `uv run python eval/results/c-stance/label.py` → on Modal, `nli_modal.py` (in the `c-run` job, see `../c-topics/run.md`) → `uv run python eval/results/c-stance/score.py > scores.json`
+- **Commands:** `uv run python eval/results/c-stance/sample.py` (seed 72) → `uv run python eval/results/c-stance/label.py` (v2 passes each speech's date) → on Modal, `nli_modal.py` (in the `c-run` job, see `../c-topics/run.md`) → `uv run python eval/results/c-stance/score.py > scores.json`
 - **Data:** `pairs.csv`: 8 speeches per topic, 120 in all, each one the question set (`eval/questions.csv`) marks relevant to a question on that topic, so every speech is on its topic. IDs only.
 - **Task:** support / oppose / neutral toward the **government's** policy, actions or record on the topic, as the speaker's own position (`pipeline/stance/stance.py`, `DEFINITION`). "Stance toward a topic" alone has no meaning for a topic like health; in Ghana's Parliament the real divide is backing or criticising the government.
 - **Reference:** Opus 5.5 with the same prompt (low effort). A `person` column in `labels.csv` overrides it where filled; none filled yet.
@@ -18,27 +18,30 @@ metric: "macro-F1 vs Opus labels on 120 speeches: Haiku 5.5 zero-shot 0.792, DeB
 
 ## Result
 
-Reference labels: 38 support, 41 oppose, 41 neutral.
+**v2 (10 Dec, the current prompt):** the prompt now gives the speech's date and the party in government then, and says that attacking an earlier government while defending this one is support. Without it, Haiku read Finance Minister Ato Forson defending the new NDC government on galamsey (28 Mar 2025) as opposing the government (`date_check.log`: oppose without the date, support with it). Opus and Haiku were both re-run on the same 120 pairs (US$0.64); the dates changed 11 of Opus's labels and 15 of Haiku's. v1 files are kept as `labels_v1.csv`, `calls_v1.log`, `scores_v1.json`.
 
-| Method | Macro-F1 | Accuracy |
-|---|---|---|
-| **Haiku 5.5, zero-shot** | **0.792** | **0.792** |
-| DeBERTa-v3-large NLI, zero-shot | 0.522 | 0.533 |
-| Always "neutral" | 0.170 | 0.342 |
+Reference labels (v2): 41 support, 43 oppose, 36 neutral.
 
-Haiku's errors (rows: reference, columns: Haiku):
+| Method | Macro-F1 v2 (with date) | Accuracy v2 | Macro-F1 v1 (no date) |
+|---|---|---|---|
+| **Haiku 5.5, zero-shot** | **0.849** | **0.850** | 0.792 |
+| DeBERTa-v3-large NLI, zero-shot (never sees the date) | 0.538 | 0.550 | 0.522 |
+| Always "neutral" | 0.154 | 0.300 | 0.170 |
+
+Haiku's errors, v2 (rows: reference, columns: Haiku):
 
 | | support | oppose | neutral |
 |---|---|---|---|
-| support | 31 | 3 | 4 |
-| oppose | 0 | 37 | 4 |
-| neutral | 3 | 11 | 27 |
+| support | 36 | 2 | 3 |
+| oppose | 1 | 36 | 6 |
+| neutral | 2 | 4 | 30 |
 
 ## What it shows
 
-- **Haiku is the app's stance method** (decision 0013): 0.79 macro-F1 for about US$0.0001 a speech, fast enough to label the 8 speeches of an answer live.
-- **Haiku's main error is reading criticism into neutral speeches** (11 of 41). It never confuses oppose with support. For the reader that means "criticises" is sometimes too strong; "backs" is reliable (31 of 34 Haiku "support" labels are right).
-- **Zero-shot NLI is far weaker** (0.52) and mixes support with oppose both ways (8 each way). Parliamentary speech is long and indirect; an NLI model trained on short premises loses the speaker's position.
+- **Haiku is the app's stance method** (decision 0013): 0.85 macro-F1 for about US$0.0001 a speech, fast enough to label the 8 speeches of an answer live.
+- **"The government" has to be pinned to a date.** Power changed hands in 2009, 2017 and 2025, so the same words ("this government failed on galamsey") back or attack the government depending on when they were said. Giving the date lifted agreement from 0.79 to 0.85.
+- **Support and oppose are rarely swapped** (3 of 120); most errors are between a side and neutral. In v1 the main error was reading criticism into neutral speeches (11 of 41); in v2 it is 4 of 36.
+- **Zero-shot NLI is far weaker** (0.54) and mixes support with oppose both ways (10 and 9). Parliamentary speech is long and indirect; an NLI model trained on short premises loses the speaker's position.
 
 ## Limits
 

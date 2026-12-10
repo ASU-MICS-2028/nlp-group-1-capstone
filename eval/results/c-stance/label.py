@@ -21,12 +21,13 @@ from pipeline.stance.stance import request  # noqa: E402
 api = client()
 pairs = list(csv.DictReader(open(HERE / "pairs.csv")))
 want = {p["utt_id"] for p in pairs}
-text = {u.utt_id: u.text for u in read_utterances(ROOT / "data" / "utterances_corpus.csv") if u.utt_id in want}
+utt = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv") if u.utt_id in want}
 
 
 def one(job):
     p, model = job
-    r = api.messages.create(**request(text[p["utt_id"]], p["topic"], model))
+    u = utt[p["utt_id"]]
+    r = api.messages.create(**request(u.text, p["topic"], model, u.sitting_date))  # v2: with the date (decision 0013 note)
     out = json.loads("".join(b.text for b in r.content if b.type == "text"))
     return p["pair_id"], model, out["stance"], out["confidence"], cost_usd(r.usage, model), r.stop_reason
 

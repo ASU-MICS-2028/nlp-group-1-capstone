@@ -91,7 +91,7 @@ def test_news_check_out_of_budget_says_so():
 
 
 def test_stances_label_each_speech_and_failures_are_left_out():
-    def stance_fn(text, topic):
+    def stance_fn(text, topic, date=None):
         if "again" in text:
             raise RuntimeError("timeout")
         return ("oppose", 0.9) if "bad" in text else ("neutral", 0.5)

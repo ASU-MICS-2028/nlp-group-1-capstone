@@ -58,7 +58,7 @@ class Service:
 
         def one(u):
             try:
-                return u.utt_id, self.stance_fn(u.text, question)
+                return u.utt_id, self.stance_fn(u.text, question, date=u.sitting_date)
             except Exception:  # the cap, a timeout: the speech is still shown, just without a label
                 return u.utt_id, None
 
