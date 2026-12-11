@@ -28,3 +28,5 @@ For each task, note: done / done with help / not done, the time in minutes, and 
 ## After
 
 Only anonymous totals go into this folder: SUS score (mean and range), task success, the trust answers, and the three most common problems. The form's answers stay in the team Drive.
+
+To score: download the form's Sheet as CSV to `data/user_study.csv` (never commit it) and run `uv run python eval/results/u-user-study/score.py > eval/results/u-user-study/scores.json`. It gives the SUS score (0–100; about 68 is average), each task's done / with help / not done and median minutes, and the trust answers. The three most common problems come from reading the "where they got stuck" lines.
