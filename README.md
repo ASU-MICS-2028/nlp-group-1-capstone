@@ -55,6 +55,7 @@ More setup is in [`knowledge/environment.md`](knowledge/environment.md). AI assi
 | `report/` | The report |
 
 Slides live in the group's shared Drive (`NLP-GROUP-1/final project/`).
+The team's copy of `data/` (speeches, index, Daily Report PDFs, promises) is there too, in `NLP-GROUP-1/final project/data/`: copy it into your clone as `data/` instead of rebuilding it. Never commit it.
 
 ## Data and licences
 
