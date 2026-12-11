@@ -1,0 +1,17 @@
+{
+ "own": {
+  "cases": 63,
+  "dropped": 0,
+  "partly": 4
+ },
+ "other_topic": {
+  "cases": 63,
+  "dropped": 62,
+  "partly": 1
+ },
+ "same_topic": {
+  "cases": 63,
+  "dropped": 60,
+  "partly": 1
+ }
+}

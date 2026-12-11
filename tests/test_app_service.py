@@ -115,3 +115,10 @@ def test_promises_from_corpus_and_daily_reports_merge_newest_first(tmp_path):
             {"pledge_id": f"x:{date}:00001#1", "utt_id": f"x:{date}:00001", "mp_id": "murtala", "date": date}) + "\n")
     got = load_promises(tmp_path / "promises", tmp_path / "promises_hansard", tmp_path / "missing")
     assert [p["date"] for p in got["murtala"]] == ["2025-06-01", "2019-03-05"]
+
+
+def test_claim_check_is_optional_and_passes_its_result_through():
+    a = Answer("Roads.", (Claim("Bad roads.", ("corpus:2022-01-01:00001",)),))
+    assert svc().check_claims("roads", a) == (a, set(), "")
+    s = Service(MPS, UTTS, fake_search, verify_fn=lambda q, ans: (Answer("x", ()), {"y"}, "n"))
+    assert s.check_claims("roads", a) == (Answer("x", ()), {"y"}, "n")

@@ -8,7 +8,7 @@ from functools import partial
 from pathlib import Path
 
 from common.contracts import MP, Answer, Hit, Utterance, read_mps, read_utterances
-from common.llm import DailyCapped, SpendCapReached, client
+from common.llm import DailyCapped, SpendCapReached, client, env
 
 ROOT = Path(__file__).resolve().parents[1]
 DAILY_CAP_USD = 2.0  # about 60 answers a day for public visitors (decision 0006: US$100 in total)
@@ -20,9 +20,9 @@ def _seat(name: str) -> str:
 
 class Service:
     def __init__(self, mps: list[MP], utterances: dict[str, Utterance], search_fn, answer_fn=None,
-                 promises: dict[str, list[dict]] | None = None, news_fn=None, stance_fn=None):
+                 promises: dict[str, list[dict]] | None = None, news_fn=None, stance_fn=None, verify_fn=None):
         self.mps, self.utts, self.search_fn, self.answer_fn = mps, utterances, search_fn, answer_fn
-        self.promises, self.news_fn, self.stance_fn = promises or {}, news_fn, stance_fn
+        self.promises, self.news_fn, self.stance_fn, self.verify_fn = promises or {}, news_fn, stance_fn, verify_fn
         self.counts = Counter(u.mp_id for u in utterances.values() if u.mp_id)
         self.last_date = max((u.sitting_date for u in utterances.values()), default="")
 
@@ -50,6 +50,12 @@ class Service:
             return None, "Today's written summaries are used up; they come back tomorrow. The speeches below are the source."
         except Exception as e:  # a bad key, a timeout, a refusal: show the speeches anyway
             return None, f"The summary could not be written this time ({type(e).__name__}). The speeches below are the source."
+
+    def check_claims(self, question: str, answer: Answer) -> tuple[Answer, set[str], str]:
+        """(answer without unsupported claims, partly-supported claim texts, note). Never raises: verify.check catches."""
+        if self.verify_fn is None:
+            return answer, set(), ""
+        return self.verify_fn(question, answer)
 
     def stances(self, question: str, found: list[tuple[Hit, Utterance]]) -> dict[str, tuple[str, float]]:
         """Stance of each speech toward the government on the question (decision 0013); a failed one is left out."""
@@ -102,7 +108,10 @@ def load_default() -> Service:
     from pipeline.retrieval.bm25 import read_tables, search as bm25
     from pipeline.retrieval.hybrid import APP_RERANKER, reranked_search
 
+    from typesafe_sdk import TypeSafeClient
+
     from pipeline.answer.cited import answer
+    from pipeline.answer.verify import MODEL as JEV, check as verify
     from pipeline.promises.news import check
     from pipeline.stance.stance import stance
 
@@ -113,4 +122,13 @@ def load_default() -> Service:
     capped = DailyCapped(client, DAILY_CAP_USD, ROOT / "data" / "spend.json")
     return Service(mps, utts, search, partial(answer, utterances=utts, client=capped),  # the speeches are already in memory
                    load_promises(ROOT / "data" / "promises", ROOT / "data" / "promises_hansard"), partial(check, client=capped),
-                   partial(stance, client=capped))
+                   partial(stance, client=capped), _jev_verify(verify, utts, TypeSafeClient, JEV))
+
+
+def _jev_verify(verify, utts, TypeSafeClient, model):
+    """The claim check, or None (switched off) when no TypeSafe key is set."""
+    key = env("TYPESAFE_API_KEY") or env("TYPESAFE_JEV_API_KEY")
+    if not key:
+        return None
+    jev = TypeSafeClient(model=model, api_key=key, timeout=30.0)
+    return lambda question, ans: verify(question, ans, utts, jev)
