@@ -14,20 +14,23 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
-from common.contracts import read_utterances  # noqa: E402
+from common.contracts import read_mps, read_utterances  # noqa: E402
 from common.llm import HAIKU, MODEL, client, cost_usd  # noqa: E402
 from pipeline.stance.stance import request  # noqa: E402
 
 api = client()
 pairs = list(csv.DictReader(open(HERE / "pairs.csv")))
 want = {p["utt_id"] for p in pairs}
+mps = read_mps(ROOT / "common" / "mps.csv")
 utt = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv") if u.utt_id in want}
 
 
 def one(job):
     p, model = job
     u = utt[p["utt_id"]]
-    r = api.messages.create(**request(u.text, p["topic"], model, u.sitting_date))  # v2: with the date (decision 0013 note)
+    party = next((m.party for m in mps if m.mp_id == u.mp_id and m.start_date <= u.sitting_date <= (m.end_date or "9999")), None)
+    # v3: the speaker and their party too (a 2025 NDC minister blaming the old government read as opposing)
+    r = api.messages.create(**request(u.text, p["topic"], model, u.sitting_date, u.speaker_raw, party))
     out = json.loads("".join(b.text for b in r.content if b.type == "text"))
     return p["pair_id"], model, out["stance"], out["confidence"], cost_usd(r.usage, model), r.stop_reason
 

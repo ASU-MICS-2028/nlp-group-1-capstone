@@ -57,6 +57,10 @@ class Service:
             return answer, set(), ""
         return self.verify_fn(question, answer)
 
+    def party(self, mp_id: str, date: str) -> str | None:
+        """The MP's party on that date (some MPs changed party between parliaments)."""
+        return next((m.party for m in self.mps if m.mp_id == mp_id and m.start_date <= date <= (m.end_date or "9999")), None)
+
     def stances(self, question: str, found: list[tuple[Hit, Utterance]]) -> dict[str, tuple[str, float]]:
         """Stance of each speech toward the government on the question (decision 0013); a failed one is left out."""
         if self.stance_fn is None:
@@ -64,7 +68,8 @@ class Service:
 
         def one(u):
             try:
-                return u.utt_id, self.stance_fn(u.text, question, date=u.sitting_date)
+                return u.utt_id, self.stance_fn(u.text, question, date=u.sitting_date, speaker=u.speaker_raw,
+                                                party=self.party(u.mp_id, u.sitting_date))
             except Exception:  # the cap, a timeout: the speech is still shown, just without a label
                 return u.utt_id, None
 

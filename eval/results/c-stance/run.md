@@ -2,7 +2,7 @@
 title: Zero-shot stance toward the government, Haiku vs DeBERTa NLI
 stage: C
 owner: Joseph (run by Claude)
-metric: "macro-F1 vs Opus labels on 120 speeches, both told the date and the party in government: Haiku 5.5 zero-shot 0.849, DeBERTa-v3-large zero-shot NLI 0.538, always-neutral 0.154"
+metric: "macro-F1 vs Opus labels on 120 speeches, both told the date, the government, the speaker and their party (v3): Haiku 5.5 zero-shot 0.818, DeBERTa-v3-large zero-shot NLI 0.523"
 ---
 
 # Zero-shot stance toward the government
@@ -42,6 +42,22 @@ Haiku's errors, v2 (rows: reference, columns: Haiku):
 - **"The government" has to be pinned to a date.** Power changed hands in 2009, 2017 and 2025, so the same words ("this government failed on galamsey") back or attack the government depending on when they were said. Giving the date lifted agreement from 0.79 to 0.85.
 - **Support and oppose are rarely swapped** (3 of 120); most errors are between a side and neutral. In v1 the main error was reading criticism into neutral speeches (11 of 41); in v2 it is 4 of 36.
 - **Zero-shot NLI is far weaker** (0.54) and mixes support with oppose both ways (10 and 9). Parliamentary speech is long and indirect; an NLI model trained on short premises loses the speaker's position.
+
+## v3: the speaker and their party (2026-12-11)
+
+On the live site, Finance Minister Ato Forson's 2025 Mid-Year Review (NDC, in government) was labelled "criticises the government": the first 4,000 characters are all about the previous administration's debts, and the model was never told who was speaking. Two changes in `pipeline/stance/stance.py`: the prompt now gives the speaker and whether their party governs, and the definition says the government is the one in office on the date and that a governing-party speaker blaming the previous administration is support. On that speech: oppose, oppose, neutral before; support three times out of three after.
+
+Re-run on the same 120 pairs, Opus (the reference) and Haiku both with the v3 prompt (US$0.68, `calls.log`; v2 files kept as `*_v2`):
+
+| Haiku version, scored against the v3 Opus labels | Macro-F1 |
+|---|---|
+| v2 prompt (date and government only) | 0.807 |
+| v3 new definition, no speaker | 0.768 |
+| v3 speaker, no party | 0.813 |
+| v3 speaker, party only when it governs | 0.822 |
+| **v3 speaker and party (shipped)** | **0.818** |
+
+Against its own (v2) reference v2 Haiku scored 0.849; the reference changed with the prompt (Opus changed 7 of 120 labels), so compare within the table. The speaker variants are within one or two speeches of each other; the shipped one is kept. Telling Haiku a speaker is in opposition makes it call more neutral speeches "oppose" (11 of 36, from 4). Few of the 120 pairs are from 2025, so the Forson case itself is rare in this set. `variants_v3.log` has the Haiku-only runs (about US$0.05).
 
 ## Limits
 
