@@ -1,77 +1,87 @@
 # 3. Solution and Evaluation
 
-*Draft by Joseph (with Claude), 9 Dec. Every number links to a saved run in `eval/results/`; the folder is named in brackets.*
+Every number comes from a saved, re-runnable run; its folder under `eval/results/` is named in brackets, with the command, data, settings and cost.
 
 ## 3.1 What we built
 
-*What Did My MP Say?* is a live web app (https://34-38-179-68.sslip.io). A visitor types a place and a question in everyday words ("What has my MP said about roads?"). The app finds the constituency and its MP, retrieves that MP's speeches, and writes a short answer in which every claim cites a dated Hansard speech the visitor can open. It also lists the pledges the MP made in the House, later speeches that refer back to them, and, on request, what the news says has happened since. The pipeline has six stages:
+*What Did My MP Say?* is a live web app (https://34-38-179-68.sslip.io). A visitor types a place and a question in everyday words. The pipeline:
 
-1. **Data.** The Ghanaian rows of the PoliticalDebatesCorpus (CC BY-NC-ND 4.0): 346,173 speeches from 1,583 sittings, 2005 to July 2024. The text comes from PDF extraction: digits are stripped and words often run together ("I willensure"), which shapes several choices below.
-2. **Speaker → MP linking.** The corpus gives only a name ("Mr Iddrisu"). We match it against MP lists for the 4th to 9th Parliaments using exact names, the sitting Parliament's list, and other speakers on the same day.
-3. **Place → MP.** A free-text place goes to one or more of the 276 seats, by matching seat names and capitals.
-4. **Retrieval.** Stemmed BM25 over the MP's own speeches (top 50), reranked by a MiniLM cross-encoder on the server's CPU.
-5. **Cited answers.** Claude Opus 5.5 writes the answer under a JSON schema. A claim must cite one of the retrieved speech IDs, and a claim citing anything else is dropped. If nothing relevant was retrieved, it refuses.
-6. **Promise tracking.** A keyword filter finds commitment-sounding sentences. Haiku 5.5 decides which are concrete pledges and Sonnet 5.5 re-checks them. BM25 then finds later speeches about the same pledge, which Haiku labels and Sonnet re-checks. Opus with web search checks the news live, and the result is cached for 30 days. The app shows evidence only, never a "kept" or "broken" verdict.
+1. **Data.** The Ghanaian rows of the PoliticalDebatesCorpus (CC BY-NC-ND 4.0): 346,173 speeches from 1,583 sittings, 2005 to July 2024, whose PDF extraction lost all digits. For September 2024 to November 2026 we wrote our own parser for Parliament's 214 Daily Report PDFs, which keeps the numbers: 56,135 speeches (`d-hansard`).
+2. **Speaker → MP linking.** A printed name ("Mr Iddrisu") is matched to MP lists for the 4th to 9th Parliaments by exact name, the sitting Parliament's list and other speakers that day. It links only when exactly one MP fits.
+3. **Place → MP.** A town goes to its constituency through seat names, old seat names and a GeoNames town gazetteer.
+4. **Retrieval.** Stemmed BM25 over that MP's speeches (top 50), reranked by a MiniLM cross-encoder on the server's CPU.
+5. **Cited answers, checked.** Claude Opus 5.5 writes a short answer under a JSON schema; every claim must cite one of the retrieved speeches, or it is dropped. Then TypeSafe's Jev, a model from another company, reads each claim against the speech it cites: a claim the speech does not back is removed, and one that adds a detail is marked "partly" (decision 0017).
+6. **Stance and topics.** Haiku 5.5 labels each speech shown as backing, criticising or taking no side on the government's handling of the question, told the date, the party in power, the speaker and the speaker's party. A bge-base embedding sorts speeches into 15 topics for a per-MP chart.
+7. **Promise tracking.** A keyword filter finds commitment-like sentences; Haiku picks concrete pledges and Sonnet 5.5 re-checks them; BM25 finds later speeches about each pledge, labelled the same way; Opus with web search checks the news on request. The page shows evidence only, never a "kept" or "broken" verdict.
 
-We also ran a research comparison the app does not use: **RAG against MeMo** ("Memory as a Model", 2026), which stores a corpus in a fine-tuned small model instead of a search index.
-
-7. **Stance and topics** (decision 0013). Haiku 5.5 labels each speech an answer shows as backing, criticising or taking no side on the government's handling of the question. A bge-base embedding sorts every linked speech into the nearest of 15 fixed topics (or "procedure") for a per-MP chart by year.
+We also ran a research comparison the app does not use: RAG against MeMo (Section 3.3).
 
 ## 3.2 How we evaluated
 
-Each stage has its own test set and a saved, re-runnable script. Every result folder records the exact command, data, settings, cost and output files. Where labels came from a model, we say so. Hand checks of the machine labels are in progress (#7, #13, #62); until they finish, these numbers measure agreement with a stronger model, not truth.
+Each stage has its own test set. Where labels came from a model we say so, and a person then checked the machine labels: two models from different companies (Claude and Jev) labelled every row, and a team member decided every disagreement, 55 rows in all (`j-jev-check`).
 
-The main retrieval test set (`r-question-set`) has **103 questions** about 26 MPs, using all 15 topics and voters' wording ("What has she said about road accidents?"). Ten of them have no answer in the record. To avoid favouring BM25, each question's candidate pool combined three sources: BM25's top 30, a keyword scan of all the MP's speeches with hand-written synonyms, and 15 random speeches. Haiku judged all 6,387 candidates, and Opus re-checked a sample, agreeing on 54 of 58. Of the 1,906 relevant speeches, 62% were *not* in BM25's top 30.
+The retrieval test set (`r-question-set`) has **103 questions** about 26 MPs, covering all 15 topics in voters' wording ("What has she said about road accidents?"); ten have no answer in the record. To avoid favouring BM25, each candidate pool combined BM25's top 30, a keyword scan of all the MP's speeches and 15 random speeches. Haiku judged all 6,387 candidates; Opus agreed on 54 of 58 it re-checked, and a person agreed with Haiku on 43 of 50 random pairs. Of the 1,906 relevant speeches, 62% were *not* in BM25's top 30.
 
 ## 3.3 Results
 
-**Linking** (`d-corpus-linking`). 83.0% of the 208,384 speeches by a named member link to an MP; 704 MPs in all. All 60 random spot-checked links were correct. Reading every fallback link found one real bug ("Mr George" was matched to the wrong George), which we fixed and covered with a test. The unlinked speeches are mostly surnames shared by two sitting MPs and ministers who were not MPs. A hand-checked set of 300 links (#7) will turn coverage into accuracy.
+**Linking** (`d-corpus-linking`, `d-hansard`, `d-link-check`). 83.0% of named-member speeches in the corpus and 88.9% in the Daily Reports link to an MP. A person checked 100 random links: all 97 that could be judged name the right MP. Reading every fallback link found one real bug ("Mr George" matched to the wrong George), now fixed and tested. Most unlinked speeches are surnames shared by two sitting MPs, which we leave unlinked on purpose.
 
-**Place → MP** (`a-find-mp-verified`). On 48 places with sourced labels, the right seat is in the list for 62.5% and the list is exactly right for 50%. Nearly all misses are neighbourhoods (Legon, Teshie) that appear in no seat name. Matching on seat names also has a trap: Ablekuma town returns four "Ablekuma …" seats, but it actually lies in Anyaa-Sowutuom. A town-to-seat gazetteer would fix both.
+**Place → MP** (`a-find-mp-gazetteer`, 48 places with sourced labels). The right seat is in the list for 81.2% of places, up from 62.5% with seat names alone; the list is exactly right for 52.1%, because old-Accra and old-Kumasi neighbourhoods return every seat of the old district (up to 15), shown as choices. Two places get only wrong seats, both on boundaries where sources disagree. Seven neighbourhoods (East Legon, Labadi, Sakumono and others) are still not found.
 
-**Retrieval** (`r-retrieval`, 93 answerable questions, every search filtered to the MP as the app does it):
+**Retrieval** (`r-retrieval`, 93 answerable questions, every search filtered to the MP as in the app):
 
 | Method | nDCG@10 | Recall@10 |
 |---|---|---|
-| BM25 (the app until 9 Dec) | 0.426 | 0.210 |
+| BM25 | 0.426 | 0.210 |
 | BM25 + stemming | 0.446 | 0.227 |
-| Dense bge-base embeddings | 0.558 | 0.299 |
+| Dense bge-base | 0.558 | 0.299 |
 | Hybrid: BM25 + bge-base, reciprocal rank fusion | 0.618 | 0.328 |
-| **BM25 + stemming → MiniLM reranker (the app now)** | **0.597** | 0.314 |
+| **BM25 + stemming → MiniLM reranker (the app)** | **0.597** | 0.314 |
 | Hybrid → MiniLM reranker | 0.641 | 0.346 |
 
-The reranker beats stemmed BM25 on 71 questions and loses on 16 (sign test, p = 2×10⁻⁹). Meaning beats word overlap clearly, even though half of each pool came from BM25. The bigger bge-reranker scored *below* MiniLM; we did not tune it, so we don't treat that as a general result. Hybrid with the reranker is the best system, ahead of the app's choice on 45 questions against 18 (p = 0.0009). But it needs all 326,637 speeches embedded and a 0.5 to 1 GB vector index on a 4 GB server, so the app uses the reranker over stemmed BM25 (decision 0012). After reranking, the top score also separates no-answer questions well (AUC 0.92, against 0.78 for stemmed BM25), which a future version could use to say "nothing found".
+The reranker beats stemmed BM25 on 71 questions and loses on 16 (sign test, p = 2×10⁻⁹). Hybrid with the reranker is best (ahead of the app's choice on 45 questions against 18, p = 0.0009), but it needs every speech embedded and a 0.5–1 GB vector index on a 4 GB server, so the app uses the reranker over stemmed BM25 (decision 0012). 
 
-**Cited answers** (`g-cited-answers`, 13 questions). All 63 claims cite a speech the writer was given, and an Opus judge found 58 of 63 (92%) supported. All 3 off-topic questions were refused. Four of the five unsupported claims add a small detail the speech does not state, usually a year taken from the sitting date. The two real questions the writer refused were both retrieval misses, not writer errors.
+**Cited answers** (`g-cited-answers`, `j-jev-check`, 13 questions). All 63 claims cite a speech the writer was given. A person judged 61 of 63 supported and 2 partly supported; the Opus judge had said 58, stricter about years implied by the sitting date. All 3 off-topic questions were refused. The live Jev check was tested by pairing each claim with its own speech and with a wrong one:
 
-**RAG vs MeMo** (`m-rag-vs-memo`, 22 questions about 5 MPs). MeMo answers from Qwen2.5-1.5B with a LoRA adapter, trained on 12,114 question–answer pairs that Haiku wrote from 1,269 speeches ("0xN"), or 24,537 pairs when 955 distractor speeches by 284 other MPs are added ("1xN"). Opus can ask the memory model up to 8 questions, then writes the final answer. RAG uses the same Opus writer over BM25 hits, so the two systems differ only in where the knowledge comes from. At rank 8 the adapters remembered only 33 to 35 of 200 training questions. At rank 64 with 4 epochs they remembered 115 of 200, passing the gate we set in advance.
+| Speech shown with the claim | Claims dropped (of 63) |
+|---|---|
+| The speech it really cites | 0 |
+| A speech from a different question | 62 |
+| A different speech on the same question | 60 |
+
+**RAG vs MeMo** (`m-rag-vs-memo`, 22 questions about 5 MPs). MeMo answers from Qwen2.5-1.5B with a rank-64 LoRA adapter trained on 12,114 question–answer pairs that Haiku wrote from 1,269 speeches ("0xN"), or 24,537 when 955 distractor speeches by 284 other MPs are added ("1xN"). Opus may ask the memory model up to 8 questions; RAG uses the same Opus writer over BM25 hits, so the systems differ only in where the knowledge comes from.
 
 | System | Correct or partly (of 22) | Claims a speech supports |
 |---|---|---|
-| MeMo 0xN | 5 | 2/110 (2%) |
-| MeMo 1xN | 4 | 3/117 (3%) |
-| RAG 0xN | 11 | 62/76 (82%) |
-| RAG 1xN | 10 | 51/68 (75%) |
-| RAG 1xN, filtered to the MP (as the app) | 16 | 81/103 (79%) |
+| MeMo 0xN / 1xN | 5 / 4 | 2% / 3% |
+| RAG 0xN / 1xN | 11 / 10 | 82% / 75% |
+| RAG 1xN, filtered to the MP (as the app) | 16 | 79% |
 
-At this scale, MeMo makes things up fluently. It gives every answer a date and quote-like detail, often with the right MP and topic, but the content is blended or invented. It answered both questions that have no answer in the record, which every RAG system refused. Passing the memory gate did not predict usefulness, because new wording got confident inventions anyway. Distractor speeches cut RAG's support rate from 82% to 75%. The MP filter matters most: 16 of 22 correct or partly correct against 10 without it. Our MeMo is much smaller than the paper's (1.5B with LoRA), so this is a result about MeMo at coursework scale, not a refutation. The size of the gap, 2–3% against 75–82%, is still far outside what 22 questions could produce by chance.
+At this scale MeMo invents fluently: dates and quote-like detail, often the right MP and topic, but blended content, and it answered both questions that have no answer. Our MeMo is far smaller than the paper's, so this is a coursework-scale result, not a refutation; but 2–3% against 75–82% is far outside chance. Filtering to the MP matters most (16 against 10).
 
-**Stance** (`c-stance`, 120 on-topic speeches, 8 per topic, labelled by Opus). Haiku zero-shot reaches macro-F1 0.85 once the prompt gives the speech's date and the party then in government; without the date it reached 0.79, because power changed hands in 2009, 2017 and 2025 and "this government failed" means a different party each time. Zero-shot DeBERTa-v3-large NLI reaches 0.54, and always answering "neutral" 0.15. Haiku rarely swaps backing and criticising (3 of 120); most of its errors are between a side and neutral. The NLI model mixes support and opposition both ways, because parliamentary speech is long and indirect.
+**Stance** (`c-stance`, 120 speeches, 8 per topic, labelled by Opus). Haiku zero-shot reaches macro-F1 0.818, zero-shot DeBERTa-v3-large NLI 0.523, and always answering "neutral" 0.154. Context drove most of the gains. Adding the date and party in power lifted Haiku from 0.79 to 0.85 against the labels of that version, because "this government failed" means a different party after 2009, 2017 and 2025. The live site then showed a 2025 NDC Finance Minister, blaming the previous government's debts, labelled as criticising the government; the model had not been told who was speaking. Adding the speaker and their party fixed that case (3 of 3 runs) and scored 0.818 against 0.807 for the earlier prompt on the same new reference. Most errors are between a side and neutral, rarely backing against criticising.
 
-**Topics** (`c-topics`, 1,808 speeches labelled by question topic). bge-base gives the right topic for 42.5% of them, bge-small for 27.5%. Seventy per cent of all speeches go to "procedure". When a real topic is named, it is right 60% of the time. Tuning a margin for "procedure" on half the questions raised accuracy on the other half to 56.5%, but it pushed party leaders' procedural remarks into one topic. The test set has no procedural speeches, so it rewarded never choosing "procedure". The app therefore keeps the untuned rule, and the chart is labelled as rough.
+**Promise tracking** (`p-promises`, `p-promises-hansard`; 200 rows, labels person-checked). Haiku alone had a pledge precision of 0.55, and stricter prompts did not help; a Sonnet re-check of only what Haiku kept raised it to 0.875 (recall 0.78 within the candidates) for US$0.90. The keyword filter missed none of 50 real pledges in the sentences it dropped. Later speeches linked to the same pledge reached precision 0.89; their status label (done, in progress, not done, repeated) is right 80% of the time. The app holds 229 pledges from the corpus and 119 from the Daily Reports. **226 of the 229 are made on behalf of the government** by ministers; backbench MPs almost never pledge in the House. The live news check (`p-news`) found news for 18 of 20 pledges at US$0.07–0.13 each, after we fixed a silent failure in which 3 of 20 checks never searched. Topic assignment (`c-topics`) is weaker: bge-base names the question's topic for only 42.5% of speeches, so the topic chart is labelled as rough.
 
-**Promise tracking** (`p-promises`, 200 rows judged by Opus). The keyword filter found 2,569 candidate sentences. Haiku alone had a precision of only 0.55, and stricter prompts did not help. Adding Sonnet to re-check only what Haiku kept raised it to 0.75, with recall 0.86 within the candidates, for US$0.90. The filter missed none of 50 real pledges drawn from the sentences it dropped. Later speeches linked to the same pledge reached a precision of 0.78. One finding shaped the page: **226 of the 229 pledges are made on behalf of the government**, by ministers presenting budgets or answering questions. Backbench MPs almost never pledge in the House.
+**Extensions by team members (in progress, due 16 Dec).**
 
-**Live news check** (`p-news`, 20 random pledges). Each check costs US$0.07 to 0.13. The first round found a silent failure: in 3 of 20 checks Opus answered without searching, and the app would have shown and cached "nothing found" for 30 days. Now a check that ran no search is not saved, and the prompt asks for at least one search. After the fix, 18 of 20 checks found news items: 56 in all, 54 of them live pages. A person has not yet judged whether each item is really about the same pledge (#62).
+> **To add (#80, Michael): voice questions.** Fine-tuned Whisper-small (Prosit 3, M3) against zero-shot Whisper-small on 30 recorded questions: WER and name accuracy (`v-voice`), and CPU time per clip on the server.
+
+> **To add (#81, Alice): Twi.** Claude against Khaya on 30 Twi questions: same top-3 speeches as the English question, and native speakers' ratings of meaning and fluency (`t-twi`).
+
+> **To add (#83, Eric): a small stance model.** DeBERTa-v3 fine-tuned on about 2,000 Haiku labels, scored on the same 120 pairs against 0.818, with cost and CPU speed (`c-distil`).
+
+> **To add (#82, Bernard): fairness audit.** Coverage, linking and search quality by region, party and gender (`f-fairness`).
+
+> **To add (#84, all): user study.** 8 participants: SUS score, task success, and trust in the summary (`u-user-study`).
 
 ## 3.4 Cost and engineering
 
-The project spent about US$35 of its US$100 Claude budget and about US$4 of GPU time on Modal, plus free Kaggle T4s. The public app is capped at US$2 a day, so a burst of visitors cannot run up the bill. The code has 153 tests, one decision record per significant choice (12), and one change record per merged pull request, saying who did the work and how AI was used. The corpus licence forbids redistribution, so the repository holds download scripts and IDs, never corpus text.
+The project spent about US$41 of its US$100 Claude budget, under US$1 of Jev and about US$4 of GPU time on Modal, plus free Kaggle T4s. The public app is capped at US$2 a day. The code has 177 tests, 17 decision records and one change record per merged pull request saying who did the work and how AI was used. The corpus licence forbids redistribution, so the repository holds scripts and IDs, never corpus text.
 
 ## 3.5 Limits
 
-- Most labels are machine-drafted, and hand checks are in progress.
-- The corpus has no digits, so the app cannot quote figures before August 2024. The Hansard PDFs after that date (#32) are not yet in the app.
-- The test sets are small: 13 to 103 questions, so differences under about 0.02 nDCG are noise.
-- Place lookup fails on neighbourhoods.
-- Every Claude judge is from the same family as the Claude writer it judges, except in promise tracking, where Opus judges Haiku and Sonnet.
+- The test sets are small (13 to 120 items); differences under about 0.02 nDCG are noise.
+- Most reference labels come from Opus, a model from the same company as most of our methods; the person checks cover samples, not every row.
+- Speeches before August 2024 have no figures, because the corpus lost its digits.
+- Place lookup is weakest on city neighbourhoods.
