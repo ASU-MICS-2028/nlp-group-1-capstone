@@ -40,3 +40,15 @@ Two models from different companies labelled every row; a person settled all dis
 - One person decided; no second person to measure agreement between people.
 - Some calls are judgement: whether a sitting date makes "the 2009 budget" supported, whether "any mention" of ECOWAS counts as an answer (Joseph said yes for r05 and r50, no for most passing mentions).
 - The speech text in the sheets is corpus text (CC BY-NC-ND): the sheets under `data/checks/` stay out of git; only ids and labels are committed.
+
+## The same check, live in the app (decision 0017)
+
+`pipeline/answer/verify.py` asks Jev the claim question above on each claim the app writes, against the speeches it cites; "says_nothing" or "contradicts" drops the claim, "partly_supports" marks it. `verify_eval.py` tests it on the 63 person-checked claims (`verify_eval.json`, `verify_eval.jsonl`, ids and verdicts only):
+
+| Speech shown with the claim | Cases | Dropped | Kept, marked partly |
+|---|---|---|---|
+| The speech it really cites | 63 | 0 | 4 |
+| A speech cited for a different question | 63 | 62 | 1 |
+| A different speech cited for the same question | 63 | 60 | 1 |
+
+Of the three same-question speeches it kept, two are the same MP on the same topic (procurement) and may well back the claim; not checked by a person. The negatives are made by swapping speeches, so they are cleaner than a real writer's mistake: real unsupported claims are usually a small added detail, which Jev marks "partly" rather than drops.

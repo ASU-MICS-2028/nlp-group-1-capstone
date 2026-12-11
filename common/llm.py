@@ -21,13 +21,19 @@ PRICE_PER_MTOK = {MODEL: {"input": 4.00, "output": 20.00}, HAIKU: {"input": 0.10
 PRICE_PER_SEARCH = 0.01  # web search: $10 per 1,000
 
 
-def api_key(env_file: Path = ROOT / ".env") -> str:
-    key = os.environ.get("LLM_API_KEY", "").strip()
-    if not key and env_file.exists():
+def env(name: str, env_file: Path = ROOT / ".env") -> str:
+    """A setting from the environment, else from .env; "" if neither has it."""
+    value = os.environ.get(name, "").strip()
+    if not value and env_file.exists():
         for line in env_file.read_text().splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == "LLM_API_KEY":
-                key = value.strip().strip("'\"")
+            k, _, v = line.partition("=")
+            if k.strip() == name:
+                value = v.strip().strip("'\"")
+    return value
+
+
+def api_key(env_file: Path = ROOT / ".env") -> str:
+    key = env("LLM_API_KEY", env_file)
     if not key:
         raise RuntimeError("No Claude key: put LLM_API_KEY=... in .env (never commit it)")
     return key

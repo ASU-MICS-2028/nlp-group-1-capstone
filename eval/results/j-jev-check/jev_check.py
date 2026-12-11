@@ -21,6 +21,9 @@ from typesafe_sdk import Choice, Noul, TypeSafeClient
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT))
+from pipeline.answer.verify import Q_SUPPORT  # noqa: E402
+
 MODEL = "jev-latest"
 YES, NO = 0.7, 0.3  # Noul thresholds: between them the question is not settled, so a person looks
 
@@ -28,17 +31,7 @@ YES, NO = 0.7, 0.3  # Noul thresholds: between them the question is not settled,
 Q_LINK = {"same_person": Noul(instructions="`printed_speaker` refers to `linked_mp`")}
 Q_LINK_OTHERS = {**Q_LINK, "could_be_other": Noul(
     instructions="`printed_speaker` could refer to one of `other_mps_with_this_surname` instead of `linked_mp`")}
-Q_CLAIM = {
-    "support": Choice(
-        instructions="How does `speech` relate to `claim` about what the MP said?",
-        criteria={
-            "supports": "The speech states what the claim says.",
-            "partly_supports": "The speech states the main point, but the claim adds a detail the speech does not give, such as a year, a name or a place.",
-            "says_nothing": "The speech does not state what the claim says.",
-            "contradicts": "The speech says the opposite of the claim.",
-        },
-    ),
-}
+Q_CLAIM = Q_SUPPORT  # the app's own claim check (pipeline/answer/verify.py)
 Q_RELEVANT = {
     "answers_question": Noul(
         instructions="`speech` tells a voter something about the topic of `question`",

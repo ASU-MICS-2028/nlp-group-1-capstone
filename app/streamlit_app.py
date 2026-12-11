@@ -131,11 +131,14 @@ if not results:
 answer, note = svc.cited_answer(question, results)
 number = {h.utt_id: i for i, (h, _) in enumerate(results, 1)}
 if answer:
+    answer, partly, checked_note = svc.check_claims(question, answer)
     st.markdown("#### In short")
     st.write(answer.summary)
     for c in answer.claims:
         refs = " ".join(f"[{number[u]}]" for u in c.utt_ids if u in number)
-        st.markdown(f"- {c.text} {refs}")
+        st.markdown(f"- {c.text} {refs}" + (" *(partly in the speech: one detail is not)*" if c.text in partly else ""))
+    st.caption(checked_note or "Each point was checked against the speech it cites by a second AI model; points the speech "
+               "does not back are left out.")
 elif note:
     st.caption(note)
 
