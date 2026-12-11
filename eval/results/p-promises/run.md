@@ -2,7 +2,7 @@
 title: Promise tracking, pledges and later mentions in Parliament
 stage: P
 owner: Joseph Etse
-metric: "pledge precision 0.75, recall 0.86 within candidates; same-pledge link precision 0.78; labels by Opus, not yet checked by a person"
+metric: "pledge precision 0.875, recall 0.78 within candidates; same-pledge link precision 0.89; person-checked labels (see j-jev-check)"
 ---
 
 # Promise tracking (#25, decision 0010)
@@ -28,8 +28,7 @@ commitment-sounding sentences the keyword filter dropped, and 50 random (pledge,
 `score.py judge` has Opus 5.5 label every row; `score.py` scores, and a person's `gold` label overrides Opus's.
 `labels*.csv` here keep the ids and labels only.
 
-**Every label below is Opus's, not a person's.** The numbers measure agreement with a stronger model, not truth.
-Joseph spot-checks the sheet before the report (fill `gold`, rerun `score.py`, no cost).
+The table below uses Opus's labels. **Person check (2026-12-11, `../j-jev-check/run.md`):** Jev labelled every row too and Joseph decided the 22 disagreements; on those labels v3 scores pledge precision 0.875, recall 0.778, same-pledge link precision 0.889, status label accuracy 0.80 (`scores.json`).
 
 ## Results
 

@@ -21,7 +21,7 @@ Joseph Etse (asked for it). Claude made the change and ran it.
 Claude Code extended the promise pipeline to the Daily Reports and ran the four batch steps.
 - What AI did (which parts, which tool): Claude Code wrote the source switch, the merge in the app, 2 tests, ran the batches (Haiku and Sonnet) and wrote the run record.
 - What I did myself: asked for the extension and provided the backup API key when the main key ran out.
-- How I checked the AI's part: tests written first (2 new, 170 pass); sampled pledges read as concrete and checkable; the app loads both folders (Forson 13, Haruna 32 pledges).
+- How I checked the AI's part: tests written first (2 new, 168 pass); sampled pledges read as concrete and checkable; the app loads both folders (Forson 13, Haruna 32 pledges).
 
 ## Produced
 

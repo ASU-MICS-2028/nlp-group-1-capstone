@@ -1,5 +1,5 @@
-"""Score stance methods against the reference labels in labels.csv (#72): Opus 5.5, or a person's label in the
-`person` column where filled. Macro-F1 over support / oppose / neutral, plus accuracy and the confusion matrix.
+"""Score stance methods against the reference labels in labels.csv (#72): Opus 5.5. Where a person filled the
+`person` column, `vs_person` also scores Opus, Haiku and NLI against the person. Macro-F1 over support / oppose / neutral, plus accuracy and the confusion matrix.
 
     uv run python eval/results/c-stance/score.py > eval/results/c-stance/scores.json
 """
@@ -24,7 +24,7 @@ def macro_f1(gold: list[str], pred: list[str]) -> float:
 
 rows = list(csv.DictReader(open(HERE / "labels.csv")))
 nli = {r["pair_id"]: r["stance"] for r in csv.DictReader(open(HERE / "nli.csv"))}
-gold = [r["person"] or r["opus"] for r in rows]
+gold = [r["opus"] for r in rows]
 out = {"pairs": len(rows), "reference": {c: gold.count(c) for c in LABELS},
        "person_labels": sum(bool(r["person"]) for r in rows)}
 for name, pred in {"haiku": [r["haiku"] for r in rows], "deberta_nli": [nli[r["pair_id"]] for r in rows],
@@ -33,4 +33,12 @@ for name, pred in {"haiku": [r["haiku"] for r in rows], "deberta_nli": [nli[r["p
                  "accuracy": round(sum(g == p for g, p in zip(gold, pred)) / len(gold), 3),
                  "confusion (reference -> predicted)": {g: {p: sum(a == g and b == p for a, b in zip(gold, pred))
                                                             for p in LABELS} for g in LABELS}}
+# A person's labels (the `person` column) check the machines, Opus included, on the rows they filled
+had = [r for r in rows if r["person"]]
+if had:
+    person = [r["person"] for r in had]
+    out["vs_person"] = {name: {"macro_f1": round(macro_f1(person, [f(r) for r in had]), 3),
+                               "accuracy": round(sum(p == f(r) for p, r in zip(person, had)) / len(had), 3)}
+                        for name, f in {"opus": lambda r: r["opus"], "haiku": lambda r: r["haiku"],
+                                        "deberta_nli": lambda r: nli[r["pair_id"]]}.items()}
 print(json.dumps(out, indent=1))

@@ -1,13 +1,13 @@
 {
  "labels_by": {
-  "person": 0,
-  "opus": 200
+  "person": 200,
+  "opus": 0
  },
- "pledge_precision": 0.75,
- "pledge_recall_within_candidates": 0.857,
+ "pledge_precision": 0.875,
+ "pledge_recall_within_candidates": 0.778,
  "keyword_filter_dropped_real_pledges": "0 of 50",
- "link_same_pledge_precision": 0.778,
- "link_label_accuracy": 0.92,
+ "link_same_pledge_precision": 0.889,
+ "link_label_accuracy": 0.8,
  "n": {
   "detect": 100,
   "filtered": 50,
