@@ -29,4 +29,4 @@ The two refused real questions were right to refuse. BM25's speeches by Ayariga 
 - Four add a small detail the speech text does not state: a year ("2018 Budget", "2009 budget"), "road" contracts, or which minister a project progressed under. The years probably came from the sitting date in the prompt, which the judge did not see.
 - One (q05) overstates: it turns one of several options the MP gave into the only fix.
 
-**Limits:** one run, 13 questions, and the judge is the same model as the writer. No person has checked the judge's verdicts yet. A stricter rule ("no detail the speech text does not state, not even a year") is the next thing to try, on this same set.
+**Limits:** one run, 13 questions, and the judge is the same model as the writer. A person has since checked them (`../j-jev-check/run.md`): 61 of 63 supported, 2 partly; Joseph accepted years implied by the sitting date. A stricter rule ("no detail the speech text does not state, not even a year") is the next thing to try, on this same set.

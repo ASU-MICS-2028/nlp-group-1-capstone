@@ -1,0 +1,32 @@
+{
+ "all": {
+  "checked": 97,
+  "correct": 97,
+  "share": 1.0
+ },
+ "hansard_pdf": {
+  "checked": 48,
+  "correct": 48,
+  "share": 1.0
+ },
+ "parliament_list": {
+  "checked": 73,
+  "correct": 73,
+  "share": 1.0
+ },
+ "exact": {
+  "checked": 23,
+  "correct": 23,
+  "share": 1.0
+ },
+ "corpus": {
+  "checked": 49,
+  "correct": 49,
+  "share": 1.0
+ },
+ "same_day": {
+  "checked": 1,
+  "correct": 1,
+  "share": 1.0
+ }
+}
