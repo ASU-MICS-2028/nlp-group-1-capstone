@@ -1,0 +1,72 @@
+{
+ "pairs": 120,
+ "reference": {
+  "support": 41,
+  "oppose": 43,
+  "neutral": 36
+ },
+ "person_labels": 0,
+ "haiku": {
+  "macro_f1": 0.849,
+  "accuracy": 0.85,
+  "confusion (reference -> predicted)": {
+   "support": {
+    "support": 36,
+    "oppose": 2,
+    "neutral": 3
+   },
+   "oppose": {
+    "support": 1,
+    "oppose": 36,
+    "neutral": 6
+   },
+   "neutral": {
+    "support": 2,
+    "oppose": 4,
+    "neutral": 30
+   }
+  }
+ },
+ "deberta_nli": {
+  "macro_f1": 0.538,
+  "accuracy": 0.55,
+  "confusion (reference -> predicted)": {
+   "support": {
+    "support": 20,
+    "oppose": 10,
+    "neutral": 11
+   },
+   "oppose": {
+    "support": 9,
+    "oppose": 31,
+    "neutral": 3
+   },
+   "neutral": {
+    "support": 9,
+    "oppose": 12,
+    "neutral": 15
+   }
+  }
+ },
+ "always_neutral": {
+  "macro_f1": 0.154,
+  "accuracy": 0.3,
+  "confusion (reference -> predicted)": {
+   "support": {
+    "support": 0,
+    "oppose": 0,
+    "neutral": 41
+   },
+   "oppose": {
+    "support": 0,
+    "oppose": 0,
+    "neutral": 43
+   },
+   "neutral": {
+    "support": 0,
+    "oppose": 0,
+    "neutral": 36
+   }
+  }
+ }
+}

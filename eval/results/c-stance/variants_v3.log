@@ -1,0 +1,3 @@
+no_speaker macro_f1 0.768 acc 0.767
+speaker_only macro_f1 0.813 acc 0.817
+speaker_party_if_governing macro_f1 0.822 acc 0.825

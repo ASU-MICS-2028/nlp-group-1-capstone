@@ -7,38 +7,38 @@
  },
  "person_labels": 0,
  "haiku": {
-  "macro_f1": 0.849,
-  "accuracy": 0.85,
+  "macro_f1": 0.818,
+  "accuracy": 0.825,
   "confusion (reference -> predicted)": {
    "support": {
-    "support": 36,
-    "oppose": 2,
+    "support": 35,
+    "oppose": 3,
     "neutral": 3
    },
    "oppose": {
-    "support": 1,
-    "oppose": 36,
-    "neutral": 6
+    "support": 0,
+    "oppose": 41,
+    "neutral": 2
    },
    "neutral": {
     "support": 2,
-    "oppose": 4,
-    "neutral": 30
+    "oppose": 11,
+    "neutral": 23
    }
   }
  },
  "deberta_nli": {
-  "macro_f1": 0.538,
-  "accuracy": 0.55,
+  "macro_f1": 0.523,
+  "accuracy": 0.533,
   "confusion (reference -> predicted)": {
    "support": {
-    "support": 20,
-    "oppose": 10,
+    "support": 19,
+    "oppose": 11,
     "neutral": 11
    },
    "oppose": {
-    "support": 9,
-    "oppose": 31,
+    "support": 10,
+    "oppose": 30,
     "neutral": 3
    },
    "neutral": {

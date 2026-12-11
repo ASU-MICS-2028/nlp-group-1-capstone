@@ -14,7 +14,9 @@ DEFINITION = (
     "actions or record on the given topic. support: defends, praises or backs them. oppose: criticises them, "
     "blames the government, or demands it do what it has failed to do. neutral: asks a question without taking a "
     "side, is procedural, mixed, or does not touch the topic. Judge the speaker's own position, not views they "
-    "quote. confidence is your probability that the label is right."
+    "quote. The government is the one in office on the speech's date. Blaming an earlier government is not "
+    "opposing this one: a speaker from the governing party who blames the previous administration is defending "
+    "the current one, which is support. confidence is your probability that the label is right."
 )
 SCHEMA = {"type": "object", "properties": {"stance": {"type": "string", "enum": list(STANCES)},
                                            "confidence": {"type": "number"}},
@@ -30,11 +32,12 @@ def government(date: str) -> str | None:
     return next((g for start, g in GOVERNMENTS if date >= start), None)
 
 
-def request(text: str, topic: str, model: str = HAIKU, date: str | None = None) -> dict:
+def request(text: str, topic: str, model: str = HAIKU, date: str | None = None, speaker: str | None = None,
+            party: str | None = None) -> dict:
     # Haiku runs out of tokens thinking before the JSON (promise tracking), so it is off; Opus refuses "disabled"
     thinking = {"thinking": {"type": "disabled"}} if model == HAIKU else {}
     return {"model": model, "max_tokens": 200 if model == HAIKU else 2000, **thinking, "system": DEFINITION,
-            "messages": [{"role": "user", "content": f"Topic: {topic}\n{_when(date)}\nSpeech:\n{text[:MAX_CHARS]}"}],
+            "messages": [{"role": "user", "content": f"Topic: {topic}\n{_when(date)}{_who(speaker, party, date)}\nSpeech:\n{text[:MAX_CHARS]}"}],
             "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}}}
 
 
@@ -44,11 +47,21 @@ def _when(date: str | None) -> str:
             "defending this one is support.\n") if g else ""
 
 
-def stance(text: str, topic: str, client=None, model: str = HAIKU, date: str | None = None) -> tuple[str, float]:
+def _who(speaker: str | None, party: str | None, date: str | None) -> str:
+    """Without the speaker, Haiku read a 2025 NDC Finance Minister's mid-year review as opposing the government."""
+    if not speaker:
+        return ""
+    g = government(date) if date else None
+    side = f", {party}, the governing party" if party and g and g.startswith(party) else f", {party}, in opposition" if party and g else ""
+    return f"Speaker: {speaker}{side}.\n"
+
+
+def stance(text: str, topic: str, client=None, model: str = HAIKU, date: str | None = None, speaker: str | None = None,
+           party: str | None = None) -> tuple[str, float]:
     if client is None:
         from common.llm import client as make
 
         client = make()
-    r = client.messages.create(**request(text, topic, model, date))
+    r = client.messages.create(**request(text, topic, model, date, speaker, party))
     out = json.loads("".join(b.text for b in r.content if b.type == "text"))
     return out["stance"], float(out["confidence"])

@@ -72,6 +72,26 @@ def test_app_passes_each_speech_date_to_stance():
 
     seen = []
     u = Utterance("hansard_pdf:2025-03-28:00001", "2025-03-28", "hansard_pdf", "x#1", "Dr Forson", None, "unknown", "t")
-    svc = Service([], {u.utt_id: u}, None, stance_fn=lambda text, topic, date=None: seen.append(date) or ("oppose", 0.9))
+    svc = Service([], {u.utt_id: u}, None, stance_fn=lambda text, topic, date=None, **kw: seen.append(date) or ("oppose", 0.9))
     svc.stances("galamsey", [(Hit(u.utt_id, 1.0), u)])
     assert seen == ["2025-03-28"]
+
+
+def test_stance_is_told_who_speaks_and_whether_their_party_governs():
+    api = FakeClaude({"stance": "support", "confidence": 0.8})
+    stance("The last government left debts.", "the economy", client=api, date="2025-07-24",
+           speaker="Minister for Finance (Dr Cassiel Ato Forson)", party="NDC")
+    sent = api.kw["messages"][0]["content"]
+    assert "Minister for Finance (Dr Cassiel Ato Forson)" in sent and "NDC, the governing party" in sent
+
+
+def test_service_passes_the_speaker_and_their_party_at_that_date():
+    from app.service import Service
+    from common.contracts import MP, Hit, Utterance
+
+    mps = [MP("a", "A", (), "NPP", "X", "R", 7, "2017-01-07", "2021-01-06"), MP("a", "A", (), "NDC", "X", "R", 9, "2025-01-07", None)]
+    u = Utterance("u1", "2025-07-24", "hansard_pdf", "x#1", "Mr A", "a", "exact", "Roads.")
+    got = {}
+    s = Service(mps, {"u1": u}, None, stance_fn=lambda t, q, **kw: got.update(kw) or ("neutral", 0.5))
+    s.stances("roads", [(Hit("u1", 1.0), u)])
+    assert got == {"date": "2025-07-24", "speaker": "Mr A", "party": "NDC"}
