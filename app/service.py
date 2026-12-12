@@ -34,6 +34,13 @@ class Service:
                 latest[m.mp_id] = m
         return sorted(latest.values(), key=lambda m: m.start_date, reverse=True)
 
+    def since(self, mp: MP) -> str:
+        """First start_date of this person on this seat. The 4th Parliament rows put the surname first
+        ("iddrisu-haruna" for "haruna-iddrisu"), so the same set of name words also counts as the same person."""
+        words = lambda m: sorted(m.name.lower().split())
+        return min(m.start_date for m in self.mps if _seat(m.constituency) == _seat(mp.constituency)
+                   and (m.mp_id == mp.mp_id or words(m) == words(mp)))
+
     def speech_count(self, mp_id: str) -> int:
         return self.counts.get(mp_id, 0)
 

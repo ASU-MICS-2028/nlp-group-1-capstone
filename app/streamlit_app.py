@@ -66,7 +66,7 @@ mp = found[0] if len(found) == 1 else st.radio("More than one constituency match
 # 2. Whose speeches? (A new MP may have none yet: the records end in the latest Daily Report we parsed.)
 history = svc.seat_mps(mp)
 st.subheader(mp.name)
-st.caption(f"{mp.party} · {mp.constituency}, {mp.region} Region · MP since {mp.start_date[:4]}")
+st.caption(f"{mp.party} · {mp.constituency}, {mp.region} Region · MP since {svc.since(mp)[:4]}")
 speaker = mp
 if svc.speech_count(mp.mp_id) == 0:
     st.info(f"We have no speeches from {mp.name} yet. Our records run from 2005 to {svc.last_date}. "
