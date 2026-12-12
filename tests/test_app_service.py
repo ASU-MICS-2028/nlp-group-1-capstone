@@ -122,3 +122,12 @@ def test_claim_check_is_optional_and_passes_its_result_through():
     assert svc().check_claims("roads", a) == (a, set(), "")
     s = Service(MPS, UTTS, fake_search, verify_fn=lambda q, ans: (Answer("x", ()), {"y"}, "n"))
     assert s.check_claims("roads", a) == (Answer("x", ()), {"y"}, "n")
+
+
+def test_since_is_first_term_on_this_seat_even_under_a_surname_first_id():
+    rows = [MP("haruna-iddrisu", "Haruna Iddrisu", (), "NDC", "Tamale South", "Northern", 9, "2025-01-07", None),
+            MP("haruna-iddrisu", "Haruna Iddrisu", (), "NDC", "Tamale South", "Northern", 5, "2009-01-07", "2013-01-06"),
+            MP("iddrisu-haruna", "Iddrisu Haruna", (), "NDC", "Tamale South", "Northern", 4, "2005-01-07", "2009-01-06"),
+            MP("other", "Other", (), "NPP", "Tamale South", "Northern", 3, "2001-01-07", "2005-01-06")]
+    assert Service(rows, {}, fake_search).since(rows[0]) == "2005-01-07"
+    assert svc().since(MPS[1]) == "2021-01-07"  # murtala's 8th Parliament row, not inusah's
