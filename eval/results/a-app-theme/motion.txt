@@ -1,0 +1,2 @@
+no-preference {'drift': 'block', 'stamp': 'mp-stamp', 'answer': 'mp-ink'}
+reduce {'drift': 'none', 'stamp': 'none', 'answer': 'none'}

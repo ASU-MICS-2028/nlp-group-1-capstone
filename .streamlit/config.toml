@@ -1,0 +1,14 @@
+# The deck's "Hansard paper" look (issue #105): parchment, ink, seal red.
+[theme]
+base = "light"
+primaryColor = "#B23A2E"
+backgroundColor = "#F4EEDF"
+secondaryBackgroundColor = "#EADFC8"
+textColor = "#1C2541"
+borderColor = "#C9BFA8"
+headingFont = "serif"
+font = "sans-serif"
+baseRadius = "small"
+redColor = "#B23A2E"
+blueColor = "#1C2541"
+chartCategoricalColors = ["#1C2541", "#B23A2E", "#6B6455", "#C9A86A", "#7A8F7B"]

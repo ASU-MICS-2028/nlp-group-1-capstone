@@ -13,13 +13,14 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so `streamlit run` finds common/, pipeline/, app/
 
+from app import theme  # noqa: E402
 from app.find_mp import find_mp  # noqa: E402
 from app.service import ROOT, load_default  # noqa: E402
 from common.contracts import read_topics  # noqa: E402
 from pipeline.promises.news import saved  # noqa: E402
 from pipeline.stance.topics import COUNTS, topics  # noqa: E402
 
-st.set_page_config(page_title="What Did My MP Say?", page_icon="🇬🇭", layout="centered")
+st.set_page_config(page_title="What did my MP say?", page_icon=str(ROOT / "app" / "seal.png"), layout="centered")
 
 
 @st.cache_resource(show_spinner="Loading 20 years of Parliament speeches...")
@@ -40,8 +41,7 @@ def label(m) -> str:
     return f"{m.name} ({m.party}), {m.constituency}"
 
 
-st.title("What Did My MP Say?")
-st.write("Find out what your Member of Parliament has said in Parliament, on any topic, with the record to prove it.")
+theme.head(st, "What did my MP say?", "Find out what your Member of Parliament has said in Parliament, on any topic, with the record to prove it.")
 
 # 1. Where do you live?
 place = st.text_input("Your town or constituency", placeholder="e.g. Tamale, Ejisu, Ketu South")
@@ -132,28 +132,31 @@ answer, note = svc.cited_answer(question, results)
 number = {h.utt_id: i for i, (h, _) in enumerate(results, 1)}
 if answer:
     answer, partly, checked_note = svc.check_claims(question, answer)
-    st.markdown("#### In short")
-    st.write(answer.summary)
-    for c in answer.claims:
-        refs = " ".join(f"[{number[u]}]" for u in c.utt_ids if u in number)
-        st.markdown(f"- {c.text} {refs}" + (" *(partly in the speech: one detail is not)*" if c.text in partly else ""))
-    st.caption(checked_note or "Each point was checked against the speech it cites by a second AI model; points the speech "
-               "does not back are left out.")
+    with st.container(key="answer"):  # inks in, then the seal stamps it (app/theme.py)
+        theme.stamp(st)
+        st.markdown("#### In short")
+        st.write(answer.summary)
+        st.markdown("\n".join(f"- {c.text} " + " ".join(f":red[**[{number[u]}]**]" for u in c.utt_ids if u in number)
+                               + (" *(partly in the speech: one detail is not)*" if c.text in partly else "") for c in answer.claims))
+        st.caption(checked_note or "Each point was checked against the speech it cites by a second AI model; points the speech "
+                   "does not back are left out.")
 elif note:
     st.caption(note)
 
-STANCE = {"support": "🟢 backs the government", "oppose": "🔴 criticises the government", "neutral": "⚪ no clear side"}
+STANCE = {"support": ":blue[●] backs the government", "oppose": ":red[●] criticises the government", "neutral": "○ no clear side"}  # the deck's colours
 leans = svc.stances(question, results)
 st.markdown("#### What they said")
 if leans:
     st.caption("Next to each speech: where the speaker stands on the government's handling of your question, as read by AI. "
                "It agrees with a stronger AI model on about 8 in 10 speeches; read the speech to be sure.")
-for i, (h, u) in enumerate(results, 1):
-    lean = f" · {STANCE[leans[u.utt_id][0]]}" if u.utt_id in leans else ""
-    with st.expander(f"[{i}] {u.sitting_date} · {u.speaker_raw}{lean}", expanded=i <= 2):
-        st.write(u.text if len(u.text) < 1500 else u.text[:1500] + "…")
-        st.caption(f"Source: Parliament of Ghana Hansard, sitting of {u.sitting_date} ({'Daily Report' if u.source == 'hansard_pdf' else 'corpus record'} {u.source_ref})")
+with st.container(key="said"):
+    for i, (h, u) in enumerate(results, 1):
+        lean = f" · {STANCE[leans[u.utt_id][0]]}" if u.utt_id in leans else ""
+        with st.expander(f":red[**[{i}]**] {u.sitting_date} · {u.speaker_raw}{lean}", expanded=i <= 2):
+            st.write(u.text if len(u.text) < 1500 else u.text[:1500] + "…")
+            st.caption(f"Source: Parliament of Ghana Hansard, sitting of {u.sitting_date} ({'Daily Report' if u.source == 'hansard_pdf' else 'corpus record'} {u.source_ref})")
 
 st.divider()
 st.caption("Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the "
-           f"original text, so figures may be missing. Later speeches, to {svc.last_date}, come from Parliament's Daily Reports. MP lists: Wikipedia (CC BY-SA 4.0). Towns: GeoNames (CC BY 4.0). An Ashesi University ICS554 student project.")
+           f"original text, so figures may be missing. Later speeches, to {svc.last_date}, come from Parliament's Daily Reports. MP lists: Wikipedia (CC BY-SA 4.0). Towns: GeoNames (CC BY 4.0). Seal: Kontire ne akwamu (Adinkra), drawing by Pablo Busatto (CC BY-SA 4.0). "
+           "An Ashesi University ICS554 student project.")
