@@ -21,6 +21,6 @@ ai-use: Claude wrote the matching code and tests and ran the checks below; Josep
 
 **Winner and why:** the third option. Seat spelling is ignored (dashes, spaces, "(formerly …)"), and someone who moved seats is still matched if they kept their party and nobody else shares the name.
 
-**Limits:** a name spelled differently on two pages becomes two ids. By-elections before the 9th Parliament are missing, so those MPs need `same_day` or `unknown` linking. The pages list who was *elected*, not every change mid-term.
+**Limits:** a name spelled differently on two pages becomes two ids. Word order alone no longer splits a person on the same seat: the 4th Parliament page often puts the surname first ("Iddrisu Haruna"), which gave 20 MPs two ids until #103 ([a-merge-mp-ids](../eval/results/a-merge-mp-ids/run.md)). By-elections before the 9th Parliament are missing, so those MPs need `same_day` or `unknown` linking. The pages list who was *elected*, not every change mid-term.
 
 Related: [[0003-day-1-contract]]
