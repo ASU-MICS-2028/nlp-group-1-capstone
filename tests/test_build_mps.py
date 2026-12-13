@@ -127,3 +127,25 @@ def test_by_election_closes_old_row_and_adds_new():
 def test_by_election_for_seat_missing_from_table_needs_region():
     out = bm.apply_by_elections([], [("Akwatia", "Bernard Baidoo", "NDC", "2025-09-02", "Eastern")])
     assert out[0]["region"] == "Eastern" and out[0]["mp_id"] == "bernard-baidoo"
+
+
+def _named(name, seat, party="NDC"):
+    return {"name": name, "name_variants": bm.name_variants(name), "party": party, "constituency": seat, "region": "Northern", "end_date": None}
+
+
+def test_same_name_words_on_same_seat_are_one_person():
+    # Wikipedia lists the 4th Parliament with the surname first ("Iddrisu Haruna"); issue #103
+    out = bm.link_people({4: [_named("Iddrisu Haruna", "Tamale South")], 5: [_named("Haruna Iddrisu", "Tamale South")]})
+    assert {r["mp_id"] for r in out} == {"haruna-iddrisu"}  # the newest Parliament's word order is the id
+
+
+def test_same_name_words_on_another_seat_stay_two_people():
+    out = bm.link_people({4: [_named("Iddrisu Haruna", "Bolga Central")], 5: [_named("Haruna Iddrisu", "Tamale South")]})
+    assert len({r["mp_id"] for r in out}) == 2  # reordered words alone are not enough across seats
+
+
+def test_older_word_order_still_follows_a_renamed_seat():
+    # Jabaah: 8th "John Bennam Jabaah", Zabzugu; 6th "Jabaah John Bennam", Zabzugu; 5th same words, seat then "Zabzugu-Tatale"
+    out = bm.link_people({8: [_named("John Bennam Jabaah", "Zabzugu", "NPP")], 6: [_named("Jabaah John Bennam", "Zabzugu(Formerly Zabzugu-Tatale)", "NPP")],
+                          5: [_named("Jabaah John Bennam", "Zabzugu-Tatale", "NPP")]})
+    assert {r["mp_id"] for r in out} == {"john-bennam-jabaah"}

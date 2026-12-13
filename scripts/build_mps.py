@@ -107,7 +107,8 @@ def _day_before(iso: str) -> str:
 def link_people(by_parliament: dict[int, list[dict]]) -> list[dict]:
     """Give each person one mp_id across Parliaments, newest Parliament first so today's ids stay put.
 
-    Same name slug and same seat: the same person. Same slug, other seat, same party, only one candidate:
+    Same name words (in any order) and same seat: the same person; the 4th Parliament page often puts the
+    surname first (issue #103). Same slug, other seat, same party, only one candidate:
     the same person (moved seat). Anything else: a new person with a -2, -3 suffix. A wrong MP is worse
     than two ids for one person (decision 0003).
     ponytail: exact slugs only, so a name spelled differently on two pages becomes two ids.
@@ -117,16 +118,18 @@ def link_people(by_parliament: dict[int, list[dict]]) -> list[dict]:
         used = set()
         for r in by_parliament[parl]:
             s, seat = slug(r["name"]), seat_key(r["constituency"])
-            cands = [p for p in people if p["slug"] == s and p["id"] not in used]
-            match = next((p for p in cands if seat in p["seats"]), None)
+            words = sorted(s.split("-"))
+            match = next((p for p in people if p["words"] == words and seat in p["seats"] and p["id"] not in used), None)
+            cands = [p for p in people if s in p["slugs"] and p["id"] not in used]  # any name form seen for that person
             if match is None:
                 same_party = [p for p in cands if p["party"] == r["party"]]
                 match = same_party[0] if len(same_party) == 1 else None
             if match is None:
                 n = sum(p["slug"] == s for p in people)
-                match = {"id": s if n == 0 else f"{s}-{n + 1}", "slug": s, "seats": set(), "party": r["party"]}
+                match = {"id": s if n == 0 else f"{s}-{n + 1}", "slug": s, "slugs": set(), "words": words, "seats": set(), "party": r["party"]}
                 people.append(match)
             match["seats"].add(seat)
+            match["slugs"].add(s)
             used.add(match["id"])
             nxt = TERMS.get(parl + 1)
             out.append({**r, "mp_id": match["id"], "start_date": TERMS[parl], "end_date": _day_before(nxt) if nxt else None})

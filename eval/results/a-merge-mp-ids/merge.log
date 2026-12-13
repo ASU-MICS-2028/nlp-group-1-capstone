@@ -1,0 +1,10 @@
+Sun Dec 13 04:22:03 GMT 2026
+data/utterances_corpus.csv: 1507 speeches moved
+data/utterances_hansard.csv: 0 speeches moved
+data/promises/candidates.jsonl: 16 rows moved
+data/promises/pledges_haiku.jsonl: 1 rows moved
+data/utterances_corpus.csv: 346173 rows pass read_utterances
+data/utterances_hansard.csv: 56135 rows pass read_utterances
+Sun Dec 13 04:22:19 GMT 2026
+indexed 377774 speeches into data/index/bm25
+Sun Dec 13 04:23:02 GMT 2026
