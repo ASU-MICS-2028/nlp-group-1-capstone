@@ -1,0 +1,2 @@
+['NoneType', 'VegaLiteChart']
+tooltip: ['year', 'speeches', 'topic']
