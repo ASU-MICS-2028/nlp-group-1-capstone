@@ -1,0 +1,507 @@
+$ nvidia-smi
+Mon Dec 14 16:38:22 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L4                      On  |   00000000:00:04.0 Off |                    0 |
+| N/A   54C    P8             21W /   72W |       4MiB /  23034MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[exit 0]
+$ git clone -q -b 83-small-stance-model https://github.com/ASU-MICS-2028/nlp-group-1-capstone repo && git -C repo log --oneline -1
+8fa4699 Training script for the small stance model, tried end to end on a tiny model (#83)
+[exit 0]
+$ pip install -q sentencepiece && timeout 40m python repo/eval/results/c-distil/train.py --data /vol/in/speeches.csv --out /vol/distil-all --inputs all
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Could not extract SentencePiece model from /root/.cache/huggingface/hub/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/spm.model using sentencepiece library due to Detected mismatched Protobuf Gencode/Runtime major versions when loading sentencepiece_model.proto: gencode 7.36.1 runtime 6.31.1. Same major version is required. See Protobuf version guarantees at https://protobuf.dev/support/cross-version-runtime-guarantee.. Falling back to TikToken extractor.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/transformers/convert_slow_tokenizer.py", line 1977, in load_tiktoken_bpe
+    from tiktoken.load import load_tiktoken_bpe
+ModuleNotFoundError: No module named 'tiktoken'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/repo/eval/results/c-distil/train.py", line 118, in <module>
+    run([r for r in all_rows if r["split"] == "train"], [r for r in all_rows if r["split"] == "test"], inputs, seed, args)
+  File "/root/repo/eval/results/c-distil/train.py", line 54, in run
+    tok = AutoTokenizer.from_pretrained(args.model)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1020, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1779, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1970, in _from_pretrained
+    init_kwargs = cls.convert_to_native_format(**init_kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py", line 227, in convert_to_native_format
+    local_kwargs = cls._convert_from_tiktoken(vocab_file, local_kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py", line 288, in _convert_from_tiktoken
+    base_vocab_size = len(TikTokenConverter.load_tiktoken_bpe(vocab_file))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/convert_slow_tokenizer.py", line 1979, in load_tiktoken_bpe
+    raise ValueError(
+ValueError: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.
+[exit 1]
+$ nvidia-smi
+Mon Dec 14 16:40:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L4                      On  |   00000000:00:05.0 Off |                    0 |
+| N/A   73C    P0             23W /   72W |       4MiB /  23034MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[exit 0]
+$ git clone -q -b 83-small-stance-model https://github.com/ASU-MICS-2028/nlp-group-1-capstone repo && git -C repo log --oneline -1
+8fa4699 Training script for the small stance model, tried end to end on a tiny model (#83)
+[exit 0]
+$ export PYTHONPATH= && pip install -q sentencepiece protobuf==7.36.2 && timeout 40m python repo/eval/results/c-distil/train.py --data /vol/in/speeches.csv --out /vol/distil-all --inputs all
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights:  87%|████████▋ | 173/198 [00:00<00:00, 1727.44it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1725.25it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[RANK 0] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  62%|██████▎   | 5/8 [00:00<00:00, 49.85it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 20.85it/s]
+{'loss': '1.093', 'grad_norm': '3.892', 'learning_rate': '9.8e-06', 'epoch': '0.2242'}
+{'loss': '1.05', 'grad_norm': '4.121', 'learning_rate': '1.98e-05', 'epoch': '0.4484'}
+{'loss': '1.073', 'grad_norm': '4.681', 'learning_rate': '1.903e-05', 'epoch': '0.6726'}
+{'loss': '0.8527', 'grad_norm': '11.51', 'learning_rate': '1.805e-05', 'epoch': '0.8969'}
+{'eval_loss': '0.7712', 'eval_f1': '0.6553', 'eval_runtime': '5.632', 'eval_samples_per_second': '35.33', 'eval_steps_per_second': '1.243', 'epoch': '1'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.34it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.34it/s]
+{'loss': '0.68', 'grad_norm': '13.71', 'learning_rate': '1.706e-05', 'epoch': '1.121'}
+{'loss': '0.6786', 'grad_norm': '7.327', 'learning_rate': '1.608e-05', 'epoch': '1.345'}
+{'loss': '0.6205', 'grad_norm': '23.11', 'learning_rate': '1.509e-05', 'epoch': '1.57'}
+{'loss': '0.6306', 'grad_norm': '4.883', 'learning_rate': '1.411e-05', 'epoch': '1.794'}
+{'eval_loss': '0.7004', 'eval_f1': '0.7244', 'eval_runtime': '5.616', 'eval_samples_per_second': '35.43', 'eval_steps_per_second': '1.246', 'epoch': '2'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.28it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.28it/s]
+{'loss': '0.5671', 'grad_norm': '10.28', 'learning_rate': '1.312e-05', 'epoch': '2.018'}
+{'loss': '0.4104', 'grad_norm': '9.064', 'learning_rate': '1.214e-05', 'epoch': '2.242'}
+{'loss': '0.4943', 'grad_norm': '9.414', 'learning_rate': '1.115e-05', 'epoch': '2.466'}
+{'loss': '0.449', 'grad_norm': '1.967', 'learning_rate': '1.017e-05', 'epoch': '2.691'}
+{'loss': '0.4241', 'grad_norm': '7.812', 'learning_rate': '9.182e-06', 'epoch': '2.915'}
+{'eval_loss': '0.7148', 'eval_f1': '0.7366', 'eval_runtime': '5.624', 'eval_samples_per_second': '35.38', 'eval_steps_per_second': '1.245', 'epoch': '3'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.53it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.53it/s]
+{'loss': '0.3457', 'grad_norm': '4.863', 'learning_rate': '8.197e-06', 'epoch': '3.139'}
+{'loss': '0.3525', 'grad_norm': '6.553', 'learning_rate': '7.212e-06', 'epoch': '3.363'}
+{'loss': '0.3249', 'grad_norm': '10.66', 'learning_rate': '6.227e-06', 'epoch': '3.587'}
+{'loss': '0.2871', 'grad_norm': '27.65', 'learning_rate': '5.241e-06', 'epoch': '3.812'}
+{'eval_loss': '0.9423', 'eval_f1': '0.6773', 'eval_runtime': '5.621', 'eval_samples_per_second': '35.4', 'eval_steps_per_second': '1.245', 'epoch': '4'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.64it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.64it/s]
+{'loss': '0.2503', 'grad_norm': '7.015', 'learning_rate': '4.256e-06', 'epoch': '4.036'}
+{'loss': '0.2005', 'grad_norm': '1.476', 'learning_rate': '3.271e-06', 'epoch': '4.26'}
+{'loss': '0.236', 'grad_norm': '1.325', 'learning_rate': '2.286e-06', 'epoch': '4.484'}
+{'loss': '0.2047', 'grad_norm': '0.701', 'learning_rate': '1.3e-06', 'epoch': '4.709'}
+{'loss': '0.2429', 'grad_norm': '15.53', 'learning_rate': '3.153e-07', 'epoch': '4.933'}
+{'eval_loss': '1.002', 'eval_f1': '0.7105', 'eval_runtime': '5.66', 'eval_samples_per_second': '35.16', 'eval_steps_per_second': '1.237', 'epoch': '5'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.31it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.31it/s]
+{'train_runtime': '701', 'train_samples_per_second': '12.7', 'train_steps_per_second': '1.591', 'train_loss': '0.517', 'epoch': '5'}
+RESULT all_s1: train 1781, dev 199, best dev macro-F1 0.737, 711 s
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.95s/it]
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.95s/it]
+Traceback (most recent call last):
+  File "/root/repo/eval/results/c-distil/train.py", line 118, in <module>
+    run([r for r in all_rows if r["split"] == "train"], [r for r in all_rows if r["split"] == "test"], inputs, seed, args)
+  File "/root/repo/eval/results/c-distil/train.py", line 93, in run
+    cpu_speed(trainer.model.to("cpu").eval(), encode(test), tok)
+  File "/root/repo/eval/results/c-distil/train.py", line 101, in cpu_speed
+    model(**tok.pad([e], return_tensors="pt"))
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py", line 1035, in forward
+    outputs = self.deberta(
+              ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py", line 756, in forward
+    encoder_outputs = self.encoder(
+                      ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py", line 645, in forward
+    output_states, attn_weights = layer_module(
+                                  ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py", line 434, in forward
+    intermediate_output = self.intermediate(attention_output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/models/deberta_v2/modeling_deberta_v2.py", line 389, in forward
+    hidden_states = self.intermediate_act_fn(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--activation/snapshots/6064191d675bef0616c20c22cc66a24bf7a800f1/build/torch-stable-abi210-cu132-x86_64-linux/layers.py", line 57, in forward
+    return ops.gelu_forward(x)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/_library/autograd.py", line 147, in autograd_impl
+    result = redispatch_no_grad(keyset, args, keyword_only_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/_library/autograd.py", line 43, in redispatch_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/_ops.py", line 926, in redispatch
+    return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError: Could not run '_activation_cuda_76663aa::gelu_forward' with arguments from the 'CPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom build process (if using custom build). If you are a Facebook employee using PyTorch on mobile, please visit https://fburl.com/ptmfixes for possible resolutions. '_activation_cuda_76663aa::gelu_forward' is only available for these backends: [CUDA, Meta, BackendSelect, Python, FuncTorchDynamicLayerBackMode, Functionalize, Conjugate, Negative, ZeroTensor, ADInplaceOrView, AutogradOther, AutogradCPU, AutogradCUDA, AutogradHIP, AutogradXLA, AutogradMPS, AutogradIPU, AutogradXPU, AutogradHPU, AutogradVE, AutogradLazy, AutogradMTIA, AutogradMAIA, AutogradPrivateUse1, AutogradPrivateUse2, AutogradPrivateUse3, AutogradMeta, AutogradNestedTensor, Tracer, AutocastCPU, AutocastMTIA, AutocastMAIA, AutocastXPU, AutocastMPS, AutocastCUDA, FuncTorchBatched, BatchedNestedTensor, FuncTorchVmapMode, Batched, VmapMode, FuncTorchGradWrapper, PythonTLSSnapshot, FuncTorchDynamicLayerFrontMode, PreDispatch, PythonDispatcher].
+
+CUDA: registered at /build/source/torch-ext/torch_binding.cpp:231 [kernel]
+Meta: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [kernel]
+BackendSelect: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/core/BackendSelectFallbackKernel.cpp:3 [backend fallback]
+Python: registered at /__w/pytorch/pytorch/aten/src/ATen/core/PythonFallbackKernel.cpp:192 [backend fallback]
+FuncTorchDynamicLayerBackMode: registered at /__w/pytorch/pytorch/aten/src/ATen/functorch/DynamicLayer.cpp:479 [backend fallback]
+Functionalize: registered at /__w/pytorch/pytorch/aten/src/ATen/FunctionalizeFallbackKernel.cpp:411 [backend fallback]
+Conjugate: registered at /__w/pytorch/pytorch/aten/src/ATen/ConjugateFallback.cpp:17 [backend fallback]
+Negative: registered at /__w/pytorch/pytorch/aten/src/ATen/native/NegateFallback.cpp:18 [backend fallback]
+ZeroTensor: registered at /__w/pytorch/pytorch/aten/src/ATen/ZeroTensorFallback.cpp:115 [backend fallback]
+ADInplaceOrView: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/core/VariableFallbackKernel.cpp:103 [backend fallback]
+AutogradOther: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradCPU: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradCUDA: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradHIP: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradXLA: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradMPS: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradIPU: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradXPU: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradHPU: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradVE: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradLazy: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradMTIA: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradMAIA: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradPrivateUse1: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradPrivateUse2: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradPrivateUse3: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradMeta: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+AutogradNestedTensor: registered at /usr/local/lib/python3.12/site-packages/torch/library.py:1012 [autograd kernel]
+Tracer: registered at /__w/pytorch/pytorch/torch/csrc/autograd/TraceTypeManual.cpp:295 [backend fallback]
+AutocastCPU: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/autocast_mode.cpp:333 [backend fallback]
+AutocastMTIA: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/autocast_mode.cpp:474 [backend fallback]
+AutocastMAIA: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/autocast_mode.cpp:512 [backend fallback]
+AutocastXPU: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/autocast_mode.cpp:550 [backend fallback]
+AutocastMPS: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/autocast_mode.cpp:224 [backend fallback]
+AutocastCUDA: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/autocast_mode.cpp:177 [backend fallback]
+FuncTorchBatched: registered at /__w/pytorch/pytorch/aten/src/ATen/functorch/LegacyBatchingRegistrations.cpp:730 [backend fallback]
+BatchedNestedTensor: registered at /__w/pytorch/pytorch/aten/src/ATen/functorch/LegacyBatchingRegistrations.cpp:757 [backend fallback]
+FuncTorchVmapMode: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/functorch/VmapModeRegistrations.cpp:22 [backend fallback]
+Batched: registered at /__w/pytorch/pytorch/aten/src/ATen/LegacyBatchingRegistrations.cpp:1072 [backend fallback]
+VmapMode: fallthrough registered at /__w/pytorch/pytorch/aten/src/ATen/VmapModeRegistrations.cpp:32 [backend fallback]
+FuncTorchGradWrapper: registered at /__w/pytorch/pytorch/aten/src/ATen/functorch/TensorWrapper.cpp:210 [backend fallback]
+PythonTLSSnapshot: registered at /__w/pytorch/pytorch/aten/src/ATen/core/PythonFallbackKernel.cpp:200 [backend fallback]
+FuncTorchDynamicLayerFrontMode: registered at /__w/pytorch/pytorch/aten/src/ATen/functorch/DynamicLayer.cpp:475 [backend fallback]
+PreDispatch: registered at /__w/pytorch/pytorch/aten/src/ATen/core/PythonFallbackKernel.cpp:204 [backend fallback]
+PythonDispatcher: registered at /__w/pytorch/pytorch/aten/src/ATen/core/PythonFallbackKernel.cpp:196 [backend fallback]
+
+[exit 1]
+$ nvidia-smi
+Mon Dec 14 16:54:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L4                      On  |   00000000:00:06.0 Off |                    0 |
+| N/A   73C    P8             24W /   72W |       3MiB /  23034MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[exit 0]
+$ git clone -q -b 83-small-stance-model https://github.com/ASU-MICS-2028/nlp-group-1-capstone repo && git -C repo log --oneline -1
+fe8078f Time the small stance model on the CPU in its own script (#83)
+[exit 0]
+$ export PYTHONPATH= && pip install -q sentencepiece protobuf==7.36.2 && cd repo/eval/results/c-distil && timeout 27m python train.py --data /vol/in/speeches.csv --out /vol/distil-all --inputs all --seeds 2 3; CUDA_VISIBLE_DEVICES= timeout 5m python speed.py --data /vol/in/speeches.csv --model /vol/distil-all/model_s1
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights:  57%|█████▋    | 112/198 [00:00<00:00, 1119.40it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1823.48it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[RANK 0] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00, 22.96it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 11.89it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 12.55it/s]
+{'loss': '1.091', 'grad_norm': '2.859', 'learning_rate': '9.8e-06', 'epoch': '0.2242'}
+{'loss': '1.053', 'grad_norm': '4.668', 'learning_rate': '1.98e-05', 'epoch': '0.4484'}
+{'loss': '0.8629', 'grad_norm': '4.741', 'learning_rate': '1.903e-05', 'epoch': '0.6726'}
+{'loss': '0.7479', 'grad_norm': '3.411', 'learning_rate': '1.805e-05', 'epoch': '0.8969'}
+{'eval_loss': '0.7292', 'eval_f1': '0.6781', 'eval_runtime': '5.747', 'eval_samples_per_second': '34.63', 'eval_steps_per_second': '1.218', 'epoch': '1'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.42it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.42it/s]
+{'loss': '0.6968', 'grad_norm': '11.46', 'learning_rate': '1.706e-05', 'epoch': '1.121'}
+{'loss': '0.7155', 'grad_norm': '8.065', 'learning_rate': '1.608e-05', 'epoch': '1.345'}
+{'loss': '0.6244', 'grad_norm': '8.781', 'learning_rate': '1.509e-05', 'epoch': '1.57'}
+{'loss': '0.5869', 'grad_norm': '5.555', 'learning_rate': '1.411e-05', 'epoch': '1.794'}
+{'eval_loss': '0.9206', 'eval_f1': '0.6511', 'eval_runtime': '5.73', 'eval_samples_per_second': '34.73', 'eval_steps_per_second': '1.222', 'epoch': '2'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.44it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.44it/s]
+{'loss': '0.5979', 'grad_norm': '12.56', 'learning_rate': '1.312e-05', 'epoch': '2.018'}
+{'loss': '0.5213', 'grad_norm': '7.448', 'learning_rate': '1.214e-05', 'epoch': '2.242'}
+{'loss': '0.5175', 'grad_norm': '10.95', 'learning_rate': '1.115e-05', 'epoch': '2.466'}
+{'loss': '0.4662', 'grad_norm': '16.07', 'learning_rate': '1.017e-05', 'epoch': '2.691'}
+{'loss': '0.4203', 'grad_norm': '5.485', 'learning_rate': '9.182e-06', 'epoch': '2.915'}
+{'eval_loss': '0.7555', 'eval_f1': '0.7105', 'eval_runtime': '5.735', 'eval_samples_per_second': '34.7', 'eval_steps_per_second': '1.221', 'epoch': '3'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.42it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.42it/s]
+{'loss': '0.3468', 'grad_norm': '3.074', 'learning_rate': '8.197e-06', 'epoch': '3.139'}
+{'loss': '0.3346', 'grad_norm': '21.75', 'learning_rate': '7.212e-06', 'epoch': '3.363'}
+{'loss': '0.266', 'grad_norm': '11.55', 'learning_rate': '6.227e-06', 'epoch': '3.587'}
+{'loss': '0.3679', 'grad_norm': '13.58', 'learning_rate': '5.241e-06', 'epoch': '3.812'}
+{'eval_loss': '0.9266', 'eval_f1': '0.7219', 'eval_runtime': '5.742', 'eval_samples_per_second': '34.66', 'eval_steps_per_second': '1.219', 'epoch': '4'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.39it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.39it/s]
+{'loss': '0.2814', 'grad_norm': '4.694', 'learning_rate': '4.256e-06', 'epoch': '4.036'}
+{'loss': '0.1621', 'grad_norm': '0.8789', 'learning_rate': '3.271e-06', 'epoch': '4.26'}
+{'loss': '0.1516', 'grad_norm': '7.633', 'learning_rate': '2.286e-06', 'epoch': '4.484'}
+{'loss': '0.2427', 'grad_norm': '0.4791', 'learning_rate': '1.3e-06', 'epoch': '4.709'}
+{'loss': '0.1642', 'grad_norm': '5.374', 'learning_rate': '3.153e-07', 'epoch': '4.933'}
+{'eval_loss': '1.099', 'eval_f1': '0.7215', 'eval_runtime': '5.733', 'eval_samples_per_second': '34.71', 'eval_steps_per_second': '1.221', 'epoch': '5'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.39it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.39it/s]
+{'train_runtime': '709.4', 'train_samples_per_second': '12.55', 'train_steps_per_second': '1.572', 'train_loss': '0.5058', 'epoch': '5'}
+RESULT all_s2: train 1781, dev 199, best dev macro-F1 0.722, 720 s
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.03s/it]
+Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.03s/it]
+
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 3/198 [00:00<00:12, 15.84it/s]
+Loading weights: 100%|██████████| 198/198 [00:00<00:00, 990.90it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+WARNING:accelerate.utils.other:[RANK 0] Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+{'loss': '1.091', 'grad_norm': '4.908', 'learning_rate': '9.8e-06', 'epoch': '0.2242'}
+{'loss': '1.079', 'grad_norm': '2.577', 'learning_rate': '1.98e-05', 'epoch': '0.4484'}
+{'loss': '1.006', 'grad_norm': '6.115', 'learning_rate': '1.903e-05', 'epoch': '0.6726'}
+{'loss': '0.797', 'grad_norm': '5.435', 'learning_rate': '1.805e-05', 'epoch': '0.8969'}
+{'eval_loss': '0.7767', 'eval_f1': '0.7098', 'eval_runtime': '5.746', 'eval_samples_per_second': '34.63', 'eval_steps_per_second': '1.218', 'epoch': '1'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.45it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.45it/s]
+{'loss': '0.7489', 'grad_norm': '7.122', 'learning_rate': '1.706e-05', 'epoch': '1.121'}
+{'loss': '0.6234', 'grad_norm': '15.09', 'learning_rate': '1.608e-05', 'epoch': '1.345'}
+{'loss': '0.672', 'grad_norm': '18.26', 'learning_rate': '1.509e-05', 'epoch': '1.57'}
+{'loss': '0.7073', 'grad_norm': '6.001', 'learning_rate': '1.411e-05', 'epoch': '1.794'}
+{'eval_loss': '0.6741', 'eval_f1': '0.7439', 'eval_runtime': '5.732', 'eval_samples_per_second': '34.72', 'eval_steps_per_second': '1.221', 'epoch': '2'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.50it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.50it/s]
+{'loss': '0.6099', 'grad_norm': '4.227', 'learning_rate': '1.312e-05', 'epoch': '2.018'}
+{'loss': '0.4515', 'grad_norm': '10.89', 'learning_rate': '1.214e-05', 'epoch': '2.242'}
+{'loss': '0.4854', 'grad_norm': '6.943', 'learning_rate': '1.115e-05', 'epoch': '2.466'}
+{'loss': '0.5524', 'grad_norm': '10.15', 'learning_rate': '1.017e-05', 'epoch': '2.691'}
+{'loss': '0.4425', 'grad_norm': '11.67', 'learning_rate': '9.182e-06', 'epoch': '2.915'}
+{'eval_loss': '0.753', 'eval_f1': '0.6982', 'eval_runtime': '5.726', 'eval_samples_per_second': '34.75', 'eval_steps_per_second': '1.222', 'epoch': '3'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.33it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.33it/s]
+{'loss': '0.3729', 'grad_norm': '15.39', 'learning_rate': '8.197e-06', 'epoch': '3.139'}
+{'loss': '0.3063', 'grad_norm': '21.93', 'learning_rate': '7.212e-06', 'epoch': '3.363'}
+{'loss': '0.3419', 'grad_norm': '37.62', 'learning_rate': '6.227e-06', 'epoch': '3.587'}
+{'loss': '0.3196', 'grad_norm': '1.056', 'learning_rate': '5.241e-06', 'epoch': '3.812'}
+{'eval_loss': '0.8582', 'eval_f1': '0.7344', 'eval_runtime': '5.738', 'eval_samples_per_second': '34.68', 'eval_steps_per_second': '1.22', 'epoch': '4'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.50it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.50it/s]
+{'loss': '0.3151', 'grad_norm': '14.57', 'learning_rate': '4.256e-06', 'epoch': '4.036'}
+{'loss': '0.2486', 'grad_norm': '24.4', 'learning_rate': '3.271e-06', 'epoch': '4.26'}
+{'loss': '0.2195', 'grad_norm': '9.754', 'learning_rate': '2.286e-06', 'epoch': '4.484'}
+{'loss': '0.1905', 'grad_norm': '1.738', 'learning_rate': '1.3e-06', 'epoch': '4.709'}
+{'loss': '0.2165', 'grad_norm': '23.77', 'learning_rate': '3.153e-07', 'epoch': '4.933'}
+{'eval_loss': '1.076', 'eval_f1': '0.7382', 'eval_runtime': '5.741', 'eval_samples_per_second': '34.66', 'eval_steps_per_second': '1.219', 'epoch': '5'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.51it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.51it/s]
+{'train_runtime': '708.5', 'train_samples_per_second': '12.57', 'train_steps_per_second': '1.574', 'train_loss': '0.5312', 'epoch': '5'}
+RESULT all_s3: train 1781, dev 199, best dev macro-F1 0.744, 719 s
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.58s/it]
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.58s/it]
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 37/202 [00:00<00:02, 77.78it/s]
+Loading weights:  70%|███████   | 142/202 [00:00<00:00, 295.87it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 321.97it/s]
+SPEED cpu, 2 threads, one speech at a time: 0.658 s a speech, 120 speeches
+[exit 0]

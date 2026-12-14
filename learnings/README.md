@@ -6,7 +6,9 @@ What we found while building: one finding per file, with numbers, and the option
 
 | Title | tags | author |
 |---|---|---|
+| [DeBERTa-v3's tokenizer asks for tiktoken when the real problem is protobuf](deberta-v3-tokenizer-needs-matching-protobuf.md) | [C, tools, modal] | Eric Sunu |
 | [Hansard and Wikipedia write MP names differently; three safe rules lift links from 68% to 83% without guessing](hansard-vs-wikipedia-name-forms.md) | [D, linking] | Joseph Etse |
 | [A machine-given topic is right more often when its score is higher](higher-topic-score-more-often-right.md) | [C, topics, sampling] | Eric Sunu |
 | [Matching MPs across Parliaments by name plus seat or party gives one id per person without wrong merges](mp-ids-across-parliaments.md) | [A, D, mps, linking] | Joseph Etse |
 | [Guessing stance from the speaker's party alone does as well as zero-shot NLI](party-alone-matches-zero-shot-nli.md) | [C, stance, baseline] | Eric Sunu |
+| [A small stance model trained on Haiku labels reads the speech, but leans on the party when told it](small-stance-model-reads-the-speech.md) | [C, stance, distillation] | Eric Sunu |

@@ -1,0 +1,38 @@
+group                                 n  small  speech only  Haiku   (3 seeds)
+all                                 120   0.72         0.70   0.82
+speech of 350 words or fewer         64   0.73         0.69   0.78
+speech over 350 words                56   0.71         0.71   0.88
+stance follows the party             81   0.88         0.82   0.93
+neutral                              36   0.42         0.43   0.64
+stance against the party              3   0.11         0.67   0.33
+neutral, governing side              19   0.63         0.49   0.84
+neutral, opposition                  17   0.18         0.35   0.41
+
+wrong in every seed (pair, topic, Opus, small model, words):
+s001, agriculture, oppose, neutral, 179
+s005, agriculture, support, oppose, 382
+s011, corruption and accountability, neutral, oppose, 488
+s032, education, neutral, oppose, 614
+s041, foreign affairs and trade, neutral, oppose, 328
+s042, foreign affairs and trade, neutral, oppose, 131
+s047, foreign affairs and trade, neutral, oppose, 629
+s049, galamsey and environment, neutral, support, 433
+s052, galamsey and environment, neutral, support, 582
+s053, galamsey and environment, neutral, oppose, 601
+s055, galamsey and environment, neutral, support, 120
+s060, health, neutral, oppose/support, 578
+s066, housing, support, oppose, 529
+s067, housing, support, neutral, 26
+s080, jobs and youth, neutral, oppose, 16
+s082, local government and decentralisation, support, oppose, 438
+s084, local government and decentralisation, neutral, oppose, 620
+s086, local government and decentralisation, support, neutral/oppose, 413
+s087, local government and decentralisation, neutral, oppose, 621
+s091, roads and transport, neutral, oppose, 649
+s111, sports and culture, neutral, support, 108
+s114, water and sanitation, neutral, oppose, 238
+
+held-out Daily Reports speeches (2024 to 2026), agreement with Haiku, not Opus:
+seed 1: macro-F1 0.788 on 51
+seed 2: macro-F1 0.764 on 51
+seed 3: macro-F1 0.787 on 51
