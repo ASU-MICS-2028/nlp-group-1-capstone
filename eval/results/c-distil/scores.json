@@ -2,8 +2,11 @@
  "pairs": 120,
  "haiku": {
   "macro_f1": 0.818,
+  "per_seed": [
+   0.818
+  ],
   "accuracy": 0.825,
-  "confusion (reference -> predicted)": {
+  "confusion, all seeds (reference -> predicted)": {
    "support": {
     "support": 35,
     "oppose": 3,
@@ -23,8 +26,11 @@
  },
  "deberta_nli": {
   "macro_f1": 0.523,
+  "per_seed": [
+   0.523
+  ],
   "accuracy": 0.533,
-  "confusion (reference -> predicted)": {
+  "confusion, all seeds (reference -> predicted)": {
    "support": {
     "support": 19,
     "oppose": 11,
@@ -44,8 +50,11 @@
  },
  "party_only": {
   "macro_f1": 0.529,
+  "per_seed": [
+   0.529
+  ],
   "accuracy": 0.675,
-  "confusion (reference -> predicted)": {
+  "confusion, all seeds (reference -> predicted)": {
    "support": {
     "support": 38,
     "oppose": 3,

@@ -3,7 +3,7 @@
     uv run python eval/results/c-distil/score.py > eval/results/c-distil/scores.json
 
 Next to Haiku and NLI: `party_only` never reads the speech (governing party = support, opposition = oppose), so a
-trained model must beat it to show it reads. Every pred_<name>.csv here (pair_id, stance) is scored too.
+trained model must beat it to show it reads. train.py's preds/pred_<inputs>_s<seed>.csv are scored too, averaged over seeds.
 """
 
 import csv
@@ -42,15 +42,17 @@ if __name__ == "__main__":
     utt = {u.utt_id: u for u in read_utterances(ROOT / "data" / "utterances_corpus.csv") if u.utt_id in want}
     mps = read_mps(ROOT / "common" / "mps.csv")
     ids, gold = [r["pair_id"] for r in labels], [r["opus"] for r in labels]
-    methods = {"haiku": {r["pair_id"]: r["haiku"] for r in labels},
-               "deberta_nli": {r["pair_id"]: r["stance"] for r in rows(STANCE / "nli.csv")},
-               "party_only": {p["pair_id"]: guess_from_party(utt[p["utt_id"]], mps) for p in pairs}}
-    methods |= {f.stem[5:]: {r["pair_id"]: r["stance"] for r in rows(f)} for f in sorted(HERE.glob("pred_*.csv"))}
+    runs = {"haiku": [{r["pair_id"]: r["haiku"] for r in labels}],
+            "deberta_nli": [{r["pair_id"]: r["stance"] for r in rows(STANCE / "nli.csv")}],
+            "party_only": [{p["pair_id"]: guess_from_party(utt[p["utt_id"]], mps) for p in pairs}]}
+    for f in sorted((HERE / "preds").glob("pred_*.csv")):  # pred_no_date_s2.csv -> trained_no_date
+        runs.setdefault("trained_" + f.stem[5:].rsplit("_s", 1)[0], []).append({r["pair_id"]: r["stance"] for r in rows(f)})
     out = {"pairs": len(ids)}
-    for name, by_id in methods.items():
-        pred = [by_id[i] for i in ids]
-        out[name] = {"macro_f1": round(macro_f1(gold, pred), 3),
-                     "accuracy": round(sum(g == p for g, p in zip(gold, pred)) / len(gold), 3),
-                     "confusion (reference -> predicted)": {g: {p: sum(a == g and b == p for a, b in zip(gold, pred))
-                                                                for p in STANCES} for g in STANCES}}
+    for name, seeds in runs.items():
+        preds = [[by_id[i] for i in ids] for by_id in seeds]
+        f1s = [macro_f1(gold, p) for p in preds]
+        out[name] = {"macro_f1": round(sum(f1s) / len(f1s), 3), "per_seed": [round(x, 3) for x in f1s],
+                     "accuracy": round(sum(g == x for p in preds for g, x in zip(gold, p)) / len(gold) / len(preds), 3),
+                     "confusion, all seeds (reference -> predicted)": {
+                         g: {c: sum(a == g and b == c for p in preds for a, b in zip(gold, p)) for c in STANCES} for g in STANCES}}
     print(json.dumps(out, indent=1))
