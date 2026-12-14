@@ -89,17 +89,6 @@ def run(rows, test, inputs: str, seed: int, args) -> None:
           f"{time.time() - start:.0f} s", flush=True)
     if inputs == "all":
         trainer.save_model(str(args.out / f"model_s{seed}"))
-        if seed == args.seeds[0]:
-            cpu_speed(trainer.model.to("cpu").eval(), encode(test), tok)
-
-
-def cpu_speed(model, data, tok) -> None:
-    torch.set_num_threads(2)
-    start = time.time()
-    with torch.no_grad():
-        for e in data:
-            model(**tok.pad([e], return_tensors="pt"))
-    print(f"SPEED cpu, 2 threads, one speech at a time: {(time.time() - start) / len(data):.2f} s a speech", flush=True)
 
 
 if __name__ == "__main__":
