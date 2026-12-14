@@ -1,0 +1,66 @@
+{
+ "pairs": 120,
+ "haiku": {
+  "macro_f1": 0.818,
+  "accuracy": 0.825,
+  "confusion (reference -> predicted)": {
+   "support": {
+    "support": 35,
+    "oppose": 3,
+    "neutral": 3
+   },
+   "oppose": {
+    "support": 0,
+    "oppose": 41,
+    "neutral": 2
+   },
+   "neutral": {
+    "support": 2,
+    "oppose": 11,
+    "neutral": 23
+   }
+  }
+ },
+ "deberta_nli": {
+  "macro_f1": 0.523,
+  "accuracy": 0.533,
+  "confusion (reference -> predicted)": {
+   "support": {
+    "support": 19,
+    "oppose": 11,
+    "neutral": 11
+   },
+   "oppose": {
+    "support": 10,
+    "oppose": 30,
+    "neutral": 3
+   },
+   "neutral": {
+    "support": 9,
+    "oppose": 12,
+    "neutral": 15
+   }
+  }
+ },
+ "party_only": {
+  "macro_f1": 0.529,
+  "accuracy": 0.675,
+  "confusion (reference -> predicted)": {
+   "support": {
+    "support": 38,
+    "oppose": 3,
+    "neutral": 0
+   },
+   "oppose": {
+    "support": 0,
+    "oppose": 43,
+    "neutral": 0
+   },
+   "neutral": {
+    "support": 19,
+    "oppose": 17,
+    "neutral": 0
+   }
+  }
+ }
+}
