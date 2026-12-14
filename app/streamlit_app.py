@@ -42,6 +42,7 @@ def label(m) -> str:
 
 
 theme.head(st, "What did my MP say?", "Find out what your Member of Parliament has said in Parliament, on any topic, with the record to prove it.")
+twi = st.segmented_control("Language", ["English", "Twi"], default="English") == "Twi"  # #81: ask and read in Twi
 
 # 1. Where do you live?
 place = st.text_input("Your town or constituency", placeholder="e.g. Tamale, Ejisu, Ketu South")
@@ -123,6 +124,12 @@ pick = st.pills("Popular topics", topics, selection_mode="single")
 question = st.text_input(f"What has {speaker.name.split()[0]} said about...", value=pick or "", placeholder="e.g. roads, galamsey, teachers' pay")
 if not question.strip():
     st.stop()
+if twi:  # search and write in English, the language of the record; translate the checked answer back
+    question, twi_note = svc.from_twi(question)
+    if question is None:
+        st.warning(twi_note)
+        st.stop()
+    st.caption(f"Searched for: *{question}*")
 
 results = svc.speeches(speaker.mp_id, question, k=8)
 if not results:
@@ -133,12 +140,17 @@ answer, note = svc.cited_answer(question, results)
 number = {h.utt_id: i for i, (h, _) in enumerate(results, 1)}
 if answer:
     answer, partly, checked_note = svc.check_claims(question, answer)
+    flags = [c.text in partly for c in answer.claims]  # before translating: partly holds the English texts
+    if twi:
+        answer, twi_note = svc.to_twi(answer)
+        if twi_note:
+            st.caption(twi_note)
     with st.container(key="answer"):  # inks in, then the seal stamps it (app/theme.py)
         theme.stamp(st)
         st.markdown("#### In short")
         st.write(answer.summary)
         st.markdown("\n".join(f"- {c.text} " + " ".join(f":red[**[{number[u]}]**]" for u in c.utt_ids if u in number)
-                               + (" *(partly in the speech: one detail is not)*" if c.text in partly else "") for c in answer.claims))
+                               + (" *(partly in the speech: one detail is not)*" if f else "") for c, f in zip(answer.claims, flags)))
         st.caption(checked_note or "Each point was checked against the speech it cites by a second AI model; points the speech "
                    "does not back are left out.")
 elif note:

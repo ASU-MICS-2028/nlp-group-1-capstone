@@ -55,3 +55,42 @@ def test_khaya_posts_the_language_pair_with_the_key():
 
     assert twi.khaya("k", urlopen=urlopen)("road", "en", "tw") == "Kwan"
     assert seen == {"body": {"in": "road", "lang": "en-tw"}, "key": "k"}
+
+
+# The page's Twi path (app/service.py): never raises, always leaves something readable.
+from app.service import Service  # noqa: E402
+from common.llm import SpendCapReached  # noqa: E402
+
+
+def service(translate=None):
+    return Service([], {}, lambda q, mp_id=None, k=10: [], translate_fn=translate)
+
+
+def test_english_only_by_default():
+    q, note = service().from_twi("Me MP no aka sɛn?")
+    assert q is None and "English" in note
+
+
+def test_twi_question_and_answer_through_the_service():
+    s = service(fake)
+    assert s.from_twi("kwan") == ("<tw>en:kwan", "")
+    out, note = s.to_twi(ANSWER)
+    assert out.summary.startswith("<en>tw:") and note == ""
+
+
+def test_failed_translation_keeps_the_english_answer_with_a_note():
+    def broke(text, src, dst):
+        raise TimeoutError
+
+    s = service(broke)
+    assert s.from_twi("kwan")[0] is None
+    out, note = s.to_twi(ANSWER)
+    assert out == ANSWER and "TimeoutError" in note
+
+
+def test_spend_cap_says_so():
+    def capped(text, src, dst):
+        raise SpendCapReached
+
+    out, note = service(capped).to_twi(ANSWER)
+    assert out == ANSWER and "used up" in note
