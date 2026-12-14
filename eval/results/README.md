@@ -9,6 +9,7 @@ Every saved result, one folder per run: predictions, `scores.json`, logs, and a 
 | [Smoke test of the app's new search (stemmed BM25 + MiniLM reranker)](a-app-reranker/run.md) | A | Joseph (run by Claude) | 1 real query returned 8 reranked speeches by the right MP in 1.6 s on a laptop CPU (first call); quality numbers are in r-retrieval |
 | [The app on the real data, four journeys, driven headless](a-app-smoke/run.md) | A | Joseph Etse | 4/4 journeys ran with no error; data loads in about 5 s |
 | [The app in the deck's Hansard-paper look, and its motion under reduced motion](a-app-theme/run.md) | A | Joseph Etse | motion on without a preference, off (drift hidden, no stamp, no ink-in) under reduced motion; 183 tests passed |
+| [Topic chart card labels](a-chart-card/run.md) | A | Joseph | tooltip field names |
 | [Place → MP lookup on 29 hand-labelled places (labels not yet checked)](a-find-mp/run.md) | A | Joseph Etse | right seat in the list 97%; exact list 79%; wrong-only 0 (29 places, unchecked labels) |
 | [Place → MP lookup with a GeoNames town gazetteer](a-find-mp-gazetteer/run.md) | A | Joseph Etse | right seat in list 81.2% (was 64.6%); exact 52.1% (was 50%); 2 wrong-only (was 1) on 48 sourced places |
 | [Place → MP lookup with old seat names (51 sourced renames and splits)](a-find-mp-old-names/run.md) | A | Joseph Etse | right seat in list 64.6% (was 62.5%); exact 50%; 1 wrong-only (48 sourced places) |

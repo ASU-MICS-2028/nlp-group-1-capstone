@@ -82,8 +82,9 @@ st.caption(f"{svc.speech_count(speaker.mp_id):,} speeches on record from {speake
 top = topics(speaker.mp_id)[:5] if COUNTS.exists() else []
 if top:
     with st.expander(f"What {speaker.name.split()[0]} spoke about most, year by year"):
-        years = sorted({y for _, c in top for y in c})
-        st.bar_chart({t: [c.get(y, 0) for y in years] for t, c in top} | {"year": [str(y) for y in years]}, x="year")
+        rows = [(str(y), t, n) for t, c in top for y, n in sorted(c.items())]
+        st.bar_chart({"year": [r[0] for r in rows], "topic": [r[1] for r in rows], "speeches": [r[2] for r in rows]},
+                     x="year", y="speeches", color="topic")
         st.caption("Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines "
                    "and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, "
                    "so read this as a rough picture.")
