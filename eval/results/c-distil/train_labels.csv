@@ -1,0 +1,1981 @@
+utt_id,topic,stance,confidence
+corpus:2006-06-23:00016,roads and transport,oppose,0.8
+corpus:2019-02-28:00036,housing,neutral,0.8
+corpus:2018-07-18:00034,roads and transport,neutral,0.7
+hansard_pdf:2025-07-24:00150,housing,neutral,0.8
+corpus:2020-11-04:00116,energy and electricity,oppose,0.8
+corpus:2009-07-02:00153,security and policing,support,0.72
+corpus:2022-02-18:00090,roads and transport,neutral,0.8
+corpus:2007-05-18:00035,energy and electricity,support,0.62
+corpus:2006-06-16:00147,galamsey and environment,oppose,0.6
+corpus:2011-12-16:00084,corruption and accountability,support,0.8
+corpus:2017-11-29:00145,health,oppose,0.97
+corpus:2005-02-22:00012,education,oppose,0.7
+hansard_pdf:2026-06-24:00191,security and policing,support,0.8
+corpus:2011-11-09:00165,energy and electricity,neutral,0.8
+corpus:2017-03-30:00044,economy and budget,neutral,0.85
+corpus:2005-11-16:00436,agriculture,oppose,0.9
+corpus:2018-06-06:00103,energy and electricity,support,0.8
+corpus:2020-06-11:00127,housing,neutral,0.8
+corpus:2005-07-26:00075,sports and culture,neutral,0.8
+corpus:2007-02-06:00018,health,support,0.8
+corpus:2018-03-09:00014,corruption and accountability,oppose,0.72
+corpus:2018-11-08:00036,security and policing,support,0.62
+hansard_pdf:2025-07-01:00073,health,support,0.8
+corpus:2021-03-22:00040,water and sanitation,oppose,0.8
+corpus:2006-07-28:00098,roads and transport,oppose,0.8
+corpus:2006-11-30:00411,health,support,0.85
+hansard_pdf:2026-07-29:00247,housing,neutral,0.6
+corpus:2017-10-05:00090,local government and decentralisation,support,0.8
+hansard_pdf:2026-07-07:00128,jobs and youth,oppose,0.8
+hansard_pdf:2025-03-13:00206,foreign affairs and trade,neutral,0.6
+corpus:2009-06-23:00132,sports and culture,support,0.9
+corpus:2007-05-18:00071,sports and culture,neutral,0.8
+corpus:2012-03-21:00204,agriculture,oppose,0.68
+corpus:2017-11-28:00031,roads and transport,oppose,0.8
+corpus:2006-03-09:00056,education,neutral,0.8
+hansard_pdf:2026-03-12:00119,health,support,0.8
+corpus:2010-11-04:00123,sports and culture,support,0.8
+corpus:2010-03-05:00097,roads and transport,support,0.85
+corpus:2021-12-15:00181,roads and transport,oppose,0.9
+corpus:2005-12-07:00132,agriculture,oppose,0.8
+corpus:2011-05-24:00084,security and policing,oppose,0.85
+corpus:2007-02-28:00017,galamsey and environment,oppose,0.8
+hansard_pdf:2026-03-18:00142,local government and decentralisation,neutral,0.8
+corpus:2009-12-03:00036,energy and electricity,neutral,0.8
+corpus:2010-07-26:00026,jobs and youth,oppose,0.8
+hansard_pdf:2025-06-18:00279,water and sanitation,neutral,0.72
+hansard_pdf:2025-01-22:00090,foreign affairs and trade,support,0.7
+corpus:2011-12-19:00147,jobs and youth,oppose,0.8
+hansard_pdf:2025-11-18:00075,economy and budget,support,0.96
+corpus:2012-06-19:00114,sports and culture,support,0.8
+corpus:2021-12-14:00138,security and policing,oppose,0.85
+corpus:2012-09-26:00041,sports and culture,oppose,0.6
+corpus:2015-03-10:00042,security and policing,oppose,0.8
+corpus:2006-12-15:00031,foreign affairs and trade,support,0.8
+corpus:2011-10-26:00011,education,oppose,0.8
+corpus:2020-03-19:00140,agriculture,neutral,0.75
+corpus:2019-11-05:00207,agriculture,neutral,0.8
+hansard_pdf:2025-02-20:00081,health,support,0.7
+corpus:2005-03-01:00048,housing,oppose,0.8
+corpus:2006-03-10:00027,water and sanitation,support,0.72
+corpus:2019-06-26:00152,education,support,0.93
+hansard_pdf:2025-07-17:00142,energy and electricity,support,0.95
+corpus:2017-11-22:00190,galamsey and environment,oppose,0.85
+hansard_pdf:2026-06-26:00074,water and sanitation,support,0.82
+hansard_pdf:2025-12-18:00124,sports and culture,neutral,0.85
+corpus:2005-07-26:00183,housing,support,0.8
+hansard_pdf:2025-07-01:00113,corruption and accountability,neutral,0.62
+hansard_pdf:2025-12-16:00112,water and sanitation,oppose,0.85
+corpus:2011-11-04:00106,roads and transport,oppose,0.72
+corpus:2007-03-23:00095,foreign affairs and trade,support,0.6
+corpus:2006-07-28:00197,housing,support,0.8
+corpus:2016-11-02:00308,jobs and youth,oppose,0.85
+corpus:2021-07-14:00113,education,support,0.9
+hansard_pdf:2025-12-10:00050,foreign affairs and trade,neutral,0.85
+corpus:2017-11-09:00116,health,neutral,0.8
+corpus:2022-02-16:00106,health,support,0.9
+corpus:2011-05-18:00054,agriculture,neutral,0.62
+corpus:2015-02-27:00006,health,oppose,0.8
+corpus:2012-02-09:00086,education,support,0.8
+corpus:2010-02-02:00030,sports and culture,neutral,0.8
+corpus:2006-11-07:00020,corruption and accountability,oppose,0.8
+hansard_pdf:2025-03-27:00014,galamsey and environment,neutral,0.8
+corpus:2017-10-10:00270,local government and decentralisation,neutral,0.8
+corpus:2010-07-28:00074,corruption and accountability,oppose,0.8
+corpus:2010-11-24:00104,foreign affairs and trade,support,0.62
+corpus:2018-07-17:00018,health,support,0.8
+corpus:2010-02-03:00717,corruption and accountability,neutral,0.8
+corpus:2018-03-13:00069,agriculture,oppose,0.72
+corpus:2011-11-02:00116,security and policing,neutral,0.85
+corpus:2008-11-03:00043,housing,neutral,0.85
+corpus:2024-03-04:00140,jobs and youth,neutral,0.7
+corpus:2005-07-14:00104,jobs and youth,support,0.85
+hansard_pdf:2025-07-29:00116,security and policing,oppose,0.85
+corpus:2017-11-24:00114,energy and electricity,support,0.9
+corpus:2005-12-08:00022,housing,oppose,0.6
+corpus:2015-07-02:00009,agriculture,oppose,0.8
+corpus:2005-11-15:00079,economy and budget,oppose,0.93
+corpus:2005-11-08:00098,roads and transport,oppose,0.6
+hansard_pdf:2026-02-19:00047,sports and culture,neutral,0.8
+corpus:2006-07-11:00031,health,support,0.88
+corpus:2019-06-11:00029,roads and transport,neutral,0.85
+corpus:2022-08-03:00127,corruption and accountability,oppose,0.8
+corpus:2011-12-14:00431,economy and budget,support,0.8
+corpus:2011-07-15:00062,roads and transport,neutral,0.8
+hansard_pdf:2025-06-04:00199,foreign affairs and trade,support,0.62
+corpus:2006-11-29:00122,health,support,0.8
+hansard_pdf:2025-03-20:00328,health,support,0.9
+hansard_pdf:2025-11-28:00124,local government and decentralisation,oppose,0.8
+hansard_pdf:2025-12-02:00147,housing,support,0.8
+corpus:2019-07-11:00047,foreign affairs and trade,neutral,0.6
+corpus:2012-07-11:00090,foreign affairs and trade,neutral,0.8
+corpus:2021-06-03:00023,galamsey and environment,support,0.8
+corpus:2006-07-12:00097,energy and electricity,support,0.8
+corpus:2020-07-27:00182,local government and decentralisation,support,0.6
+hansard_pdf:2025-06-04:00071,energy and electricity,oppose,0.85
+hansard_pdf:2026-07-02:00118,education,support,0.9
+corpus:2019-04-03:00150,agriculture,oppose,0.8
+corpus:2011-06-09:00184,health,oppose,0.9
+hansard_pdf:2025-07-22:00359,health,neutral,0.6
+corpus:2024-03-13:00053,energy and electricity,neutral,0.8
+corpus:2007-03-23:00058,sports and culture,support,0.85
+corpus:2017-11-21:00085,economy and budget,support,0.97
+hansard_pdf:2025-03-07:00230,jobs and youth,support,0.93
+corpus:2005-06-16:00046,jobs and youth,support,0.8
+corpus:2006-11-29:00120,economy and budget,support,0.8
+corpus:2013-03-20:00444,housing,neutral,0.85
+corpus:2016-10-31:00244,foreign affairs and trade,neutral,0.8
+corpus:2006-12-12:00156,agriculture,support,0.85
+corpus:2010-11-09:00055,water and sanitation,neutral,0.8
+corpus:2007-03-01:00093,galamsey and environment,oppose,0.82
+hansard_pdf:2025-03-19:00230,sports and culture,oppose,0.9
+corpus:2015-12-18:00201,sports and culture,oppose,0.72
+corpus:2011-12-21:00467,housing,support,0.85
+corpus:2008-03-18:00040,water and sanitation,oppose,0.85
+hansard_pdf:2025-02-06:00088,health,oppose,0.72
+corpus:2013-03-22:00208,education,oppose,0.8
+corpus:2008-06-05:00143,energy and electricity,neutral,0.6
+corpus:2011-11-09:00315,energy and electricity,neutral,0.8
+corpus:2005-11-02:00083,housing,neutral,0.7
+corpus:2006-11-28:00177,economy and budget,oppose,0.9
+corpus:2010-01-27:00072,water and sanitation,support,0.8
+corpus:2015-02-17:00141,foreign affairs and trade,neutral,0.6
+hansard_pdf:2025-03-07:00191,housing,support,0.8
+corpus:2013-03-19:00310,economy and budget,oppose,0.8
+hansard_pdf:2025-07-21:00264,local government and decentralisation,neutral,0.8
+corpus:2009-11-26:00088,water and sanitation,support,0.8
+corpus:2018-06-01:00145,roads and transport,support,0.8
+hansard_pdf:2026-11-10:00217,energy and electricity,neutral,0.8
+corpus:2023-03-14:00050,economy and budget,oppose,0.9
+corpus:2011-06-07:00138,corruption and accountability,oppose,0.6
+corpus:2011-07-12:00050,galamsey and environment,neutral,0.8
+corpus:2009-08-27:00156,agriculture,support,0.82
+corpus:2009-11-25:00291,economy and budget,support,0.93
+corpus:2005-07-26:00115,corruption and accountability,support,0.9
+corpus:2006-06-22:00030,jobs and youth,oppose,0.85
+corpus:2009-06-05:00049,roads and transport,support,0.85
+corpus:2009-12-09:00098,agriculture,neutral,0.8
+corpus:2010-06-15:00099,roads and transport,support,0.8
+corpus:2018-11-27:00185,galamsey and environment,oppose,0.9
+corpus:2015-05-15:00147,roads and transport,neutral,0.8
+corpus:2006-02-15:00029,housing,support,0.72
+corpus:2006-06-01:00081,galamsey and environment,neutral,0.8
+corpus:2006-07-11:00022,health,support,0.85
+corpus:2012-02-02:00056,local government and decentralisation,oppose,0.72
+hansard_pdf:2025-03-21:00337,jobs and youth,support,0.72
+corpus:2010-06-08:00018,water and sanitation,support,0.8
+hansard_pdf:2025-12-16:00110,water and sanitation,support,0.8
+corpus:2010-02-03:00699,housing,oppose,0.62
+corpus:2014-02-05:00116,health,support,0.8
+hansard_pdf:2025-06-20:00028,sports and culture,oppose,0.8
+corpus:2006-12-13:00326,economy and budget,support,0.85
+hansard_pdf:2025-11-26:00129,jobs and youth,oppose,0.93
+hansard_pdf:2025-02-13:00140,housing,support,0.8
+corpus:2021-12-10:00048,roads and transport,oppose,0.62
+corpus:2005-12-08:00152,security and policing,support,0.72
+corpus:2019-07-11:00038,foreign affairs and trade,neutral,0.6
+corpus:2012-02-22:00080,economy and budget,oppose,0.8
+corpus:2017-10-13:00100,roads and transport,neutral,0.8
+hansard_pdf:2026-06-10:00113,security and policing,support,0.85
+hansard_pdf:2025-11-11:00214,energy and electricity,oppose,0.8
+corpus:2020-07-02:00187,housing,neutral,0.9
+corpus:2005-02-15:00104,foreign affairs and trade,support,0.93
+corpus:2007-06-14:00036,agriculture,support,0.9
+corpus:2010-07-29:00533,economy and budget,neutral,0.8
+corpus:2006-05-16:00039,galamsey and environment,neutral,0.8
+corpus:2006-03-17:00033,local government and decentralisation,oppose,0.8
+corpus:2020-06-02:00126,jobs and youth,neutral,0.8
+corpus:2020-08-10:00184,roads and transport,support,0.72
+hansard_pdf:2026-03-09:00012,health,neutral,0.62
+corpus:2024-03-12:00128,galamsey and environment,oppose,0.8
+corpus:2017-02-14:00078,galamsey and environment,support,0.7
+corpus:2020-11-04:00096,energy and electricity,support,0.85
+hansard_pdf:2025-07-01:00115,corruption and accountability,neutral,0.7
+corpus:2019-02-12:00041,water and sanitation,support,0.8
+hansard_pdf:2025-07-15:00202,jobs and youth,support,0.75
+corpus:2011-07-05:00091,housing,support,0.9
+corpus:2005-06-08:00050,sports and culture,oppose,0.8
+corpus:2020-10-08:00023,water and sanitation,support,0.85
+hansard_pdf:2025-11-28:00041,sports and culture,neutral,0.8
+corpus:2008-01-30:00082,roads and transport,support,0.72
+corpus:2013-03-13:00136,jobs and youth,support,0.8
+hansard_pdf:2026-03-12:00246,health,neutral,0.6
+corpus:2019-04-11:00014,water and sanitation,support,0.8
+hansard_pdf:2026-03-03:00219,security and policing,neutral,0.8
+corpus:2008-03-18:00412,housing,neutral,0.8
+hansard_pdf:2025-03-26:00146,economy and budget,support,0.85
+hansard_pdf:2026-03-10:00096,galamsey and environment,support,0.72
+corpus:2022-05-27:00054,local government and decentralisation,oppose,0.8
+corpus:2019-03-20:00218,housing,neutral,0.8
+corpus:2017-01-26:00129,security and policing,neutral,0.6
+corpus:2006-06-01:00084,water and sanitation,oppose,0.8
+hansard_pdf:2025-11-18:00081,economy and budget,support,0.97
+corpus:2006-11-08:00038,corruption and accountability,support,0.8
+corpus:2009-06-03:00047,roads and transport,support,0.8
+corpus:2009-03-11:00058,economy and budget,support,0.93
+corpus:2022-11-17:00078,water and sanitation,support,0.8
+corpus:2018-02-20:00108,corruption and accountability,neutral,0.62
+corpus:2017-11-23:00235,sports and culture,oppose,0.93
+corpus:2009-07-02:00185,sports and culture,neutral,0.7
+corpus:2021-07-22:00105,foreign affairs and trade,oppose,0.8
+corpus:2017-03-24:00265,economy and budget,support,0.9
+hansard_pdf:2025-07-23:00109,housing,oppose,0.6
+hansard_pdf:2026-03-09:00143,economy and budget,support,0.72
+corpus:2012-10-31:00288,housing,neutral,0.8
+hansard_pdf:2025-07-30:00096,local government and decentralisation,neutral,0.8
+corpus:2005-07-26:00105,corruption and accountability,support,0.8
+corpus:2005-03-01:00160,education,support,0.95
+hansard_pdf:2025-12-18:00162,sports and culture,neutral,0.7
+corpus:2022-01-26:00109,sports and culture,support,0.8
+hansard_pdf:2026-06-26:00046,housing,support,0.85
+corpus:2010-12-14:00129,water and sanitation,oppose,0.8
+corpus:2009-11-25:00065,galamsey and environment,neutral,0.85
+corpus:2012-06-15:00031,sports and culture,neutral,0.8
+corpus:2010-07-23:00100,roads and transport,oppose,0.8
+corpus:2011-03-03:00198,foreign affairs and trade,support,0.9
+hansard_pdf:2026-11-18:00088,water and sanitation,support,0.93
+corpus:2017-12-21:00327,economy and budget,neutral,0.7
+corpus:2005-06-09:00016,sports and culture,support,0.62
+corpus:2018-11-26:00158,jobs and youth,oppose,0.96
+corpus:2007-02-07:00009,roads and transport,support,0.8
+hansard_pdf:2026-11-24:00139,economy and budget,support,0.97
+corpus:2019-07-02:00116,energy and electricity,oppose,0.9
+corpus:2007-07-20:00043,sports and culture,support,0.9
+corpus:2005-07-27:00405,agriculture,neutral,0.7
+hansard_pdf:2025-07-17:00173,energy and electricity,support,0.9
+corpus:2018-11-07:00020,galamsey and environment,neutral,0.8
+corpus:2015-12-02:00260,education,support,0.85
+corpus:2005-03-03:00007,security and policing,oppose,0.72
+corpus:2006-06-16:00089,foreign affairs and trade,oppose,0.8
+corpus:2009-07-09:00070,galamsey and environment,neutral,0.6
+corpus:2008-06-12:00021,local government and decentralisation,support,0.8
+hansard_pdf:2026-03-03:00124,security and policing,oppose,0.72
+corpus:2007-07-06:00111,energy and electricity,oppose,0.85
+corpus:2011-05-24:00119,foreign affairs and trade,support,0.62
+corpus:2015-03-10:00289,energy and electricity,support,0.95
+hansard_pdf:2026-05-29:00101,education,support,0.85
+corpus:2010-07-13:00039,local government and decentralisation,support,0.8
+corpus:2017-06-23:00160,sports and culture,neutral,0.85
+corpus:2006-05-30:00091,agriculture,oppose,0.85
+hansard_pdf:2025-07-14:00224,housing,neutral,0.6
+corpus:2007-01-31:00046,corruption and accountability,support,0.8
+corpus:2018-03-07:00006,water and sanitation,support,0.8
+hansard_pdf:2026-03-09:00219,galamsey and environment,support,0.6
+corpus:2011-02-02:00041,galamsey and environment,oppose,0.8
+corpus:2010-07-30:00484,corruption and accountability,neutral,0.8
+corpus:2018-03-16:00011,local government and decentralisation,neutral,0.8
+corpus:2005-03-16:00025,security and policing,oppose,0.72
+corpus:2007-06-01:00057,agriculture,oppose,0.85
+corpus:2006-05-30:00074,agriculture,support,0.9
+corpus:2021-07-02:00299,galamsey and environment,support,0.85
+corpus:2023-06-29:00042,energy and electricity,neutral,0.6
+corpus:2008-11-12:00145,housing,neutral,0.8
+corpus:2018-05-22:00032,water and sanitation,oppose,0.72
+corpus:2015-12-08:00053,security and policing,oppose,0.85
+corpus:2022-03-16:00155,sports and culture,neutral,0.9
+corpus:2018-03-21:00012,security and policing,support,0.8
+hansard_pdf:2025-06-05:00055,foreign affairs and trade,oppose,0.72
+corpus:2007-11-23:00081,education,support,0.7
+corpus:2005-03-15:00144,sports and culture,oppose,0.8
+hansard_pdf:2025-11-05:00075,galamsey and environment,oppose,0.85
+corpus:2007-07-30:00554,corruption and accountability,oppose,0.9
+hansard_pdf:2026-02-20:00212,energy and electricity,oppose,0.6
+corpus:2008-01-30:00090,corruption and accountability,oppose,0.8
+corpus:2017-12-12:00217,local government and decentralisation,oppose,0.8
+corpus:2012-06-13:00237,security and policing,neutral,0.85
+corpus:2014-02-12:00082,housing,neutral,0.9
+corpus:2015-02-10:00102,foreign affairs and trade,support,0.6
+corpus:2012-12-21:00227,education,neutral,0.8
+corpus:2019-04-11:00094,economy and budget,oppose,0.8
+hansard_pdf:2025-07-10:00479,economy and budget,oppose,0.62
+corpus:2006-03-16:00034,health,support,0.62
+corpus:2012-06-01:00200,health,neutral,0.8
+corpus:2011-11-25:00182,jobs and youth,oppose,0.93
+corpus:2006-11-15:00079,sports and culture,oppose,0.7
+corpus:2017-12-18:00298,economy and budget,oppose,0.9
+corpus:2018-11-13:00042,jobs and youth,oppose,0.8
+hansard_pdf:2026-06-24:00367,jobs and youth,oppose,0.62
+corpus:2011-08-23:00054,health,support,0.8
+corpus:2009-11-18:00098,health,neutral,0.6
+corpus:2006-12-13:00264,jobs and youth,oppose,0.72
+corpus:2005-03-16:00117,corruption and accountability,neutral,0.72
+corpus:2017-07-14:00062,housing,neutral,0.8
+hansard_pdf:2025-10-28:00040,health,oppose,0.72
+corpus:2019-07-18:00078,foreign affairs and trade,neutral,0.72
+corpus:2016-10-26:00268,security and policing,neutral,0.8
+corpus:2015-03-25:00184,economy and budget,oppose,0.9
+corpus:2008-03-12:00165,jobs and youth,support,0.9
+corpus:2021-07-16:00128,sports and culture,neutral,0.8
+corpus:2011-06-23:00052,jobs and youth,support,0.8
+corpus:2006-03-16:00024,health,support,0.62
+corpus:2020-03-10:00094,foreign affairs and trade,support,0.85
+hansard_pdf:2026-03-09:00251,jobs and youth,oppose,0.72
+corpus:2010-07-15:00111,education,oppose,0.85
+corpus:2017-11-17:00030,energy and electricity,oppose,0.8
+corpus:2020-08-13:00040,security and policing,support,0.8
+corpus:2024-03-15:00122,foreign affairs and trade,oppose,0.85
+corpus:2020-08-14:00402,economy and budget,support,0.82
+hansard_pdf:2025-07-03:00048,corruption and accountability,neutral,0.8
+corpus:2017-12-08:00140,jobs and youth,oppose,0.8
+corpus:2011-07-05:00213,sports and culture,neutral,0.6
+corpus:2008-06-04:00047,education,support,0.8
+corpus:2020-06-04:00185,housing,neutral,0.8
+corpus:2009-11-13:00042,foreign affairs and trade,oppose,0.6
+corpus:2017-02-24:00079,education,oppose,0.85
+corpus:2021-07-14:00050,jobs and youth,oppose,0.8
+corpus:2010-11-18:00025,corruption and accountability,support,0.85
+corpus:2018-02-27:00044,water and sanitation,support,0.85
+corpus:2021-08-05:00355,corruption and accountability,neutral,0.8
+corpus:2008-10-24:00016,roads and transport,neutral,0.6
+corpus:2019-02-26:00176,energy and electricity,oppose,0.85
+corpus:2020-05-29:00169,health,neutral,0.8
+corpus:2017-07-04:00117,health,support,0.9
+hansard_pdf:2025-02-14:00069,agriculture,support,0.93
+hansard_pdf:2026-07-07:00120,jobs and youth,oppose,0.8
+corpus:2021-07-01:00048,housing,support,0.72
+corpus:2005-02-11:00155,galamsey and environment,oppose,0.6
+hansard_pdf:2025-07-17:00009,agriculture,neutral,0.9
+corpus:2022-11-11:00008,sports and culture,neutral,0.8
+corpus:2005-02-23:00336,corruption and accountability,support,0.8
+corpus:2005-11-17:00530,jobs and youth,support,0.8
+corpus:2020-02-26:00109,energy and electricity,oppose,0.9
+hansard_pdf:2025-12-04:00208,education,support,0.9
+corpus:2005-02-15:00157,housing,neutral,0.5
+hansard_pdf:2025-06-04:00213,galamsey and environment,neutral,0.72
+corpus:2005-07-12:00055,education,support,0.9
+corpus:2011-06-23:00004,jobs and youth,oppose,0.85
+corpus:2017-02-24:00233,education,oppose,0.72
+hansard_pdf:2026-11-25:00100,education,support,0.93
+corpus:2009-12-18:00521,economy and budget,neutral,0.6
+hansard_pdf:2025-03-21:00365,economy and budget,oppose,0.9
+corpus:2015-03-11:00162,water and sanitation,support,0.9
+corpus:2006-06-08:00076,security and policing,support,0.72
+corpus:2023-02-21:00101,housing,oppose,0.62
+hansard_pdf:2025-03-13:00198,foreign affairs and trade,support,0.9
+corpus:2005-12-14:00327,economy and budget,oppose,0.8
+corpus:2021-11-02:00085,agriculture,oppose,0.85
+hansard_pdf:2025-07-23:00045,roads and transport,oppose,0.62
+hansard_pdf:2025-06-17:00083,jobs and youth,oppose,0.8
+hansard_pdf:2025-07-25:00135,galamsey and environment,neutral,0.62
+corpus:2019-05-03:00238,housing,neutral,0.85
+corpus:2011-02-01:00252,local government and decentralisation,neutral,0.85
+corpus:2017-11-24:00006,water and sanitation,neutral,0.7
+hansard_pdf:2025-12-18:00141,sports and culture,neutral,0.8
+hansard_pdf:2025-11-25:00230,economy and budget,oppose,0.9
+corpus:2012-02-27:00046,education,oppose,0.85
+corpus:2007-06-14:00087,energy and electricity,support,0.8
+corpus:2006-07-05:00026,jobs and youth,oppose,0.62
+corpus:2007-11-01:00080,sports and culture,oppose,0.72
+corpus:2019-02-28:00216,roads and transport,oppose,0.9
+corpus:2007-07-06:00175,energy and electricity,neutral,0.6
+corpus:2005-12-15:00289,galamsey and environment,oppose,0.62
+hansard_pdf:2025-07-30:00568,local government and decentralisation,neutral,0.8
+corpus:2022-02-18:00120,energy and electricity,oppose,0.6
+corpus:2008-05-28:00034,local government and decentralisation,neutral,0.6
+hansard_pdf:2026-02-20:00063,roads and transport,neutral,0.85
+hansard_pdf:2026-06-18:00159,jobs and youth,support,0.72
+corpus:2016-08-03:00284,economy and budget,oppose,0.62
+hansard_pdf:2025-01-22:00092,foreign affairs and trade,support,0.8
+corpus:2008-11-13:00063,economy and budget,neutral,0.7
+corpus:2007-07-11:00066,security and policing,neutral,0.8
+corpus:2019-12-10:00076,housing,oppose,0.8
+hansard_pdf:2025-01-22:00096,foreign affairs and trade,support,0.8
+corpus:2019-12-02:00099,housing,neutral,0.72
+corpus:2011-07-05:00084,housing,support,0.85
+hansard_pdf:2026-07-21:00137,galamsey and environment,oppose,0.8
+corpus:2006-07-06:00069,foreign affairs and trade,oppose,0.82
+corpus:2021-11-12:00178,galamsey and environment,support,0.82
+corpus:2009-07-02:00152,security and policing,oppose,0.72
+hansard_pdf:2025-02-28:00080,roads and transport,support,0.85
+corpus:2014-03-28:00036,roads and transport,neutral,0.8
+corpus:2005-11-09:00040,water and sanitation,support,0.9
+corpus:2005-12-07:00037,jobs and youth,oppose,0.8
+corpus:2007-03-22:00467,security and policing,neutral,0.8
+corpus:2010-05-27:00217,agriculture,support,0.6
+corpus:2016-10-27:00193,local government and decentralisation,neutral,0.8
+hansard_pdf:2025-12-04:00229,education,support,0.93
+corpus:2013-07-19:00159,education,oppose,0.62
+corpus:2021-07-08:00159,security and policing,support,0.62
+corpus:2010-01-29:00019,foreign affairs and trade,oppose,0.6
+hansard_pdf:2025-02-13:00120,housing,oppose,0.6
+hansard_pdf:2025-07-23:00040,roads and transport,oppose,0.72
+corpus:2021-06-03:00022,galamsey and environment,oppose,0.8
+hansard_pdf:2025-07-22:00355,health,neutral,0.6
+corpus:2005-12-01:00069,health,support,0.93
+hansard_pdf:2026-06-16:00172,health,neutral,0.6
+corpus:2010-07-22:00121,security and policing,neutral,0.6
+corpus:2020-07-02:00045,water and sanitation,support,0.9
+corpus:2009-07-02:00106,sports and culture,oppose,0.8
+hansard_pdf:2026-06-24:00090,corruption and accountability,support,0.93
+corpus:2007-10-24:00072,foreign affairs and trade,oppose,0.8
+corpus:2009-06-04:00082,water and sanitation,oppose,0.72
+corpus:2005-07-15:00013,roads and transport,neutral,0.8
+hansard_pdf:2025-07-23:00293,foreign affairs and trade,support,0.8
+hansard_pdf:2026-07-14:00123,housing,neutral,0.7
+corpus:2006-12-13:00134,economy and budget,oppose,0.8
+hansard_pdf:2026-06-18:00120,agriculture,neutral,0.8
+corpus:2007-06-21:00097,jobs and youth,neutral,0.7
+corpus:2009-07-06:00133,jobs and youth,support,0.8
+corpus:2021-06-22:00035,water and sanitation,oppose,0.8
+corpus:2022-02-18:00335,jobs and youth,neutral,0.85
+corpus:2007-03-02:00081,education,neutral,0.6
+corpus:2024-02-07:00158,housing,neutral,0.9
+corpus:2007-11-07:00016,water and sanitation,oppose,0.72
+corpus:2008-11-11:00193,housing,neutral,0.8
+corpus:2022-01-26:00020,galamsey and environment,oppose,0.72
+corpus:2011-02-01:00097,education,support,0.85
+corpus:2011-02-24:00147,foreign affairs and trade,oppose,0.8
+corpus:2010-12-10:00063,education,support,0.62
+corpus:2020-11-04:00117,energy and electricity,support,0.8
+corpus:2005-11-10:00050,agriculture,oppose,0.7
+corpus:2005-12-15:00459,water and sanitation,support,0.8
+hansard_pdf:2026-07-21:00203,housing,neutral,0.6
+corpus:2020-10-14:00143,jobs and youth,oppose,0.6
+hansard_pdf:2025-01-21:00159,energy and electricity,oppose,0.8
+hansard_pdf:2025-11-18:00231,economy and budget,oppose,0.85
+corpus:2011-12-20:00358,galamsey and environment,support,0.8
+corpus:2015-03-24:00214,local government and decentralisation,support,0.72
+corpus:2005-11-17:00347,housing,support,0.9
+hansard_pdf:2025-02-13:00125,education,oppose,0.8
+corpus:2017-07-21:00059,education,neutral,0.85
+corpus:2007-05-23:00101,roads and transport,oppose,0.62
+corpus:2010-07-15:00205,education,oppose,0.8
+corpus:2021-08-05:00370,corruption and accountability,neutral,0.8
+corpus:2010-07-15:00209,education,oppose,0.8
+hansard_pdf:2026-02-17:00067,agriculture,support,0.95
+hansard_pdf:2025-03-27:00091,agriculture,neutral,0.6
+corpus:2017-11-10:00145,roads and transport,oppose,0.85
+corpus:2018-02-22:00017,health,oppose,0.72
+corpus:2006-07-12:00136,energy and electricity,neutral,0.72
+corpus:2006-03-15:00079,energy and electricity,neutral,0.6
+corpus:2011-06-09:00204,galamsey and environment,neutral,0.8
+hansard_pdf:2025-03-26:00150,economy and budget,oppose,0.8
+corpus:2015-06-23:00299,local government and decentralisation,neutral,0.8
+corpus:2017-07-06:00007,water and sanitation,support,0.7
+hansard_pdf:2026-11-19:00124,jobs and youth,oppose,0.8
+hansard_pdf:2026-05-29:00329,security and policing,support,0.8
+hansard_pdf:2025-07-02:00460,corruption and accountability,oppose,0.8
+corpus:2017-10-04:00070,housing,support,0.93
+hansard_pdf:2025-10-31:00039,water and sanitation,neutral,0.8
+corpus:2006-07-28:00384,foreign affairs and trade,support,0.85
+corpus:2005-11-04:00012,corruption and accountability,neutral,0.7
+corpus:2009-12-14:00288,education,oppose,0.8
+corpus:2012-09-26:00061,energy and electricity,neutral,0.7
+corpus:2013-07-19:00215,agriculture,oppose,0.72
+corpus:2012-05-31:00075,local government and decentralisation,oppose,0.8
+corpus:2007-11-06:00130,security and policing,support,0.8
+corpus:2017-01-24:00119,security and policing,neutral,0.6
+corpus:2006-06-27:00041,galamsey and environment,oppose,0.8
+corpus:2012-06-08:00055,roads and transport,support,0.8
+hansard_pdf:2025-07-15:00583,agriculture,oppose,0.8
+corpus:2009-06-05:00042,roads and transport,support,0.72
+hansard_pdf:2025-03-18:00478,agriculture,support,0.93
+corpus:2009-07-02:00179,sports and culture,support,0.8
+corpus:2020-11-05:00100,jobs and youth,neutral,0.6
+hansard_pdf:2025-03-13:00265,foreign affairs and trade,neutral,0.8
+hansard_pdf:2026-03-18:00288,security and policing,neutral,0.6
+corpus:2006-07-11:00009,water and sanitation,support,0.85
+corpus:2017-11-28:00020,water and sanitation,support,0.8
+corpus:2018-07-16:00032,corruption and accountability,neutral,0.72
+corpus:2019-12-09:00038,corruption and accountability,support,0.8
+corpus:2006-11-30:00336,corruption and accountability,oppose,0.8
+hansard_pdf:2025-02-11:00070,water and sanitation,neutral,0.8
+corpus:2005-07-19:00030,education,neutral,0.6
+corpus:2015-12-02:00264,education,support,0.85
+hansard_pdf:2025-06-27:00151,local government and decentralisation,oppose,0.72
+hansard_pdf:2025-06-13:00027,galamsey and environment,neutral,0.8
+corpus:2023-06-29:00294,foreign affairs and trade,neutral,0.8
+corpus:2011-03-01:00198,jobs and youth,oppose,0.93
+corpus:2019-04-10:00085,galamsey and environment,neutral,0.6
+corpus:2005-06-08:00046,education,support,0.9
+hansard_pdf:2025-03-25:00091,sports and culture,support,0.93
+hansard_pdf:2026-03-16:00142,galamsey and environment,oppose,0.8
+corpus:2007-03-02:00026,foreign affairs and trade,support,0.8
+corpus:2008-03-18:00409,housing,neutral,0.8
+corpus:2017-07-06:00117,galamsey and environment,support,0.88
+corpus:2015-05-03:00252,jobs and youth,neutral,0.6
+corpus:2008-03-11:00010,agriculture,oppose,0.85
+hansard_pdf:2026-06-18:00089,education,support,0.85
+corpus:2011-11-25:00251,economy and budget,support,0.93
+hansard_pdf:2026-07-28:00383,foreign affairs and trade,neutral,0.8
+corpus:2013-07-10:00022,water and sanitation,support,0.7
+corpus:2009-07-08:00050,local government and decentralisation,neutral,0.85
+corpus:2011-11-11:00029,energy and electricity,neutral,0.85
+corpus:2009-12-16:00220,economy and budget,support,0.72
+hansard_pdf:2025-07-29:00029,housing,neutral,0.6
+corpus:2020-11-04:00129,energy and electricity,neutral,0.8
+hansard_pdf:2026-07-08:00025,health,neutral,0.6
+corpus:2009-07-06:00047,security and policing,support,0.85
+hansard_pdf:2026-07-29:00144,health,support,0.8
+corpus:2006-11-28:00048,economy and budget,support,0.96
+hansard_pdf:2025-12-10:00071,energy and electricity,oppose,0.6
+corpus:2018-01-25:00026,jobs and youth,neutral,0.7
+corpus:2010-03-09:00227,agriculture,oppose,0.85
+corpus:2022-08-03:00096,agriculture,support,0.6
+corpus:2009-06-30:00130,roads and transport,oppose,0.8
+corpus:2005-06-08:00024,education,support,0.9
+corpus:2007-05-18:00069,sports and culture,support,0.9
+corpus:2010-07-19:00047,housing,support,0.85
+hansard_pdf:2026-02-24:00193,water and sanitation,support,0.88
+corpus:2012-08-14:00080,water and sanitation,neutral,0.6
+corpus:2019-07-16:00087,agriculture,support,0.8
+corpus:2018-11-27:00163,galamsey and environment,support,0.85
+corpus:2012-06-12:00255,foreign affairs and trade,support,0.62
+hansard_pdf:2025-06-05:00488,jobs and youth,oppose,0.97
+hansard_pdf:2025-10-28:00096,health,support,0.85
+corpus:2010-07-28:00081,corruption and accountability,neutral,0.6
+corpus:2015-11-11:00185,security and policing,support,0.6
+corpus:2017-11-09:00535,sports and culture,neutral,0.7
+corpus:2010-11-02:00134,security and policing,oppose,0.6
+hansard_pdf:2025-10-28:00068,health,neutral,0.6
+corpus:2022-10-27:00008,sports and culture,neutral,0.8
+hansard_pdf:2026-03-09:00285,jobs and youth,support,0.93
+corpus:2007-06-21:00117,energy and electricity,oppose,0.8
+corpus:2006-11-07:00050,housing,support,0.72
+corpus:2018-06-06:00239,energy and electricity,oppose,0.8
+corpus:2007-01-31:00055,corruption and accountability,neutral,0.7
+corpus:2008-11-07:00115,galamsey and environment,oppose,0.62
+corpus:2013-03-20:00381,agriculture,support,0.8
+hansard_pdf:2026-06-16:00164,health,neutral,0.8
+hansard_pdf:2025-07-21:00245,health,support,0.93
+corpus:2022-02-23:00274,water and sanitation,neutral,0.8
+corpus:2012-06-07:00241,jobs and youth,neutral,0.78
+corpus:2005-11-15:00017,economy and budget,support,0.93
+corpus:2011-06-10:00239,housing,support,0.93
+hansard_pdf:2026-06-12:00017,sports and culture,oppose,0.6
+corpus:2018-02-23:00013,agriculture,oppose,0.8
+corpus:2015-11-27:00107,energy and electricity,neutral,0.6
+hansard_pdf:2025-02-14:00065,agriculture,oppose,0.62
+corpus:2020-08-10:00072,housing,oppose,0.6
+corpus:2017-03-23:00105,economy and budget,support,0.6
+hansard_pdf:2025-11-04:00222,water and sanitation,neutral,0.62
+corpus:2010-05-06:00159,galamsey and environment,neutral,0.93
+corpus:2021-06-03:00048,galamsey and environment,oppose,0.8
+hansard_pdf:2025-11-04:00213,water and sanitation,neutral,0.62
+corpus:2005-11-25:00026,roads and transport,neutral,0.7
+hansard_pdf:2025-06-24:00241,housing,neutral,0.6
+corpus:2009-11-30:00016,galamsey and environment,support,0.8
+corpus:2005-06-24:00116,local government and decentralisation,oppose,0.8
+corpus:2009-11-30:00256,water and sanitation,oppose,0.72
+corpus:2011-02-10:00115,corruption and accountability,neutral,0.7
+corpus:2012-03-01:00215,foreign affairs and trade,oppose,0.85
+hansard_pdf:2025-06-04:00201,foreign affairs and trade,oppose,0.72
+hansard_pdf:2025-03-19:00388,economy and budget,support,0.85
+hansard_pdf:2026-02-13:00148,jobs and youth,support,0.85
+hansard_pdf:2025-03-25:00158,energy and electricity,neutral,0.6
+hansard_pdf:2026-03-17:00017,agriculture,oppose,0.8
+hansard_pdf:2025-01-22:00080,foreign affairs and trade,support,0.9
+corpus:2008-03-12:00028,local government and decentralisation,oppose,0.6
+hansard_pdf:2025-03-19:00118,galamsey and environment,support,0.8
+corpus:2018-03-20:00004,agriculture,neutral,0.85
+corpus:2011-10-26:00125,health,support,0.8
+corpus:2011-07-18:00036,corruption and accountability,neutral,0.8
+corpus:2015-12-07:00126,water and sanitation,support,0.85
+corpus:2007-05-23:00095,roads and transport,oppose,0.72
+corpus:2011-03-30:00102,corruption and accountability,neutral,0.72
+corpus:2009-12-03:00067,corruption and accountability,support,0.8
+hansard_pdf:2026-11-10:00187,education,neutral,0.8
+corpus:2017-12-05:00068,energy and electricity,support,0.85
+corpus:2019-12-11:00191,jobs and youth,oppose,0.85
+corpus:2015-05-27:00020,agriculture,neutral,0.72
+corpus:2017-10-18:00234,local government and decentralisation,neutral,0.8
+corpus:2005-02-16:00019,foreign affairs and trade,support,0.93
+corpus:2015-05-27:00040,agriculture,support,0.85
+corpus:2005-10-27:00072,corruption and accountability,neutral,0.75
+corpus:2012-06-13:00088,education,neutral,0.8
+corpus:2006-02-17:00023,roads and transport,support,0.8
+corpus:2014-03-12:00651,corruption and accountability,oppose,0.93
+corpus:2015-02-12:00387,jobs and youth,neutral,0.8
+corpus:2012-07-11:00105,housing,oppose,0.62
+corpus:2021-07-27:00065,security and policing,support,0.8
+corpus:2011-12-12:00163,sports and culture,support,0.9
+corpus:2006-11-21:00025,health,neutral,0.62
+corpus:2014-02-20:00124,security and policing,neutral,0.8
+hansard_pdf:2025-12-09:00066,economy and budget,neutral,0.8
+corpus:2020-03-20:00059,security and policing,neutral,0.8
+corpus:2012-02-21:00178,economy and budget,support,0.95
+corpus:2006-02-01:00208,foreign affairs and trade,neutral,0.8
+hansard_pdf:2026-03-19:00138,galamsey and environment,oppose,0.8
+corpus:2011-10-26:00079,galamsey and environment,oppose,0.3
+corpus:2005-11-08:00066,local government and decentralisation,neutral,0.8
+corpus:2017-03-28:00069,economy and budget,neutral,0.6
+hansard_pdf:2026-02-24:00188,water and sanitation,support,0.9
+corpus:2018-03-21:00089,galamsey and environment,oppose,0.8
+hansard_pdf:2025-07-12:00345,roads and transport,neutral,0.8
+corpus:2005-07-13:00078,local government and decentralisation,neutral,0.72
+corpus:2005-03-18:00025,foreign affairs and trade,neutral,0.55
+corpus:2005-07-26:00003,education,neutral,0.6
+corpus:2006-11-30:00338,corruption and accountability,oppose,0.8
+hansard_pdf:2025-10-29:00066,roads and transport,oppose,0.72
+corpus:2018-11-06:00030,foreign affairs and trade,oppose,0.72
+corpus:2013-02-19:00031,health,neutral,0.6
+corpus:2009-07-06:00108,security and policing,support,0.72
+hansard_pdf:2025-11-26:00039,education,oppose,0.8
+corpus:2014-02-06:00005,housing,oppose,0.9
+corpus:2016-11-02:00165,local government and decentralisation,neutral,0.8
+corpus:2019-12-10:00235,economy and budget,support,0.85
+corpus:2010-03-09:00199,jobs and youth,support,0.95
+hansard_pdf:2025-10-30:00238,sports and culture,neutral,0.6
+corpus:2006-03-10:00026,water and sanitation,oppose,0.8
+corpus:2020-03-24:00408,roads and transport,neutral,0.7
+corpus:2011-03-03:00429,agriculture,support,0.9
+corpus:2016-06-03:00014,roads and transport,neutral,0.8
+corpus:2019-08-02:00201,local government and decentralisation,support,0.8
+corpus:2017-01-26:00156,corruption and accountability,neutral,0.6
+hansard_pdf:2025-02-19:00287,galamsey and environment,support,0.8
+hansard_pdf:2025-11-18:00348,agriculture,neutral,0.7
+corpus:2005-11-16:00063,security and policing,oppose,0.8
+corpus:2006-06-13:00158,energy and electricity,support,0.93
+corpus:2020-08-12:00233,agriculture,neutral,0.8
+hansard_pdf:2026-07-07:00213,corruption and accountability,neutral,0.85
+hansard_pdf:2026-03-17:00077,education,oppose,0.62
+corpus:2007-07-30:00490,economy and budget,oppose,0.62
+corpus:2021-06-01:00162,galamsey and environment,oppose,0.8
+hansard_pdf:2025-03-27:00468,water and sanitation,support,0.6
+corpus:2007-02-28:00038,water and sanitation,oppose,0.8
+corpus:2015-12-02:00242,agriculture,oppose,0.93
+hansard_pdf:2026-06-24:00387,jobs and youth,oppose,0.85
+corpus:2009-07-02:00169,sports and culture,support,0.85
+corpus:2012-06-08:00072,roads and transport,support,0.8
+corpus:2011-07-18:00084,energy and electricity,neutral,0.85
+hansard_pdf:2025-07-11:00233,jobs and youth,oppose,0.72
+corpus:2005-11-15:00321,jobs and youth,support,0.72
+corpus:2006-05-24:00005,agriculture,support,0.6
+corpus:2024-03-14:00097,housing,oppose,0.6
+corpus:2011-12-01:00149,local government and decentralisation,oppose,0.8
+corpus:2008-10-29:00015,water and sanitation,neutral,0.8
+corpus:2006-06-21:00082,agriculture,oppose,0.8
+corpus:2015-07-03:00026,economy and budget,oppose,0.7
+corpus:2015-12-09:00008,galamsey and environment,oppose,0.6
+corpus:2017-11-22:00145,economy and budget,oppose,0.8
+corpus:2018-03-15:00058,foreign affairs and trade,neutral,0.8
+corpus:2019-04-03:00359,energy and electricity,oppose,0.6
+corpus:2005-07-15:00086,roads and transport,neutral,0.7
+corpus:2011-05-24:00105,foreign affairs and trade,oppose,0.8
+hansard_pdf:2025-03-12:00106,energy and electricity,support,0.85
+hansard_pdf:2026-03-17:00364,agriculture,oppose,0.62
+corpus:2007-03-22:00426,security and policing,support,0.8
+hansard_pdf:2026-11-12:00012,economy and budget,support,0.72
+corpus:2017-06-23:00128,roads and transport,neutral,0.6
+hansard_pdf:2026-11-18:00084,water and sanitation,support,0.8
+hansard_pdf:2025-06-24:00327,jobs and youth,support,0.8
+corpus:2015-02-06:00379,jobs and youth,oppose,0.6
+hansard_pdf:2025-11-21:00137,local government and decentralisation,oppose,0.85
+corpus:2005-03-16:00172,economy and budget,support,0.8
+corpus:2012-10-31:00581,agriculture,support,0.85
+corpus:2011-01-19:00122,energy and electricity,support,0.8
+corpus:2010-03-03:00169,jobs and youth,neutral,0.6
+hansard_pdf:2025-11-12:00188,galamsey and environment,neutral,0.6
+hansard_pdf:2025-03-28:00956,local government and decentralisation,neutral,0.9
+hansard_pdf:2025-03-14:00223,roads and transport,oppose,0.6
+corpus:2008-02-27:00126,education,support,0.93
+corpus:2005-03-10:00025,foreign affairs and trade,support,0.8
+corpus:2008-02-26:00074,security and policing,neutral,0.6
+corpus:2014-03-11:00167,agriculture,support,0.85
+corpus:2005-06-08:00053,sports and culture,support,0.8
+corpus:2006-06-08:00068,security and policing,neutral,0.6
+corpus:2018-01-25:00105,corruption and accountability,oppose,0.8
+corpus:2017-12-21:00372,energy and electricity,support,0.8
+hansard_pdf:2025-07-17:00129,water and sanitation,support,0.8
+corpus:2019-01-03:00291,housing,support,0.8
+corpus:2018-03-07:00008,water and sanitation,support,0.8
+corpus:2016-10-26:00185,local government and decentralisation,neutral,0.8
+corpus:2006-01-26:00065,health,neutral,0.7
+corpus:2011-12-20:00045,economy and budget,support,0.62
+hansard_pdf:2025-06-11:00133,security and policing,support,0.8
+corpus:2006-05-24:00013,foreign affairs and trade,oppose,0.8
+corpus:2012-10-02:00029,housing,support,0.6
+corpus:2019-07-18:00039,sports and culture,neutral,0.6
+corpus:2007-05-18:00096,sports and culture,neutral,0.8
+hansard_pdf:2026-03-12:00138,sports and culture,oppose,0.85
+hansard_pdf:2025-02-13:00124,housing,oppose,0.8
+corpus:2019-02-15:00079,health,neutral,0.8
+corpus:2021-11-12:00065,roads and transport,oppose,0.8
+hansard_pdf:2026-03-03:00303,economy and budget,oppose,0.93
+corpus:2009-06-16:00005,sports and culture,neutral,0.6
+corpus:2013-03-12:00282,economy and budget,oppose,0.62
+hansard_pdf:2025-11-05:00019,sports and culture,oppose,0.72
+corpus:2005-11-08:00126,corruption and accountability,oppose,0.6
+hansard_pdf:2026-07-28:00388,foreign affairs and trade,support,0.8
+hansard_pdf:2026-07-22:00106,corruption and accountability,support,0.72
+hansard_pdf:2025-12-04:00065,agriculture,neutral,0.8
+hansard_pdf:2026-02-25:00231,jobs and youth,oppose,0.8
+hansard_pdf:2025-03-28:00156,corruption and accountability,oppose,0.62
+hansard_pdf:2025-03-13:00203,foreign affairs and trade,neutral,0.6
+corpus:2008-02-27:00051,education,oppose,0.72
+corpus:2021-12-14:00178,sports and culture,support,0.62
+hansard_pdf:2026-05-29:00140,education,oppose,0.72
+corpus:2012-05-18:00109,roads and transport,neutral,0.8
+corpus:2006-11-30:00195,economy and budget,support,0.93
+corpus:2010-03-05:00287,foreign affairs and trade,oppose,0.8
+corpus:2024-07-29:00044,foreign affairs and trade,neutral,0.8
+corpus:2006-06-13:00142,energy and electricity,oppose,0.85
+corpus:2007-05-22:00008,galamsey and environment,support,0.8
+corpus:2018-06-13:00093,jobs and youth,neutral,0.6
+corpus:2005-03-04:00018,foreign affairs and trade,support,0.6
+hansard_pdf:2026-07-28:00421,security and policing,neutral,0.8
+corpus:2009-11-24:00086,galamsey and environment,neutral,0.8
+hansard_pdf:2025-06-12:00262,local government and decentralisation,neutral,0.8
+hansard_pdf:2025-12-11:00220,jobs and youth,neutral,0.8
+corpus:2017-11-28:00015,water and sanitation,oppose,0.72
+corpus:2020-03-13:00008,economy and budget,oppose,0.8
+corpus:2005-02-15:00068,energy and electricity,support,0.85
+corpus:2011-12-05:00072,foreign affairs and trade,neutral,0.6
+corpus:2013-03-20:00253,housing,support,0.9
+corpus:2020-06-23:00057,foreign affairs and trade,neutral,0.62
+corpus:2012-07-24:00309,local government and decentralisation,neutral,0.8
+hansard_pdf:2026-11-25:00034,education,support,0.93
+hansard_pdf:2026-07-21:00250,education,support,0.93
+corpus:2007-02-27:00043,local government and decentralisation,neutral,0.8
+corpus:2005-03-10:00106,health,oppose,0.6
+hansard_pdf:2026-07-22:00207,energy and electricity,oppose,0.62
+corpus:2006-02-15:00027,housing,oppose,0.7
+corpus:2018-03-20:00101,galamsey and environment,neutral,0.82
+corpus:2014-03-31:00194,security and policing,neutral,0.7
+corpus:2017-11-28:00147,local government and decentralisation,support,0.85
+corpus:2008-06-04:00093,galamsey and environment,neutral,0.8
+corpus:2011-02-10:00197,corruption and accountability,neutral,0.8
+corpus:2011-03-11:00054,roads and transport,support,0.6
+corpus:2009-07-02:00193,education,oppose,0.62
+corpus:2008-06-04:00006,local government and decentralisation,neutral,0.6
+corpus:2006-11-29:00083,corruption and accountability,oppose,0.85
+corpus:2008-02-26:00051,health,oppose,0.8
+corpus:2017-08-02:00065,security and policing,oppose,0.6
+corpus:2015-06-03:00290,galamsey and environment,support,0.8
+corpus:2005-07-22:00091,roads and transport,neutral,0.62
+hansard_pdf:2025-12-18:00310,economy and budget,support,0.97
+corpus:2006-06-06:00002,water and sanitation,oppose,0.85
+hansard_pdf:2026-05-29:00106,education,support,0.93
+corpus:2018-02-27:00148,foreign affairs and trade,support,0.8
+corpus:2015-11-25:00025,galamsey and environment,neutral,0.8
+corpus:2006-06-20:00018,energy and electricity,oppose,0.9
+hansard_pdf:2026-07-21:00146,galamsey and environment,support,0.72
+corpus:2017-10-26:00116,corruption and accountability,oppose,0.7
+corpus:2007-03-15:00016,security and policing,support,0.85
+corpus:2012-06-19:00118,jobs and youth,neutral,0.6
+corpus:2010-02-03:00146,education,oppose,0.8
+corpus:2016-05-31:00151,corruption and accountability,oppose,0.9
+hansard_pdf:2026-06-16:00069,health,neutral,0.8
+corpus:2008-11-11:00337,corruption and accountability,neutral,0.75
+hansard_pdf:2026-02-17:00059,agriculture,support,0.8
+corpus:2022-11-08:00076,sports and culture,support,0.93
+corpus:2017-04-03:00037,energy and electricity,oppose,0.8
+corpus:2006-07-28:00904,energy and electricity,support,0.72
+corpus:2017-03-31:00384,economy and budget,support,0.8
+corpus:2006-12-13:00292,jobs and youth,oppose,0.85
+corpus:2007-03-09:00006,jobs and youth,support,0.93
+corpus:2007-02-27:00129,jobs and youth,support,0.85
+corpus:2005-03-18:00013,foreign affairs and trade,oppose,0.72
+hansard_pdf:2025-07-03:00052,corruption and accountability,neutral,0.8
+corpus:2015-03-17:00181,jobs and youth,oppose,0.95
+hansard_pdf:2025-03-27:00381,education,oppose,0.8
+hansard_pdf:2026-06-16:00166,local government and decentralisation,oppose,0.6
+corpus:2017-10-24:00068,energy and electricity,support,0.85
+corpus:2012-06-14:00295,housing,oppose,0.6
+hansard_pdf:2026-11-20:00031,energy and electricity,oppose,0.8
+hansard_pdf:2025-11-12:00184,sports and culture,neutral,0.8
+corpus:2007-06-01:00007,roads and transport,neutral,0.8
+corpus:2019-02-14:00062,agriculture,neutral,0.6
+corpus:2020-07-22:00024,foreign affairs and trade,oppose,0.62
+corpus:2024-03-04:00148,education,support,0.9
+hansard_pdf:2026-03-16:00019,energy and electricity,support,0.82
+hansard_pdf:2026-07-29:00976,roads and transport,neutral,0.7
+corpus:2017-10-26:00057,foreign affairs and trade,neutral,0.85
+corpus:2005-10-27:00002,sports and culture,support,0.85
+corpus:2017-03-09:00278,economy and budget,support,0.87
+corpus:2007-06-19:00317,energy and electricity,oppose,0.8
+corpus:2005-05-24:00056,foreign affairs and trade,oppose,0.8
+hansard_pdf:2025-07-15:00275,housing,neutral,0.9
+hansard_pdf:2025-12-11:00105,local government and decentralisation,oppose,0.62
+corpus:2006-07-06:00064,foreign affairs and trade,neutral,0.6
+hansard_pdf:2025-07-15:00550,agriculture,neutral,0.6
+hansard_pdf:2025-07-30:00161,education,support,0.93
+corpus:2017-12-20:00150,economy and budget,support,0.93
+hansard_pdf:2026-07-21:00105,housing,neutral,0.62
+corpus:2007-10-26:00061,energy and electricity,oppose,0.8
+corpus:2005-06-09:00020,sports and culture,support,0.85
+corpus:2020-07-02:00113,economy and budget,neutral,0.8
+hansard_pdf:2025-11-14:00041,water and sanitation,neutral,0.8
+corpus:2006-03-10:00024,water and sanitation,oppose,0.9
+corpus:2020-07-24:00055,agriculture,neutral,0.6
+corpus:2005-03-16:00130,local government and decentralisation,support,0.8
+hansard_pdf:2025-02-13:00131,housing,neutral,0.6
+corpus:2005-12-06:00059,economy and budget,support,0.8
+corpus:2006-11-15:00261,foreign affairs and trade,neutral,0.8
+corpus:2021-07-02:00142,local government and decentralisation,neutral,0.7
+hansard_pdf:2025-03-11:00065,economy and budget,support,0.93
+corpus:2005-07-19:00069,galamsey and environment,oppose,0.6
+hansard_pdf:2026-07-31:00209,corruption and accountability,neutral,0.7
+corpus:2006-11-21:00015,health,neutral,0.6
+corpus:2006-05-24:00018,foreign affairs and trade,support,0.85
+corpus:2005-06-22:00060,sports and culture,support,0.62
+corpus:2018-07-18:00077,health,neutral,0.62
+hansard_pdf:2026-07-08:00046,foreign affairs and trade,neutral,0.6
+hansard_pdf:2025-07-16:00410,housing,neutral,0.7
+corpus:2020-11-07:00184,roads and transport,neutral,0.8
+corpus:2017-06-27:00027,security and policing,neutral,0.8
+hansard_pdf:2025-06-12:00152,roads and transport,neutral,0.6
+corpus:2008-07-18:00108,housing,support,0.85
+hansard_pdf:2026-03-10:00054,corruption and accountability,oppose,0.85
+corpus:2011-05-27:00063,roads and transport,oppose,0.8
+corpus:2008-10-24:00193,housing,neutral,0.8
+corpus:2005-02-23:00059,agriculture,support,0.8
+corpus:2014-02-26:00120,health,support,0.9
+hansard_pdf:2026-02-11:00088,jobs and youth,oppose,0.8
+corpus:2013-03-20:00251,housing,oppose,0.9
+corpus:2009-07-17:00121,agriculture,support,0.85
+hansard_pdf:2026-03-16:00254,security and policing,neutral,0.7
+corpus:2015-12-03:00140,water and sanitation,support,0.93
+corpus:2017-11-07:00103,education,neutral,0.8
+corpus:2017-12-12:00245,local government and decentralisation,oppose,0.9
+hansard_pdf:2025-05-29:00065,local government and decentralisation,oppose,0.8
+corpus:2010-10-27:00123,local government and decentralisation,oppose,0.62
+corpus:2011-12-19:00089,security and policing,neutral,0.62
+corpus:2005-06-29:00056,energy and electricity,oppose,0.8
+corpus:2014-03-12:00430,galamsey and environment,neutral,0.9
+corpus:2011-11-01:00150,agriculture,neutral,0.6
+corpus:2007-03-21:00189,local government and decentralisation,support,0.72
+corpus:2017-11-23:00136,education,support,0.95
+corpus:2019-12-05:00080,agriculture,support,0.8
+hansard_pdf:2025-12-02:00095,roads and transport,support,0.93
+hansard_pdf:2025-11-19:00365,security and policing,support,0.8
+corpus:2020-04-01:00289,health,support,0.85
+corpus:2017-10-05:00075,agriculture,neutral,0.6
+corpus:2017-02-07:00032,roads and transport,support,0.8
+corpus:2005-11-17:00323,health,support,0.93
+hansard_pdf:2026-06-11:00130,sports and culture,support,0.85
+corpus:2018-07-24:00102,energy and electricity,oppose,0.6
+corpus:2012-03-21:00176,water and sanitation,support,0.8
+corpus:2005-03-15:00242,galamsey and environment,oppose,0.6
+corpus:2020-10-16:00030,housing,neutral,0.8
+corpus:2018-03-14:00013,water and sanitation,oppose,0.9
+corpus:2005-11-16:00043,security and policing,oppose,0.62
+hansard_pdf:2025-11-19:00334,foreign affairs and trade,neutral,0.8
+corpus:2020-05-26:00021,agriculture,neutral,0.7
+corpus:2016-10-27:00547,agriculture,neutral,0.6
+corpus:2022-01-26:00070,sports and culture,neutral,0.8
+corpus:2011-12-21:00008,education,oppose,0.8
+hansard_pdf:2026-11-18:00067,water and sanitation,support,0.93
+corpus:2011-01-27:00147,local government and decentralisation,neutral,0.7
+corpus:2022-06-28:00143,agriculture,neutral,0.6
+corpus:2005-07-05:00018,galamsey and environment,support,0.82
+corpus:2010-11-09:00058,water and sanitation,neutral,0.8
+hansard_pdf:2025-01-22:00235,galamsey and environment,neutral,0.6
+corpus:2008-02-13:00080,water and sanitation,support,0.62
+corpus:2005-03-11:00048,housing,oppose,0.6
+corpus:2006-06-22:00028,security and policing,oppose,0.62
+corpus:2012-03-21:00329,education,support,0.85
+corpus:2007-11-15:00006,water and sanitation,support,0.8
+hansard_pdf:2025-03-12:00026,energy and electricity,support,0.85
+corpus:2010-07-29:00133,housing,oppose,0.3
+corpus:2005-03-16:00079,economy and budget,support,0.82
+hansard_pdf:2025-06-03:00164,economy and budget,support,0.93
+corpus:2006-07-07:00040,roads and transport,neutral,0.6
+hansard_pdf:2025-11-04:00215,agriculture,neutral,0.6
+corpus:2005-06-01:00062,agriculture,oppose,0.9
+corpus:2022-12-05:00010,corruption and accountability,neutral,0.75
+corpus:2013-07-05:00003,galamsey and environment,neutral,0.85
+corpus:2011-06-01:00014,security and policing,neutral,0.6
+corpus:2012-07-04:00096,local government and decentralisation,oppose,0.62
+corpus:2010-06-03:00115,education,neutral,0.6
+corpus:2017-03-24:00290,economy and budget,support,0.82
+corpus:2020-07-07:00020,agriculture,support,0.62
+corpus:2006-07-28:00160,galamsey and environment,support,0.8
+hansard_pdf:2025-11-19:00575,foreign affairs and trade,support,0.8
+corpus:2006-11-08:00031,corruption and accountability,neutral,0.6
+corpus:2017-03-09:00074,economy and budget,oppose,0.6
+hansard_pdf:2025-06-20:00148,galamsey and environment,oppose,0.8
+corpus:2018-11-30:00106,water and sanitation,oppose,0.72
+corpus:2017-11-16:00108,water and sanitation,support,0.8
+corpus:2014-02-13:00044,economy and budget,neutral,0.6
+corpus:2005-12-08:00257,galamsey and environment,oppose,0.7
+corpus:2011-06-10:00365,security and policing,support,0.72
+corpus:2024-02-14:00091,sports and culture,oppose,0.72
+corpus:2010-11-12:00118,roads and transport,neutral,0.6
+corpus:2022-06-01:00027,housing,support,0.85
+corpus:2021-03-18:00142,sports and culture,support,0.8
+corpus:2019-06-25:00025,roads and transport,oppose,0.8
+corpus:2006-07-06:00043,foreign affairs and trade,neutral,0.72
+hansard_pdf:2025-07-02:00311,roads and transport,oppose,0.8
+corpus:2011-07-15:00115,sports and culture,support,0.93
+hansard_pdf:2026-06-24:00279,agriculture,support,0.8
+corpus:2019-06-21:00084,sports and culture,support,0.72
+hansard_pdf:2025-06-27:00011,roads and transport,neutral,0.8
+corpus:2016-08-04:00174,local government and decentralisation,neutral,0.7
+corpus:2008-06-03:00156,health,support,0.95
+hansard_pdf:2025-11-07:00021,galamsey and environment,neutral,0.8
+corpus:2006-11-29:00199,education,support,0.85
+corpus:2012-02-27:00181,agriculture,support,0.96
+corpus:2006-07-11:00057,local government and decentralisation,neutral,0.72
+corpus:2006-02-15:00101,sports and culture,neutral,0.6
+hansard_pdf:2025-03-20:00139,local government and decentralisation,support,0.9
+hansard_pdf:2025-03-13:00103,security and policing,support,0.6
+corpus:2022-02-16:00102,health,support,0.8
+corpus:2019-12-10:00257,economy and budget,oppose,0.93
+corpus:2022-02-09:00158,education,support,0.8
+hansard_pdf:2025-11-19:00379,security and policing,oppose,0.72
+corpus:2019-11-22:00131,jobs and youth,oppose,0.8
+corpus:2010-11-24:00002,foreign affairs and trade,neutral,0.85
+corpus:2021-12-15:00042,roads and transport,support,0.93
+corpus:2005-07-19:00188,foreign affairs and trade,neutral,0.72
+corpus:2020-10-14:00069,education,neutral,0.62
+corpus:2007-03-09:00014,jobs and youth,support,0.6
+corpus:2011-11-25:00235,jobs and youth,oppose,0.8
+corpus:2022-02-23:00281,water and sanitation,neutral,0.8
+corpus:2006-11-22:00029,galamsey and environment,neutral,0.6
+corpus:2005-11-16:00430,jobs and youth,support,0.93
+corpus:2017-06-20:00013,education,oppose,0.72
+corpus:2006-12-11:00195,local government and decentralisation,oppose,0.8
+corpus:2019-04-01:00051,housing,neutral,0.9
+corpus:2015-06-23:00190,water and sanitation,oppose,0.8
+corpus:2018-12-14:00336,sports and culture,support,0.93
+corpus:2005-11-29:00128,local government and decentralisation,oppose,0.8
+hansard_pdf:2026-02-10:00066,agriculture,neutral,0.72
+corpus:2009-07-15:00078,energy and electricity,oppose,0.8
+corpus:2015-02-04:00119,local government and decentralisation,oppose,0.85
+hansard_pdf:2026-02-18:00137,local government and decentralisation,neutral,0.8
+hansard_pdf:2025-07-21:00277,health,oppose,0.8
+hansard_pdf:2025-07-21:00293,local government and decentralisation,oppose,0.8
+corpus:2017-10-20:00104,agriculture,oppose,0.6
+corpus:2012-06-13:00243,security and policing,neutral,0.8
+corpus:2010-06-03:00106,local government and decentralisation,oppose,0.8
+corpus:2023-02-21:00074,health,neutral,0.8
+corpus:2023-07-04:00164,education,oppose,0.85
+corpus:2019-11-26:00031,water and sanitation,oppose,0.6
+corpus:2006-02-15:00020,housing,oppose,0.8
+corpus:2017-06-16:00078,local government and decentralisation,neutral,0.8
+hansard_pdf:2025-07-25:00320,local government and decentralisation,oppose,0.62
+corpus:2007-06-19:00341,energy and electricity,oppose,0.8
+corpus:2011-02-23:00199,galamsey and environment,support,0.8
+corpus:2019-07-17:00019,foreign affairs and trade,support,0.6
+corpus:2014-03-11:00358,energy and electricity,support,0.93
+corpus:2013-06-21:00028,sports and culture,oppose,0.62
+corpus:2005-06-21:00071,health,neutral,0.7
+corpus:2006-07-28:00097,roads and transport,support,0.8
+corpus:2017-11-29:00096,health,support,0.93
+corpus:2021-12-07:00163,foreign affairs and trade,support,0.62
+corpus:2007-03-23:00061,sports and culture,oppose,0.8
+hansard_pdf:2026-05-29:00127,education,support,0.85
+corpus:2005-02-16:00036,foreign affairs and trade,support,0.95
+corpus:2012-03-21:00196,water and sanitation,support,0.8
+corpus:2012-07-17:00032,health,neutral,0.6
+corpus:2011-12-12:00274,economy and budget,support,0.8
+corpus:2010-06-03:00105,education,neutral,0.6
+corpus:2011-03-17:00081,economy and budget,support,0.8
+corpus:2012-12-20:00048,health,neutral,0.85
+corpus:2020-07-29:00113,security and policing,neutral,0.7
+corpus:2017-11-13:00312,corruption and accountability,neutral,0.85
+hansard_pdf:2026-11-18:00059,housing,neutral,0.8
+hansard_pdf:2026-06-18:00300,local government and decentralisation,neutral,0.8
+corpus:2008-02-27:00131,education,support,0.93
+corpus:2021-07-09:00088,foreign affairs and trade,oppose,0.72
+corpus:2019-11-25:00189,local government and decentralisation,support,0.85
+corpus:2022-11-08:00041,sports and culture,oppose,0.72
+corpus:2020-10-29:00077,roads and transport,neutral,0.8
+hansard_pdf:2025-07-12:00284,galamsey and environment,neutral,0.8
+corpus:2005-07-13:00093,agriculture,neutral,0.72
+corpus:2020-03-19:00110,education,neutral,0.8
+corpus:2009-07-10:00112,health,support,0.85
+corpus:2022-02-18:00299,local government and decentralisation,oppose,0.62
+hansard_pdf:2025-03-14:00139,roads and transport,neutral,0.72
+corpus:2017-02-24:00231,education,support,0.93
+corpus:2018-12-14:00251,economy and budget,support,0.85
+corpus:2007-05-23:00061,water and sanitation,oppose,0.72
+corpus:2006-02-15:00028,housing,support,0.62
+corpus:2011-03-03:00192,corruption and accountability,oppose,0.8
+corpus:2019-06-21:00054,sports and culture,support,0.8
+hansard_pdf:2026-11-18:00075,housing,support,0.9
+corpus:2019-01-03:00330,jobs and youth,oppose,0.8
+corpus:2005-12-15:00311,local government and decentralisation,support,0.8
+corpus:2005-07-07:00073,housing,neutral,0.8
+corpus:2019-07-19:00090,water and sanitation,support,0.9
+corpus:2005-11-08:00122,corruption and accountability,oppose,0.72
+hansard_pdf:2026-07-21:00019,energy and electricity,neutral,0.8
+hansard_pdf:2025-02-18:00193,water and sanitation,oppose,0.72
+hansard_pdf:2025-07-23:00314,security and policing,neutral,0.8
+hansard_pdf:2025-03-27:00008,water and sanitation,oppose,0.72
+corpus:2017-03-10:00151,economy and budget,oppose,0.82
+hansard_pdf:2025-07-23:00063,roads and transport,oppose,0.8
+corpus:2017-08-02:00089,security and policing,support,0.7
+corpus:2011-03-30:00027,roads and transport,neutral,0.6
+corpus:2023-06-08:00028,galamsey and environment,neutral,0.6
+corpus:2007-01-31:00021,health,neutral,0.8
+hansard_pdf:2025-11-19:00325,foreign affairs and trade,oppose,0.8
+corpus:2006-07-26:00130,corruption and accountability,neutral,0.8
+corpus:2021-11-05:00093,roads and transport,neutral,0.8
+corpus:2022-06-01:00033,jobs and youth,oppose,0.85
+corpus:2011-12-05:00121,economy and budget,oppose,0.85
+hansard_pdf:2025-07-30:00513,economy and budget,oppose,0.72
+corpus:2010-11-02:00138,security and policing,oppose,0.55
+corpus:2005-12-08:00138,security and policing,neutral,0.6
+hansard_pdf:2026-07-01:00064,roads and transport,support,0.8
+corpus:2017-12-08:00127,jobs and youth,support,0.93
+hansard_pdf:2025-12-04:00074,agriculture,support,0.93
+hansard_pdf:2025-03-18:00112,security and policing,support,0.72
+hansard_pdf:2025-07-12:00161,agriculture,neutral,0.8
+corpus:2005-06-01:00009,energy and electricity,oppose,0.8
+hansard_pdf:2026-02-26:00081,galamsey and environment,oppose,0.8
+corpus:2014-03-20:00031,agriculture,support,0.8
+corpus:2015-03-11:00030,roads and transport,support,0.82
+hansard_pdf:2025-06-18:00245,foreign affairs and trade,neutral,0.8
+corpus:2021-07-09:00104,security and policing,oppose,0.8
+corpus:2005-03-02:00193,economy and budget,oppose,0.9
+corpus:2005-12-06:00007,corruption and accountability,neutral,0.8
+corpus:2014-03-12:00374,sports and culture,oppose,0.9
+corpus:2011-11-04:00044,security and policing,oppose,0.6
+corpus:2011-02-25:00179,foreign affairs and trade,oppose,0.85
+corpus:2012-09-17:00211,water and sanitation,oppose,0.8
+hansard_pdf:2026-03-16:00188,sports and culture,support,0.8
+hansard_pdf:2025-10-29:00219,local government and decentralisation,neutral,0.55
+corpus:2020-10-29:00127,security and policing,support,0.8
+corpus:2016-11-01:00043,jobs and youth,support,0.62
+corpus:2009-03-11:00075,economy and budget,support,0.9
+corpus:2023-02-21:00111,education,support,0.8
+corpus:2005-03-10:00157,roads and transport,oppose,0.8
+hansard_pdf:2026-03-12:00204,roads and transport,oppose,0.85
+hansard_pdf:2026-02-20:00219,energy and electricity,support,0.9
+corpus:2007-03-15:00126,economy and budget,oppose,0.72
+corpus:2006-02-02:00055,local government and decentralisation,neutral,0.8
+corpus:2015-05-29:00017,roads and transport,neutral,0.8
+corpus:2005-12-15:00480,water and sanitation,oppose,0.85
+corpus:2017-12-20:00017,jobs and youth,support,0.8
+hansard_pdf:2025-03-20:00107,galamsey and environment,oppose,0.8
+corpus:2019-03-25:00023,agriculture,neutral,0.75
+corpus:2006-01-27:00046,roads and transport,support,0.8
+corpus:2019-03-28:00060,roads and transport,oppose,0.72
+corpus:2017-07-06:00114,galamsey and environment,support,0.85
+hansard_pdf:2025-06-20:00045,energy and electricity,neutral,0.62
+corpus:2010-07-15:00050,education,support,0.8
+hansard_pdf:2026-03-03:00106,local government and decentralisation,support,0.72
+corpus:2011-03-10:00550,energy and electricity,neutral,0.6
+corpus:2013-06-06:00010,agriculture,support,0.72
+corpus:2022-07-05:00026,energy and electricity,support,0.8
+corpus:2005-06-01:00054,corruption and accountability,oppose,0.8
+hansard_pdf:2025-06-18:00082,water and sanitation,support,0.9
+corpus:2018-11-26:00059,jobs and youth,neutral,0.6
+corpus:2007-07-13:00110,agriculture,neutral,0.8
+corpus:2008-02-27:00019,economy and budget,neutral,0.6
+corpus:2011-06-02:00162,sports and culture,support,0.8
+hansard_pdf:2025-03-11:00078,local government and decentralisation,support,0.95
+hansard_pdf:2025-03-05:00156,galamsey and environment,support,0.72
+corpus:2007-11-28:00097,economy and budget,oppose,0.8
+corpus:2024-03-11:00198,galamsey and environment,support,0.72
+corpus:2005-03-02:00129,agriculture,oppose,0.85
+corpus:2022-06-01:00230,security and policing,oppose,0.6
+corpus:2005-05-27:00020,energy and electricity,neutral,0.85
+corpus:2021-12-14:00174,sports and culture,support,0.72
+corpus:2005-07-14:00062,water and sanitation,neutral,0.7
+corpus:2019-11-25:00100,local government and decentralisation,support,0.9
+corpus:2005-03-10:00043,jobs and youth,support,0.8
+corpus:2021-06-29:00173,security and policing,neutral,0.62
+corpus:2011-11-09:00190,water and sanitation,neutral,0.85
+corpus:2015-07-08:00044,health,neutral,0.72
+corpus:2017-06-16:00009,local government and decentralisation,neutral,0.8
+corpus:2022-02-09:00118,education,support,0.95
+hansard_pdf:2025-07-01:00123,corruption and accountability,neutral,0.8
+corpus:2020-06-24:00173,economy and budget,oppose,0.9
+hansard_pdf:2025-03-27:00102,sports and culture,oppose,0.72
+hansard_pdf:2025-10-29:00267,agriculture,neutral,0.8
+hansard_pdf:2026-02-26:00100,galamsey and environment,support,0.8
+corpus:2009-07-15:00026,energy and electricity,support,0.8
+hansard_pdf:2025-12-17:00265,foreign affairs and trade,support,0.93
+hansard_pdf:2026-11-10:00092,education,oppose,0.72
+corpus:2018-11-22:00062,agriculture,neutral,0.8
+corpus:2006-06-20:00016,energy and electricity,support,0.8
+corpus:2010-10-27:00217,jobs and youth,neutral,0.7
+hansard_pdf:2026-07-24:00038,corruption and accountability,oppose,0.62
+corpus:2013-03-15:00166,economy and budget,oppose,0.85
+corpus:2015-07-22:00016,education,oppose,0.7
+hansard_pdf:2026-06-26:00058,housing,oppose,0.8
+hansard_pdf:2026-06-10:00357,local government and decentralisation,neutral,0.8
+corpus:2005-11-30:00057,education,support,0.85
+corpus:2022-11-17:00045,housing,neutral,0.8
+corpus:2007-07-26:00106,energy and electricity,support,0.93
+hansard_pdf:2026-07-31:00085,water and sanitation,oppose,0.72
+corpus:2016-07-05:00047,galamsey and environment,support,0.85
+hansard_pdf:2025-03-12:00174,economy and budget,neutral,0.8
+corpus:2015-02-17:00269,housing,neutral,0.8
+corpus:2017-02-22:00064,energy and electricity,neutral,0.8
+hansard_pdf:2026-07-31:00274,energy and electricity,support,0.8
+hansard_pdf:2025-06-18:00084,local government and decentralisation,oppose,0.8
+corpus:2006-07-04:00003,economy and budget,oppose,0.7
+corpus:2021-06-02:00033,galamsey and environment,oppose,0.72
+corpus:2005-12-14:00503,energy and electricity,oppose,0.6
+corpus:2020-11-04:00143,energy and electricity,neutral,0.8
+corpus:2016-05-31:00061,sports and culture,oppose,0.6
+corpus:2011-12-16:00282,galamsey and environment,oppose,0.62
+hansard_pdf:2026-06-16:00214,galamsey and environment,neutral,0.8
+corpus:2009-06-23:00139,sports and culture,oppose,0.62
+corpus:2007-11-01:00094,energy and electricity,support,0.8
+corpus:2005-02-16:00069,health,oppose,0.8
+corpus:2021-12-08:00167,sports and culture,support,0.93
+corpus:2014-02-19:00329,foreign affairs and trade,neutral,0.8
+hansard_pdf:2025-02-28:00126,roads and transport,oppose,0.72
+corpus:2020-11-06:00303,education,support,0.85
+corpus:2007-11-28:00030,sports and culture,support,0.72
+corpus:2017-07-04:00028,galamsey and environment,oppose,0.72
+hansard_pdf:2026-03-03:00125,security and policing,neutral,0.6
+hansard_pdf:2025-07-30:00461,jobs and youth,neutral,0.6
+hansard_pdf:2025-06-24:00267,local government and decentralisation,neutral,0.6
+corpus:2011-11-23:00130,local government and decentralisation,oppose,0.72
+hansard_pdf:2025-12-02:00155,galamsey and environment,oppose,0.6
+corpus:2007-11-15:00023,water and sanitation,support,0.55
+corpus:2005-12-14:00396,housing,neutral,0.7
+corpus:2006-03-10:00041,water and sanitation,support,0.6
+hansard_pdf:2025-11-05:00089,galamsey and environment,support,0.95
+hansard_pdf:2025-06-03:00290,education,support,0.85
+hansard_pdf:2025-06-04:00223,agriculture,oppose,0.62
+corpus:2018-07-27:00070,health,oppose,0.8
+hansard_pdf:2026-06-10:00159,security and policing,oppose,0.6
+corpus:2005-03-02:00216,economy and budget,support,0.85
+corpus:2007-05-23:00063,water and sanitation,oppose,0.85
+corpus:2005-12-01:00075,health,oppose,0.72
+hansard_pdf:2025-06-20:00262,galamsey and environment,support,0.93
+hansard_pdf:2026-11-25:00087,education,support,0.88
+corpus:2006-02-08:00253,roads and transport,neutral,0.8
+hansard_pdf:2025-11-20:00188,economy and budget,oppose,0.95
+corpus:2012-10-31:00294,housing,oppose,0.8
+corpus:2015-02-27:00013,galamsey and environment,neutral,0.8
+corpus:2018-03-14:00029,water and sanitation,neutral,0.6
+corpus:2006-06-08:00149,jobs and youth,oppose,0.6
+corpus:2021-07-14:00228,foreign affairs and trade,neutral,0.8
+hansard_pdf:2025-01-28:00094,security and policing,neutral,0.6
+corpus:2012-03-13:00122,housing,neutral,0.85
+corpus:2017-07-13:00037,foreign affairs and trade,oppose,0.8
+corpus:2016-07-29:00087,foreign affairs and trade,support,0.85
+corpus:2012-07-05:00415,corruption and accountability,neutral,0.6
+hansard_pdf:2025-07-25:00404,local government and decentralisation,neutral,0.7
+corpus:2005-02-16:00012,foreign affairs and trade,support,0.95
+corpus:2011-06-29:00015,foreign affairs and trade,oppose,0.72
+corpus:2011-03-21:00012,sports and culture,neutral,0.6
+hansard_pdf:2026-11-06:00103,corruption and accountability,oppose,0.7
+corpus:2011-06-07:00193,corruption and accountability,neutral,0.62
+corpus:2019-06-14:00117,corruption and accountability,oppose,0.72
+hansard_pdf:2026-06-09:00017,security and policing,neutral,0.85
+corpus:2014-02-07:00082,security and policing,oppose,0.93
+corpus:2012-06-06:00040,water and sanitation,neutral,0.6
+corpus:2024-07-24:00215,health,neutral,0.8
+hansard_pdf:2025-06-27:00157,jobs and youth,neutral,0.8
+hansard_pdf:2025-03-14:00211,roads and transport,oppose,0.72
+corpus:2020-06-11:00236,housing,neutral,0.85
+corpus:2018-06-01:00102,roads and transport,oppose,0.72
+corpus:2019-07-16:00097,water and sanitation,support,0.72
+hansard_pdf:2025-12-12:00143,health,support,0.8
+hansard_pdf:2026-03-16:00023,energy and electricity,oppose,0.62
+corpus:2005-12-15:00166,agriculture,neutral,0.6
+corpus:2010-10-27:00054,roads and transport,neutral,0.8
+hansard_pdf:2026-07-28:00025,corruption and accountability,oppose,0.6
+hansard_pdf:2024-12-18:00160,corruption and accountability,neutral,0.62
+corpus:2015-07-03:00035,health,oppose,0.6
+corpus:2007-07-26:00032,health,neutral,0.8
+corpus:2008-06-04:00027,education,neutral,0.7
+corpus:2013-01-29:00076,housing,support,0.85
+hansard_pdf:2025-07-30:00412,housing,neutral,0.85
+corpus:2009-08-27:00299,economy and budget,neutral,0.7
+hansard_pdf:2025-07-03:00054,corruption and accountability,neutral,0.8
+hansard_pdf:2026-06-16:00163,housing,neutral,0.6
+corpus:2012-06-21:00436,health,support,0.62
+corpus:2014-01-29:00055,agriculture,neutral,0.82
+corpus:2019-07-09:00016,water and sanitation,support,0.72
+corpus:2015-12-23:00261,energy and electricity,support,0.7
+corpus:2007-11-28:00134,water and sanitation,support,0.9
+corpus:2006-12-11:00012,local government and decentralisation,oppose,0.72
+corpus:2016-05-31:00080,galamsey and environment,neutral,0.8
+corpus:2018-06-20:00005,foreign affairs and trade,neutral,0.8
+corpus:2020-07-22:00199,local government and decentralisation,support,0.85
+corpus:2017-12-08:00136,jobs and youth,neutral,0.8
+corpus:2005-07-12:00079,sports and culture,neutral,0.8
+corpus:2007-03-23:00066,roads and transport,neutral,0.72
+corpus:2017-02-28:00153,education,oppose,0.8
+corpus:2024-07-12:00195,sports and culture,support,0.93
+corpus:2010-07-09:00010,energy and electricity,neutral,0.85
+corpus:2019-02-27:00032,water and sanitation,oppose,0.85
+corpus:2015-12-17:00300,agriculture,oppose,0.8
+corpus:2008-11-11:00036,security and policing,neutral,0.8
+hansard_pdf:2025-07-23:00091,roads and transport,oppose,0.72
+corpus:2011-03-03:00388,foreign affairs and trade,support,0.6
+hansard_pdf:2025-07-01:00237,galamsey and environment,support,0.8
+corpus:2019-06-26:00055,corruption and accountability,neutral,0.8
+hansard_pdf:2026-07-17:00065,roads and transport,support,0.72
+corpus:2005-11-08:00156,corruption and accountability,support,0.72
+corpus:2009-11-30:00029,galamsey and environment,neutral,0.8
+corpus:2020-10-14:00052,education,oppose,0.8
+corpus:2006-07-20:00071,local government and decentralisation,support,0.9
+corpus:2010-02-05:00120,local government and decentralisation,support,0.82
+corpus:2018-11-26:00167,jobs and youth,support,0.95
+corpus:2019-06-26:00124,local government and decentralisation,oppose,0.72
+corpus:2015-11-03:00147,security and policing,neutral,0.6
+hansard_pdf:2026-06-16:00220,sports and culture,neutral,0.8
+corpus:2021-07-27:00148,health,support,0.85
+corpus:2006-06-16:00157,galamsey and environment,support,0.6
+corpus:2006-06-23:00082,sports and culture,support,0.85
+corpus:2006-07-06:00041,foreign affairs and trade,neutral,0.82
+hansard_pdf:2025-11-06:00202,water and sanitation,support,0.8
+corpus:2020-07-20:00046,corruption and accountability,neutral,0.8
+corpus:2007-11-13:00021,agriculture,neutral,0.72
+corpus:2021-12-14:00157,sports and culture,support,0.82
+hansard_pdf:2026-11-10:00205,education,support,0.93
+corpus:2012-02-24:00062,housing,oppose,0.85
+corpus:2024-03-05:00048,sports and culture,support,0.93
+corpus:2016-07-22:00068,health,neutral,0.6
+corpus:2024-03-13:00076,jobs and youth,support,0.8
+corpus:2007-03-22:00077,water and sanitation,oppose,0.72
+corpus:2013-03-12:00260,economy and budget,oppose,0.85
+corpus:2022-11-02:00045,agriculture,support,0.72
+corpus:2011-02-10:00393,corruption and accountability,support,0.6
+hansard_pdf:2025-02-28:00142,roads and transport,neutral,0.8
+corpus:2005-06-16:00049,jobs and youth,neutral,0.6
+corpus:2006-11-15:00369,roads and transport,neutral,0.7
+corpus:2010-03-24:00078,water and sanitation,support,0.85
+corpus:2022-11-08:00120,roads and transport,support,0.9
+corpus:2011-06-08:00068,education,oppose,0.7
+corpus:2006-03-14:00028,roads and transport,neutral,0.85
+hansard_pdf:2025-07-18:00142,sports and culture,neutral,0.8
+corpus:2012-02-07:00116,foreign affairs and trade,neutral,0.8
+corpus:2006-01-26:00031,security and policing,oppose,0.8
+corpus:2020-05-28:00197,local government and decentralisation,neutral,0.8
+corpus:2020-07-24:00053,jobs and youth,neutral,0.7
+corpus:2009-06-04:00087,galamsey and environment,support,0.62
+corpus:2012-03-01:00376,health,neutral,0.7
+corpus:2021-03-22:00036,water and sanitation,oppose,0.8
+corpus:2005-06-22:00160,agriculture,support,0.8
+corpus:2012-05-24:00039,sports and culture,oppose,0.8
+corpus:2006-06-09:00040,galamsey and environment,neutral,0.8
+corpus:2018-07-27:00088,agriculture,support,0.6
+corpus:2022-08-03:00116,health,oppose,0.93
+corpus:2011-06-23:00018,jobs and youth,neutral,0.6
+corpus:2019-06-11:00100,health,neutral,0.8
+corpus:2023-02-21:00025,health,support,0.8
+hansard_pdf:2025-03-13:00407,water and sanitation,neutral,0.8
+corpus:2020-12-18:00032,roads and transport,support,0.8
+corpus:2016-07-15:00262,economy and budget,neutral,0.8
+corpus:2019-08-01:00067,education,oppose,0.85
+corpus:2008-10-21:00023,agriculture,neutral,0.8
+corpus:2007-07-26:00013,health,neutral,0.6
+hansard_pdf:2026-02-11:00090,jobs and youth,neutral,0.6
+hansard_pdf:2025-02-19:00047,galamsey and environment,oppose,0.8
+hansard_pdf:2025-07-09:00150,security and policing,neutral,0.6
+corpus:2010-03-09:00210,health,support,0.9
+corpus:2016-07-22:00137,energy and electricity,oppose,0.8
+corpus:2018-11-08:00038,security and policing,neutral,0.6
+corpus:2007-06-14:00122,galamsey and environment,neutral,0.8
+hansard_pdf:2025-07-07:00005,sports and culture,neutral,0.9
+hansard_pdf:2025-07-29:00009,sports and culture,neutral,0.9
+corpus:2019-11-05:00166,agriculture,neutral,0.6
+hansard_pdf:2025-02-18:00189,water and sanitation,oppose,0.8
+corpus:2011-05-18:00052,galamsey and environment,neutral,0.6
+hansard_pdf:2026-07-02:00052,education,oppose,0.6
+corpus:2005-06-22:00128,water and sanitation,oppose,0.62
+hansard_pdf:2025-12-18:00097,sports and culture,oppose,0.8
+corpus:2021-06-17:00114,economy and budget,neutral,0.85
+hansard_pdf:2026-07-21:00395,economy and budget,support,0.9
+hansard_pdf:2025-03-18:00035,security and policing,support,0.8
+hansard_pdf:2026-11-11:00067,corruption and accountability,oppose,0.8
+hansard_pdf:2026-06-10:00178,security and policing,neutral,0.8
+corpus:2006-11-08:00030,corruption and accountability,neutral,0.6
+corpus:2018-07-18:00046,jobs and youth,neutral,0.72
+corpus:2006-03-10:00025,water and sanitation,oppose,0.8
+corpus:2006-07-11:00035,health,support,0.8
+corpus:2017-10-10:00118,health,oppose,0.8
+corpus:2007-03-09:00033,education,support,0.95
+corpus:2013-01-30:00143,security and policing,oppose,0.6
+corpus:2015-02-06:00423,jobs and youth,support,0.72
+hansard_pdf:2025-02-13:00073,security and policing,neutral,0.7
+corpus:2023-03-30:00255,energy and electricity,oppose,0.8
+corpus:2007-11-15:00085,water and sanitation,neutral,0.8
+corpus:2024-03-14:00030,housing,support,0.8
+corpus:2009-11-30:00126,education,oppose,0.72
+corpus:2006-12-04:00152,housing,oppose,0.8
+corpus:2011-03-03:00444,education,oppose,0.93
+corpus:2022-06-08:00113,galamsey and environment,neutral,0.6
+corpus:2020-08-13:00263,security and policing,neutral,0.8
+hansard_pdf:2025-03-20:00287,economy and budget,oppose,0.9
+corpus:2021-05-28:00077,health,oppose,0.8
+corpus:2022-06-01:00086,housing,oppose,0.72
+hansard_pdf:2025-12-03:00318,economy and budget,neutral,0.8
+corpus:2019-12-05:00040,agriculture,support,0.8
+corpus:2006-11-08:00033,corruption and accountability,support,0.6
+corpus:2010-06-29:00017,energy and electricity,neutral,0.7
+hansard_pdf:2026-05-26:00039,energy and electricity,neutral,0.8
+corpus:2006-11-29:00461,education,support,0.96
+hansard_pdf:2025-11-18:00301,corruption and accountability,support,0.62
+hansard_pdf:2026-07-21:00192,corruption and accountability,support,0.7
+corpus:2018-03-23:00400,security and policing,support,0.85
+corpus:2012-09-11:00090,health,neutral,0.6
+corpus:2008-06-05:00148,education,support,0.93
+corpus:2009-07-13:00104,local government and decentralisation,support,0.8
+corpus:2018-01-25:00137,corruption and accountability,oppose,0.6
+hansard_pdf:2025-07-23:00297,foreign affairs and trade,neutral,0.6
+hansard_pdf:2025-02-20:00101,education,neutral,0.62
+corpus:2017-11-29:00202,corruption and accountability,support,0.93
+corpus:2006-07-28:00201,housing,support,0.8
+corpus:2005-03-01:00057,economy and budget,support,0.8
+corpus:2006-11-21:00057,local government and decentralisation,oppose,0.72
+corpus:2021-12-10:00244,corruption and accountability,support,0.8
+corpus:2022-06-28:00238,galamsey and environment,neutral,0.85
+corpus:2005-03-16:00168,health,oppose,0.85
+corpus:2006-12-12:00183,education,oppose,0.8
+corpus:2011-06-08:00254,water and sanitation,oppose,0.8
+hansard_pdf:2025-07-02:00129,energy and electricity,neutral,0.8
+corpus:2021-03-18:00136,sports and culture,oppose,0.85
+hansard_pdf:2025-07-22:00362,health,oppose,0.72
+corpus:2019-07-22:00201,local government and decentralisation,oppose,0.6
+corpus:2007-07-30:00062,agriculture,oppose,0.8
+hansard_pdf:2026-11-18:00060,housing,support,0.93
+corpus:2011-02-24:00162,foreign affairs and trade,oppose,0.85
+corpus:2010-11-09:00026,galamsey and environment,neutral,0.72
+corpus:2008-02-13:00025,security and policing,support,0.8
+corpus:2008-11-11:00369,local government and decentralisation,neutral,0.8
+corpus:2019-11-14:00052,health,oppose,0.6
+corpus:2010-06-18:00127,housing,neutral,0.7
+corpus:2011-12-12:00178,jobs and youth,oppose,0.9
+corpus:2007-10-31:00011,security and policing,oppose,0.72
+corpus:2011-06-23:00032,jobs and youth,oppose,0.8
+hansard_pdf:2026-07-30:00283,water and sanitation,neutral,0.62
+corpus:2006-06-06:00005,galamsey and environment,oppose,0.8
+corpus:2013-06-27:00059,security and policing,oppose,0.62
+corpus:2009-07-14:00163,corruption and accountability,neutral,0.8
+corpus:2017-10-24:00258,local government and decentralisation,neutral,0.8
+corpus:2008-10-21:00011,galamsey and environment,oppose,0.93
+corpus:2008-06-03:00218,corruption and accountability,neutral,0.7
+corpus:2019-06-26:00101,education,support,0.85
+corpus:2011-01-28:00131,roads and transport,neutral,0.6
+corpus:2021-11-03:00124,energy and electricity,oppose,0.8
+hansard_pdf:2026-02-10:00191,jobs and youth,neutral,0.72
+corpus:2009-12-16:00072,jobs and youth,support,0.8
+corpus:2010-02-16:00054,galamsey and environment,neutral,0.8
+corpus:2005-03-11:00029,sports and culture,support,0.8
+corpus:2015-03-11:00051,education,support,0.6
+corpus:2005-02-16:00198,health,support,0.93
+corpus:2009-06-05:00013,corruption and accountability,neutral,0.85
+corpus:2009-06-05:00038,roads and transport,support,0.7
+hansard_pdf:2026-06-26:00137,water and sanitation,support,0.62
+corpus:2005-03-18:00010,agriculture,oppose,0.8
+hansard_pdf:2025-02-12:00200,corruption and accountability,support,0.8
+hansard_pdf:2025-03-19:00165,water and sanitation,neutral,0.7
+hansard_pdf:2026-07-30:00275,education,oppose,0.6
+corpus:2013-06-12:00047,jobs and youth,support,0.8
+hansard_pdf:2025-01-28:00053,local government and decentralisation,support,0.8
+corpus:2005-11-16:00311,education,oppose,0.8
+corpus:2005-07-05:00070,energy and electricity,oppose,0.8
+hansard_pdf:2026-11-18:00087,water and sanitation,neutral,0.7
+corpus:2017-10-20:00030,foreign affairs and trade,oppose,0.6
+corpus:2009-12-03:00073,corruption and accountability,oppose,0.6
+corpus:2019-06-11:00154,education,support,0.96
+corpus:2010-11-29:00217,local government and decentralisation,support,0.6
+corpus:2014-03-31:00013,security and policing,support,0.8
+corpus:2005-11-01:00087,water and sanitation,neutral,0.8
+hansard_pdf:2026-07-22:00188,corruption and accountability,support,0.72
+hansard_pdf:2026-07-29:00114,health,neutral,0.6
+corpus:2016-07-18:00230,health,neutral,0.8
+corpus:2011-02-10:00370,corruption and accountability,neutral,0.8
+corpus:2017-07-07:00048,galamsey and environment,neutral,0.85
+hansard_pdf:2025-03-05:00245,housing,neutral,0.8
+corpus:2016-08-05:00041,energy and electricity,oppose,0.8
+corpus:2006-01-24:00032,economy and budget,oppose,0.8
+corpus:2008-06-05:00123,security and policing,oppose,0.8
+corpus:2020-12-18:00115,roads and transport,neutral,0.8
+corpus:2006-06-27:00018,galamsey and environment,neutral,0.8
+hansard_pdf:2025-11-25:00077,roads and transport,neutral,0.6
+corpus:2011-06-09:00146,health,support,0.9
+corpus:2022-02-04:00342,health,neutral,0.8
+corpus:2008-02-26:00085,security and policing,support,0.85
+hansard_pdf:2026-02-26:00011,roads and transport,neutral,0.9
+corpus:2017-10-06:00079,education,oppose,0.85
+hansard_pdf:2025-06-12:00469,local government and decentralisation,neutral,0.8
+corpus:2021-07-08:00070,security and policing,support,0.8
+corpus:2024-07-11:00113,agriculture,neutral,0.93
+corpus:2020-08-14:00038,health,neutral,0.62
+corpus:2017-11-29:00012,roads and transport,oppose,0.6
+corpus:2020-08-10:00043,local government and decentralisation,support,0.8
+corpus:2010-07-26:00022,local government and decentralisation,neutral,0.85
+corpus:2022-02-18:00069,agriculture,oppose,0.8
+corpus:2019-07-04:00048,corruption and accountability,oppose,0.8
+corpus:2011-12-14:00422,health,neutral,0.6
+corpus:2011-11-11:00162,energy and electricity,neutral,0.72
+corpus:2006-07-11:00141,corruption and accountability,oppose,0.8
+hansard_pdf:2025-06-05:00253,roads and transport,oppose,0.8
+corpus:2010-07-27:00130,security and policing,support,0.6
+corpus:2005-03-15:00149,sports and culture,support,0.82
+corpus:2006-11-22:00014,galamsey and environment,support,0.8
+corpus:2017-11-09:00165,corruption and accountability,oppose,0.8
+corpus:2008-10-29:00020,economy and budget,oppose,0.62
+hansard_pdf:2026-11-10:00208,education,oppose,0.72
+corpus:2010-11-30:00014,roads and transport,oppose,0.7
+corpus:2008-08-14:00010,water and sanitation,support,0.88
+corpus:2010-10-29:00016,economy and budget,neutral,0.8
+corpus:2005-12-07:00012,sports and culture,neutral,0.6
+corpus:2020-04-02:00474,health,support,0.8
+hansard_pdf:2026-07-23:00081,corruption and accountability,neutral,0.8
+corpus:2017-07-04:00054,health,neutral,0.6
+corpus:2009-07-02:00194,education,neutral,0.8
+hansard_pdf:2025-03-27:00239,economy and budget,oppose,0.8
+corpus:2020-12-15:00231,foreign affairs and trade,neutral,0.8
+corpus:2009-11-30:00172,economy and budget,oppose,0.9
+corpus:2020-01-29:00019,health,neutral,0.8
+corpus:2019-07-04:00026,corruption and accountability,oppose,0.6
+corpus:2005-03-18:00023,foreign affairs and trade,neutral,0.62
+corpus:2006-07-19:00312,housing,neutral,0.9
+hansard_pdf:2026-02-17:00104,energy and electricity,neutral,0.85
+hansard_pdf:2026-06-12:00012,health,neutral,0.8
+corpus:2022-03-09:00105,jobs and youth,neutral,0.6
+corpus:2008-02-26:00061,security and policing,oppose,0.8
+corpus:2013-03-20:00254,water and sanitation,oppose,0.8
+corpus:2018-11-26:00070,jobs and youth,support,0.85
+corpus:2011-07-21:00212,energy and electricity,oppose,0.75
+corpus:2018-02-16:00030,education,support,0.93
+corpus:2005-07-14:00085,water and sanitation,neutral,0.7
+corpus:2012-09-05:00153,corruption and accountability,neutral,0.6
+corpus:2005-03-02:00221,agriculture,support,0.85
+corpus:2011-12-14:00191,sports and culture,support,0.88
+corpus:2022-02-25:00177,sports and culture,neutral,0.8
+corpus:2009-03-11:00065,foreign affairs and trade,oppose,0.6
+corpus:2012-10-31:00290,housing,oppose,0.8
+corpus:2020-06-05:00034,foreign affairs and trade,neutral,0.8
+hansard_pdf:2026-06-16:00221,sports and culture,support,0.9
+hansard_pdf:2026-06-12:00022,roads and transport,neutral,0.8
+corpus:2007-11-01:00071,sports and culture,neutral,0.6
+corpus:2005-11-15:00011,economy and budget,support,0.9
+corpus:2005-05-10:00015,housing,oppose,0.8
+corpus:2005-11-29:00074,foreign affairs and trade,support,0.8
+hansard_pdf:2025-06-24:00269,local government and decentralisation,neutral,0.6
+corpus:2018-01-25:00104,corruption and accountability,neutral,0.6
+hansard_pdf:2025-10-31:00035,security and policing,neutral,0.8
+corpus:2007-11-28:00028,sports and culture,support,0.85
+corpus:2021-06-02:00039,sports and culture,oppose,0.85
+hansard_pdf:2025-11-11:00224,energy and electricity,neutral,0.8
+corpus:2006-05-17:00012,agriculture,support,0.6
+hansard_pdf:2025-03-28:00405,economy and budget,support,0.8
+hansard_pdf:2025-01-21:00212,health,support,0.8
+corpus:2012-02-24:00129,energy and electricity,support,0.85
+hansard_pdf:2025-12-03:00177,economy and budget,neutral,0.6
+hansard_pdf:2025-06-24:00324,jobs and youth,support,0.85
+corpus:2011-07-22:00377,health,support,0.93
+corpus:2012-10-31:00282,housing,support,0.93
+corpus:2009-12-01:00140,foreign affairs and trade,support,0.85
+corpus:2006-11-29:00057,local government and decentralisation,support,0.72
+corpus:2022-02-16:00147,health,support,0.85
+corpus:2024-07-24:00134,local government and decentralisation,neutral,0.6
+corpus:2021-07-28:00135,galamsey and environment,neutral,0.8
+corpus:2015-07-09:00034,corruption and accountability,oppose,0.8
+corpus:2015-02-06:00146,jobs and youth,support,0.8
+hansard_pdf:2025-07-18:00148,sports and culture,neutral,0.8
+corpus:2006-02-15:00030,housing,support,0.8
+corpus:2006-06-14:00044,education,neutral,0.6
+corpus:2006-06-14:00043,education,oppose,0.6
+hansard_pdf:2026-07-29:00241,health,neutral,0.8
+corpus:2005-07-08:00056,roads and transport,support,0.9
+corpus:2020-11-07:00009,health,neutral,0.8
+corpus:2011-07-12:00083,agriculture,support,0.85
+corpus:2011-06-09:00015,water and sanitation,support,0.6
+corpus:2006-07-20:00039,jobs and youth,oppose,0.8
+hansard_pdf:2025-10-24:00021,jobs and youth,oppose,0.8
+hansard_pdf:2026-02-10:00249,security and policing,oppose,0.72
+corpus:2024-07-11:00136,security and policing,support,0.6
+corpus:2005-12-07:00017,sports and culture,oppose,0.72
+hansard_pdf:2026-07-21:00191,corruption and accountability,neutral,0.85
+corpus:2019-06-12:00087,roads and transport,neutral,0.6
+corpus:2017-07-18:00026,local government and decentralisation,neutral,0.8
+hansard_pdf:2025-02-13:00135,housing,oppose,0.8
+corpus:2011-11-09:00008,sports and culture,oppose,0.8
+hansard_pdf:2025-11-27:00044,corruption and accountability,support,0.85
+corpus:2008-05-23:00092,water and sanitation,neutral,0.6
+corpus:2011-11-17:00112,health,oppose,0.62
+hansard_pdf:2026-02-11:00097,jobs and youth,support,0.62
+corpus:2024-07-04:00096,roads and transport,support,0.72
+corpus:2005-03-09:00068,energy and electricity,support,0.6
+corpus:2018-11-28:00217,water and sanitation,support,0.85
+corpus:2019-06-26:00045,local government and decentralisation,support,0.8
+corpus:2017-10-03:00028,corruption and accountability,neutral,0.7
+hansard_pdf:2026-06-18:00118,education,support,0.9
+corpus:2017-06-06:00096,jobs and youth,oppose,0.6
+corpus:2012-06-19:00190,health,neutral,0.7
+corpus:2005-07-27:00415,galamsey and environment,support,0.8
+corpus:2005-11-15:00313,jobs and youth,oppose,0.8
+corpus:2023-03-14:00075,security and policing,oppose,0.8
+corpus:2005-07-07:00058,health,support,0.9
+corpus:2015-12-08:00196,local government and decentralisation,neutral,0.8
+hansard_pdf:2026-07-14:00168,jobs and youth,oppose,0.93
+corpus:2014-02-26:00131,health,support,0.8
+corpus:2008-10-15:00026,education,oppose,0.8
+corpus:2020-11-06:00312,education,support,0.9
+corpus:2012-06-19:00345,economy and budget,oppose,0.6
+corpus:2006-07-06:00055,foreign affairs and trade,support,0.85
+hansard_pdf:2025-07-23:00120,roads and transport,oppose,0.8
+corpus:2020-06-02:00067,agriculture,neutral,0.8
+corpus:2012-05-31:00367,agriculture,neutral,0.8
+corpus:2007-06-14:00089,energy and electricity,support,0.85
+corpus:2018-05-22:00009,security and policing,support,0.85
+corpus:2007-10-26:00120,education,oppose,0.8
+hansard_pdf:2025-11-07:00182,local government and decentralisation,neutral,0.85
+hansard_pdf:2025-03-13:00397,health,support,0.93
+hansard_pdf:2026-06-17:00184,sports and culture,neutral,0.8
+hansard_pdf:2025-06-11:00192,security and policing,oppose,0.8
+corpus:2006-06-23:00045,roads and transport,support,0.8
+corpus:2010-02-09:00156,education,oppose,0.6
+corpus:2017-07-27:00118,foreign affairs and trade,neutral,0.8
+corpus:2005-12-14:00276,housing,oppose,0.8
+hansard_pdf:2026-03-19:00082,galamsey and environment,support,0.85
+corpus:2018-11-06:00045,roads and transport,oppose,0.6
+hansard_pdf:2026-02-18:00077,roads and transport,support,0.9
+corpus:2010-11-02:00180,corruption and accountability,oppose,0.72
+corpus:2009-06-12:00046,energy and electricity,oppose,0.8
+corpus:2019-07-24:00064,sports and culture,oppose,0.8
+corpus:2011-06-23:00063,jobs and youth,oppose,0.6
+corpus:2011-06-29:00086,corruption and accountability,oppose,0.72
+corpus:2017-04-03:00068,energy and electricity,oppose,0.8
+corpus:2011-05-24:00067,security and policing,neutral,0.8
+corpus:2012-06-15:00159,agriculture,support,0.72
+corpus:2019-03-28:00078,economy and budget,support,0.95
+corpus:2005-12-07:00021,sports and culture,oppose,0.8
+corpus:2011-06-09:00092,health,support,0.93
+corpus:2007-03-15:00108,economy and budget,support,0.85
+corpus:2012-06-20:00268,galamsey and environment,neutral,0.8
+corpus:2021-06-24:00071,agriculture,neutral,0.8
+corpus:2010-02-03:00713,housing,oppose,0.85
+corpus:2008-11-11:00054,roads and transport,support,0.8
+corpus:2005-11-10:00074,agriculture,oppose,0.85
+corpus:2016-06-28:00319,local government and decentralisation,neutral,0.8
+corpus:2024-02-16:00056,education,oppose,0.82
+corpus:2009-07-02:00215,jobs and youth,neutral,0.8
+hansard_pdf:2025-03-12:00049,energy and electricity,oppose,0.85
+corpus:2019-06-25:00031,security and policing,oppose,0.8
+hansard_pdf:2025-07-01:00135,corruption and accountability,neutral,0.8
+hansard_pdf:2025-03-20:00289,jobs and youth,oppose,0.9
+corpus:2019-03-28:00068,economy and budget,oppose,0.8
+corpus:2018-07-12:00019,foreign affairs and trade,support,0.8
+corpus:2010-06-30:00079,security and policing,neutral,0.8
+corpus:2019-06-27:00042,energy and electricity,oppose,0.6
+corpus:2018-11-13:00038,jobs and youth,support,0.85
+corpus:2016-07-07:00094,energy and electricity,oppose,0.6
+hansard_pdf:2025-06-12:00192,health,support,0.85
+corpus:2007-05-18:00111,sports and culture,support,0.6
+corpus:2019-04-02:00065,galamsey and environment,support,0.72
+corpus:2016-06-21:00488,agriculture,oppose,0.62
+hansard_pdf:2025-03-27:00326,corruption and accountability,oppose,0.8
+corpus:2018-03-22:00006,corruption and accountability,neutral,0.8
+corpus:2011-02-02:00006,local government and decentralisation,neutral,0.9
+corpus:2017-03-10:00066,galamsey and environment,neutral,0.7
+corpus:2005-11-16:00114,economy and budget,oppose,0.85
+corpus:2006-02-21:00018,local government and decentralisation,support,0.6
+hansard_pdf:2025-01-22:00188,galamsey and environment,neutral,0.7
+corpus:2005-07-12:00064,education,neutral,0.8
+hansard_pdf:2026-07-21:00253,education,support,0.95
+hansard_pdf:2025-07-21:00156,sports and culture,neutral,0.6
+hansard_pdf:2025-12-04:00067,agriculture,support,0.9
+corpus:2007-11-15:00082,water and sanitation,support,0.8
+hansard_pdf:2025-06-12:00427,local government and decentralisation,support,0.8
+corpus:2005-06-01:00045,corruption and accountability,oppose,0.72
+corpus:2021-07-13:00227,economy and budget,neutral,0.85
+corpus:2018-11-27:00208,galamsey and environment,oppose,0.85
+corpus:2008-03-18:00413,housing,neutral,0.8
+corpus:2012-08-14:00078,water and sanitation,support,0.8
+corpus:2006-06-08:00080,security and policing,oppose,0.72
+corpus:2022-11-08:00065,sports and culture,support,0.8
+hansard_pdf:2025-07-30:00020,housing,neutral,0.85
+hansard_pdf:2025-12-18:00009,foreign affairs and trade,neutral,0.8
+corpus:2009-07-17:00353,economy and budget,neutral,0.6
+corpus:2005-02-23:00333,corruption and accountability,support,0.9
+corpus:2011-07-14:00043,energy and electricity,support,0.8
+hansard_pdf:2026-02-13:00068,agriculture,neutral,0.8
+hansard_pdf:2025-06-17:00087,jobs and youth,oppose,0.8
+corpus:2017-11-30:00164,education,oppose,0.82
+corpus:2014-02-19:00027,galamsey and environment,support,0.62
+hansard_pdf:2025-11-25:00466,economy and budget,support,0.9
+hansard_pdf:2025-07-30:00659,agriculture,oppose,0.9
+corpus:2019-11-19:00263,jobs and youth,neutral,0.6
+corpus:2015-12-03:00357,housing,support,0.8
+hansard_pdf:2025-03-21:00331,economy and budget,oppose,0.93
+corpus:2018-12-04:00232,energy and electricity,oppose,0.8
+corpus:2006-07-20:00081,economy and budget,support,0.62
+corpus:2009-07-06:00086,security and policing,support,0.8
+corpus:2006-12-12:00175,education,support,0.93
+corpus:2019-06-06:00029,health,oppose,0.8
+corpus:2007-06-19:00052,energy and electricity,support,0.93
+corpus:2005-11-17:00378,health,oppose,0.8
+hansard_pdf:2026-05-29:00027,corruption and accountability,neutral,0.85
+corpus:2020-06-11:00137,security and policing,oppose,0.6
+corpus:2006-11-29:00142,energy and electricity,oppose,0.88
+hansard_pdf:2025-06-04:00203,foreign affairs and trade,neutral,0.6
+corpus:2010-07-02:00037,roads and transport,neutral,0.8
+corpus:2005-03-11:00077,local government and decentralisation,neutral,0.8
+hansard_pdf:2026-07-08:00326,housing,neutral,0.8
+corpus:2017-12-21:00241,jobs and youth,neutral,0.6
+corpus:2019-12-10:00202,local government and decentralisation,neutral,0.8
+corpus:2006-12-14:00039,economy and budget,oppose,0.72
+corpus:2021-05-26:00062,jobs and youth,support,0.8
+corpus:2006-07-06:00060,foreign affairs and trade,neutral,0.8
+corpus:2006-11-07:00036,local government and decentralisation,support,0.9
+corpus:2010-06-18:00206,galamsey and environment,neutral,0.72
+hansard_pdf:2026-07-28:00108,corruption and accountability,oppose,0.85
+corpus:2005-03-16:00035,security and policing,oppose,0.8
+corpus:2005-02-15:00154,education,oppose,0.6
+corpus:2017-07-07:00046,agriculture,neutral,0.6
+corpus:2015-03-11:00399,roads and transport,oppose,0.8
+corpus:2012-12-21:00212,health,neutral,0.8
+hansard_pdf:2026-06-25:00082,local government and decentralisation,neutral,0.7
+corpus:2020-02-07:00156,foreign affairs and trade,support,0.8
+corpus:2005-05-18:00034,local government and decentralisation,oppose,0.8
+hansard_pdf:2025-10-30:00059,roads and transport,neutral,0.8
+corpus:2017-03-22:00049,local government and decentralisation,neutral,0.6
+corpus:2017-11-13:00396,jobs and youth,neutral,0.8
+hansard_pdf:2025-03-29:00046,health,neutral,0.85
+corpus:2005-11-29:00076,foreign affairs and trade,support,0.8
+corpus:2016-07-29:00112,foreign affairs and trade,neutral,0.8
+corpus:2006-07-06:00054,foreign affairs and trade,support,0.8
+corpus:2017-11-09:00155,corruption and accountability,support,0.8
+corpus:2012-03-21:00238,local government and decentralisation,oppose,0.8
+corpus:2019-11-18:00071,economy and budget,support,0.96
+corpus:2012-10-31:00578,agriculture,support,0.8
+corpus:2005-06-17:00009,sports and culture,oppose,0.6
+hansard_pdf:2025-07-15:00026,education,support,0.8
+hansard_pdf:2025-03-13:00180,local government and decentralisation,neutral,0.6
+corpus:2009-07-09:00008,galamsey and environment,neutral,0.8
+corpus:2008-11-03:00342,housing,neutral,0.8
+corpus:2021-07-02:00160,energy and electricity,neutral,0.6
+corpus:2021-05-28:00094,health,support,0.95
+corpus:2006-11-17:00035,energy and electricity,neutral,0.85
+corpus:2017-12-11:00034,corruption and accountability,neutral,0.8
+corpus:2005-07-14:00047,security and policing,support,0.72
+corpus:2012-10-01:00063,local government and decentralisation,support,0.6
+corpus:2007-03-21:00020,roads and transport,support,0.6
+corpus:2007-03-16:00007,water and sanitation,oppose,0.78
+corpus:2010-02-02:00076,sports and culture,oppose,0.7
+corpus:2015-03-10:00206,education,support,0.8
+corpus:2017-11-10:00495,housing,neutral,0.8
+corpus:2024-02-08:00384,sports and culture,neutral,0.8
+corpus:2007-03-22:00137,jobs and youth,support,0.72
+corpus:2020-08-07:00140,security and policing,support,0.8
+corpus:2006-11-07:00022,local government and decentralisation,support,0.8
+corpus:2021-07-02:00097,education,oppose,0.9
+corpus:2010-11-09:00031,water and sanitation,support,0.85
+corpus:2022-03-02:00086,education,oppose,0.72
+corpus:2011-12-12:00186,sports and culture,oppose,0.72
+hansard_pdf:2026-03-16:00103,foreign affairs and trade,oppose,0.6
+corpus:2005-06-09:00010,local government and decentralisation,oppose,0.6
+hansard_pdf:2025-10-29:00302,foreign affairs and trade,neutral,0.8
+corpus:2018-01-25:00064,corruption and accountability,oppose,0.8
+corpus:2017-07-21:00115,local government and decentralisation,neutral,0.8
+corpus:2017-06-13:00176,roads and transport,oppose,0.8
+corpus:2024-07-04:00168,energy and electricity,oppose,0.62
+corpus:2006-01-27:00084,water and sanitation,neutral,0.7
+corpus:2019-11-19:00302,local government and decentralisation,support,0.85
+corpus:2006-02-17:00028,roads and transport,oppose,0.6
+corpus:2021-08-02:00105,economy and budget,support,0.93
+corpus:2005-06-03:00054,galamsey and environment,neutral,0.85
+corpus:2011-07-22:00099,agriculture,neutral,0.8
+corpus:2011-06-09:00239,energy and electricity,support,0.9
+corpus:2016-11-01:00529,energy and electricity,oppose,0.72
+hansard_pdf:2026-03-10:00037,corruption and accountability,oppose,0.8
+corpus:2020-12-18:00200,health,neutral,0.8
+corpus:2013-03-20:00338,energy and electricity,support,0.85
+hansard_pdf:2025-11-06:00334,foreign affairs and trade,neutral,0.8
+corpus:2011-06-07:00134,corruption and accountability,neutral,0.8
+corpus:2020-08-07:00087,galamsey and environment,neutral,0.8
+corpus:2010-06-15:00093,roads and transport,oppose,0.72
+hansard_pdf:2025-12-18:00135,local government and decentralisation,support,0.62
+corpus:2012-06-15:00200,roads and transport,support,0.8
+hansard_pdf:2025-11-19:00190,economy and budget,oppose,0.9
+corpus:2010-11-09:00020,galamsey and environment,support,0.8
+hansard_pdf:2025-02-13:00122,housing,neutral,0.6
+corpus:2013-07-19:00160,jobs and youth,oppose,0.62
+hansard_pdf:2025-07-21:00158,sports and culture,oppose,0.72
+corpus:2006-07-26:00253,jobs and youth,support,0.6
+corpus:2012-10-01:00053,health,neutral,0.8
+corpus:2022-11-16:00250,water and sanitation,support,0.8
+hansard_pdf:2025-03-19:00233,economy and budget,oppose,0.95
+corpus:2022-02-23:00266,water and sanitation,oppose,0.8
+corpus:2015-12-07:00296,agriculture,oppose,0.85
+hansard_pdf:2026-07-21:00289,education,support,0.93
+corpus:2021-01-26:00029,galamsey and environment,neutral,0.62
+corpus:2021-06-17:00123,energy and electricity,oppose,0.8
+hansard_pdf:2025-06-11:00222,security and policing,neutral,0.85
+hansard_pdf:2025-11-26:00166,education,support,0.95
+corpus:2009-11-26:00189,agriculture,support,0.8
+hansard_pdf:2025-07-23:00288,foreign affairs and trade,support,0.9
+corpus:2022-03-15:00054,local government and decentralisation,oppose,0.72
+corpus:2017-03-09:00256,education,oppose,0.85
+corpus:2007-03-21:00081,galamsey and environment,support,0.7
+corpus:2005-07-27:00297,agriculture,support,0.8
+hansard_pdf:2025-11-06:00057,security and policing,neutral,0.6
+hansard_pdf:2025-02-18:00142,health,support,0.85
+corpus:2007-10-31:00043,economy and budget,neutral,0.7
+hansard_pdf:2026-08-27:00080,economy and budget,support,0.8
+corpus:2017-02-17:00131,sports and culture,neutral,0.6
+hansard_pdf:2026-11-18:00090,water and sanitation,neutral,0.6
+corpus:2024-07-04:00068,housing,neutral,0.6
+hansard_pdf:2026-11-19:00026,economy and budget,support,0.96
+corpus:2011-02-10:00109,corruption and accountability,neutral,0.85
+corpus:2005-07-07:00015,health,support,0.8
+corpus:2010-03-09:00034,education,neutral,0.6
+corpus:2006-11-07:00189,roads and transport,support,0.85
+hansard_pdf:2025-02-04:00253,housing,neutral,0.7
+corpus:2008-11-11:00057,roads and transport,support,0.85
+corpus:2017-10-18:00219,housing,neutral,0.9
+corpus:2006-07-11:00015,health,support,0.93
+corpus:2007-07-20:00169,corruption and accountability,oppose,0.85
+corpus:2006-02-02:00019,galamsey and environment,neutral,0.7
+corpus:2019-02-13:00207,agriculture,neutral,0.62
+corpus:2005-03-03:00085,jobs and youth,support,0.8
+corpus:2006-11-29:00334,economy and budget,support,0.8
+hansard_pdf:2026-02-17:00069,foreign affairs and trade,oppose,0.6
+corpus:2009-02-27:00111,sports and culture,oppose,0.85
+corpus:2006-10-31:00055,education,support,0.9
+hansard_pdf:2025-07-14:00228,housing,oppose,0.62
+corpus:2011-07-06:00139,foreign affairs and trade,neutral,0.8
+corpus:2009-12-01:00373,education,oppose,0.93
+hansard_pdf:2025-12-18:00101,sports and culture,neutral,0.6
+hansard_pdf:2026-07-09:00034,corruption and accountability,neutral,0.8
+hansard_pdf:2025-11-27:00076,education,support,0.85
+corpus:2006-06-13:00110,energy and electricity,oppose,0.93
+corpus:2012-07-10:00088,corruption and accountability,neutral,0.6
+hansard_pdf:2025-07-21:00103,sports and culture,oppose,0.62
+corpus:2010-07-15:00314,corruption and accountability,oppose,0.72
+corpus:2010-07-27:00133,security and policing,oppose,0.3
+corpus:2022-02-23:00140,security and policing,neutral,0.8
+corpus:2021-08-02:00078,health,oppose,0.62
+corpus:2009-11-19:00137,housing,support,0.72
+hansard_pdf:2025-07-21:00148,sports and culture,support,0.8
+corpus:2009-11-13:00065,energy and electricity,neutral,0.7
+corpus:2018-04-26:00070,foreign affairs and trade,support,0.9
+corpus:2019-12-04:00013,sports and culture,support,0.85
+hansard_pdf:2026-11-06:00062,energy and electricity,neutral,0.62
+corpus:2021-08-05:00366,corruption and accountability,neutral,0.85
+corpus:2021-07-02:00095,education,oppose,0.8
+corpus:2006-06-13:00089,jobs and youth,support,0.8
+corpus:2019-06-26:00030,corruption and accountability,oppose,0.8
+corpus:2010-01-29:00013,corruption and accountability,oppose,0.55
+corpus:2012-05-16:00363,housing,neutral,0.8
+hansard_pdf:2025-11-14:00071,water and sanitation,oppose,0.62
+hansard_pdf:2025-03-19:00069,galamsey and environment,support,0.9
+corpus:2018-01-25:00130,corruption and accountability,support,0.9
+corpus:2013-03-21:00201,economy and budget,support,0.9
+corpus:2005-11-16:00374,economy and budget,neutral,0.6
+corpus:2007-03-15:00090,galamsey and environment,support,0.72
+hansard_pdf:2025-03-04:00043,energy and electricity,support,0.9
+corpus:2015-07-08:00244,energy and electricity,support,0.8
+corpus:2010-12-14:00100,education,oppose,0.8
+hansard_pdf:2026-02-24:00183,housing,support,0.93
+corpus:2011-10-25:00114,sports and culture,support,0.85
+hansard_pdf:2026-06-26:00040,corruption and accountability,neutral,0.7
+corpus:2006-12-13:00283,jobs and youth,support,0.85
+corpus:2006-03-15:00092,security and policing,neutral,0.7
+corpus:2020-06-23:00051,foreign affairs and trade,oppose,0.72
+hansard_pdf:2026-06-11:00067,agriculture,neutral,0.8
+corpus:2016-08-04:00009,galamsey and environment,support,0.72
+hansard_pdf:2025-07-15:00110,jobs and youth,neutral,0.7
+corpus:2019-06-13:00055,economy and budget,neutral,0.6
+hansard_pdf:2026-11-10:00182,education,support,0.9
+corpus:2022-02-23:00094,security and policing,oppose,0.72
+hansard_pdf:2025-12-03:00246,corruption and accountability,oppose,0.8
+corpus:2010-07-19:00073,water and sanitation,oppose,0.8
+corpus:2005-11-15:00085,jobs and youth,oppose,0.93
+corpus:2009-07-02:00064,sports and culture,support,0.9
+hansard_pdf:2026-02-26:00246,local government and decentralisation,support,0.9
+hansard_pdf:2025-01-22:00218,energy and electricity,neutral,0.8
+corpus:2005-11-17:00387,health,oppose,0.85
+corpus:2009-11-26:00271,economy and budget,oppose,0.8
+corpus:2012-01-27:00015,roads and transport,neutral,0.7
+corpus:2009-08-28:00159,water and sanitation,oppose,0.8
+corpus:2012-06-01:00142,roads and transport,neutral,0.8
+hansard_pdf:2026-06-10:00162,security and policing,support,0.62
+corpus:2007-03-23:00342,housing,neutral,0.85
+corpus:2012-09-17:00230,water and sanitation,neutral,0.6
+corpus:2005-11-17:00509,foreign affairs and trade,support,0.8
+corpus:2017-11-16:00130,water and sanitation,support,0.9
+hansard_pdf:2026-03-03:00084,security and policing,oppose,0.62
+corpus:2006-05-31:00075,security and policing,support,0.85
+hansard_pdf:2025-06-25:00357,sports and culture,oppose,0.6
+hansard_pdf:2026-06-16:00165,economy and budget,support,0.72
+corpus:2012-06-15:00212,roads and transport,support,0.8
+hansard_pdf:2025-02-05:00148,agriculture,oppose,0.8
+corpus:2022-11-09:00121,agriculture,neutral,0.8
+hansard_pdf:2026-07-14:00091,agriculture,neutral,0.6
+corpus:2006-07-26:00144,corruption and accountability,oppose,0.8
+corpus:2005-03-02:00107,agriculture,neutral,0.8
+corpus:2008-06-12:00031,local government and decentralisation,support,0.6
+corpus:2015-12-09:00105,local government and decentralisation,support,0.8
+hansard_pdf:2025-03-18:00177,health,support,0.85
+corpus:2015-03-25:00183,energy and electricity,neutral,0.7
+corpus:2023-03-14:00067,housing,support,0.9
+corpus:2021-11-12:00106,education,oppose,0.85
+hansard_pdf:2026-02-10:00058,agriculture,support,0.93
+corpus:2020-10-14:00072,local government and decentralisation,neutral,0.75
+corpus:2008-03-18:00142,local government and decentralisation,oppose,0.8
+corpus:2011-11-09:00005,sports and culture,support,0.8
+corpus:2016-10-11:00142,housing,neutral,0.85
+corpus:2011-11-29:00123,economy and budget,oppose,0.95
+corpus:2008-02-05:00017,galamsey and environment,support,0.6
+corpus:2006-11-30:00175,housing,support,0.9
+corpus:2012-09-27:00181,health,oppose,0.55
+hansard_pdf:2026-02-18:00080,roads and transport,neutral,0.6
+corpus:2009-08-28:00125,water and sanitation,support,0.85
+corpus:2017-03-16:00066,security and policing,neutral,0.6
+hansard_pdf:2025-07-01:00125,corruption and accountability,neutral,0.7
+corpus:2006-02-03:00073,local government and decentralisation,support,0.72
+corpus:2007-06-19:00334,energy and electricity,neutral,0.6
+corpus:2015-06-17:00051,jobs and youth,neutral,0.8
+corpus:2018-01-24:00028,foreign affairs and trade,oppose,0.8
+corpus:2006-06-02:00099,roads and transport,support,0.8
+corpus:2014-02-14:00008,local government and decentralisation,neutral,0.85
+hansard_pdf:2026-07-02:00017,galamsey and environment,oppose,0.8
+corpus:2005-11-16:00024,security and policing,support,0.85
+hansard_pdf:2025-07-28:00041,health,support,0.85
+corpus:2013-07-09:00273,foreign affairs and trade,neutral,0.8
+corpus:2021-03-22:00019,water and sanitation,oppose,0.72
+corpus:2005-03-11:00032,sports and culture,oppose,0.62
+corpus:2007-10-24:00062,foreign affairs and trade,oppose,0.6
+corpus:2006-06-13:00068,galamsey and environment,support,0.93
+corpus:2024-02-14:00103,sports and culture,support,0.8
+corpus:2018-02-20:00107,corruption and accountability,neutral,0.72
+corpus:2009-12-16:00367,economy and budget,oppose,0.85
+hansard_pdf:2026-06-24:00206,jobs and youth,oppose,0.8
+hansard_pdf:2024-10-15:00029,galamsey and environment,oppose,0.9
+corpus:2015-11-20:00045,corruption and accountability,neutral,0.8
+corpus:2005-07-05:00022,galamsey and environment,support,0.8
+corpus:2007-11-28:00179,agriculture,oppose,0.9
+hansard_pdf:2025-06-18:00232,foreign affairs and trade,neutral,0.8
+hansard_pdf:2026-02-20:00056,housing,oppose,0.8
+corpus:2006-03-02:00160,housing,support,0.85
+hansard_pdf:2025-07-23:00122,foreign affairs and trade,support,0.85
+corpus:2007-07-26:00041,health,support,0.72
+corpus:2017-11-02:00093,security and policing,support,0.9
+hansard_pdf:2025-03-14:00136,roads and transport,oppose,0.72
+corpus:2005-07-26:00104,corruption and accountability,oppose,0.8
+corpus:2018-01-25:00116,corruption and accountability,oppose,0.7
+hansard_pdf:2025-07-25:00149,galamsey and environment,support,0.6
+corpus:2016-07-07:00127,foreign affairs and trade,oppose,0.72
+corpus:2021-07-16:00050,energy and electricity,oppose,0.62
+corpus:2015-03-17:00178,water and sanitation,support,0.9
+corpus:2022-07-22:00109,foreign affairs and trade,neutral,0.85
+corpus:2012-07-04:00091,local government and decentralisation,neutral,0.8
+hansard_pdf:2025-07-21:00243,health,oppose,0.8
+hansard_pdf:2025-06-20:00034,agriculture,oppose,0.8
+corpus:2010-03-09:00169,housing,neutral,0.62
+corpus:2009-06-03:00108,roads and transport,neutral,0.8
+hansard_pdf:2026-07-31:00091,sports and culture,oppose,0.62
+corpus:2005-11-08:00114,security and policing,oppose,0.85
+corpus:2015-07-15:00332,foreign affairs and trade,oppose,0.35
+corpus:2015-06-17:00136,local government and decentralisation,neutral,0.8
+hansard_pdf:2026-11-10:00267,energy and electricity,support,0.6
+corpus:2009-12-16:00276,agriculture,support,0.6
+corpus:2019-11-12:00083,housing,oppose,0.72
+hansard_pdf:2026-02-13:00237,agriculture,oppose,0.93
+hansard_pdf:2025-03-27:00002,water and sanitation,oppose,0.85
+hansard_pdf:2026-03-12:00249,health,support,0.93
+corpus:2015-02-04:00145,jobs and youth,neutral,0.6
+hansard_pdf:2025-08-01:00067,roads and transport,oppose,0.85
+corpus:2021-08-02:00158,economy and budget,support,0.93
+hansard_pdf:2025-06-18:00288,water and sanitation,support,0.9
+corpus:2009-11-30:00226,water and sanitation,support,0.8
+corpus:2008-03-12:00029,local government and decentralisation,neutral,0.7
+corpus:2006-03-08:00067,water and sanitation,oppose,0.6
+corpus:2024-07-04:00147,jobs and youth,neutral,0.6
+corpus:2020-07-02:00151,housing,neutral,0.7
+corpus:2005-07-15:00115,roads and transport,support,0.9
+hansard_pdf:2026-03-17:00334,agriculture,neutral,0.8
+corpus:2005-03-15:00134,sports and culture,oppose,0.8
+corpus:2007-07-26:00040,health,neutral,0.6
+corpus:2005-11-17:00505,economy and budget,oppose,0.8
+corpus:2014-02-20:00035,health,oppose,0.8
+corpus:2010-07-19:00036,housing,support,0.93
+corpus:2006-11-15:00263,foreign affairs and trade,neutral,0.6
+corpus:2006-01-05:00058,security and policing,neutral,0.85
+corpus:2011-11-23:00198,economy and budget,support,0.9
+corpus:2017-10-05:00077,local government and decentralisation,support,0.8
+corpus:2005-02-08:00194,agriculture,neutral,0.6
+corpus:2018-07-09:00059,foreign affairs and trade,neutral,0.7
+corpus:2009-07-09:00010,sports and culture,neutral,0.6
+hansard_pdf:2025-12-04:00069,agriculture,oppose,0.85
+corpus:2006-06-09:00044,roads and transport,support,0.8
+corpus:2006-01-26:00056,security and policing,support,0.62
+corpus:2015-06-16:00127,jobs and youth,oppose,0.8
+corpus:2005-10-27:00039,jobs and youth,neutral,0.6
+corpus:2006-06-08:00078,security and policing,oppose,0.8
+hansard_pdf:2025-12-03:00284,foreign affairs and trade,neutral,0.8
+corpus:2006-12-13:00302,jobs and youth,support,0.85
+hansard_pdf:2026-02-05:00063,sports and culture,neutral,0.9
+corpus:2017-03-28:00185,economy and budget,neutral,0.7
+hansard_pdf:2025-03-27:00042,water and sanitation,oppose,0.8
+corpus:2015-05-22:00166,galamsey and environment,oppose,0.72
+corpus:2016-07-22:00074,health,neutral,0.8
+corpus:2010-07-29:00438,housing,oppose,0.6
+corpus:2005-06-09:00014,sports and culture,neutral,0.6
+corpus:2006-11-22:00056,agriculture,support,0.8
+corpus:2021-03-22:00041,roads and transport,oppose,0.8
+corpus:2005-02-15:00196,education,support,0.8
+corpus:2005-06-08:00057,sports and culture,support,0.9
+corpus:2018-11-26:00065,sports and culture,support,0.93
+corpus:2008-02-26:00043,health,neutral,0.6
+corpus:2009-08-28:00158,agriculture,neutral,0.8
+corpus:2011-05-24:00063,housing,neutral,0.8
+corpus:2016-10-26:00367,security and policing,neutral,0.8
+corpus:2019-06-28:00068,roads and transport,oppose,0.72
+corpus:2019-06-13:00157,agriculture,neutral,0.8
+hansard_pdf:2026-03-03:00319,energy and electricity,oppose,0.85
+hansard_pdf:2025-03-12:00104,energy and electricity,neutral,0.9
+corpus:2005-12-08:00202,corruption and accountability,oppose,0.8
+corpus:2006-07-06:00016,jobs and youth,support,0.8
+corpus:2019-08-02:00374,economy and budget,support,0.9
+corpus:2016-07-07:00101,foreign affairs and trade,neutral,0.72
+hansard_pdf:2025-07-24:00172,security and policing,neutral,0.6
+hansard_pdf:2026-05-29:00255,security and policing,neutral,0.8
+corpus:2006-07-11:00017,health,support,0.82
+corpus:2006-07-26:00003,energy and electricity,neutral,0.8
+corpus:2005-11-16:00390,education,neutral,0.6
+corpus:2008-01-30:00018,galamsey and environment,neutral,0.8
+hansard_pdf:2025-07-15:00164,energy and electricity,neutral,0.8
+corpus:2011-10-27:00146,energy and electricity,neutral,0.6
+corpus:2010-06-03:00193,foreign affairs and trade,support,0.85
+corpus:2021-06-01:00106,water and sanitation,oppose,0.85
+corpus:2017-02-14:00068,local government and decentralisation,neutral,0.72
+corpus:2005-03-10:00040,jobs and youth,oppose,0.8
+corpus:2013-03-21:00396,sports and culture,neutral,0.6
+corpus:2005-10-27:00010,local government and decentralisation,neutral,0.6
+corpus:2007-02-27:00007,agriculture,support,0.6
+hansard_pdf:2026-11-10:00123,education,support,0.9
+corpus:2022-06-01:00097,housing,support,0.8
+corpus:2010-07-26:00144,sports and culture,neutral,0.9
+corpus:2023-07-04:00175,education,oppose,0.8
+hansard_pdf:2025-11-19:00361,security and policing,support,0.8
+corpus:2006-07-20:00156,economy and budget,oppose,0.7
+hansard_pdf:2025-02-19:00081,sports and culture,support,0.8
+corpus:2005-06-16:00061,jobs and youth,neutral,0.7
+corpus:2020-06-05:00009,foreign affairs and trade,neutral,0.8
+corpus:2005-11-17:00071,jobs and youth,oppose,0.85
+corpus:2020-10-08:00071,housing,support,0.93
+corpus:2024-07-04:00254,jobs and youth,support,0.8
+hansard_pdf:2026-06-30:00114,water and sanitation,support,0.72
+corpus:2011-10-27:00180,energy and electricity,neutral,0.8
+corpus:2019-01-03:00047,roads and transport,neutral,0.8
+corpus:2020-07-27:00015,security and policing,support,0.62
+hansard_pdf:2026-06-18:00101,roads and transport,neutral,0.6
+hansard_pdf:2025-03-26:00665,energy and electricity,neutral,0.8
+hansard_pdf:2025-11-20:00123,jobs and youth,oppose,0.9
+corpus:2008-05-23:00039,roads and transport,support,0.8
+corpus:2011-06-09:00006,water and sanitation,neutral,0.8
+hansard_pdf:2026-02-17:00146,agriculture,support,0.8
+corpus:2015-07-22:00270,local government and decentralisation,neutral,0.6
+corpus:2008-05-23:00025,local government and decentralisation,support,0.8
+corpus:2021-07-01:00039,housing,support,0.72
+corpus:2021-03-16:00127,agriculture,oppose,0.85
+corpus:2010-07-20:00195,security and policing,neutral,0.7
+corpus:2006-12-13:00293,jobs and youth,support,0.72
+corpus:2019-03-29:00175,galamsey and environment,neutral,0.8
+corpus:2012-09-18:00136,galamsey and environment,oppose,0.62
+corpus:2010-06-04:00301,corruption and accountability,neutral,0.72
+corpus:2005-03-04:00080,agriculture,oppose,0.8
+corpus:2010-12-02:00290,energy and electricity,oppose,0.9
+hansard_pdf:2026-02-25:00137,roads and transport,neutral,0.6
+corpus:2011-03-01:00057,foreign affairs and trade,oppose,0.85
+hansard_pdf:2025-06-27:00029,energy and electricity,neutral,0.6
+corpus:2020-03-17:00084,housing,neutral,0.9
+corpus:2012-03-20:00230,water and sanitation,support,0.85
+corpus:2018-11-08:00016,security and policing,support,0.8
+corpus:2017-12-18:00285,energy and electricity,oppose,0.55
+corpus:2018-03-22:00002,foreign affairs and trade,support,0.85
+corpus:2006-11-16:00126,security and policing,support,0.6
+corpus:2014-02-13:00152,health,oppose,0.8
+corpus:2005-10-27:00040,education,support,0.9
+hansard_pdf:2025-11-19:00445,foreign affairs and trade,oppose,0.8
