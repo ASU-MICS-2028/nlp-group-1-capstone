@@ -28,7 +28,7 @@ Files: `eval/results/c-distil/` (scripts, labels, every model's answers, Modal l
 For Joseph to know:
 - Labels cost US$0.22 on the API key (1,980 calls, limit US$0.50). Training cost US$2.21 on Eric's Modal account, a little over the US$2 in the issue.
 - The training job installs `sentencepiece` and a newer `protobuf` on Modal only. They are not project dependencies, so there is no decision record; say if you want one.
-- The model file (738 MB) is not in the repo. Eric is adding it to the team Drive folder.
+- The model file (738 MB) is not in the repo. It is in the team Drive folder, in `models/stance-deberta-v3-base/`.
 
 ## Who did it
 
