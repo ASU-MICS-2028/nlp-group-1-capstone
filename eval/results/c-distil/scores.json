@@ -1,0 +1,205 @@
+{
+ "pairs": 120,
+ "haiku": {
+  "macro_f1": 0.818,
+  "per_seed": [
+   0.818
+  ],
+  "accuracy": 0.825,
+  "confusion, all seeds (reference -> predicted)": {
+   "support": {
+    "support": 35,
+    "oppose": 3,
+    "neutral": 3
+   },
+   "oppose": {
+    "support": 0,
+    "oppose": 41,
+    "neutral": 2
+   },
+   "neutral": {
+    "support": 2,
+    "oppose": 11,
+    "neutral": 23
+   }
+  }
+ },
+ "deberta_nli": {
+  "macro_f1": 0.523,
+  "per_seed": [
+   0.523
+  ],
+  "accuracy": 0.533,
+  "confusion, all seeds (reference -> predicted)": {
+   "support": {
+    "support": 19,
+    "oppose": 11,
+    "neutral": 11
+   },
+   "oppose": {
+    "support": 10,
+    "oppose": 30,
+    "neutral": 3
+   },
+   "neutral": {
+    "support": 9,
+    "oppose": 12,
+    "neutral": 15
+   }
+  }
+ },
+ "party_only": {
+  "macro_f1": 0.529,
+  "per_seed": [
+   0.529
+  ],
+  "accuracy": 0.675,
+  "confusion, all seeds (reference -> predicted)": {
+   "support": {
+    "support": 38,
+    "oppose": 3,
+    "neutral": 0
+   },
+   "oppose": {
+    "support": 0,
+    "oppose": 43,
+    "neutral": 0
+   },
+   "neutral": {
+    "support": 19,
+    "oppose": 17,
+    "neutral": 0
+   }
+  }
+ },
+ "trained_all": {
+  "macro_f1": 0.697,
+  "per_seed": [
+   0.699,
+   0.699,
+   0.693
+  ],
+  "accuracy": 0.719,
+  "confusion, all seeds (reference -> predicted)": {
+   "support": {
+    "support": 95,
+    "oppose": 19,
+    "neutral": 9
+   },
+   "oppose": {
+    "support": 1,
+    "oppose": 119,
+    "neutral": 9
+   },
+   "neutral": {
+    "support": 17,
+    "oppose": 46,
+    "neutral": 45
+   }
+  }
+ },
+ "trained_no_date": {
+  "macro_f1": 0.585,
+  "per_seed": [
+   0.386,
+   0.689,
+   0.679
+  ],
+  "accuracy": 0.625,
+  "confusion, all seeds (reference -> predicted)": {
+   "support": {
+    "support": 106,
+    "oppose": 10,
+    "neutral": 7
+   },
+   "oppose": {
+    "support": 46,
+    "oppose": 69,
+    "neutral": 14
+   },
+   "neutral": {
+    "support": 38,
+    "oppose": 20,
+    "neutral": 50
+   }
+  }
+ },
+ "trained_no_party": {
+  "macro_f1": 0.668,
+  "per_seed": [
+   0.645,
+   0.7,
+   0.658
+  ],
+  "accuracy": 0.683,
+  "confusion, all seeds (reference -> predicted)": {
+   "support": {
+    "support": 98,
+    "oppose": 9,
+    "neutral": 16
+   },
+   "oppose": {
+    "support": 15,
+    "oppose": 99,
+    "neutral": 15
+   },
+   "neutral": {
+    "support": 24,
+    "oppose": 35,
+    "neutral": 49
+   }
+  }
+ },
+ "trained_no_speech": {
+  "macro_f1": 0.543,
+  "per_seed": [
+   0.512,
+   0.545,
+   0.571
+  ],
+  "accuracy": 0.658,
+  "confusion, all seeds (reference -> predicted)": {
+   "support": {
+    "support": 104,
+    "oppose": 9,
+    "neutral": 10
+   },
+   "oppose": {
+    "support": 0,
+    "oppose": 128,
+    "neutral": 1
+   },
+   "neutral": {
+    "support": 52,
+    "oppose": 51,
+    "neutral": 5
+   }
+  }
+ },
+ "trained_speech_only": {
+  "macro_f1": 0.677,
+  "per_seed": [
+   0.667,
+   0.686,
+   0.678
+  ],
+  "accuracy": 0.697,
+  "confusion, all seeds (reference -> predicted)": {
+   "support": {
+    "support": 102,
+    "oppose": 13,
+    "neutral": 8
+   },
+   "oppose": {
+    "support": 16,
+    "oppose": 103,
+    "neutral": 10
+   },
+   "neutral": {
+    "support": 30,
+    "oppose": 32,
+    "neutral": 46
+   }
+  }
+ }
+}
