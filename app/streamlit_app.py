@@ -6,7 +6,6 @@ Needs data/utterances_corpus.csv and data/index/bm25/ (see README "Start here").
 """
 
 import csv
-import os
 import sys
 from pathlib import Path
 
@@ -19,6 +18,7 @@ from app.find_mp import find_mp  # noqa: E402
 from app.service import ROOT, load_default  # noqa: E402
 from app.voice import question_input  # noqa: E402
 from common.contracts import read_topics  # noqa: E402
+from common.llm import env  # noqa: E402
 from pipeline.promises.news import saved  # noqa: E402
 from pipeline.stance.topics import COUNTS, topics  # noqa: E402
 
@@ -125,7 +125,7 @@ question = question_input(
     f"What has {speaker.name.split()[0]} said about...",
     topics,
     speaker.mp_id,
-    os.environ.get("WHISPER_MODEL_DIR", "").strip(),
+    env("WHISPER_MODEL_DIR"),
 )
 if not question.strip():
     st.stop()
