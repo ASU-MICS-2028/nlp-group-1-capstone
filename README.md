@@ -39,6 +39,18 @@ Every number comes from a saved run in [`eval/results/`](eval/results/README.md)
 
 More setup is in [`knowledge/environment.md`](knowledge/environment.md). AI assistants read [`AGENTS.md`](AGENTS.md).
 
+## Voice questions (optional)
+
+Copy the fine-tuned Prosit 3 Whisper-small checkpoint folder from the team Drive to the app host. Set `WHISPER_MODEL_DIR` to that folder, in `.env` or in the environment. For a local run:
+
+```bash
+WHISPER_MODEL_DIR=/path/to/checkpoint uv run streamlit run app/streamlit_app.py
+```
+
+On the VM, add `WHISPER_MODEL_DIR=/home/mpapp/models/whisper-small-afrispeech-m3` to `/home/mpapp/repo/.env` and restart `mpapp`. The `mpapp` user needs read access to the checkpoint. Leave the variable unset to run with text input alone.
+
+Choose a constituency, record up to 30 seconds, click **Transcribe**, then edit the question and click **Search**. The app loads the checkpoint on the first transcription and processes the recording in memory on the host CPU.
+
 ## Folder guide
 
 | Folder | What is in it |
