@@ -6,6 +6,7 @@ Needs data/utterances_corpus.csv and data/index/bm25/ (see README "Start here").
 """
 
 import csv
+import os
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so `streamlit ru
 from app import theme  # noqa: E402
 from app.find_mp import find_mp  # noqa: E402
 from app.service import ROOT, load_default  # noqa: E402
+from app.voice import question_input  # noqa: E402
 from common.contracts import read_topics  # noqa: E402
 from pipeline.promises.news import saved  # noqa: E402
 from pipeline.stance.topics import COUNTS, topics  # noqa: E402
@@ -119,8 +121,12 @@ if pledges:
 
 # 4. Ask
 topics = read_topics(ROOT / "common" / "topics.csv")
-pick = st.pills("Popular topics", topics, selection_mode="single")
-question = st.text_input(f"What has {speaker.name.split()[0]} said about...", value=pick or "", placeholder="e.g. roads, galamsey, teachers' pay")
+question = question_input(
+    f"What has {speaker.name.split()[0]} said about...",
+    topics,
+    speaker.mp_id,
+    os.environ.get("WHISPER_MODEL_DIR", "").strip(),
+)
 if not question.strip():
     st.stop()
 
