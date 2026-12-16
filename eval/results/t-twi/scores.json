@@ -1,0 +1,26 @@
+{
+ "questions": 30,
+ "cost_usd": 0.0923,
+ "by_translator": {
+  "none": {
+   "same_top3": 0.033,
+   "top3_overlap": 0.244,
+   "errors": 0
+  },
+  "haiku": {
+   "same_top3": 0.267,
+   "top3_overlap": 0.478,
+   "errors": 0
+  },
+  "opus": {
+   "same_top3": 0.6,
+   "top3_overlap": 0.778,
+   "errors": 0
+  },
+  "khaya": {
+   "same_top3": 0.0,
+   "top3_overlap": 0.0,
+   "errors": 30
+  }
+ }
+}
