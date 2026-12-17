@@ -8,7 +8,7 @@ from functools import partial
 from pathlib import Path
 
 from common.contracts import MP, Answer, Hit, Utterance, read_mps, read_utterances
-from common.llm import HAIKU, DailyCapped, SpendCapReached, client, env
+from common.llm import MODEL, DailyCapped, SpendCapReached, client, env
 from pipeline.answer.twi import claude as claude_translator, to_english, to_twi
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,7 +155,7 @@ def load_default() -> Service:
     return Service(mps, utts, search, partial(answer, utterances=utts, client=capped),  # the speeches are already in memory
                    load_promises(ROOT / "data" / "promises", ROOT / "data" / "promises_hansard"), partial(check, client=capped),
                    partial(stance, client=capped), _jev_verify(verify, utts, TypeSafeClient, JEV),
-                   claude_translator(HAIKU, capped))  # until the #81 comparison picks a translator
+                   claude_translator(MODEL, capped))  # Opus: decision 0018 (#81)
 
 
 def _jev_verify(verify, utts, TypeSafeClient, model):

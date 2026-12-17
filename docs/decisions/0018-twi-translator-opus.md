@@ -1,0 +1,30 @@
+---
+title: Translate Twi questions and answers with Claude Opus
+status: Accepted
+date: 2026-12-17
+decided-by: Joseph Delali Kodzo Etse (lead), from Alice Kara-Acquah's #81 comparison
+ai-use: Claude Code ran the comparison and wrote this record; the choice follows the measured numbers
+---
+
+# 0018. Translate Twi questions and answers with Claude Opus
+
+## Context
+
+The app can take a question in Twi (#81). The speeches are in English, so the question is translated to English before the search and the checked answer is translated back. The translator had to be picked.
+
+## Options considered
+
+Each of 30 Twi questions was translated and searched for the same MP; we counted how often the top 3 speeches matched the English question's ([learning](../../learnings/opus-translates-twi-questions-best-for-search.md), [results](../../eval/results/t-twi/run.md)):
+
+- No translation (search the Twi as typed): same top 3 0.03, overlap 0.24.
+- Claude Haiku 5.5: 0.27, 0.48.
+- Claude Opus 5.5: 0.60, 0.78.
+- GhanaNLP Khaya: not measured; every call was refused (HTTP 401, bad key).
+
+## Decision
+
+Use Claude Opus 5.5 for both directions (`claude_translator(MODEL, ...)` in `app/service.py`).
+
+## Consequences
+
+Opus costs more per call than Haiku (US$4 / 20 against 0.10 / 0.50 per million tokens), but a question and a short answer are a few hundred tokens, and the daily spend cap still applies. The answer going back into Twi has not yet been rated by native speakers; if the ratings come in, they may change this. Khaya stays in the code, untested.

@@ -23,3 +23,4 @@ Every choice others should know about, one numbered file each, from [`TEMPLATE.m
 | [Add the Daily Report PDFs since July 2024, and move the VM to e2-standard-2](0015-daily-reports-and-bigger-vm.md) | Accepted | 2026-12-10 |
 | [Deadline moves to 18 Dec; each member owns one extension, Joseph finishes the rest](0016-extensions-for-each-member.md) | Accepted | 2026-12-10 |
 | [Check every cited claim with TypeSafe's Jev before the page shows it](0017-jev-claim-check.md) | Accepted | 2026-12-11 |
+| [Translate Twi questions and answers with Claude Opus](0018-twi-translator-opus.md) | Accepted | 2026-12-17 |
