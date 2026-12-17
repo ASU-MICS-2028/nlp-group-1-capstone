@@ -17,17 +17,18 @@ from concurrent.futures import ThreadPoolExecutor
 from common.contracts import Answer, Claim
 from common.llm import HAIKU, client as default_client, env
 
-LANGS = {"en": "English", "tw": "Twi (Asante Twi, as written in Ghana)"}
+LANGS = {"en": "English", "tw": "Twi (Asante Twi, as written in Ghana, not Akuapem)"}
 SYSTEM = ("You translate for a Ghanaian voter. Translate the user's text from {src} to {dst}. Keep names of people, "
           "places, parties and institutions, abbreviations such as IMF, ECOWAS or NHIS, and every number exactly as "
           "written. Reply with the translation only.")
+TWI_WORDS = " In Twi, write Minister as ɔsoafoɔ."  # the native speaker's word list (#81); add a word here
 KHAYA_URL = "https://translation-api.ghananlp.org/v1/translate"  # not yet checked with a live call (#81)
 
 
 def claude(model: str = HAIKU, client=None):
     def translate(text: str, src: str, dst: str) -> str:
         r = (client or default_client()).messages.create(
-            model=model, max_tokens=1000, system=SYSTEM.format(src=LANGS[src], dst=LANGS[dst]),
+            model=model, max_tokens=1000, system=SYSTEM.format(src=LANGS[src], dst=LANGS[dst]) + (TWI_WORDS if dst == "tw" else ""),
             messages=[{"role": "user", "content": text}])
         return "".join(b.text for b in r.content if b.type == "text")
     return translate
