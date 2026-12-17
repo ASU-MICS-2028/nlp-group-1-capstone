@@ -65,7 +65,14 @@ At this scale MeMo invents fluently: dates and quote-like detail, often the righ
 
 **Extensions by team members.**
 
-> **To add (#80, Michael): voice questions.** Fine-tuned Whisper-small (Prosit 3, M3) against zero-shot Whisper-small on 30 recorded questions: WER and name accuracy (`v-voice`), and CPU time per clip on the server.
+**Voice questions (v-voice, 30 recorded questions).** The app can take a spoken question with the Whisper-small we fine-tuned on African-accented speech in Prosit 3 (M3). A team member recorded 30 questions, each naming a 9th Parliament MP or seat, two per region:
+
+| Model | WER | Name exactly right | Topic words right |
+|---|---|---|---|
+| Zero-shot Whisper-small | 0.265 | 2 / 30 | 15 / 30 |
+| Fine-tuned M3 (the app) | 0.228 | 4 / 30 | 18 / 30 |
+
+M3 is a little better, but one speaker and 30 clips cannot show the gap is real. Ghanaian names fail ("Jaman North" became "German Nord", "Lawra" became "Laura"), as do Ghanaian words ("dumsor", "the falling cedi" became "the falling city"). So the MP comes from the place box, and the transcript fills an editable question box that waits for Search. A clip takes about 1.6 s on a laptop CPU.
 
 **Twi (t-twi, 30 questions, 2 per topic).** A visitor can ask in Twi: the question is translated to English for the search, and the checked answer is translated back, so a dropped claim is never translated. The Twi questions were drafted with Google Translate and corrected by a native speaker. We counted how often the translated question finds the same top 3 speeches as the English one:
 
@@ -79,7 +86,7 @@ GhanaNLP's Khaya refused every call (HTTP 401), so it is not measured. A native 
 
 **A small stance model (c-distil, the same 120 speeches).** Haiku costs money for every speech, so we trained DeBERTa-v3-base on 1,980 speeches labelled by Haiku (US$0.22 of labels, US$2.21 of GPU). It reaches macro-F1 0.697 (three seeds: 0.699, 0.699, 0.693), below Haiku's 0.818 but well above zero-shot NLI (0.523), with no API cost and 0.66 s a speech on a CPU. It mostly reads the speech: the speech alone gives 0.677, everything but the speech 0.543. The app keeps Haiku; the small model is the offline fallback.
 
-> **To add (#82, Bernard): fairness audit.** Coverage, linking and search quality by region, party and gender (`f-fairness`).
+**Fairness audit (f-fairness, 8th and 9th Parliaments).** We added each MP's gender from Wikidata (9th Parliament: 41 women, 214 men, 23 unknown) and counted linked speeches per MP. In the 9th Parliament the median woman MP has 12 linked speeches against 20 for men, and the median NDC MP 11 against 42 for the NPP (28 of 187 NDC MPs have none). Most of this is how often MPs speak, not the linker: in the 9th it links 0.971 of women's speeches and 0.951 of men's. Linking was weakest in the north in the 8th Parliament (0.83 to 0.85, against 0.93 to 0.99 in most southern regions), and find-MP found only 6 of 20 Greater Accra places, all misses neighbourhood names. Only 3 test questions are about women MPs, too few to compare search quality.
 
 > **To add (#84, all): user study.** 8 participants: SUS score, task success, and trust in the summary (`u-user-study`).
 

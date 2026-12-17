@@ -4,8 +4,8 @@ Each merged pull request has a change record in `docs/changes/` saying who did t
 
 | Member | Contribution |
 |---|---|
-| Joseph Delali Kodzo Etse | Lead and setup; MP lists, place → MP lookup and the app; the Daily Report parser and speaker linking; retrieval and its test set; cited answers and the Jev claim check; RAG vs MeMo; stance and topics; promise tracking; the person checks of all machine labels; deployment; the report and slides. |
-| Michael Boadi | **To add (#80):** voice questions with the Prosit 3 Whisper model. User study: P1–P2. |
+| Joseph Delali Kodzo Etse | Lead and setup; MP lists, place → MP lookup and the app; the Daily Report parser and speaker linking; retrieval and its test set; cited answers and the Jev claim check; RAG vs MeMo; stance and topics; promise tracking; the person checks of all machine labels; deployment; the fairness audit (#82) and the voice test (#80), taken over on 17 Dec; the report and slides. |
+| Michael Boadi | Voice input in the app with the Prosit 3 Whisper model (#111). User study: P1–P2. |
 | Alice Kara-Acquah | Asking and answering in Twi (#81): wrote and corrected the 30 Twi test questions, ran the translator comparison, rated all 60 Twi answers and found the drift to Akuapem. User study: P3–P4. |
 | Bernard Marfo | **To add (#82):** fairness audit by region, party and gender. User study: P5–P6. |
 | Eric Sunu | A small stance model (#83): built the 1,980-speech training set, trained DeBERTa-v3-base on Modal and tested what it reads. User study: P7–P8. |
