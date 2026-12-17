@@ -24,3 +24,4 @@ Every choice others should know about, one numbered file each, from [`TEMPLATE.m
 | [Deadline moves to 18 Dec; each member owns one extension, Joseph finishes the rest](0016-extensions-for-each-member.md) | Accepted | 2026-12-10 |
 | [Check every cited claim with TypeSafe's Jev before the page shows it](0017-jev-claim-check.md) | Accepted | 2026-12-11 |
 | [Translate Twi questions and answers with Claude Opus](0018-twi-translator-opus.md) | Accepted | 2026-12-17 |
+| [Run the voice model with faster-whisper in int8 on the server](0019-voice-faster-whisper-int8.md) | Accepted | 2026-12-18 |
