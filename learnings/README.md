@@ -14,3 +14,4 @@ What we found while building: one finding per file, with numbers, and the option
 | [Guessing stance from the speaker's party alone does as well as zero-shot NLI](party-alone-matches-zero-shot-nli.md) | [C, stance, baseline] | Eric Sunu |
 | [A small stance model trained on Haiku labels reads the speech, but leans on the party when told it](small-stance-model-reads-the-speech.md) | [C, stance, distillation] | Eric Sunu |
 | [Asked for Asante Twi, the translators still wrote some answers in Akuapem forms, and the rater's own dialect steered their A/B picks](twi-translations-drift-to-akuapem.md) | [T, twi, translation, evaluation] | Alice Kara-Acquah |
+| [Whisper gets the topic of a voice question more often than the MP's or seat's name, so voice should only fill the question](voice-gets-the-topic-not-the-name.md) | [V, voice, whisper, asr] | Joseph Delali Kodzo Etse |

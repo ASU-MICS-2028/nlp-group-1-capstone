@@ -1,0 +1,23 @@
+Thu Dec 17 20:59:55 GMT 2026
+arm64
+Apple M3
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights:  40%|████      | 193/479 [00:00<00:00, 1471.50it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 2530.81it/s]
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights:  95%|█████████▍| 454/479 [00:00<00:00, 4539.54it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 4660.80it/s]
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+ "m3": {
+  "clips": 30,
+  "wer": 0.228,
+  "name_accuracy": 0.133,
+  "seconds_median": 1.63
+ },
+ "zero_shot": {
+  "clips": 30,
+  "wer": 0.265,
+  "name_accuracy": 0.067,
+  "seconds_median": 1.53
+ }
+}
+uv run -q python eval/results/v-voice/score.py "$V/voice clips/wav"   162.79s user 13.91s system 30% cpu 9:43.78 total
