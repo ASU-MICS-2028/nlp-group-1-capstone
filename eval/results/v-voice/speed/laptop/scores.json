@@ -1,0 +1,26 @@
+{
+ "m3": {
+  "clips": 30,
+  "wer": 0.228,
+  "name_accuracy": 0.133,
+  "seconds_median": 1.57
+ },
+ "m3_nofallback": {
+  "clips": 30,
+  "wer": 0.228,
+  "name_accuracy": 0.133,
+  "seconds_median": 1.56
+ },
+ "m3_int8": {
+  "clips": 30,
+  "wer": 0.262,
+  "name_accuracy": 0.0,
+  "seconds_median": 1.18
+ },
+ "m3_int8_nofallback": {
+  "clips": 30,
+  "wer": 0.262,
+  "name_accuracy": 0.0,
+  "seconds_median": 1.09
+ }
+}

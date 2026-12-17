@@ -91,3 +91,9 @@ def test_decoding_uses_prosit_settings_and_normalised_pcm(monkeypatch):
     assert voice.transcribe("/model", recording.getvalue()) == "roads"
     with pytest.raises(voice.RecordingError):
         voice.transcribe("/model", b"not a WAV")
+
+
+def test_a_ctranslate2_folder_runs_with_faster_whisper(tmp_path, monkeypatch):
+    (tmp_path / "model.bin").write_bytes(b"")
+    monkeypatch.setattr(voice, "faster", lambda checkpoint: ("faster", checkpoint))
+    assert voice.load_whisper.__wrapped__(str(tmp_path)) == ("faster", tmp_path.resolve())
