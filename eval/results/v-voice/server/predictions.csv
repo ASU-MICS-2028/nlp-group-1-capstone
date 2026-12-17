@@ -1,0 +1,61 @@
+clip_id,model,seconds,hypothesis
+v01,m3,34.53,What has the MP for Asutifinod said about road tools?
+v02,m3,14.85,What has Collins Dauda said about bad roads
+v03,m3,17.11,What has the MP for New Edubiase said about the national health insurance scheme?
+v04,m3,15.04,What has John Daco said about nurses' allowances?
+v05,m3,16.25,What has the MP for German Nord said about free SHS?
+v06,m3,15.43,What has been sent upon as Samoa said about HSP?
+v07,m3,15.49,What has the MP for Pru East said about the doom so?
+v08,m3,16.16,What has Kwamechumisi Ampofo said about electricity tariffs?
+v09,m3,16.45,What has the MP for Effutu said about fertiliser for farmers?
+v10,m3,15.79,What has Kwaku George Ricketts Higan said about Cocoa prices?
+v11,m3,15.64,What has the NPO said about shiftancy conflicts?
+v12,m3,15.63,What has Joseph Rampong said about police in the area?
+v13,m3,16.77,What has the MP for Dadikotupong said about the IMF program?
+v14,m3,14.93,What has Kwaku Ado said about the falling city?
+v15,m3,16.14,What has the MP for Waleewale said about jobs for the youth?
+v16,m3,16.08,What Hasidu Al-Hasan Alajor said about skillshining
+v17,m3,16.99,What has the MP from Myeong said about bohuls?
+v18,m3,16.21,What has our Hassan Abdul Fattahoo said about flooding?
+v19,m3,15.44,What has the MP for Akan said about Galamsee?
+v20,m3,15.69,What has Idikofi Adams said about polluted rivers?
+v21,m3,15.86,What has the MP for Salaghanot said about affordable housing?
+v22,m3,15.86,What has Zuhra Muhammad Ibrahimah said about rent advance?
+v23,m3,17.06,What has the MP for Bugatanga Central said about the Editor Generals report?
+v24,m3,16.77,What has been isa Alumire Ndebila said about corruption in procurement
+v25,m3,16.2,What has the MP for Laura said about the district assemblies common fund?
+v26,m3,15.73,What has Richard Quire said about the MPs development fund?
+v27,m3,15.97,What has the MP for Ketunod said about the national stadium?
+v28,m3,14.75,What has Richard Kwame Seife said about tourism
+v29,m3,17.07,What has the MP for Esekadu Ketain said about Ekoas?
+v30,m3,15.01,What has docas Afutufi said about exports
+v01,zero_shot,16.23,What has the MP for SOTF not said about root tools?
+v02,zero_shot,15.01,What has Collins Dowder said about the bad roads?
+v03,zero_shot,16.9,What has the MP for new a dubiasse said about the national health insurance scheme?
+v04,zero_shot,14.95,What has John Darko said about NASA's allowances?
+v05,zero_shot,15.57,What has the MP for German Note said about free SHS?
+v06,zero_shot,15.27,What has Vincent opined as someone said about teachers P?
+v07,zero_shot,15.48,What has the MP for Peru East said about Doomsow?
+v08,zero_shot,20.06,What has Koyamichi Misi and Pofo said about electricity tariffs?
+v09,zero_shot,23.01,What has the MP for F2 said about fertilizer for farmers?
+v10,zero_shot,16.39,What has Cucco George Ricketts Higan said about Cucco prices?
+v11,zero_shot,16.34,What has the MP for Iberium said about shift and sea conflict?
+v12,zero_shot,15.51,What has just a frame point said about police in the area?
+v13,zero_shot,16.4,What has the MP for Dadiko Tupong said about the IMF program?
+v14,zero_shot,15.17,What has Kwaku Ado said about the falling city?
+v15,zero_shot,16.33,What has the MP for Wally Wally said about jobs for the youth?
+v16,zero_shot,16.55,What has Seidu Aohasan Alajo said about skill screening?
+v17,zero_shot,14.95,What has the MP for Myeong said about Bohus?
+v18,zero_shot,15.5,What has our Hassan Abdul Fattahou said about flooding?
+v19,zero_shot,15.33,What has the MP for Akan said about Galamsee?
+v20,zero_shot,15.59,What has Iddi Kofi Adam said about polluted rivers?
+v21,zero_shot,15.49,What has the MP for Salaganot said about affordable housing?
+v22,zero_shot,16.07,What has Zuhaira Muhammad Ibrahimah said about rent advance?
+v23,zero_shot,16.75,What has the MP for Bogatanga Central said about the auditor general's report?
+v24,zero_shot,16.62,What has been is an alumere indebilla said about corruption in procurement.
+v25,zero_shot,16.03,What has the MP for Laura said about the district assembly's common fund?
+v26,zero_shot,15.58,What has Richard Quire said about the MP's Development Fund?
+v27,zero_shot,15.44,What has the MP for K2 notes said about the national stadium?
+v28,zero_shot,14.98,What has Richard Cromby safely said about tourism?
+v29,zero_shot,16.67,What has the MP for Isikadu Ketain said about Ekoas?
+v30,zero_shot,15.55,What has docas Afutufi said about exports?
