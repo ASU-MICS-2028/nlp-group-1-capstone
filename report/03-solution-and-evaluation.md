@@ -63,13 +63,21 @@ At this scale MeMo invents fluently: dates and quote-like detail, often the righ
 
 **Promise tracking** (`p-promises`, `p-promises-hansard`; 200 rows, labels person-checked). Haiku alone had a pledge precision of 0.55, and stricter prompts did not help; a Sonnet re-check of only what Haiku kept raised it to 0.875 (recall 0.78 within the candidates) for US$0.90. The keyword filter missed none of 50 real pledges in the sentences it dropped. Later speeches linked to the same pledge reached precision 0.89; their status label (done, in progress, not done, repeated) is right 80% of the time. The app holds 229 pledges from the corpus and 119 from the Daily Reports. **226 of the 229 are made on behalf of the government** by ministers; backbench MPs almost never pledge in the House. The live news check (`p-news`) found news for 18 of 20 pledges at US$0.07–0.13 each, after we fixed a silent failure in which 3 of 20 checks never searched. Topic assignment (`c-topics`) is weaker: bge-base names the question's topic for only 42.5% of speeches, so the topic chart is labelled as rough.
 
-**Extensions by team members (in progress, due 16 Dec).**
+**Extensions by team members.**
 
 > **To add (#80, Michael): voice questions.** Fine-tuned Whisper-small (Prosit 3, M3) against zero-shot Whisper-small on 30 recorded questions: WER and name accuracy (`v-voice`), and CPU time per clip on the server.
 
-> **To add (#81, Alice): Twi.** Claude against Khaya on 30 Twi questions: same top-3 speeches as the English question, and native speakers' ratings of meaning and fluency (`t-twi`).
+**Twi (t-twi, 30 questions, 2 per topic).** A visitor can ask in Twi: the question is translated to English for the search, and the checked answer is translated back, so a dropped claim is never translated. The Twi questions were drafted with Google Translate and corrected by a native speaker. We counted how often the translated question finds the same top 3 speeches as the English one:
 
-> **To add (#83, Eric): a small stance model.** DeBERTa-v3 fine-tuned on about 2,000 Haiku labels, scored on the same 120 pairs against 0.818, with cost and CPU speed (`c-distil`).
+| Translator | Same top 3 | Top-3 overlap |
+|---|---|---|
+| None (Twi searched as typed) | 0.03 | 0.24 |
+| Claude Haiku 5.5 | 0.27 | 0.48 |
+| Claude Opus 5.5 (the app) | 0.60 | 0.78 |
+
+GhanaNLP's Khaya refused every call (HTTP 401), so it is not measured. A native speaker rated all 60 Haiku and Opus answers 5 of 5 for meaning and fluency, so the ratings do not separate them; the second set of ratings was not independent. Both translators drift towards Akuapem forms although asked for Asante.
+
+**A small stance model (c-distil, the same 120 speeches).** Haiku costs money for every speech, so we trained DeBERTa-v3-base on 1,980 speeches labelled by Haiku (US$0.22 of labels, US$2.21 of GPU). It reaches macro-F1 0.697 (three seeds: 0.699, 0.699, 0.693), below Haiku's 0.818 but well above zero-shot NLI (0.523), with no API cost and 0.66 s a speech on a CPU. It mostly reads the speech: the speech alone gives 0.677, everything but the speech 0.543. The app keeps Haiku; the small model is the offline fallback.
 
 > **To add (#82, Bernard): fairness audit.** Coverage, linking and search quality by region, party and gender (`f-fairness`).
 
@@ -77,7 +85,7 @@ At this scale MeMo invents fluently: dates and quote-like detail, often the righ
 
 ## 3.4 Cost and engineering
 
-The project spent about US$41 of its US$100 Claude budget, under US$1 of Jev and about US$4 of GPU time on Modal, plus free Kaggle T4s. The public app is capped at US$2 a day. The code has 177 tests, 17 decision records and one change record per merged pull request saying who did the work and how AI was used. The corpus licence forbids redistribution, so the repository holds scripts and IDs, never corpus text.
+The project spent about US$41 of its US$100 Claude budget, under US$1 of Jev and about US$4 of GPU time on Modal, plus free Kaggle T4s. The public app is capped at US$2 a day. The code has 199 tests, 18 decision records and one change record per merged pull request saying who did the work and how AI was used. The corpus licence forbids redistribution, so the repository holds scripts and IDs, never corpus text.
 
 ## 3.5 Limits
 
