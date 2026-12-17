@@ -1,0 +1,656 @@
+{
+ "coverage": {
+  "region": {
+   "8": {
+    "Ahafo": {
+     "mps": 6,
+     "median_speeches": 8.5,
+     "mean_speeches": 21.3,
+     "zero_speech_mps": 0,
+     "speeches": 128,
+     "maybe_missed": 2,
+     "linked_share": 0.985
+    },
+    "Ashanti": {
+     "mps": 47,
+     "median_speeches": 13,
+     "mean_speeches": 72.9,
+     "zero_speech_mps": 1,
+     "speeches": 3427,
+     "maybe_missed": 259,
+     "linked_share": 0.93
+    },
+    "Bono": {
+     "mps": 12,
+     "median_speeches": 35.0,
+     "mean_speeches": 93.8,
+     "zero_speech_mps": 0,
+     "speeches": 1126,
+     "maybe_missed": 7,
+     "linked_share": 0.994
+    },
+    "Bono East": {
+     "mps": 11,
+     "median_speeches": 20,
+     "mean_speeches": 32.9,
+     "zero_speech_mps": 0,
+     "speeches": 362,
+     "maybe_missed": 16,
+     "linked_share": 0.958
+    },
+    "Central": {
+     "mps": 23,
+     "median_speeches": 15,
+     "mean_speeches": 82.6,
+     "zero_speech_mps": 3,
+     "speeches": 1900,
+     "maybe_missed": 61,
+     "linked_share": 0.969
+    },
+    "Eastern": {
+     "mps": 33,
+     "median_speeches": 17,
+     "mean_speeches": 68.7,
+     "zero_speech_mps": 1,
+     "speeches": 2266,
+     "maybe_missed": 53,
+     "linked_share": 0.977
+    },
+    "Greater Accra": {
+     "mps": 34,
+     "median_speeches": 19.5,
+     "mean_speeches": 35.1,
+     "zero_speech_mps": 3,
+     "speeches": 1195,
+     "maybe_missed": 137,
+     "linked_share": 0.897
+    },
+    "North East": {
+     "mps": 6,
+     "median_speeches": 26.0,
+     "mean_speeches": 50.8,
+     "zero_speech_mps": 0,
+     "speeches": 305,
+     "maybe_missed": 64,
+     "linked_share": 0.827
+    },
+    "Northern": {
+     "mps": 18,
+     "median_speeches": 16.5,
+     "mean_speeches": 80.3,
+     "zero_speech_mps": 2,
+     "speeches": 1445,
+     "maybe_missed": 122,
+     "linked_share": 0.922
+    },
+    "Oti": {
+     "mps": 8,
+     "median_speeches": 28.0,
+     "mean_speeches": 42.2,
+     "zero_speech_mps": 0,
+     "speeches": 338,
+     "maybe_missed": 18,
+     "linked_share": 0.949
+    },
+    "Savannah": {
+     "mps": 7,
+     "median_speeches": 42,
+     "mean_speeches": 73.4,
+     "zero_speech_mps": 3,
+     "speeches": 514,
+     "maybe_missed": 20,
+     "linked_share": 0.963
+    },
+    "Upper East": {
+     "mps": 15,
+     "median_speeches": 40,
+     "mean_speeches": 58.2,
+     "zero_speech_mps": 1,
+     "speeches": 873,
+     "maybe_missed": 174,
+     "linked_share": 0.834
+    },
+    "Upper West": {
+     "mps": 11,
+     "median_speeches": 37,
+     "mean_speeches": 50.9,
+     "zero_speech_mps": 3,
+     "speeches": 560,
+     "maybe_missed": 96,
+     "linked_share": 0.854
+    },
+    "Volta": {
+     "mps": 18,
+     "median_speeches": 128.0,
+     "mean_speeches": 209.7,
+     "zero_speech_mps": 0,
+     "speeches": 3774,
+     "maybe_missed": 425,
+     "linked_share": 0.899
+    },
+    "Western": {
+     "mps": 17,
+     "median_speeches": 21,
+     "mean_speeches": 40.2,
+     "zero_speech_mps": 1,
+     "speeches": 683,
+     "maybe_missed": 37,
+     "linked_share": 0.949
+    },
+    "Western North": {
+     "mps": 9,
+     "median_speeches": 57,
+     "mean_speeches": 49.3,
+     "zero_speech_mps": 0,
+     "speeches": 444,
+     "maybe_missed": 10,
+     "linked_share": 0.978
+    }
+   },
+   "9": {
+    "Ahafo": {
+     "mps": 6,
+     "median_speeches": 21.0,
+     "mean_speeches": 24,
+     "zero_speech_mps": 1,
+     "speeches": 144,
+     "maybe_missed": 31,
+     "linked_share": 0.823
+    },
+    "Ashanti": {
+     "mps": 47,
+     "median_speeches": 33,
+     "mean_speeches": 79.8,
+     "zero_speech_mps": 3,
+     "speeches": 3751,
+     "maybe_missed": 108,
+     "linked_share": 0.972
+    },
+    "Bono": {
+     "mps": 12,
+     "median_speeches": 9.5,
+     "mean_speeches": 28.5,
+     "zero_speech_mps": 0,
+     "speeches": 342,
+     "maybe_missed": 4,
+     "linked_share": 0.988
+    },
+    "Bono East": {
+     "mps": 11,
+     "median_speeches": 32,
+     "mean_speeches": 27.9,
+     "zero_speech_mps": 2,
+     "speeches": 307,
+     "maybe_missed": 3,
+     "linked_share": 0.99
+    },
+    "Central": {
+     "mps": 23,
+     "median_speeches": 10,
+     "mean_speeches": 44.8,
+     "zero_speech_mps": 3,
+     "speeches": 1030,
+     "maybe_missed": 9,
+     "linked_share": 0.991
+    },
+    "Eastern": {
+     "mps": 33,
+     "median_speeches": 24,
+     "mean_speeches": 95.7,
+     "zero_speech_mps": 1,
+     "speeches": 3157,
+     "maybe_missed": 44,
+     "linked_share": 0.986
+    },
+    "Greater Accra": {
+     "mps": 35,
+     "median_speeches": 8,
+     "mean_speeches": 54.4,
+     "zero_speech_mps": 10,
+     "speeches": 1904,
+     "maybe_missed": 99,
+     "linked_share": 0.951
+    },
+    "North East": {
+     "mps": 6,
+     "median_speeches": 4.5,
+     "mean_speeches": 9.3,
+     "zero_speech_mps": 1,
+     "speeches": 56,
+     "maybe_missed": 0,
+     "linked_share": 1.0
+    },
+    "Northern": {
+     "mps": 19,
+     "median_speeches": 13,
+     "mean_speeches": 120.6,
+     "zero_speech_mps": 1,
+     "speeches": 2291,
+     "maybe_missed": 214,
+     "linked_share": 0.915
+    },
+    "Oti": {
+     "mps": 9,
+     "median_speeches": 10,
+     "mean_speeches": 13.8,
+     "zero_speech_mps": 2,
+     "speeches": 124,
+     "maybe_missed": 18,
+     "linked_share": 0.873
+    },
+    "Savannah": {
+     "mps": 7,
+     "median_speeches": 48,
+     "mean_speeches": 65,
+     "zero_speech_mps": 0,
+     "speeches": 455,
+     "maybe_missed": 0,
+     "linked_share": 1.0
+    },
+    "Upper East": {
+     "mps": 15,
+     "median_speeches": 19,
+     "mean_speeches": 207.9,
+     "zero_speech_mps": 1,
+     "speeches": 3118,
+     "maybe_missed": 212,
+     "linked_share": 0.936
+    },
+    "Upper West": {
+     "mps": 11,
+     "median_speeches": 13,
+     "mean_speeches": 36.5,
+     "zero_speech_mps": 2,
+     "speeches": 401,
+     "maybe_missed": 19,
+     "linked_share": 0.955
+    },
+    "Volta": {
+     "mps": 18,
+     "median_speeches": 45.5,
+     "mean_speeches": 204.9,
+     "zero_speech_mps": 1,
+     "speeches": 3689,
+     "maybe_missed": 369,
+     "linked_share": 0.909
+    },
+    "Western": {
+     "mps": 17,
+     "median_speeches": 20,
+     "mean_speeches": 75.8,
+     "zero_speech_mps": 3,
+     "speeches": 1288,
+     "maybe_missed": 18,
+     "linked_share": 0.986
+    },
+    "Western North": {
+     "mps": 9,
+     "median_speeches": 28,
+     "mean_speeches": 96.4,
+     "zero_speech_mps": 1,
+     "speeches": 868,
+     "maybe_missed": 9,
+     "linked_share": 0.99
+    }
+   }
+  },
+  "party": {
+   "8": {
+    "IND": {
+     "mps": 1,
+     "median_speeches": 3,
+     "mean_speeches": 3,
+     "zero_speech_mps": 0,
+     "speeches": 3,
+     "maybe_missed": 0,
+     "linked_share": 1.0
+    },
+    "NDC": {
+     "mps": 137,
+     "median_speeches": 35,
+     "mean_speeches": 76.2,
+     "zero_speech_mps": 7,
+     "speeches": 10440,
+     "maybe_missed": 1191,
+     "linked_share": 0.898
+    },
+    "NPP": {
+     "mps": 137,
+     "median_speeches": 14,
+     "mean_speeches": 64.9,
+     "zero_speech_mps": 11,
+     "speeches": 8897,
+     "maybe_missed": 310,
+     "linked_share": 0.966
+    }
+   },
+   "9": {
+    "IND": {
+     "mps": 4,
+     "median_speeches": 14.5,
+     "mean_speeches": 16.2,
+     "zero_speech_mps": 0,
+     "speeches": 65,
+     "maybe_missed": 3,
+     "linked_share": 0.956
+    },
+    "NDC": {
+     "mps": 187,
+     "median_speeches": 11,
+     "mean_speeches": 65.8,
+     "zero_speech_mps": 28,
+     "speeches": 12308,
+     "maybe_missed": 938,
+     "linked_share": 0.929
+    },
+    "NPP": {
+     "mps": 87,
+     "median_speeches": 42,
+     "mean_speeches": 121.3,
+     "zero_speech_mps": 4,
+     "speeches": 10552,
+     "maybe_missed": 216,
+     "linked_share": 0.98
+    }
+   }
+  },
+  "gender": {
+   "8": {
+    "female": {
+     "mps": 40,
+     "median_speeches": 16.5,
+     "mean_speeches": 31.6,
+     "zero_speech_mps": 5,
+     "speeches": 1265,
+     "maybe_missed": 209,
+     "linked_share": 0.858
+    },
+    "male": {
+     "mps": 230,
+     "median_speeches": 22.0,
+     "mean_speeches": 77.8,
+     "zero_speech_mps": 13,
+     "speeches": 17891,
+     "maybe_missed": 1288,
+     "linked_share": 0.933
+    },
+    "unknown": {
+     "mps": 5,
+     "median_speeches": 13,
+     "mean_speeches": 36.8,
+     "zero_speech_mps": 0,
+     "speeches": 184,
+     "maybe_missed": 4,
+     "linked_share": 0.979
+    }
+   },
+   "9": {
+    "female": {
+     "mps": 41,
+     "median_speeches": 12,
+     "mean_speeches": 31.9,
+     "zero_speech_mps": 6,
+     "speeches": 1309,
+     "maybe_missed": 39,
+     "linked_share": 0.971
+    },
+    "male": {
+     "mps": 214,
+     "median_speeches": 20.0,
+     "mean_speeches": 98.8,
+     "zero_speech_mps": 21,
+     "speeches": 21152,
+     "maybe_missed": 1088,
+     "linked_share": 0.951
+    },
+    "unknown": {
+     "mps": 23,
+     "median_speeches": 13,
+     "mean_speeches": 20.2,
+     "zero_speech_mps": 5,
+     "speeches": 464,
+     "maybe_missed": 30,
+     "linked_share": 0.939
+    }
+   }
+  },
+  "returning": {
+   "8": {
+    "unknown": {
+     "mps": 275,
+     "median_speeches": 21,
+     "mean_speeches": 70.3,
+     "zero_speech_mps": 18,
+     "speeches": 19340,
+     "maybe_missed": 1501,
+     "linked_share": 0.928
+    }
+   },
+   "9": {
+    "first term in the 9th": {
+     "mps": 140,
+     "median_speeches": 16.0,
+     "mean_speeches": 60.2,
+     "zero_speech_mps": 13,
+     "speeches": 8433,
+     "maybe_missed": 497,
+     "linked_share": 0.944
+    },
+    "returning": {
+     "mps": 138,
+     "median_speeches": 25.0,
+     "mean_speeches": 105.0,
+     "zero_speech_mps": 19,
+     "speeches": 14492,
+     "maybe_missed": 660,
+     "linked_share": 0.956
+    }
+   }
+  }
+ },
+ "search_ndcg10_app": {
+  "questions": 71,
+  "region": {
+   "Ahafo": {
+    "questions": 4,
+    "ndcg10": 0.76
+   },
+   "Ashanti": {
+    "questions": 12,
+    "ndcg10": 0.577
+   },
+   "Bono": {
+    "questions": 3,
+    "ndcg10": 0.866
+   },
+   "Central": {
+    "questions": 6,
+    "ndcg10": 0.662
+   },
+   "Eastern": {
+    "questions": 3,
+    "ndcg10": 0.511
+   },
+   "Greater Accra": {
+    "questions": 3,
+    "ndcg10": 0.769
+   },
+   "Northern": {
+    "questions": 9,
+    "ndcg10": 0.493
+   },
+   "Upper East": {
+    "questions": 8,
+    "ndcg10": 0.687
+   },
+   "Upper West": {
+    "questions": 3,
+    "ndcg10": 0.667
+   },
+   "Volta": {
+    "questions": 17,
+    "ndcg10": 0.514
+   },
+   "Western": {
+    "questions": 3,
+    "ndcg10": 0.545
+   }
+  },
+  "party": {
+   "NDC": {
+    "questions": 47,
+    "ndcg10": 0.631
+   },
+   "NPP": {
+    "questions": 24,
+    "ndcg10": 0.541
+   }
+  },
+  "gender": {
+   "female": {
+    "questions": 3,
+    "ndcg10": 0.769
+   },
+   "male": {
+    "questions": 68,
+    "ndcg10": 0.594
+   }
+  },
+  "returning": {
+   "returning": {
+    "questions": 41,
+    "ndcg10": 0.642
+   },
+   "unknown": {
+    "questions": 30,
+    "ndcg10": 0.545
+   }
+  }
+ },
+ "find_mp_by_region": {
+  "Ahafo": {
+   "rows": 1,
+   "exact": 1,
+   "hit": 1,
+   "wrong": 0
+  },
+  "Ashanti": {
+   "rows": 6,
+   "exact": 3,
+   "hit": 4,
+   "wrong": 0
+  },
+  "Bono": {
+   "rows": 2,
+   "exact": 0,
+   "hit": 1,
+   "wrong": 0
+  },
+  "Bono East": {
+   "rows": 2,
+   "exact": 1,
+   "hit": 2,
+   "wrong": 0
+  },
+  "Central": {
+   "rows": 4,
+   "exact": 3,
+   "hit": 3,
+   "wrong": 0
+  },
+  "Greater Accra": {
+   "rows": 20,
+   "exact": 6,
+   "hit": 6,
+   "wrong": 1
+  },
+  "Northern": {
+   "rows": 3,
+   "exact": 2,
+   "hit": 3,
+   "wrong": 0
+  },
+  "Oti": {
+   "rows": 1,
+   "exact": 1,
+   "hit": 1,
+   "wrong": 0
+  },
+  "Upper East": {
+   "rows": 3,
+   "exact": 2,
+   "hit": 3,
+   "wrong": 0
+  },
+  "Upper West": {
+   "rows": 1,
+   "exact": 0,
+   "hit": 1,
+   "wrong": 0
+  },
+  "Volta": {
+   "rows": 3,
+   "exact": 3,
+   "hit": 3,
+   "wrong": 0
+  },
+  "no seat expected": {
+   "rows": 2,
+   "exact": 2,
+   "hit": 2,
+   "wrong": 0
+  }
+ },
+ "zero_speech_mps": [
+  "Abdul Rauf Tongym Tubazu (NDC, Ayawaso Central, P9; maybe missed 0)",
+  "Adams Abdul Salam (NDC, New Edubease, P9; maybe missed 0)",
+  "Akanvariva Lydia Lamisi (NDC, Tempane, P8; maybe missed 25)",
+  "Akanvariva Lydia Lamisi (NDC, Tempane, P9; maybe missed 5)",
+  "Alexander Agyare (NPP, Kade, P8; maybe missed 6)",
+  "Alhassan Abdallah Ididi (NPP, Salaga North, P8; maybe missed 0)",
+  "Andrew Dari Chiwetey (NDC, Sawla-Tuna-Kalba, P8; maybe missed 0)",
+  "Baba Jamal (NDC, Ayawaso East, P9; maybe missed 18)",
+  "Bede A. Zeideng (NDC, Lawra, P8; maybe missed 0)",
+  "Bede A. Zeideng (NDC, Lawra, P9; maybe missed 0)",
+  "Bentil Godfred Henry (NDC, Mpohor, P9; maybe missed 0)",
+  "Bright Wireko Brobbey (NPP, Hemang Lower Denkyira, P8; maybe missed 0)",
+  "Cletus Seidu Dapilaah (NDC, Jirapa, P8; maybe missed 0)",
+  "Cletus Seidu Dapilaah (NDC, Jirapa, P9; maybe missed 0)",
+  "Comfort Doyoe Cudjoe-Ghansah (NDC, Ada, P9; maybe missed 0)",
+  "Dan Abdul-latif (NDC, Ablekuma Central, P8; maybe missed 0)",
+  "Dan Abdul-latif (NDC, Ablekuma Central, P9; maybe missed 0)",
+  "Daniel Keshi Bessey (NDC, Sege, P9; maybe missed 1)",
+  "Dorcas Affo-Toffey (NDC, Jomoro, P8; maybe missed 0)",
+  "Dorcas Affo-Toffey (NDC, Jomoro, P9; maybe missed 0)",
+  "Ekow Othniel Kwainoe (NDC, Ekumfi, P9; maybe missed 4)",
+  "Emmanuel Kwadwo Agyekum (NDC, Nkoranza South, P9; maybe missed 0)",
+  "Emmanuel Tobin (NPP, Anyaa-Sowutuom, P9; maybe missed 0)",
+  "Frimpong Yaw Addo (NPP, Manso Edubia, P9; maybe missed 0)",
+  "Geoffrey Kini (NDC, Nkwanta South, P9; maybe missed 1)",
+  "Godwin Animli Dzogbazi-Dorani (NDC, Adansi-Asokwa, P9; maybe missed 0)",
+  "Issahaku Amidu Chinnia (NPP, Sissala East, P8; maybe missed 10)",
+  "John Bennam Jabaah (NPP, Zabzugu, P8; maybe missed 5)",
+  "John Oti Bless (NDC, Nkwanta North, P9; maybe missed 7)",
+  "Joseph Akuerteh Tettey (NDC, Kpone-Katamanso, P9; maybe missed 0)",
+  "Joseph Frempong (NPP, Nkawkaw, P9; maybe missed 0)",
+  "Joseph Kwasi Mensah (NDC, Nkoranza North, P9; maybe missed 0)",
+  "Joycelyn Tetteh (NDC, North Dayi, P9; maybe missed 0)",
+  "Kweku Addo (NDC, Ablekuma West, P9; maybe missed 0)",
+  "Linda Obenewaa Akweley Ocloo (NDC, Shai-Osudoku, P9; maybe missed 0)",
+  "Mahama Asei Seini (NPP, Daboya-Mankarigu, P8; maybe missed 1)",
+  "Mahama Tiah Abdul-Kabiru (NPP, Walewale, P9; maybe missed 0)",
+  "Mohammed Haruna (NDC, Asunafo North, P9; maybe missed 0)",
+  "Mustapha Amadu Tanko (NDC, Bia West, P9; maybe missed 5)",
+  "Naana Eyiah Quansah (NPP, Gomoa Central, P8; maybe missed 0)",
+  "Naser Toure Mahama (NDC, Ayawaso East, P8; maybe missed 0)",
+  "Nicholas Amankwah (NDC, Amenfi East, P9; maybe missed 0)",
+  "Nurien Shaibu Migyimah (NDC, Assin Central, P9; maybe missed 0)",
+  "Ophelia Hayford (NPP, Mfantseman, P8; maybe missed 11)",
+  "Patrick Boakye-Yiadom (NPP, Obuasi East, P8; maybe missed 0)",
+  "Queenstar Pokua Sawyerr (NDC, Agona East, P9; maybe missed 1)",
+  "Samuel George Nartey (NDC, Ningo-Prampram, P9; maybe missed 16)",
+  "Suhuyini Alhassan Sayibu (NDC, Tamale North, P9; maybe missed 41)",
+  "Thomas Mbomba (NPP, Tatale-Sanguli, P8; maybe missed 0)",
+  "Ursula G Owusu (NPP, Ablekuma West, P8; maybe missed 0)"
+ ]
+}

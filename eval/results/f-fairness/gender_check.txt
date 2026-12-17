@@ -1,0 +1,6 @@
+women list rows: 40; matched to an 8th-Parliament seat in mps.csv: 35
+of those, Wikidata says female 34, male 1, unknown 0
+male on Wikidata but on the women list: akuka-albert-alalzuuga
+female on Wikidata but not on the women list: gifty-twum-ampofo, rita-naa-odoley-sowah, zanetor-agyeman-rawlings, dakoa-newman, laadi-ayii-ayamba, angela-oforiwaa-alorwu-tay
+parliament 8: female 40, male 230, unknown 5
+parliament 9: female 41, male 214, unknown 23
