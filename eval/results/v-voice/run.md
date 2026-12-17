@@ -2,7 +2,7 @@
 title: Voice questions - fine-tuned Whisper-small (Prosit 3, M3) against zero-shot Whisper-small on 30 recorded questions
 stage: V
 owner: Joseph Delali Kodzo Etse (taken over from Michael Boadi's #80)
-metric: "WER M3 0.228 vs zero-shot 0.265; MP or seat name exactly right 4/30 vs 2/30; topic words right 18/30 vs 15/30; median 1.6 s a clip on a laptop CPU"
+metric: "WER M3 0.228 vs zero-shot 0.265; MP or seat name exactly right 4/30 vs 2/30; topic words right 18/30 vs 15/30; median 1.6 s a clip on a laptop CPU, 16 s on the server"
 ai-use: Claude Code wrote the questions list, the scorers and this page and ran them; a team member recorded the 30 questions
 ---
 
@@ -14,7 +14,7 @@ ai-use: Claude Code wrote the questions list, the scorers and this page and ran 
   - `uv run python eval/results/v-voice/topics.py` → `topics.json` (reads the saved transcripts, no model run)
 - **Data:** `references.csv`: 30 questions, one per topic pair (2 per topic), each about a 9th Parliament MP, 2 per region except Western North (dropped to keep 30). Odd clips name the seat ("What has the MP for Asutifi North said about road tolls?"), even clips name the MP ("What has Collins Dauda said about bad roads?"). One team member recorded them on 17 Dec 2026 (phone memos, 3.4 to 8.0 s each), converted to 16 kHz mono WAV with `afconvert`. The audio is in the team Drive (`final project/voice clips/`), not in git.
 - **Settings:** both models through the app's own reading and decoding (`app/voice.py`: forced English, temperature fallback, Prosit 3's thresholds), on CPU. M3 = `whisper-small-afrispeech-m3` from Prosit 3 (team Drive `final project/models/`); zero-shot = `openai/whisper-small`.
-- **Machine:** Apple M3 laptop, CPU only (`score.log`). The server timing is in a later section if it was run.
+- **Machines:** Apple M3 laptop, CPU only (`score.log`); and the app's server, GCP e2-standard-2 (2 shared vCPUs, 8 GB), CPU only, with the live app running (`server/`), on 17 Dec 2026.
 - **Cost:** none.
 
 **Result (30 clips, `scores.json`, `topics.json`):**
@@ -28,6 +28,6 @@ ai-use: Claude Code wrote the questions list, the scorers and this page and ran 
 - **Names almost never come out right.** "Asutifi North" became "Asutifinod" and "SOTF not"; "Jaman North" became "German Nord"; "Lawra" became "Laura"; "Dade Kotopon" became "Dadikotupong". This is why the app does not search on the spoken name: the MP is chosen first from the place box, and the voice only fills the question. A voice question naming an MP would go to the wrong MP or none.
 - **The topic is what the search uses, and it comes through 6 times in 10 with M3.** Misses include "road tolls" → "road tools", "the falling cedi" → "the falling city", "dumsor" → "the doom so", "boreholes" → "bohuls", "ECOWAS" → "Ekoas". Ghanaian words and the cedi are where it fails. The check is strict: a spelling change ("program" for "programme", "fertilizer") also counts as a miss.
 - **This is why the app shows the transcript in an editable box and waits for Search**: the person can fix "the falling city" before it is searched.
-- **Speed:** about 1.6 s a clip on a laptop CPU after loading (the first clip, 4.3 s, includes warm-up). Well under the 10 s the issue set as a limit.
+- **Speed: fine on a laptop, too slow on the server.** About 1.6 s a clip on the laptop after loading (the first clip, 4.3 s, includes warm-up). On the server the same clips take a median of 16.0 s with M3 (14.8 to 34.5 s; zero-shot 15.6 s), over the 10 s the issue set as a limit. The server gave exactly the same 60 transcripts (`server/predictions.csv`), so the accuracy numbers hold for both. A visitor who speaks a question waits about 16 s while the page says it is transcribing. Not tried: fewer temperature-fallback steps, int8 quantisation, or a smaller Whisper.
 
 **Limits:** one speaker, 30 clips, quiet room; no background noise, code-switching or Twi place names beyond those in the list. The names were written down as `mps.csv` spells them; a few have other common spellings (New Edubiase), which this exact-match check counts as wrong.
