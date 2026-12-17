@@ -1,0 +1,25 @@
+{
+ "rated_items": 60,
+ "by_translator": {
+  "haiku": {
+   "items": 30,
+   "meaning": 5.0,
+   "fluency": 5.0
+  },
+  "opus": {
+   "items": 30,
+   "meaning": 5.0,
+   "fluency": 5.0
+  }
+ },
+ "rater_agreement": {
+  "meaning": {
+   "exact": 1.0,
+   "within_1": 1.0
+  },
+  "fluency": {
+   "exact": 1.0,
+   "within_1": 1.0
+  }
+ }
+}
