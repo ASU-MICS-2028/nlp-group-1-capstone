@@ -1,0 +1,14 @@
+{
+ "m3": {
+  "clips": 30,
+  "wer": 0.228,
+  "name_accuracy": 0.133,
+  "seconds_median": 1.63
+ },
+ "zero_shot": {
+  "clips": 30,
+  "wer": 0.265,
+  "name_accuracy": 0.067,
+  "seconds_median": 1.53
+ }
+}
