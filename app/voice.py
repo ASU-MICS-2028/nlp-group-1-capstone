@@ -25,12 +25,35 @@ class RecordingError(ValueError):
 
 @st.cache_resource(show_spinner=False)
 def load_whisper(model_dir: str):
-    from transformers import pipeline
+    """A function (audio, generate_kwargs) -> {"text": ...}.
 
+    A folder with model.bin is a CTranslate2 conversion (int8), run with faster-whisper: about 4x faster on the
+    server's CPU (eval/results/v-voice). Otherwise the Hugging Face checkpoint, run with transformers.
+    """
     checkpoint = Path(model_dir).expanduser().resolve(strict=True)
     if not checkpoint.is_dir():
         raise NotADirectoryError(checkpoint)
+    if (checkpoint / "model.bin").exists():
+        return faster(checkpoint)
+    from transformers import pipeline
+
     return pipeline("automatic-speech-recognition", model=str(checkpoint), device="cpu", chunk_length_s=30)
+
+
+def faster(checkpoint: Path):
+    from faster_whisper import WhisperModel
+
+    model = WhisperModel(str(checkpoint), device="cpu", compute_type="default")  # as converted (int8 or float32)
+
+    def run(audio, generate_kwargs):
+        k = generate_kwargs  # the same settings as the transformers path; greedy, as its generation config is
+        segments, _ = model.transcribe(
+            audio, language=k["language"], task=k["task"], beam_size=1, temperature=list(k["temperature"]),
+            compression_ratio_threshold=k["compression_ratio_threshold"], log_prob_threshold=k["logprob_threshold"],
+            condition_on_previous_text=False, without_timestamps=True)
+        return {"text": "".join(s.text for s in segments)}
+
+    return run
 
 
 def transcribe(model_dir: str, recording: bytes) -> str:

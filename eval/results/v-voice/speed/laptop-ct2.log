@@ -1,0 +1,18 @@
+Thu Dec 17 22:37:27 GMT 2026
+[2026-12-17 22:37:28.154] [ctranslate2] [thread 2164339] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+[2026-12-17 22:37:52.517] [ctranslate2] [thread 2164339] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+{
+ "m3_ct2_f32": {
+  "clips": 30,
+  "wer": 0.245,
+  "name_accuracy": 0.033,
+  "seconds_median": 0.81
+ },
+ "m3_int8": {
+  "clips": 30,
+  "wer": 0.262,
+  "name_accuracy": 0.0,
+  "seconds_median": 1.08
+ }
+}
+uv run -q python eval/results/v-voice/score.py "$V/voice clips/wav" --out     159.97s user 4.20s system 285% cpu 57.462 total
