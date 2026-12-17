@@ -3,7 +3,7 @@ title: Voice questions - fine-tuned Whisper-small (Prosit 3, M3) against zero-sh
 stage: V
 owner: Joseph Delali Kodzo Etse (taken over from Michael Boadi's #80)
 metric: "WER M3 0.228 vs zero-shot 0.265; MP or seat name exactly right 4/30 vs 2/30; topic words right 18/30 vs 15/30; median 1.6 s a clip on a laptop CPU, 16 s on the server; faster-whisper int8 7.0 s on the server, WER 0.245, topic words 16/30 (now live)"
-ai-use: Claude Code wrote the questions list, the scorers and this page and ran them; a team member recorded the 30 questions
+ai-use: Claude Code wrote the questions list, the scorers and this page and ran them; Joseph recorded the 30 questions
 ---
 
 # Voice questions: does the Prosit 3 Whisper help?
@@ -12,7 +12,7 @@ ai-use: Claude Code wrote the questions list, the scorers and this page and ran 
 - **Commands:**
   - `uv run python eval/results/v-voice/score.py "<Drive>/final project/voice clips/wav" "<Drive>/final project/models/whisper-small-afrispeech-m3"` → `predictions.csv`, `scores.json`, `score.log`
   - `uv run python eval/results/v-voice/topics.py` → `topics.json` (reads the saved transcripts, no model run)
-- **Data:** `references.csv`: 30 questions, one per topic pair (2 per topic), each about a 9th Parliament MP, 2 per region except Western North (dropped to keep 30). Odd clips name the seat ("What has the MP for Asutifi North said about road tolls?"), even clips name the MP ("What has Collins Dauda said about bad roads?"). One team member recorded them on 17 Dec 2026 (phone memos, 3.4 to 8.0 s each), converted to 16 kHz mono WAV with `afconvert`. The audio is in the team Drive (`final project/voice clips/`), not in git.
+- **Data:** `references.csv`: 30 questions, one per topic pair (2 per topic), each about a 9th Parliament MP, 2 per region except Western North (dropped to keep 30). Odd clips name the seat ("What has the MP for Asutifi North said about road tolls?"), even clips name the MP ("What has Collins Dauda said about bad roads?"). Joseph recorded them on 17 Dec 2026 (phone memos, 3.4 to 8.0 s each), converted to 16 kHz mono WAV with `afconvert`. The audio is in the team Drive (`final project/voice clips/`), not in git.
 - **Settings:** both models through the app's own reading and decoding (`app/voice.py`: forced English, temperature fallback, Prosit 3's thresholds), on CPU. M3 = `whisper-small-afrispeech-m3` from Prosit 3 (team Drive `final project/models/`); zero-shot = `openai/whisper-small`.
 - **Machines:** Apple M3 laptop, CPU only (`score.log`); and the app's server, GCP e2-standard-2 (2 shared vCPUs, 8 GB), CPU only, with the live app running (`server/`), on 17 Dec 2026.
 - **Cost:** none.
