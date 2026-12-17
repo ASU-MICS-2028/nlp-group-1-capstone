@@ -1,0 +1,40 @@
+Downloading ctranslate2 (27.0MiB)
+Downloading av (28.3MiB)
+Downloading onnxruntime (26.5MiB)
+Downloading faster-whisper (1.1MiB)
+ Downloaded faster-whisper
+ Downloaded onnxruntime
+ Downloaded ctranslate2
+ Downloaded av
+Installed 5 packages in 15ms
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights:  64%|██████▎   | 305/479 [00:00<00:00, 3043.07it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 3676.89it/s]
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+/home/mpapp/repo/eval/results/v-voice/score.py:96: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  pipe.model = torch.ao.quantization.quantize_dynamic(pipe.model, {torch.nn.Linear}, dtype=torch.qint8)
+/home/mpapp/repo/.venv/lib/python3.12/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+  qweight = torch.quantize_per_tensor(
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+ "m3_ct2_int8": {
+  "clips": 30,
+  "wer": 0.245,
+  "name_accuracy": 0.067,
+  "seconds_median": 7.0
+ },
+ "m3_qint8": {
+  "clips": 30,
+  "wer": 0.268,
+  "name_accuracy": 0.067,
+  "seconds_median": 11.13
+ }
+}
+
+real	10m2.800s
+user	14m0.476s
+sys	1m11.174s

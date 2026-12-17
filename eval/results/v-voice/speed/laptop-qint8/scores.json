@@ -1,0 +1,8 @@
+{
+ "m3_qint8": {
+  "clips": 30,
+  "wer": 0.222,
+  "name_accuracy": 0.1,
+  "seconds_median": 2.26
+ }
+}

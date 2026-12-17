@@ -2,7 +2,7 @@
 title: Voice questions - fine-tuned Whisper-small (Prosit 3, M3) against zero-shot Whisper-small on 30 recorded questions
 stage: V
 owner: Joseph Delali Kodzo Etse (taken over from Michael Boadi's #80)
-metric: "WER M3 0.228 vs zero-shot 0.265; MP or seat name exactly right 4/30 vs 2/30; topic words right 18/30 vs 15/30; median 1.6 s a clip on a laptop CPU, 16 s on the server"
+metric: "WER M3 0.228 vs zero-shot 0.265; MP or seat name exactly right 4/30 vs 2/30; topic words right 18/30 vs 15/30; median 1.6 s a clip on a laptop CPU, 16 s on the server; faster-whisper int8 7.0 s on the server, WER 0.245, topic words 16/30 (now live)"
 ai-use: Claude Code wrote the questions list, the scorers and this page and ran them; a team member recorded the 30 questions
 ---
 
@@ -31,3 +31,19 @@ ai-use: Claude Code wrote the questions list, the scorers and this page and ran 
 - **Speed: fine on a laptop, too slow on the server.** About 1.6 s a clip on the laptop after loading (the first clip, 4.3 s, includes warm-up). On the server the same clips take a median of 16.0 s with M3 (14.8 to 34.5 s; zero-shot 15.6 s), over the 10 s the issue set as a limit. The server gave exactly the same 60 transcripts (`server/predictions.csv`), so the accuracy numbers hold for both. A visitor who speaks a question waits about 16 s while the page says it is transcribing. Not tried: fewer temperature-fallback steps, int8 quantisation, or a smaller Whisper.
 
 **Limits:** one speaker, 30 clips, quiet room; no background noise, code-switching or Twi place names beyond those in the list. The names were written down as `mps.csv` spells them; a few have other common spellings (New Edubiase), which this exact-match check counts as wrong.
+
+## Making it faster (18 Dec)
+
+16 s is too long to wait. We tried three things on the same 30 clips (`speed/`; `score.py <clips> --out <folder> name=<model>[:nofallback|:qint8]`, then `topics.py <folder>`):
+
+| Setup, on the server (2 vCPUs) | Median time a clip | WER | Name right | Topic words right |
+|---|---|---|---|---|
+| M3 with transformers (before) | 16.0 s | 0.228 | 4 / 30 | 18 / 30 |
+| M3, PyTorch dynamic int8 | 11.1 s | 0.268 | 2 / 30 | 17 / 30 |
+| **M3 converted to CTranslate2 int8, run with faster-whisper (now live)** | **7.0 s** | 0.245 | 2 / 30 | 16 / 30 |
+
+- **Turning off the retries does nothing here:** on the laptop the results and times were the same with and without them (`speed/laptop`), so the retries never fired on these clips.
+- **faster-whisper changes the words, not only the speed.** Even at full precision (float32, laptop) it gave a different transcript for 15 of 30 clips (WER 0.245), some better ("Chieftaincy conflict") and some worse. The int8 model is 241 MB against 967 MB.
+- **The int8 rounding behaves differently by chip:** faster-whisper int8 had WER 0.262 on the laptop and 0.245 on the server; PyTorch int8 0.222 on the laptop (slower there, 2.3 s) and 0.268 on the server.
+- **Chosen: faster-whisper int8** (decision 0019): 2.3x faster for 2 fewer topic words right in 30, which the person can fix in the box before searching. Worst clip 16.3 s (the first, while the model loads).
+- **Why it is still about 7 s:** Whisper always encodes 30 s of audio, even for a 5 s question, so most of the work is on padding. The next steps are a faster machine (a compute-optimised VM with 4 vCPUs should about halve it, at more cost a month) or a smaller Whisper fine-tuned the same way.
