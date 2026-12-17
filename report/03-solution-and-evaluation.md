@@ -72,7 +72,7 @@ At this scale MeMo invents fluently: dates and quote-like detail, often the righ
 | Zero-shot Whisper-small | 0.265 | 2 / 30 | 15 / 30 |
 | Fine-tuned M3 (the app) | 0.228 | 4 / 30 | 18 / 30 |
 
-M3 is a little better, but one speaker and 30 clips cannot show the gap is real. Ghanaian names fail ("Jaman North" became "German Nord", "Lawra" became "Laura"), as do Ghanaian words ("dumsor", "the falling cedi" became "the falling city"). So the MP comes from the place box, and the transcript fills an editable question box that waits for Search. A clip takes about 1.6 s on a laptop CPU.
+M3 is a little better, but one speaker and 30 clips cannot show the gap is real. Ghanaian names fail ("Jaman North" became "German Nord", "Lawra" became "Laura"), as do Ghanaian words ("dumsor", "the falling cedi" became "the falling city"). So the MP comes from the place box, and the transcript fills an editable question box that waits for Search. A clip takes about 1.6 s on a laptop CPU but 16 s on our 2-vCPU server, over the 10 s we aimed for; the transcripts are the same on both.
 
 **Twi (t-twi, 30 questions, 2 per topic).** A visitor can ask in Twi: the question is translated to English for the search, and the checked answer is translated back, so a dropped claim is never translated. The Twi questions were drafted with Google Translate and corrected by a native speaker. We counted how often the translated question finds the same top 3 speeches as the English one:
 
