@@ -1,0 +1,14 @@
+{
+ "m3_ct2_int8": {
+  "clips": 30,
+  "wer": 0.245,
+  "name_accuracy": 0.067,
+  "seconds_median": 7.0
+ },
+ "m3_qint8": {
+  "clips": 30,
+  "wer": 0.268,
+  "name_accuracy": 0.067,
+  "seconds_median": 11.13
+ }
+}

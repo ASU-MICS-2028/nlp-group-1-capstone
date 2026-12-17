@@ -1,0 +1,61 @@
+clip_id,model,seconds,hypothesis
+v01,m3_ct2_int8,16.32,What has the MP for Asutifinod said about road tools?
+v02,m3_ct2_int8,6.84,What has Collins Daughter said about bad roads
+v03,m3_ct2_int8,7.11,What has the MP for New Edubiasay said about the National Health Insurance scheme?
+v04,m3_ct2_int8,6.91,What has John Dacco said about nurses' allowances?
+v05,m3_ct2_int8,6.95,What has the MP for German Nord said about free SHS?
+v06,m3_ct2_int8,6.97,What has been sent upon as Samoa said about HSP?
+v07,m3_ct2_int8,6.99,What has the MP for Pru East said about the doom so?
+v08,m3_ct2_int8,7.09,What has Koyamichi Misi and Pofo said about electricity tariffs?
+v09,m3_ct2_int8,7.01,What has the MP for Effutu said about fetalizer for farmers?
+v10,m3_ct2_int8,7.0,What has Kwaku George Wriket Higan said about Cocoa prices
+v11,m3_ct2_int8,6.94,What has the MP for Abirum said about shiftancy conflicts?
+v12,m3_ct2_int8,6.96,What has Joseph Rampong said about police in the area?
+v13,m3_ct2_int8,7.09,What has the MP for Dadikotupong said about the IMF program?
+v14,m3_ct2_int8,6.96,What has Kwaku Ado said about the falling city?
+v15,m3_ct2_int8,7.05,What has the MP for Waleewale said about jobs for the youth?
+v16,m3_ct2_int8,7.02,What has said Uauhasan Alajor said about skillshining
+v17,m3_ct2_int8,6.95,What has the MP for Myeong said about bohuls?
+v18,m3_ct2_int8,7.35,What has our Hassan Abdul Fattahoo said about flooding?
+v19,m3_ct2_int8,6.98,What has the MP for Akkann said about Galamsee
+v20,m3_ct2_int8,6.94,What has Idikofi Adams said about polluted rivers?
+v21,m3_ct2_int8,7.0,What has the MP for Salaghanot said about affordable housing?
+v22,m3_ct2_int8,6.97,What has Zuhra Muhammad Ibrahimah said about rent advance?
+v23,m3_ct2_int8,7.08,What has the MP for Bugatanga Central said about the Editor Generals report?
+v24,m3_ct2_int8,7.12,What has been is a Alumire Ndebila said about corruption in procurement
+v25,m3_ct2_int8,7.07,"What has the MP for Laura said about the district assemblies, Fand?"
+v26,m3_ct2_int8,6.98,What has Richard Quire said about the MPs development fund?
+v27,m3_ct2_int8,7.0,What has the MP for Kittunut said about the national stadium?
+v28,m3_ct2_int8,6.91,What has Richard Kwame Seife said about tourism
+v29,m3_ct2_int8,7.11,What has the MP for Esekadu Ketain said about Ekoas?
+v30,m3_ct2_int8,6.88,What has docas Afutufi said about exports
+v01,m3_qint8,15.96,What has the MP for Asutifinod said about road tools?
+v02,m3_qint8,10.0,What has Collins Dauda said about bad roads?
+v03,m3_qint8,12.21,What has the MP for New Edubiase said about the National Health Insurance scheme?
+v04,m3_qint8,10.68,What has John Daco said about nurses' allowances?
+v05,m3_qint8,10.62,What has the MP for Germany not said about free messages?
+v06,m3_qint8,10.85,What has been sent upon as someone said about HSP?
+v07,m3_qint8,11.1,What has the NPO said about the doom so?
+v08,m3_qint8,11.51,What has Kwamechumisi Ampofo said about electricity tariffs
+v09,m3_qint8,11.53,What has the NPOF2 said about fertiliser for farmers?
+v10,m3_qint8,12.62,What has Kwikwujorj Riket Higan said about Kukwu prices?
+v11,m3_qint8,11.93,What has the MP for Abram said about Chieftaincy Conflict?
+v12,m3_qint8,11.12,What has Joseph Rampong said about police in the area?
+v13,m3_qint8,11.77,What has the MP for Dadikotupong said about the IMF program?
+v14,m3_qint8,11.01,What has Kwaku Ado said about the falling city?
+v15,m3_qint8,11.52,What has the MP for Waleewale said about jobs for the youth?
+v16,m3_qint8,11.08,What Hasidu Ahasan Alajor said about skill screening
+v17,m3_qint8,10.89,What has the MP for Myong said about bohuls?
+v18,m3_qint8,11.08,What has our Hassan Abdul Fattahoo said about flooding?
+v19,m3_qint8,10.84,What has the MP for Akan said about Galamsee
+v20,m3_qint8,11.12,What has Idikofi Adam said about polluted rivers?
+v21,m3_qint8,11.29,What has the NPO said about affordable housing?
+v22,m3_qint8,11.07,What has Zuhra Muhammad Ibrahimah said about rent advance?
+v23,m3_qint8,12.19,What has the MP for Bugatanga Central said about the Auditor General's report?
+v24,m3_qint8,11.58,What has been is an alumere indebilar said about corruption in procurement
+v25,m3_qint8,11.55,What has the MP Folora said about the district assemblies common fund?
+v26,m3_qint8,11.13,What has Richard Quirey said about the MPs development fund?
+v27,m3_qint8,11.29,What has the MP for Ketunod said about the national stadium?
+v28,m3_qint8,10.46,What has Richard Kwame Seife said about tourism
+v29,m3_qint8,11.94,What has the MP for Ezekadu Ketain said about Ekoas?
+v30,m3_qint8,10.65,What has docas Afutofi said about exports?
