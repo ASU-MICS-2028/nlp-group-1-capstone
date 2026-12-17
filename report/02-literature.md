@@ -2,7 +2,7 @@
 
 ## 2.1 Parliamentary records as NLP data
 
-The ParlaMint project built comparable, annotated corpora for 17 European parliaments, with speakers linked to party and role (Erjavec et al., 2023). A review of 61 studies of position-taking in parliamentary debates found that most target a few Western parliaments and train on votes or hand labels (Abercrombie & Batista-Navarro, 2020). Our 2005–2024 Ghanaian text comes from the PoliticalDebatesCorpus, assembled to pre-train the RooseBERT political language model (Dore et al., 2025); it was built for language modelling and does not link speakers to MPs. African parliaments are almost absent from this literature, and none of the work we found serves the question "what did *my* representative say?".
+The ParlaMint project built comparable, annotated corpora for 17 European parliaments, with speakers linked to party and role (Erjavec et al., 2023). A review of 61 studies of position-taking in parliamentary debates found that most target a few Western parliaments and train on votes or hand labels (Abercrombie & Batista-Navarro, 2020). Our 2005–2024 Ghanaian text comes from the PoliticalDebatesCorpus, built to pre-train the RooseBERT language model (Dore et al., 2025), which does not link speakers to MPs. African parliaments are almost absent from this literature.
 
 ## 2.2 Finding the right speeches
 
@@ -16,7 +16,7 @@ Fluent answers can still be unsupported (Ji et al., 2023). Work on attribution a
 
 ## 2.4 Stance and topics without labelled data
 
-Stance detection asks whether a text is for or against a target (Mohammad et al., 2016). Without labelled data, a classifier can be built from natural language inference, turning each label into a hypothesis (Yin et al., 2019), typically with DeBERTa (He et al., 2021, 2023). Large language models now do zero-shot stance by prompting (Weinzierl & Harabagiu, 2024), but they can lean on stereotypes about a speaker's group (Dubreuil et al., 2025), which matters when the targets are political parties. We compare an NLI model with an LLM, and fix the target as "the government's policy or record", which is only well defined once the model knows the date and the speaker. Topics come from embedding similarity to a fixed list (Xiao et al., 2024), so charts stay comparable across MPs.
+Stance detection asks whether a text is for or against a target (Mohammad et al., 2016). Without labelled data, a classifier can be built from natural language inference, turning each label into a hypothesis (Yin et al., 2019), typically with DeBERTa (He et al., 2021, 2023). Large language models now do zero-shot stance by prompting (Weinzierl & Harabagiu, 2024), but can lean on stereotypes about a speaker's group (Dubreuil et al., 2025). We compare an NLI model with an LLM, with the target fixed as "the government's policy or record", which is only well defined once the model knows the date and the speaker. Topics come from embedding similarity to a fixed list (Xiao et al., 2024), so charts stay comparable across MPs.
 
 ## 2.5 Speech and Ghanaian languages
 
