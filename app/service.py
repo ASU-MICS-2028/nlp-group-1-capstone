@@ -8,7 +8,8 @@ from functools import partial
 from pathlib import Path
 
 from common.contracts import MP, Answer, Hit, Utterance, read_mps, read_utterances
-from common.llm import DailyCapped, SpendCapReached, client, env
+from common.llm import MODEL, DailyCapped, SpendCapReached, client, env
+from pipeline.answer.twi import claude as claude_translator, to_english, to_twi
 
 ROOT = Path(__file__).resolve().parents[1]
 DAILY_CAP_USD = 2.0  # about 60 answers a day for public visitors (decision 0006: US$100 in total)
@@ -20,9 +21,11 @@ def _seat(name: str) -> str:
 
 class Service:
     def __init__(self, mps: list[MP], utterances: dict[str, Utterance], search_fn, answer_fn=None,
-                 promises: dict[str, list[dict]] | None = None, news_fn=None, stance_fn=None, verify_fn=None):
+                 promises: dict[str, list[dict]] | None = None, news_fn=None, stance_fn=None, verify_fn=None,
+                 translate_fn=None):
         self.mps, self.utts, self.search_fn, self.answer_fn = mps, utterances, search_fn, answer_fn
         self.promises, self.news_fn, self.stance_fn, self.verify_fn = promises or {}, news_fn, stance_fn, verify_fn
+        self.translate_fn = translate_fn  # Twi in and out (#81); None means English only
         self.counts = Counter(u.mp_id for u in utterances.values() if u.mp_id)
         self.last_date = max((u.sitting_date for u in utterances.values()), default="")
 
@@ -60,6 +63,26 @@ class Service:
         if self.verify_fn is None:
             return answer, set(), ""
         return self.verify_fn(question, answer)
+
+    def from_twi(self, question: str) -> tuple[str | None, str]:
+        """(the Twi question in English, note). Never raises: None means it could not be translated."""
+        if self.translate_fn is None:
+            return None, "Twi is not switched on yet. Please ask in English."
+        try:
+            return to_english(question, self.translate_fn), ""
+        except SpendCapReached:
+            return None, "Today's translations are used up; they come back tomorrow. Please ask in English."
+        except Exception as e:
+            return None, f"Your question could not be translated this time ({type(e).__name__}). Please ask in English."
+
+    def to_twi(self, answer: Answer) -> tuple[Answer, str]:
+        """(the answer in Twi, note). Never raises: on failure the English answer comes back with a note."""
+        try:
+            return to_twi(answer, self.translate_fn), ""
+        except SpendCapReached:
+            return answer, "Today's translations are used up, so the summary is in English."
+        except Exception as e:
+            return answer, f"The summary could not be translated this time ({type(e).__name__}), so it is in English."
 
     def party(self, mp_id: str, date: str) -> str | None:
         """The MP's party on that date (some MPs changed party between parliaments)."""
@@ -131,7 +154,8 @@ def load_default() -> Service:
     capped = DailyCapped(client, DAILY_CAP_USD, ROOT / "data" / "spend.json")
     return Service(mps, utts, search, partial(answer, utterances=utts, client=capped),  # the speeches are already in memory
                    load_promises(ROOT / "data" / "promises", ROOT / "data" / "promises_hansard"), partial(check, client=capped),
-                   partial(stance, client=capped), _jev_verify(verify, utts, TypeSafeClient, JEV))
+                   partial(stance, client=capped), _jev_verify(verify, utts, TypeSafeClient, JEV),
+                   claude_translator(MODEL, capped))  # Opus: decision 0018 (#81)
 
 
 def _jev_verify(verify, utts, TypeSafeClient, model):
