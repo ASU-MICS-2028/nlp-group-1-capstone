@@ -48,7 +48,11 @@ def saved(pledge_id: str, db: Path = DB) -> dict | None:
     return json.loads(row[0]) if row else None
 
 
-def check(pledge: dict, client, db: Path = DB, today=lambda: date.today().isoformat()) -> dict:
+def _today() -> str:
+    return date.today().isoformat()
+
+
+def check(pledge: dict, client, db: Path = DB, today=_today) -> dict:
     old = saved(pledge["pledge_id"], db)
     if old and (date.fromisoformat(today()) - date.fromisoformat(old["checked_on"])).days < FRESH_DAYS:
         return old
@@ -60,8 +64,11 @@ def check(pledge: dict, client, db: Path = DB, today=lambda: date.today().isofor
     if not any(b.type == "web_search_tool_result" for b in r.content):  # 3 of 20 in the p-news sample: not saved,
         return {"pledge_id": pledge["pledge_id"], "checked_on": today(), "items": [],  # so the next visit retries
                 "summary": "The news search did not run this time; please try again."}
-    found = {c.url for b in r.content if b.type == "web_search_tool_result" and isinstance(b.content, list)
-             for c in b.content}
+    found = set()  # every URL the search returned (a failed search's content is an error, not a list)
+    for b in r.content:
+        if b.type == "web_search_tool_result" and isinstance(b.content, list):
+            for c in b.content:
+                found.add(c.url)
     out = json.loads("".join(b.text for b in r.content if b.type == "text"))
     result = {"pledge_id": pledge["pledge_id"], "checked_on": today(), "summary": out["summary"],
               "items": [i for i in out["items"] if i["url"] in found]}

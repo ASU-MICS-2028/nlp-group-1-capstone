@@ -33,12 +33,14 @@ def later(pledge: dict, search_fn, k: int = K) -> list[str]:
 
 
 def request(pledge: dict, utt_id: str, text: str, model: str = MODEL) -> dict:
-    return {"custom_id": f"{_cid(pledge['pledge_id'])}__{_cid(utt_id)}", "params": {
-        **settings(model), "system": SYSTEM,
-        "messages": [{"role": "user", "content": f"Pledge ({pledge['date']}): {pledge['what']}. Places: "
-                      f"{pledge['place'] or 'not named'}. Words: {pledge['sentence']}\n\nLater speech "
-                      f"({utt_id.split(':')[1]}):\n{text[:MAX_CHARS]}"}],
-        "output_config": {"format": {"type": "json_schema", "schema": SCHEMA}}}}
+    custom_id = f"{_cid(pledge['pledge_id'])}__{_cid(utt_id)}"
+    params = settings(model)  # model, max_tokens, thinking; then the rest in this order
+    params["system"] = SYSTEM
+    params["messages"] = [{"role": "user", "content": f"Pledge ({pledge['date']}): {pledge['what']}. Places: "
+                           f"{pledge['place'] or 'not named'}. Words: {pledge['sentence']}\n\nLater speech "
+                           f"({utt_id.split(':')[1]}):\n{text[:MAX_CHARS]}"}]
+    params["output_config"] = {"format": {"type": "json_schema", "schema": SCHEMA}}
+    return {"custom_id": custom_id, "params": params}
 
 
 def parse(text: str) -> dict | None:
@@ -48,14 +50,24 @@ def parse(text: str) -> dict | None:
 
 def _texts(want: set[str]) -> dict[str, str]:
     csv.field_size_limit(sys.maxsize)
-    return {r["utt_id"]: r["text"] for t in sorted(OUT.parent.glob("utterances_*.csv"))  # later speeches can be in either table
-            for r in csv.DictReader(open(t)) if r["utt_id"] in want}
+    out = {}
+    for t in sorted(OUT.parent.glob("utterances_*.csv")):  # later speeches can be in either table
+        for r in csv.DictReader(open(t)):
+            if r["utt_id"] in want:
+                out[r["utt_id"]] = r["text"]
+    return out
 
 
 def submit():
     from pipeline.retrieval.bm25 import search
     pledges = [json.loads(line) for line in open(OUT / "pledges.jsonl")]
-    pairs = {(p["pledge_id"], u): p for p in pledges for u in later(p, lambda q, k: search(q, k=k))}
+
+    def search_fn(q, k):
+        return search(q, k=k)
+    pairs = {}  # (pledge_id, later utt_id) -> pledge
+    for p in pledges:
+        for u in later(p, search_fn):
+            pairs[(p["pledge_id"], u)] = p
     texts = _texts({u for _, u in pairs})
     reqs = [request(p, u, texts[u]) for (_, u), p in pairs.items()]
     (OUT / "followup_pairs.jsonl").write_text("".join(json.dumps({"pledge_id": pid, "utt_id": u}) + "\n"
@@ -78,8 +90,10 @@ def collect():
             failed += 1
             continue
         out = parse("".join(b.text for b in m.content if b.type == "text"))
-        if out:
-            kept.append({**pairs[r.custom_id], **out})
+        if out:  # the pair, with Haiku's label and reason added
+            row = dict(pairs[r.custom_id])
+            row.update(out)
+            kept.append(row)
     (OUT / "followups.jsonl").write_text("".join(json.dumps(f) + "\n" for f in kept))
     print(f"{len(kept)} follow-ups of {len(pairs)} pairs; {failed} failed; ${cost:.2f}")
 
@@ -100,7 +114,13 @@ def verify():
 def collect_verified():
     fs = {f"{_cid(f['pledge_id'])}__{_cid(f['utt_id'])}": f for f in map(json.loads, open(OUT / "followups_haiku.jsonl"))}
     done, cost = _results(client(), "followup_verify_batch_id.txt")
-    kept = [{**fs[cid], **out} for cid, text in done.items() if (out := parse(text))]
+    kept = []
+    for cid, text in done.items():
+        out = parse(text)
+        if out:  # Sonnet's label replaces Haiku's
+            row = dict(fs[cid])
+            row.update(out)
+            kept.append(row)
     (OUT / "followups.jsonl").write_text("".join(json.dumps(f) + "\n" for f in kept))
     print(f"{len(kept)} of {len(fs)} follow-ups confirmed; {len(fs) - len(done)} without an answer; ${cost:.2f}")
 
