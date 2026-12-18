@@ -27,29 +27,46 @@ ASK = SYSTEM.format(src=LANGS["en"], dst=LANGS["tw"]) + TWI_WORDS + (
 
 
 def texts(p: dict) -> list[str]:
-    return [p["what"]] + [f["why"] for f in p["followups"] if f.get("why")]
+    out = [p["what"]]
+    for f in p["followups"]:
+        if f.get("why"):  # a follow-up with no tag reason has nothing to translate
+            out.append(f["why"])
+    return out
 
 
 def main(limit: int | None) -> None:
     done = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    pledges = [p for ps in load_promises(ROOT / "data" / "promises", ROOT / "data" / "promises_hansard").values() for p in ps]
+    pledges = []
+    for ps in load_promises(ROOT / "data" / "promises", ROOT / "data" / "promises_hansard").values():  # one list per MP
+        pledges.extend(ps)
     pledges = pledges[:limit] if limit else pledges
-    c, spent, calls, lock = client(), 0.0, 0, Lock()
+    c = client()
+    spent = 0.0
+    calls = 0
+    lock = Lock()  # the threads share spent, calls, done and the output file
 
     def one(p):
         nonlocal spent, calls
-        todo = [t for t in dict.fromkeys(texts(p)) if t not in done]
+        todo = []
+        for t in dict.fromkeys(texts(p)):  # each text once, order kept
+            if t not in done:
+                todo.append(t)
         if not todo:
             return
         r = c.messages.create(model=MODEL, max_tokens=4000, system=ASK,
                               messages=[{"role": "user", "content": json.dumps(todo, ensure_ascii=False)}])
-        reply = "".join(b.text for b in r.content if b.type == "text").strip()
+        reply = ""
+        for b in r.content:
+            if b.type == "text":
+                reply += b.text
+        reply = reply.strip()
         try:
             tw = json.loads(reply[reply.index("["):reply.rindex("]") + 1])
         except ValueError:
             tw = []
         with lock:
-            spent, calls = spent + cost_usd(r.usage, MODEL), calls + 1
+            spent += cost_usd(r.usage, MODEL)
+            calls += 1
             if len(tw) != len(todo):  # a bad reply leaves these texts in English; a re-run tries again
                 print(p["pledge_id"], "skipped: reply did not match", file=sys.stderr)
                 return
@@ -57,8 +74,11 @@ def main(limit: int | None) -> None:
             OUT.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
 
     with ThreadPoolExecutor(16) as pool:
-        list(pool.map(one, pledges))
-    chars = sum(len(t) for p in pledges for t in texts(p))
+        list(pool.map(one, pledges))  # list() waits for every call to finish
+    chars = 0
+    for p in pledges:
+        for t in texts(p):
+            chars += len(t)
     print(json.dumps({"promises": len(pledges), "calls": calls, "english_chars": chars, "texts_in_file": len(done),
                       "cost_usd": round(spent, 4)}))
 
