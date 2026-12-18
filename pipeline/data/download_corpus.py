@@ -6,6 +6,9 @@ Fetches africa.csv (about 600 MB, CC-BY-NC-ND 4.0) once into data/raw/ and skips
 It comes in 8 MB byte ranges: from a Google Cloud server, Hugging Face's file bridge answers 502 to one 600 MB
 request and cuts each reply after about 1 MB. Bytes that arrive are kept and the next range starts after them;
 a range that fails outright is tried up to 5 times.
+
+Writes data/raw/africa.csv.part while downloading and renames it to africa.csv only at the end, so a
+half-finished file never looks complete. build_corpus.py reads the result.
 """
 
 import http.client
@@ -43,6 +46,15 @@ def _piece(start: int, chunk: int) -> bytes:
 
 
 def download(out: Path = OUT, chunk: int = CHUNK) -> None:
+    """Download the whole file range by range into out.
+
+    Each range starts where the file on disk ends, so a reply cut short costs nothing: the next request
+    asks for the rest. A short reply cannot mean "the end", so the loop stops only at an empty answer.
+
+    Args:
+        out: the final path; the download goes to out with ".part" until it is complete.
+        chunk: bytes asked for per request (8 MB).
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
     part = out.with_suffix(".part")
     with open(part, "wb") as f:
@@ -55,6 +67,7 @@ def download(out: Path = OUT, chunk: int = CHUNK) -> None:
 
 
 def main() -> None:
+    """Download africa.csv into data/raw/ unless it is already there."""
     if OUT.exists():
         print(f"already there: {OUT}")
         return

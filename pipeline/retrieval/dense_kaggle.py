@@ -8,6 +8,15 @@ In a Kaggle notebook (GPU T4, internet on, the private dataset with speeches.csv
 Writes <out>/rankings/<method>.csv (qid, rank, utt_id, score; top 50, MP-filtered) for score.py, <out>/index_<model>/
 (the embeddings, corpus-derived: keep out of git) and <out>/kaggle_run.log (timings and GPU, for run.md).
 speeches.csv (utt_id, mp_id, text) is written locally by eval/results/r-retrieval/bm25_rankings.py.
+
+The recorded run used a Modal L4 instead (the Kaggle copy stayed queued), through deploy/modal_gpu.py on
+7 Dec 2026: 72,716 speeches by the 26 eval MPs, 84,489 windows, about 10 GPU minutes, under US$0.50
+(eval/results/r-retrieval/run.md).
+
+Steps: read the stemmed BM25 rankings made on the CPU; for each embedder (bge-small, bge-base) build a dense
+index, search every question, and fuse it with BM25 by reciprocal rank fusion (hybrid); then for each
+cross-encoder (MiniLM, bge-reranker) rerank the BM25 and the hybrid bge-base top 50. Every ranking except
+BM25's own is saved.
 """
 
 import argparse
@@ -29,6 +38,7 @@ DEPTH = 50
 
 
 def read_ranking(path: Path) -> dict[str, list[Hit]]:
+    """Read a rankings CSV into {qid: hits in rank order}."""
     out: dict[str, list[Hit]] = {}
     for r in csv.DictReader(open(path, newline="")):  # rows are already in rank order
         out.setdefault(r["qid"], []).append(Hit(r["utt_id"], float(r["score"])))
@@ -36,6 +46,7 @@ def read_ranking(path: Path) -> dict[str, list[Hit]]:
 
 
 def write_ranking(path: Path, ranking: dict[str, list[Hit]]) -> None:
+    """Write {qid: hits} as a rankings CSV (qid, rank from 1, utt_id, score to 6 decimals)."""
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["qid", "rank", "utt_id", "score"])
@@ -44,6 +55,7 @@ def write_ranking(path: Path, ranking: dict[str, list[Hit]]) -> None:
 
 
 def log(f, msg: str) -> None:
+    """Print a line and also write it to the open log file at once, so a crashed run keeps its log."""
     print(msg)
     f.write(msg + "\n")
     f.flush()

@@ -5,6 +5,20 @@
 
 Writes data/promises_twi.json ({English: Twi}, not in git: it is built from the corpus). The quoted sentence from the
 speech is not translated: it is the record. One Claude Opus call per promise, its texts sent as a JSON list.
+
+Reads:
+    - the promises, through app/service.py's load_promises, from data/promises/ (the corpus run) and
+      data/promises_hansard/ (the Daily Reports run);
+    - data/promises_twi.json itself, so texts already translated are skipped and a stopped run resumes.
+Writes:
+    - data/promises_twi.json after every reply, and one summary line (promises, calls, characters,
+      texts in the file, cost in US$) at the end. A reply with the wrong number of texts is reported on
+      stderr and those texts stay in English.
+
+Uses the Anthropic API (common/llm.py, decision 0018 for the model), 16 calls at a time. The full run
+on 18 Dec 2026 put 657 of 659 texts into Twi (eval/results/t-promises-twi/run.md).
+
+Place in the pipeline: app/streamlit_app.py reads data/promises_twi.json to show promises in Twi.
 """
 
 import argparse
@@ -27,6 +41,7 @@ ASK = SYSTEM.format(src=LANGS["en"], dst=LANGS["tw"]) + TWI_WORDS + (
 
 
 def texts(p: dict) -> list[str]:
+    """The texts of one promise to translate: what was promised, then why each follow-up got its tag."""
     out = [p["what"]]
     for f in p["followups"]:
         if f.get("why"):  # a follow-up with no tag reason has nothing to translate
@@ -35,6 +50,15 @@ def texts(p: dict) -> list[str]:
 
 
 def main(limit: int | None) -> None:
+    """Translate every promise's texts that are not in the file yet, 16 promises at a time.
+
+    The threads share the running cost, the call count, the {English: Twi} dict and the file, so they
+    update them under one lock. The file is rewritten after every good reply, so a stopped run loses at
+    most the calls in flight.
+
+    Args:
+        limit: translate only the first `limit` promises (a cost test); None or 0 means all.
+    """
     done = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     pledges = []
     for ps in load_promises(ROOT / "data" / "promises", ROOT / "data" / "promises_hansard").values():  # one list per MP
@@ -46,6 +70,7 @@ def main(limit: int | None) -> None:
     lock = Lock()  # the threads share spent, calls, done and the output file
 
     def one(p):
+        """Send one promise's new texts in one call and save the reply, if it has one Twi text per English one."""
         nonlocal spent, calls
         todo = []
         for t in dict.fromkeys(texts(p)):  # each text once, order kept

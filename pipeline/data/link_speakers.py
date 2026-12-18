@@ -3,6 +3,17 @@
 A wrong MP is worse than `unknown`, so a name only links when exactly one MP sitting on that date fits it:
 - the surnames match, and every other word is one of the MP's given names, or its initial, in order;
 - several MPs fit ("Mr Iddrisu"): link only if exactly one of them was named in full at the same sitting.
+
+This is a record-linkage problem: deciding when two records name the same person (Fellegi & Sunter,
+1969; Christen, 2012), solved here with hand-written rules instead of learned weights, because every
+rule can be checked and a doubtful case stays `unknown`.
+
+Each link gets a method: `exact` (every name word written out and matching), `parliament_list` (the only
+sitting MP who fits), `same_day` (resolved by a full name said at the same sitting) or `unknown`.
+
+Reads and writes no files: build_corpus.py and parse_hansard.py pass in the MP list from common/mps.csv
+and one sitting's speakers at a time. Coverage: 83.0% of named-member speeches in the corpus and 88.9% in
+the Daily Reports link to an MP (eval/results/d-corpus-linking/, eval/results/d-hansard/).
 """
 
 import re
@@ -19,11 +30,30 @@ NOT_A_MEMBER = {"speaker", "members", "member", "other", "chairman", "chairperso
 
 
 def key(word: str) -> str:
+    """A word reduced to lowercase ASCII letters and digits, so "Kyei-Mensah." and "kyei mensah" compare equal.
+
+    Accents are removed ("é" -> "e"); letters with no ASCII form, such as "Ɔ", are dropped.
+    """
     return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", word).encode("ascii", "ignore").decode().lower())
 
 
 def speaker_tokens(raw: str) -> list[str]:
-    """Name words without titles or bracketed honorifics; [] if the speaker is not a single named member."""
+    """Name words without titles or bracketed honorifics; [] if the speaker is not a single named member.
+
+    Steps:
+      1. Drop anything in brackets ("(Retd)", "(NPP)"), and an unclosed "(" up to the end of the string,
+         since "(retd" is often left unclosed. A full stop gets a space after it, so "A.A.Osei" splits.
+      2. Strip punctuation from each word and drop empty ones.
+      3. If any word is a role or group ("Speaker", "Members", "Minister"), return []: that is not one MP
+         speaking for themselves.
+      4. Drop titles ("Mr", "Dr", "Alhaji", ...).
+
+    Args:
+        raw: the speaker as the record writes it, e.g. "Dr A. A. Osei".
+
+    Returns:
+        The name words, surname last, e.g. ["A", "A", "Osei"].
+    """
     s = re.sub(r"\([^)]*\)?", " ", raw).replace(")", " ").replace(".", ". ")  # "(retd" is often left unclosed
     words = []
     for w in s.split():
@@ -40,11 +70,23 @@ def speaker_tokens(raw: str) -> list[str]:
 
 
 def _words(mp_name: str) -> list[str]:
+    """An MP's name split into words, with spaced hyphens joined first."""
     return re.sub(r"\s*-\s*", "-", mp_name).split()  # "Anyimadu - Antwi" -> "Anyimadu-Antwi"
 
 
 def _given_fit(words: list[str], given: list[str]) -> bool:
-    """Every word is a later given name, or its initial, in order."""
+    """Every word is a later given name, or its initial, in order.
+
+    Given names may be skipped ("Kwame Osei" fits "Kwame Agyei Osei" without "Agyei") but not reordered,
+    and each one is used once. A one-letter word fits a name that starts with it.
+
+    Args:
+        words: the speaker's words before the surname.
+        given: the MP's given names, in order.
+
+    Returns:
+        True when every word finds its own given name.
+    """
     i = 0
     for t in words:
         k = key(t)
@@ -60,7 +102,11 @@ def _given_fit(words: list[str], given: list[str]) -> bool:
 
 
 def _surname_splits(mp_name: str) -> list[tuple[list[str], str]]:
-    """(given names, surname key) for each way to read the name; 'Osei Kyei Mensah Bonsu' can end in 'Kyei-Mensah-Bonsu'."""
+    """(given names, surname key) for each way to read the name; 'Osei Kyei Mensah Bonsu' can end in 'Kyei-Mensah-Bonsu'.
+
+    The surname is the last 1, 2, ... words joined, because Wikipedia and the Hansard often split or join a
+    double surname differently. A one-word name is all surname.
+    """
     w = _words(mp_name)
     splits = []
     for k in range(1, len(w)):  # the last k words are the surname
@@ -71,6 +117,15 @@ def _surname_splits(mp_name: str) -> list[tuple[list[str], str]]:
 
 
 def name_matches(tokens: list[str], mp_name: str) -> bool:
+    """True when the speaker's last word is one of the MP's possible surnames and the words before it fit the given names.
+
+    Args:
+        tokens: the speaker's name words (from speaker_tokens).
+        mp_name: the MP's name from common/mps.csv.
+
+    Returns:
+        False for an empty speaker.
+    """
     if not tokens:
         return False
     for given, sk in _surname_splits(mp_name):
@@ -87,11 +142,22 @@ def surname_first_matches(tokens: list[str], mp_name: str) -> bool:
 
 
 def _is_exact(tokens: list[str], mp_name: str) -> bool:
+    """True when the speaker wrote the MP's whole name with no initials, which makes the link `exact`."""
     return all(len(key(t)) > 1 for t in tokens) and key("".join(tokens)) == key("".join(_words(mp_name)))
 
 
 class Linker:
+    """Links the speakers of one sitting at a time to MPs, using lookup tables built once from the MP list."""
+
     def __init__(self, mps: list[MP]):
+        """Index the MPs by every possible surname, by first word and by middle words.
+
+        The tables make a lookup cheap: only MPs whose surname matches the speaker's last word are
+        checked, not all 1,563 rows.
+
+        Args:
+            mps: the rows of common/mps.csv (one per MP per Parliament).
+        """
         self.by_surname: dict[str, list[MP]] = {}
         self.by_first: dict[str, list[MP]] = {}
         self.by_middle: dict[str, list[MP]] = {}
@@ -106,10 +172,26 @@ class Linker:
             self.by_first.setdefault(key(_words(m.name)[0]), []).append(m)
 
     def candidates(self, tokens: list[str], day: str) -> dict[str, MP]:
+        """The MPs sitting on `day` whose name fits the speaker.
+
+        Steps:
+          1. MPs with this surname, sitting that day, whose given names fit (name_matches).
+          2. Only if none fit: MPs whose first word is this word, for Wikipedia rows that put the
+             surname first. Skipped when a sitting MP has the word as a middle name, because then
+             "Mr George" could mean Samuel George Nartey (the bug found in eval/results/d-corpus-linking/).
+
+        Args:
+            tokens: the speaker's name words.
+            day: the sitting's ISO date.
+
+        Returns:
+            {mp_id: MP}; empty, one or several.
+        """
         if not tokens:
             return {}
 
         def sitting(m):
+            """True when MP row m covers `day`."""
             return m.start_date <= day <= (m.end_date or "9999")  # no end date: still sitting
 
         k = key(tokens[-1])
@@ -125,7 +207,21 @@ class Linker:
         return found
 
     def link_sitting(self, day: str, speakers: list[str]) -> list[tuple[str | None, str]]:
-        """(mp_id, link_method) for each speaker of one sitting, in order."""
+        """(mp_id, link_method) for each speaker of one sitting, in order.
+
+        Steps:
+          1. Find the candidates of each distinct speaker string once (a sitting repeats names a lot).
+          2. Collect the MPs this sitting names unambiguously (exactly one candidate).
+          3. One candidate: link it, as `exact` or `parliament_list`. Several: link only if exactly one of
+             them was named unambiguously at this sitting (`same_day`). Otherwise (None, "unknown").
+
+        Args:
+            day: the sitting's ISO date.
+            speakers: the raw speaker strings, in order.
+
+        Returns:
+            One (mp_id or None, method) per speaker, same order.
+        """
         cache = {}
         for s in speakers:
             if s not in cache:

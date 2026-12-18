@@ -5,6 +5,17 @@
 The PDFs are downloaded by hand (parliament.gh's robots.txt disallows /epanel/, decision 0005; the list is
 data/hansard/links.csv). Needs poppler's `pdftotext` (brew install poppler / apt install poppler-utils).
 Never commit the PDFs or the table: they stay in git-ignored data/.
+
+Reads:
+    - data/hansard/pdfs/<date>.pdf, one per sitting (214 sittings, 3 Sep 2024 to 26 Nov 2026), turned into
+      text by `pdftotext`, which reads the two columns in order;
+    - common/mps.csv, for the speaker linker.
+Writes:
+    - data/utterances_hansard.csv, in the same columns as the corpus table (decision 0003): 56,135 speeches,
+      about 33 s on a laptop (eval/results/d-hansard/run.md).
+
+Place in the pipeline: it extends data/utterances_corpus.csv (build_corpus.py, which ends in July 2024)
+to the present (decision 0015). pipeline/retrieval/bm25.py indexes both tables together.
 """
 
 import csv
@@ -31,7 +42,20 @@ TIME = re.compile(r"\d{1,2}[.:]\d{2} ?[ap]\.? ?m\.?")
 
 
 def _heading(lines: list[str], i: int) -> tuple[str, str, int] | None:
-    """(speaker, rest of the line after the colon, last line used) if a heading starts at line i."""
+    """(speaker, rest of the line after the colon, last line used) if a heading starts at line i.
+
+    A heading starts with a word from FIRST (a title or role) and ends at the first colon within 4
+    lines, because long role headings wrap. The text before the colon is only a heading if it looks like a
+    name: at most 150 characters and 16 words, no sentence punctuation, and every word outside brackets
+    capitalised or a small word like "of". That rule keeps "Mr Speaker, I said: ..." inside a speech.
+
+    Args:
+        lines: the sitting's lines, stripped.
+        i: the line to test.
+
+    Returns:
+        (speaker with spaces collapsed, text after the colon, index of the line with the colon), or None.
+    """
     if not lines[i].split() or lines[i].split()[0] not in FIRST:
         return None
     joined = ""
@@ -52,7 +76,22 @@ def _heading(lines: list[str], i: int) -> tuple[str, str, int] | None:
 
 
 def speeches(text: str) -> list[tuple[str, str]]:
-    """(speaker heading, speech) in order. Text before the first heading (contents, front matter) is dropped."""
+    """(speaker heading, speech) in order. Text before the first heading (contents, front matter) is dropped.
+
+    Steps:
+      1. Walk the lines. A heading starts a new speech; any text after its colon is the speech's first line.
+      2. Drop page furniture: the running header (a date line, then the section title under it, unless
+         that line ends like a sentence), blank lines, column numbers, times ("10.15 a.m."), and lines with
+         no lowercase letter (ALL-CAPS section titles).
+      3. Every other line joins the current speech. Words split by a line-end hyphen ("Afenyo-" /
+         "Markin") are joined back, and speeches left empty are dropped.
+
+    Args:
+        text: one sitting's text from pdftotext.
+
+    Returns:
+        (heading, speech text) pairs.
+    """
     lines = [ln.strip() for ln in text.splitlines()]
     out = []  # [speaker heading, [lines of the speech]]
     i = 0
@@ -87,7 +126,13 @@ def speeches(text: str) -> list[tuple[str, str]]:
 
 def who(heading: str) -> str:
     """The name the linker should see: the one in brackets after a role ("Minority Leader (Dr ...)").
-    The chair stays as it is, so it links as `unknown` like the corpus's "Speaker"."""
+    The chair stays as it is, so it links as `unknown` like the corpus's "Speaker".
+
+    A heading that starts with a personal title (PERSONAL: Mr, Dr, ...) already names the member, and a
+    Speaker or chair heading must stay `unknown`; both are returned whole. Otherwise the first bracket that
+    is not a party and seat (those hold a long dash between the two) or "(MP)" is the name; with no such
+    bracket the heading is returned as it is.
+    """
     role = heading.split("(")[0]
     if role.split() and role.split()[0] in PERSONAL or re.search(r"speaker|chair", role, re.I):
         return heading  # a named member ("Dr X (NPP — Walewale)"): the linker drops the brackets itself
@@ -98,7 +143,19 @@ def who(heading: str) -> str:
 
 
 def build(sittings: dict[str, str], out: Path, mps: list[MP]) -> int:
-    """sittings: ISO date -> the sitting's text."""
+    """Split each sitting into speeches, link the speakers, and write the utterance table.
+
+    The utt_id is "hansard_pdf:<date>:<number in the sitting>" and the source_ref "<date>.pdf#<number>",
+    so a quote can be traced back to its PDF.
+
+    Args:
+        sittings: ISO date -> the sitting's text.
+        out: where to write the table; its folder is made if needed.
+        mps: the MP list.
+
+    Returns:
+        The number of utterances written.
+    """
     linker = Linker(mps)
     n = 0
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -116,6 +173,7 @@ def build(sittings: dict[str, str], out: Path, mps: list[MP]) -> int:
 
 
 def main() -> None:
+    """Run pdftotext on every PDF in data/hansard/pdfs/ and build data/utterances_hansard.csv."""
     sittings = {}  # date -> the sitting's text
     for p in sorted(PDFS.glob("*.pdf")):
         sittings[p.stem] = subprocess.run(["pdftotext", str(p), "-"], capture_output=True, text=True, check=True).stdout
