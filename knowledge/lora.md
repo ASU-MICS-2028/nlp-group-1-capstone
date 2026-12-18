@@ -16,6 +16,6 @@ Freeze a weight matrix **W** (K×D) and learn a low-rank update **A** (K×R) × 
 - **Adapters can be swapped:** keep one frozen base model plus small adapters per task or domain.
 - **We used it before:** Prosit 1 fine-tuned Qwen2.5-0.5B and SmolLM2-135M with LoRA, DoRA and full fine-tuning on health and agriculture text ([[prosit-1]]).
 
-**For the final project:** slot M fine-tunes a small memory model with LoRA on Kaggle (MeMo), and slot C may fine-tune DeBERTa for stance.
+**For the final project:** slot M fine-tunes a small memory model with LoRA (MeMo; it ran on a Modal L4), and slot C may fine-tune DeBERTa for stance.
 
 Related: [[encoder-decoder]]

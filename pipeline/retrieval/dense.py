@@ -13,7 +13,7 @@ mean similar things, even with different words. The models are BAAI's bge-small 
 
 Place in the pipeline: only the #8 comparison uses it (pipeline/retrieval/dense_kaggle.py, results in
 eval/results/r-retrieval/). The app does not: decision 0012 chose stemmed BM25 and a reranker, because a
-0.5 to 1 GB vector index on the 4 GB server, and embedding the corpus again on every rebuild, were not worth
+0.5 to 1 GB vector index on what was then a 4 GB server (8 GB since decision 0015), and embedding the corpus again on every rebuild, were not worth
 0.04 nDCG@10.
 """
 

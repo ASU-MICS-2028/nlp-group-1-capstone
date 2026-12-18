@@ -8,7 +8,7 @@ description: Use when a team member starts work on a GitHub issue (e.g. "start #
 Explain each step to your member as you do it.
 
 1. **Find the issue.** If they gave no number, run `gh issue list --assignee <their login>` (logins are in `knowledge/team.md`) and ask which one. Read it with `gh issue view N`. If it is not assigned to them, stop and say so.
-2. **Is it unblocked?** Read its "Blocked by". For each `#M`, check that `gh issue view M` is closed, or that what they can start now is clear (for example, "build on `samples/` now, switch to the full data once #6 lands"). Otherwise stop and name what it is waiting on.
+2. **Is it unblocked?** Read its "Blocked by". For each `#M`, check that `gh issue view M` is closed, or that what they can start now is clear (for example, "build on the Drive copy of `data/` now, switch to the rebuilt data once #6 lands"). Otherwise stop and name what it is waiting on.
 3. **Read before building:**
    - `knowledge/README.md`: the notes that touch this issue (and `knowledge/sources/final-project-brief.md` if they have not read it);
    - `docs/decisions/README.md`: every decision that touches it, always including 0003 (the day-1 contract);

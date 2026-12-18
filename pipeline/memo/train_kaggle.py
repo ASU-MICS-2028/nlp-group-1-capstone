@@ -1,5 +1,6 @@
 """Train MeMo's memory model on a Kaggle T4 (issue #11): Qwen2.5-1.5B-Instruct + LoRA on the synthetic QA, then a
-memorisation probe. Never run it on a laptop (decision 0006).
+memorisation probe. Never run it on a laptop (decision 0006). The recorded runs used a Modal L4 through
+deploy/modal_gpu.py instead of Kaggle (eval/results/m-memo/run.md).
 
 In a Kaggle notebook (GPU T4, internet on, qa.jsonl attached as a PRIVATE dataset):
     !git clone -b 11-memo https://github.com/ASU-MICS-2028/nlp-group-1-capstone repo

@@ -29,3 +29,7 @@ Slot C (stance and topics over time, #14–#16, Eric) had no work pushed by 9 De
 - Each answer costs about US$0.001 more (8 Haiku calls), under the US$2 daily cap; a failed call drops only that speech's label.
 - The topic chart is a rough picture, not a measurement; the report must say so.
 - No person-labelled stance set exists; the numbers are agreement with Opus.
+
+## Later (notes added 18 Dec 2026, #142; the decision above stands as written)
+
+- The shipped stance prompt is v3 (11 Dec: the date, the government, the speaker and their party). On Opus labels made with it, Haiku scores macro-F1 0.818 and zero-shot DeBERTa NLI 0.523 (`eval/results/c-stance/scores.json`); the 0.79 and 0.52 above are the first prompt's.

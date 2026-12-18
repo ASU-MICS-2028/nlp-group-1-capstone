@@ -52,3 +52,8 @@ Prosit 3's shared first task blocked everyone for 6 days. Here, every stage must
 - **The MP list has 275 rows, not 276.** Wikipedia's table lists no MP for **Akwatia**: the page says a by-election was held on 2 September 2025 after the MP's death, but the main table was not updated. The page also says **Tamale Central** has been vacant since the MP's death on 6 August 2025, yet its MP is still listed with no end date. Both are fixed by hand in issue #17 (slot A), not by padding the list. *Update, issue #17:* both seats are now fixed from the page's by-election section (Akwatia: Bernard Baidoo from 2025-09-02; Tamale Central: Alidu Mahama Seidu from 2025-09-30), along with Ayawaso East (Baba Jamal from 2026-03-03). The list now covers the 4th to 9th Parliaments.
 - Any change to these formats needs a new decision that supersedes this one.
 - Becomes **Accepted** when all five members have replied "ok" on issue #3.
+
+## Later (notes added 18 Dec 2026, #142; the decision above stands as written)
+
+- `samples/utterances_sample.csv` was never committed; members built on the full data from D's scripts (or the team Drive) instead.
+- BERTopic was never tried: topics come from embedding similarity to `common/topics.csv` (decision 0013).
