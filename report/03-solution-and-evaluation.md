@@ -24,7 +24,7 @@ The retrieval test set (`r-question-set`) has **103 questions** about 26 MPs, co
 
 ## 3.3 Results
 
-**Linking** (`d-corpus-linking`, `d-hansard`, `d-link-check`; write-up in `j-jev-check`). 83.0% of named-member speeches in the corpus and 88.9% in the Daily Reports link to an MP; all 97 judgeable links in a random 100 name the right MP.
+**Linking** (`d-corpus-linking`, `d-hansard`, `d-link-check`, `j-jev-check`). 83.0% of named-member speeches in the corpus and 88.9% in the Daily Reports link to an MP; all 97 judgeable links in a random 100 name the right MP.
 
 **Place → MP** (`a-find-mp-gazetteer`, 48 places with sourced labels). The right seat is in the list for 81.2% of places, up from 62.5% with seat names alone; the list is exactly right for 52.1%, because old Accra and Kumasi neighbourhoods return every seat of the old district.
 
@@ -39,7 +39,7 @@ The retrieval test set (`r-question-set`) has **103 questions** about 26 MPs, co
 | **BM25 + stemming → MiniLM reranker (the app)** | **0.597** | 0.314 |
 | Hybrid → MiniLM reranker | 0.641 | 0.346 |
 
-The reranker beats stemmed BM25 on 71 questions and loses on 16 (sign test, p = 2×10⁻⁹). Hybrid with the reranker is best (p = 0.0009) but needs a 0.5–1 GB vector index on what was then a 4 GB server (8 GB since decision 0015), so the app reranks stemmed BM25 (decision 0012). 
+The reranker beats stemmed BM25 on 71 questions and loses on 16 (sign test, p = 2×10⁻⁹). Hybrid with the reranker is best (p = 0.0009) but needs a 0.5–1 GB vector index on what was then a 4 GB server, so the app reranks stemmed BM25 (decision 0012). 
 
 **Cited answers** (`g-cited-answers`, `j-jev-check`, 13 questions). All 63 claims cite a speech the writer was given; a person judged 61 of 63 supported and 2 partly supported. All 3 off-topic questions were refused. The live Jev check dropped none of the 63 claims against their own speeches, 62 against speeches from other questions and 60 against other speeches on the same question.
 
@@ -69,7 +69,7 @@ At this scale MeMo invents fluently and answered both questions that have no ans
 
 Two dedicated translators do worse: GhanaNLP's Khaya gets 0.30 and Meta's open NLLB-200 0.40 (600M; 0.37 at 3.3B). Both lose the local word the search needs ("dumsor" became "the drummer" in Khaya, "galamsey" became "pollution" in NLLB). This tests only turning a short question into search words. A native speaker rated all 60 Haiku and Opus answers 5 of 5, so ratings do not separate them.
 
-**A small stance model (c-distil, the same 120 speeches).** We trained DeBERTa-v3-base on 1,980 speeches labelled by Haiku. It reaches macro-F1 0.697, below Haiku's 0.818 but well above zero-shot NLI (0.523), with no API cost; the speech alone gives 0.677. The app keeps Haiku; the small model could serve as an offline fallback but is not wired in.
+**A small stance model (c-distil, the same 120 speeches).** We trained DeBERTa-v3-base on 1,980 speeches labelled by Haiku. It reaches macro-F1 0.697, below Haiku's 0.818 but well above zero-shot NLI (0.523), with no API cost; the speech alone gives 0.677. The app keeps Haiku; the small model could be an offline fallback (not yet wired in).
 
 **Fairness audit (f-fairness, 8th and 9th Parliaments).** We added each MP's gender from Wikidata (9th Parliament: 41 women, 214 men, 23 unknown) and counted linked speeches per MP. In the 9th Parliament the median woman MP has 12 linked speeches against 20 for men, and the median NDC MP 11 against 42 for the NPP. Most of this is how often MPs speak, not the linker, which links 0.971 of women's speeches and 0.951 of men's. Linking was weakest in the north in the 8th Parliament (0.83 to 0.85).
 
@@ -77,7 +77,7 @@ Two dedicated translators do worse: GhanaNLP's Khaya gets 0.30 and Meta's open N
 
 ## 3.4 Cost and engineering
 
-The project spent about US$43 of its US$100 Claude budget, under US$1 of Jev and about US$7 of GPU time on Modal. The code has 209 tests, 19 decision records and a change record for each piece of work saying who did the work and how AI was used.
+The project spent about US$43 of its US$100 Claude budget, under US$1 of Jev and about US$7 of GPU time on Modal. The code has 209 tests, 19 decision records and a change record for each piece of work.
 
 ## 3.5 Limits
 
