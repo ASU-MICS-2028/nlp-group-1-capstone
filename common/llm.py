@@ -45,8 +45,13 @@ def client() -> anthropic.Anthropic:
 
 def cost_usd(usage, model: str = MODEL) -> float:
     p = PRICE_PER_MTOK[model]
-    searches = getattr(getattr(usage, "server_tool_use", None), "web_search_requests", 0) or 0
+    tool_use = getattr(usage, "server_tool_use", None)  # only there when the call used a server tool
+    searches = getattr(tool_use, "web_search_requests", 0) or 0
     return (usage.input_tokens * p["input"] + usage.output_tokens * p["output"]) / 1e6 + searches * PRICE_PER_SEARCH
+
+
+def _today() -> str:
+    return date.today().isoformat()
 
 
 class SpendCapReached(RuntimeError):
@@ -61,9 +66,14 @@ class DailyCapped:
     starts even without a key.
     """
 
-    def __init__(self, make_client, cap_usd: float, ledger: Path, today=lambda: date.today().isoformat()):
-        self.make_client, self.cap, self.ledger, self.today = make_client, cap_usd, Path(ledger), today
-        self.inner, self.lock, self.messages = None, threading.Lock(), self
+    def __init__(self, make_client, cap_usd: float, ledger: Path, today=_today):
+        self.make_client = make_client
+        self.cap = cap_usd
+        self.ledger = Path(ledger)
+        self.today = today  # a function giving today's date; tests pass their own
+        self.inner = None  # the real client, built on first use
+        self.lock = threading.Lock()  # one ledger update at a time (the app answers from several threads)
+        self.messages = self  # so callers can write capped.messages.create(...) as with the real client
 
     def _spent(self) -> dict:
         return json.loads(self.ledger.read_text()) if self.ledger.exists() else {}
@@ -72,11 +82,15 @@ class DailyCapped:
         with self.lock:
             if self._spent().get(self.today(), 0.0) >= self.cap:
                 raise SpendCapReached()
-            self.inner = self.inner or self.make_client()
+            if not self.inner:
+                self.inner = self.make_client()
         r = self.inner.messages.create(**kw)
         with self.lock:
             spent = self._spent()
-            spent[self.today()] = spent.get(self.today(), 0.0) + cost_usd(r.usage, kw.get("model") if kw.get("model") in PRICE_PER_MTOK else MODEL)
+            model = kw.get("model")
+            if model not in PRICE_PER_MTOK:
+                model = MODEL  # a model with no price is counted at Opus prices
+            spent[self.today()] = spent.get(self.today(), 0.0) + cost_usd(r.usage, model)
             self.ledger.parent.mkdir(parents=True, exist_ok=True)
             self.ledger.write_text(json.dumps(spent, indent=1))
         return r
