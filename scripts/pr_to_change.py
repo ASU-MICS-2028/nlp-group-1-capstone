@@ -19,8 +19,11 @@ KEPT = ["What changed", "Who did it", "AI use", "Produced"]
 
 def sections(body: str) -> dict[str, str]:
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
-    parts = re.split(r"^## +(.+?)\s*$", body, flags=re.M)
-    return {parts[i].strip(): parts[i + 1].strip() for i in range(1, len(parts) - 1, 2)}
+    parts = re.split(r"^## +(.+?)\s*$", body, flags=re.M)  # [text before, heading 1, text 1, heading 2, text 2, ...]
+    found = {}
+    for i in range(1, len(parts) - 1, 2):
+        found[parts[i].strip()] = parts[i + 1].strip()
+    return found
 
 
 def change_file(pr: dict) -> tuple[str, str]:
@@ -33,20 +36,23 @@ def change_file(pr: dict) -> tuple[str, str]:
             raise ValueError(f'the PR body\'s "{name}" section is empty; fill it in (never guess who did what)')
     owner = found["Who did it"].splitlines()[0].strip()
     ai_use = found["AI use"].splitlines()[0].strip().removeprefix("- ").strip()
-    quote = lambda s: s.replace('"', "'")
+    ai_use = ai_use.replace('"', "'")  # a double quote would break the frontmatter line
     head = [
         "---",
         f"title: {pr['title']}",
         f"owner: {owner}",
         f'issue: "#{closes.group(1)}"',
         f'pr: "#{pr["number"]}"',
-        f"ai-use: {quote(ai_use)}",
+        f"ai-use: {ai_use}",
         "---",
         "",
         f"# {pr['title']}",
         "",
     ]
-    body = [f"## {name}\n\n{found[name]}\n" for name in KEPT if found.get(name)]
+    body = []
+    for name in KEPT:
+        if found.get(name):  # leave out empty sections, e.g. no "Produced"
+            body.append(f"## {name}\n\n{found[name]}\n")
     branch = pr["headRefName"]
     if not re.fullmatch(r"\d+-[a-z0-9-]+", branch):  # e.g. patch-1, or a fork's main: name it <issue#>-<title slug>
         branch = f"{closes.group(1)}-" + re.sub(r"[^a-z0-9]+", "-", pr["title"].lower()).strip("-")[:50].rstrip("-")
