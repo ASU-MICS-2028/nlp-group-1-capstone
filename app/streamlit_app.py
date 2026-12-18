@@ -103,12 +103,22 @@ if top:
         st.caption(t("Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, so read this as a rough picture."))
 STATUS = {"done": "✅ " + t("reported done"), "in_progress": "🚧 " + t("reported in progress"), "not_done": "⛔ " + t("reported not done"),
           "repeated": "🔁 " + t("promised again"), "unclear": "❔ " + t("unclear")}
-if pledges:
-    with st.expander(t("Promises {name} made in Parliament ({n})").format(name=first, n=len(pledges))):
-        st.caption(t("Found by AI in the speeches and checked against later speeches and the news. We show the evidence; we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news does not mean nothing happened."))
-        for n, p in enumerate(pledges[:15]):
-            who = "" if p["promiser"] == "mp" else " " + t("(for the government)")
+
+
+@st.dialog(t("Promises {name} made in Parliament ({n})").format(name=first, n=len(pledges)), width="large")
+def promise_list():
+    """All the MP's promises, each with what the record says since. Evidence only, never a verdict (decision 0010)."""
+    st.caption(t("Found by AI in the speeches and checked against later speeches and the news. We show the evidence; we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news does not mean nothing happened."))
+    latest = [p["followups"][-1]["label"] if p["followups"] else None for p in pledges]
+    tally = {k: latest.count(k) for k in STATUS if latest.count(k)}
+    st.markdown(" · ".join(f"{STATUS[k]} {n}" for k, n in tally.items())
+                + (f" · ➖ {t('no later mention found')} {latest.count(None)}" if None in latest else ""))
+    for n, p in enumerate(pledges):
+        who = "" if p["promiser"] == "mp" else " " + t("(for the government)")
+        last = STATUS[latest[n]] if latest[n] else "➖ " + t("no later mention found")
+        with st.container(border=True):
             st.markdown(f"**{p['date'][:4]}: {p['what']}**{who}")
+            st.markdown(f"{t('Latest on record:')} {last}")
             st.caption(f"“{p['sentence']}”")
             for f in p["followups"]:
                 u = svc.utts.get(f["utt_id"])
@@ -125,6 +135,10 @@ if pledges:
                 for i in news["items"]:
                     st.markdown(f"  - {i['date']}: {STATUS[i['status']]}: [{i['what']}]({i['url']})")
 
+
+if pledges and st.button(t("See {name}'s promises and what happened ({n})").format(name=first, n=len(pledges)),
+                         icon=":material/fact_check:", type="primary", use_container_width=True):
+    promise_list()
 
 # 2. Ask
 theme.step(st, t("2 · What do you want to know?"))
