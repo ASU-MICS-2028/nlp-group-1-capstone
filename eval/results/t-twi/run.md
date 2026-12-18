@@ -2,7 +2,7 @@
 title: Twi questions and answers - search agreement and native-speaker ratings of three translators
 stage: T
 owner: Alice Kara-Acquah
-metric: "same top 3 / top-3 overlap (search): Opus 0.60 / 0.78, Haiku 0.27 / 0.48, Khaya 0.30 / 0.53, no translation 0.03 / 0.24; ratings meaning / fluency: both 5.0 / 5.0"
+metric: "same top 3 / top-3 overlap (search): Opus 0.60 / 0.78, Haiku 0.27 / 0.48, Khaya 0.30 / 0.53, NLLB-200 600M 0.40 / 0.59, NLLB-200 3.3B 0.37 / 0.53, no translation 0.03 / 0.24; ratings meaning / fluency: both 5.0 / 5.0"
 ai-use: Claude Code wrote the scripts and this page's method and copied Google Translate's Twi drafts into questions.csv unchanged; Alice corrected the Twi and rated the answers
 ---
 
@@ -26,11 +26,14 @@ ai-use: Claude Code wrote the scripts and this page's method and copied Google T
 | Claude Haiku 5.5 | 0.27 | 0.48 | 0 |
 | **Claude Opus 5.5** | **0.60** | **0.78** | 0 |
 | GhanaNLP Khaya (re-run 18 Dec, web API) | 0.30 | 0.53 | 0 |
+| Meta NLLB-200 distilled 600M (18 Dec, Modal) | 0.40 | 0.59 | 0 |
+| Meta NLLB-200 3.3B (18 Dec, Modal) | 0.37 | 0.53 | 0 |
 
 - Translating is needed: the Twi as typed almost never finds the English question's speeches.
 - Opus keeps the meaning best on every kind of question (overlap: plain 0.79, place name 0.67, loanword 0.85; Haiku 0.33, 0.57, 0.63).
 - Opus's only full miss, q090, turned "rent" into "rent arrears", which finds other speeches.
 - **Khaya, measured on 18 Dec 2026:** the 16 Dec key was refused (HTTP 401), so Joseph ran the same 30 Twi questions through Khaya's web API (`api.khaya.ai`, his free account) with `khaya_curl.sh`; the replies are in `khaya_raw.tsv` and were searched and scored by `khaya_web.py` (log `khaya_web.log`) without re-running Claude, so the other rows did not change. **Khaya gets 0.30 same top 3, half of Opus's 0.60** and about level with Haiku (0.27). Question by question, Opus found more of the right speeches 13 times and Khaya 3 times. Khaya's English is fluent but loses the subject or the topic word: "What have I said about unemployed youth?", "What has been said about the visit?", "What has my MP said about the drummer?". Khaya is still left out of the ratings.
+- **NLLB-200, measured on 18 Dec 2026 (#140):** Meta's open translation model, which lists Twi among its 200 languages and runs without the internet. `nllb_modal.py` translated the same 30 Twi questions (`twi_Latn` to `eng_Latn`, beam 4) on a Modal L4 GPU (log `nllb_modal.log`, raw replies `nllb-600m_raw.tsv`, `nllb-3.3b_raw.tsv`), and `khaya_web.py nllb-600m` / `nllb-3.3b` searched and scored them like Khaya (logs `nllb-600m.log`, `nllb-3.3b.log`). **The distilled 600M model gets 0.40 same top 3 and the 3.3B model 0.37**, both above Khaya (0.30) and Haiku (0.27) and below Opus (0.60). Question by question, Opus found more of the right speeches than NLLB-600M 11 times and less 2 times (17 ties, sign test p = 0.02); against NLLB-3.3B, 14 and 3 (p = 0.01). The larger model is no better on 30 questions. NLLB also loses local words: the 3.3B model turned "galamsey" into "pollution" and Bawku into "Bozrah", and the 600M model turned the fighting in Bawku into "the Battle of the Bulge". So Opus stays; NLLB-600M is the best free option we tested, small enough for a CPU, if the app ever needs to run without a paid API. GPU cost under US$0.10.
 - Cost: US$0.09 of Claude (this run; an earlier run stopped before any call because no Claude key was set).
 
 **Result (native-speaker ratings, 60 answers, `ratings.json`):**
