@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 
-from common.contracts import MP, Answer, Hit, Utterance, read_mps, read_utterances
+from common.contracts import MP, Answer, Hit, Utterance, read_mps
 from common.llm import MODEL, DailyCapped, SpendCapReached, client, env
 from pipeline.answer.twi import claude as claude_translator, to_english, to_twi
 
@@ -26,29 +26,48 @@ class Service:
     def __init__(self, mps: list[MP], utterances: dict[str, Utterance], search_fn, answer_fn=None,
                  promises: dict[str, list[dict]] | None = None, news_fn=None, stance_fn=None, verify_fn=None,
                  translate_fn=None):
-        self.mps, self.utts, self.search_fn, self.answer_fn = mps, utterances, search_fn, answer_fn
-        self.promises, self.news_fn, self.stance_fn, self.verify_fn = promises or {}, news_fn, stance_fn, verify_fn
+        self.mps = mps
+        self.utts = utterances
+        self.search_fn = search_fn
+        self.answer_fn = answer_fn
+        self.promises = promises or {}
+        self.news_fn = news_fn
+        self.stance_fn = stance_fn
+        self.verify_fn = verify_fn
         self.translate_fn = translate_fn  # Twi in and out (#81); None means English only
-        self.counts = Counter(u.mp_id for u in utterances.values() if u.mp_id)
+        self.counts = Counter()  # speeches per MP; unlinked speeches have no mp_id
+        for u in utterances.values():
+            if u.mp_id:
+                self.counts[u.mp_id] += 1
         self.last_date = max((u.sitting_date for u in utterances.values()), default="")
 
     def seat_mps(self, mp: MP) -> list[MP]:
         """Everyone who has held this seat since 2005, newest first, one row (their latest) per person."""
         latest: dict[str, MP] = {}
         for m in self.mps:
-            if _seat(m.constituency) == _seat(mp.constituency) and (m.mp_id not in latest or m.start_date > latest[m.mp_id].start_date):
-                latest[m.mp_id] = m
+            if _seat(m.constituency) != _seat(mp.constituency):
+                continue
+            if m.mp_id not in latest or m.start_date > latest[m.mp_id].start_date:
+                latest[m.mp_id] = m  # keep the person's latest term
         return sorted(latest.values(), key=lambda m: m.start_date, reverse=True)
 
     def since(self, mp: MP) -> str:
         """First start_date of this person on this seat (build_mps.py gives one mp_id per person, issue #103)."""
-        return min(m.start_date for m in self.mps if m.mp_id == mp.mp_id and _seat(m.constituency) == _seat(mp.constituency))
+        starts = []
+        for m in self.mps:
+            if m.mp_id == mp.mp_id and _seat(m.constituency) == _seat(mp.constituency):
+                starts.append(m.start_date)
+        return min(starts)
 
     def speech_count(self, mp_id: str) -> int:
         return self.counts.get(mp_id, 0)
 
     def speeches(self, mp_id: str, question: str, k: int = 10) -> list[tuple[Hit, Utterance]]:
-        return [(h, self.utts[h.utt_id]) for h in self.search_fn(question, mp_id=mp_id, k=k) if h.utt_id in self.utts]
+        found = []
+        for h in self.search_fn(question, mp_id=mp_id, k=k):
+            if h.utt_id in self.utts:  # skip a hit whose speech is not loaded
+                found.append((h, self.utts[h.utt_id]))
+        return found
 
     def cited_answer(self, question: str, found: list[tuple[Hit, Utterance]]) -> tuple[Answer | None, str]:
         """(answer, note for the reader). Never raises: the speeches are still worth showing without a summary."""
@@ -104,7 +123,10 @@ class Service:
 
     def party(self, mp_id: str, date: str) -> str | None:
         """The MP's party on that date (some MPs changed party between parliaments)."""
-        return next((m.party for m in self.mps if m.mp_id == mp_id and m.start_date <= date <= (m.end_date or "9999")), None)
+        for m in self.mps:
+            if m.mp_id == mp_id and m.start_date <= date <= (m.end_date or "9999"):  # no end_date: still sitting
+                return m.party
+        return None
 
     def stances(self, question: str, found: list[tuple[Hit, Utterance]]) -> dict[str, tuple[str, float]]:
         """Stance of each speech toward the government on the question (decision 0013); a failed one is left out."""
@@ -118,8 +140,13 @@ class Service:
             except Exception:  # the cap, a timeout: the speech is still shown, just without a label
                 return u.utt_id, None
 
-        with ThreadPoolExecutor(8) as pool:
-            return {k: v for k, v in pool.map(one, [u for _, u in found]) if v}
+        speeches = [u for _, u in found]
+        labels = {}
+        with ThreadPoolExecutor(8) as pool:  # 8 speeches at a time; map gives the results back in order
+            for utt_id, label in pool.map(one, speeches):
+                if label:  # a failed speech is left out
+                    labels[utt_id] = label
+        return labels
 
     def news(self, pledge: dict) -> tuple[dict | None, str]:
         """(saved or fresh news check, note for the reader). Never raises, like cited_answer."""
@@ -143,11 +170,16 @@ def load_promises(*folders: Path) -> dict[str, list[dict]]:
             continue
         later: dict[str, list[dict]] = {}
         if (folder / "followups.jsonl").exists():
-            for f in map(json.loads, open(folder / "followups.jsonl")):
-                later.setdefault(f["pledge_id"], []).append(f)
-        for p in map(json.loads, open(folder / "pledges.jsonl")):
-            p["followups"] = sorted(later.get(p["pledge_id"], []), key=lambda f: f["utt_id"].split(":")[1])
-            out.setdefault(p["mp_id"], []).append(p)
+            with open(folder / "followups.jsonl") as lines:
+                for line in lines:
+                    f = json.loads(line)
+                    later.setdefault(f["pledge_id"], []).append(f)
+        with open(folder / "pledges.jsonl") as lines:
+            for line in lines:
+                p = json.loads(line)
+                # later mentions in date order (the date is the middle part of the utt_id)
+                p["followups"] = sorted(later.get(p["pledge_id"], []), key=lambda f: f["utt_id"].split(":")[1])
+                out.setdefault(p["mp_id"], []).append(p)
     return {mp: sorted(ps, key=lambda p: p["date"], reverse=True) for mp, ps in out.items()}
 
 
@@ -183,4 +215,8 @@ def _jev_verify(verify, utts, TypeSafeClient, model):
     if not key:
         return None
     jev = TypeSafeClient(model=model, api_key=key, timeout=30.0)
-    return lambda question, ans: verify(question, ans, utts, jev)
+
+    def verify_fn(question, ans):
+        return verify(question, ans, utts, jev)
+
+    return verify_fn
