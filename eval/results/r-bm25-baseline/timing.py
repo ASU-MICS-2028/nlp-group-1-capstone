@@ -1,4 +1,16 @@
-"""Build the BM25 index and time it and a fixed set of queries. Output: scores.json."""
+"""Build the BM25 index and time it and a fixed set of queries. Output: scores.json.
+
+Issue #34. Measures speed only; search quality is measured in r-retrieval.
+
+Run (from the repo root; the run used /usr/bin/time -l, saved in build.log, for peak memory):
+
+    PYTHONPATH=. uv run python eval/results/r-bm25-baseline/timing.py > eval/results/r-bm25-baseline/scores.json
+
+Reads: data/utterances_corpus.csv (bm25.TABLES[0]; when this ran the module had only that one table, as
+bm25.TABLE). A re-run today indexes the Daily Reports too, so its counts and times would be higher. Writes: the BM25 index, through pipeline.retrieval.bm25.build,
+and scores.json (to stdout): speeches indexed, build and load seconds, the median query time over the six
+queries, and each query's time and top 3 hits. Three queries are filtered to one MP.
+"""
 import json, time
 from pipeline.retrieval import bm25
 from common.contracts import read_utterances
@@ -6,7 +18,7 @@ t = time.perf_counter(); n = bm25.build(); build_s = time.perf_counter() - t
 t = time.perf_counter(); eng = bm25.BM25Search(); load_s = time.perf_counter() - t
 QUERIES = [("roads", None), ("galamsey illegal mining", None), ("free senior high school", None),
            ("roads in Tamale", "haruna-iddrisu"), ("cedi depreciation", "kwaku-agyemang-kwarteng"), ("teachers allowance", "osei-kyei-mensah-bonsu")]
-texts = {u.utt_id: u for u in read_utterances(bm25.TABLE)}
+texts = {u.utt_id: u for u in read_utterances(bm25.TABLES[0])}
 runs = []
 for q, mp in QUERIES:
     t = time.perf_counter(); hits = eng.search(q, mp, k=5); ms = (time.perf_counter() - t) * 1000

@@ -4,7 +4,7 @@
 
 Reads common/mps.csv (with gender from gender.py), data/utterances_*.csv (not in git), the saved app ranking
 eval/results/r-retrieval/rankings/rerank_minilm_bm25_stem.csv with eval/questions.csv, and the saved find-MP
-results in eval/results/a-find-mp-verified/scores.json. Nothing is re-run; no model is loaded.
+results in eval/results/a-find-mp-gazetteer/scores.json. Nothing is re-run; no model is loaded.
 
 Per MP term (one mps.csv row of parliament 8 or 9), counting only sittings inside the term:
 - speeches: utterances linked to the MP.
@@ -14,6 +14,10 @@ Per MP term (one mps.csv row of parliament 8 or 9), counting only sittings insid
 - zero: the MP has no linked speech at all in the term.
 The corpus ends on 2024-07-30 and the Daily Reports start on 2024-09-03, so the 8th Parliament's last months
 (Aug 2024 to Jan 2025) are missing for everyone.
+
+Writes: scores.json (to stdout) with four parts: coverage per group (region, party, gender, and for the
+9th Parliament returning or first-term MPs), the app's search nDCG@10 per group, find-MP results per
+region, and the list of MP terms with no linked speech. run.md's tables come from it. Run gender.py first.
 """
 
 import csv
@@ -34,6 +38,7 @@ GROUPS = ("region", "party", "gender", "returning")
 
 
 def terms():
+    """Read the 8th and 9th Parliament rows of common/mps.csv, adding `end` (open terms run to 9999-12-31) and a lowercase `surname` (last name word, letters only)."""
     rows = [r for r in csv.DictReader(open(ROOT / "common/mps.csv", encoding="utf-8")) if r["parliament"] in ("8", "9")]
     for r in rows:
         r["end"] = r["end_date"] or "9999-12-31"
@@ -42,6 +47,18 @@ def terms():
 
 
 def count(rows):
+    """Add `speeches` and `maybe_missed` to each MP term, from both utterance tables.
+
+    Steps:
+      1. Find the surnames that only one MP of a parliament has anywhere in their name, and that have
+         4 letters or more; shorter or shared words would catch too many other speakers.
+      2. For each linked utterance, count it for the MP's term that holds its sitting date.
+      3. For each unlinked utterance, count it as maybe missed for any MP whose unique surname is a word
+         of the printed speaker and whose term holds the date.
+
+    Args:
+        rows: MP terms from terms(); changed in place.
+    """
     csv.field_size_limit(sys.maxsize)
     by_id = defaultdict(list)
     for r in rows:
@@ -70,6 +87,17 @@ def count(rows):
 
 
 def summarise(rows):
+    """Coverage per group and parliament: MPs, median and mean speeches, MPs with none, and linked_share.
+
+    The median is the headline number because a few MPs (ministers, leaders) speak far more than the rest
+    and would pull a mean up. linked_share uses max(1, ...) so a group with no speeches does not divide by 0.
+
+    Args:
+        rows: MP terms after count().
+
+    Returns:
+        {group: {parliament: {value: stats}}}; a missing value counts as "unknown".
+    """
     out = {}
     for g in GROUPS:
         out[g] = {}
@@ -91,6 +119,18 @@ def summarise(rows):
 
 
 def search_by_group(rows):
+    """nDCG@10 of the app's saved search ranking, averaged per group of the MP each question is about.
+
+    Each MP is grouped by their latest term, so a returning MP counts once. Only questions with at least
+    one relevant speech and an MP in the 8th or 9th Parliament count. nDCG@10 is r-retrieval/score.py's
+    ndcg_at_k, loaded from its file, so it is the same number the retrieval run reports.
+
+    Args:
+        rows: MP terms from terms(), with `returning` set.
+
+    Returns:
+        {"questions": n, group: {value: {"questions": n, "ndcg10": mean}}}.
+    """
     latest = {}
     for r in sorted(rows, key=lambda r: r["parliament"]):
         latest[r["mp_id"]] = r
@@ -114,11 +154,16 @@ def search_by_group(rows):
 
 
 def find_mp_by_region():
+    """Count find-MP results (rows, exact, hit, wrong) per region, from the saved a-find-mp-gazetteer/scores.json.
+
+    A place's region is the region of its first expected seat, as today's mps.csv gives it; places with no
+    expected seat form their own group.
+    """
     region = {}  # today's regions: later parliaments overwrite earlier ones
     for r in sorted(csv.DictReader(open(ROOT / "common/mps.csv", encoding="utf-8")), key=lambda r: int(r["parliament"])):
         region[re.sub(r"[^a-z]", "", r["constituency"].lower())] = r["region"]
     groups = defaultdict(list)
-    for row in json.load(open(ROOT / "eval/results/a-find-mp-verified/scores.json"))["per_row"]:
+    for row in json.load(open(ROOT / "eval/results/a-find-mp-gazetteer/scores.json"))["per_row"]:
         seats = [s for s in row["expected"].split(";") if s]
         reg = region.get(re.sub(r"[^a-z]", "", seats[0].lower()), "unknown") if seats else "no seat expected"
         groups[reg].append(row)
@@ -127,6 +172,7 @@ def find_mp_by_region():
 
 
 def main():
+    """Count, mark returning MPs, and print every table as one JSON document."""
     rows = terms()
     count(rows)
     in_8 = {r["mp_id"] for r in rows if r["parliament"] == "8"}

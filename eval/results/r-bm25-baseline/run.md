@@ -2,7 +2,7 @@
 title: BM25 baseline search over the corpus table (speed and sample results)
 stage: R
 owner: Joseph Etse
-metric: "326,637 speeches indexed in 21 s; median query 0.6 ms (quality not measured yet)"
+metric: "326,637 speeches indexed in 21 s; median query 0.6 ms (quality measured later in ../r-retrieval/: nDCG@10 0.426)"
 ---
 
 # BM25 baseline: speed and sample results

@@ -2,6 +2,11 @@
     python repo/eval/results/c-stance/nli_modal.py --table /vol/in/utterances_corpus.csv --out /vol/c-run/nli.csv
 
 Each label is a hypothesis; the model picks the one the speech most entails. Writes pair_id, stance, confidence.
+
+It ran inside the c-run GPU job started by deploy/modal_gpu.py (see ../c-topics/run.md), on an L4.
+Reads: pairs.csv here and the --table speeches. Only the first 350 words go in, because the model reads
+at most 512 tokens. The hypotheses never mention the date, so this method cannot tell which government is meant.
+Writes: --out, copied back here as nli.csv, which score.py and ../c-distil/gaps.py read.
 """
 
 import argparse

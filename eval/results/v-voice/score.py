@@ -11,6 +11,10 @@ The clips folder holds v01.wav ... v30.wav (16 kHz mono 16-bit; convert a phone 
 `afconvert -f WAVE -d LEI16@16000 -c 1 in.m4a v01.wav`). The audio stays in the team Drive, never in git.
 Writes predictions.csv (clip, model, seconds, hypothesis) and scores.json here: WER, and name accuracy (did the MP
 or constituency name said come out right? a wrong name sends the search to the wrong MP).
+
+Reads: references.csv here (clip_id, text, name_said, ...) and the clips. Both models go through
+app.voice.transcribe, the app's own reading and decoding, so the result is what the app would hear.
+The --out form wrote the server/ and speed/ folders (run.md lists each run). topics.py reads predictions.csv next.
 """
 
 import csv
@@ -27,10 +31,17 @@ HERE = Path(__file__).parent
 
 
 def words(text: str) -> list[str]:
+    """Lowercase, split hyphens, drop everything but letters, digits and apostrophes, and split into words."""
     return re.sub(r"[^a-z0-9' ]", " ", text.lower().replace("-", " ")).split()
 
 
 def edits(ref: list[str], hyp: list[str]) -> int:
+    """Word-level edit distance (substitutions, deletions, insertions) between reference and hypothesis.
+
+    A plain dynamic programme with one row kept, so no extra library is needed. WER is the sum of these
+    over all clips divided by the total reference words (corpus-level, so a short clip does not weigh as
+    much as a long one).
+    """
     row = list(range(len(hyp) + 1))
     for i, r in enumerate(ref, 1):
         prev, row[0] = row[0], i
@@ -40,10 +51,21 @@ def edits(ref: list[str], hyp: list[str]) -> int:
 
 
 def name_ok(name: str, hyp: str) -> bool:
+    """True if the name's words appear together, in order, in the transcript (after words() on both)."""
     return f" {' '.join(words(name))} " in f" {' '.join(words(hyp))} "
 
 
 def main(clips: Path, models: dict, out: Path = HERE):
+    """Transcribe every clip with every model, time each one, and write predictions.csv and scores.json.
+
+    A clip missing from the folder is skipped, so a partial folder still scores. The time is wall-clock per
+    clip, model loading included for the first clip; the median keeps that one slow clip from counting.
+
+    Args:
+        clips: the folder with v01.wav ... v30.wav.
+        models: {name: function from WAV bytes to text}.
+        out: where to write the two files.
+    """
     refs = list(csv.DictReader(open(HERE / "references.csv")))
     rows, scores = [], {}
     for name, run in models.items():
@@ -72,7 +94,11 @@ def main(clips: Path, models: dict, out: Path = HERE):
 
 
 def _zero(pipe, recording: bytes) -> str:
-    """Zero-shot whisper-small with the same reading and decoding as the app."""
+    """Zero-shot whisper-small with the same reading and decoding as the app.
+
+    app.voice.transcribe loads a model by folder name; here load_whisper is swapped for a function that
+    returns the already-loaded pipeline, then put back, even if transcription fails.
+    """
     import app.voice as v
     real = v.load_whisper
     v.load_whisper = lambda _: pipe
@@ -83,7 +109,13 @@ def _zero(pipe, recording: bytes) -> str:
 
 
 def model(spec: str):
-    """"<folder>" or "<folder>:nofallback" -> a function from WAV bytes to text."""
+    """"<folder>" or "<folder>:nofallback" -> a function from WAV bytes to text.
+
+    ":nofallback" decodes once at temperature 0. ":qint8" loads the model without the app's cache
+    (load_whisper.__wrapped__) and quantises its linear layers to int8 with PyTorch, using whichever
+    quantised engine the machine supports. The app's settings are swapped in only for the call and put
+    back afterwards.
+    """
     import app.voice as v
     folder, _, flag = spec.partition(":")
     kwargs = dict(v.GENERATE_KWARGS, temperature=(0.0,)) if flag == "nofallback" else v.GENERATE_KWARGS
@@ -96,6 +128,7 @@ def model(spec: str):
         pipe.model = torch.ao.quantization.quantize_dynamic(pipe.model, {torch.nn.Linear}, dtype=torch.qint8)
 
     def run(recording: bytes) -> str:
+        """Transcribe one recording with this model's decoding settings."""
         real, real_load = v.GENERATE_KWARGS, v.load_whisper
         v.GENERATE_KWARGS = kwargs
         if pipe is not None:

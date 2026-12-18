@@ -7,6 +7,14 @@ utt_id and mp_id). Searching it only encodes the query, which is cheap on a CPU.
 A speech longer than CHUNK_WORDS is cut into windows, each embedded on its own; a speech scores as its best window,
 so a long speech is not judged by its first 512 tokens only.
 Needs `sentence-transformers` (preinstalled on Kaggle; not a dependency of this repo until dense search is adopted).
+
+Sentence embeddings (Reimers & Gurevych, 2019) turn a speech and a question into vectors that are close when they
+mean similar things, even with different words. The models are BAAI's bge-small and bge-base (Xiao et al., 2024).
+
+Place in the pipeline: only the #8 comparison uses it (pipeline/retrieval/dense_kaggle.py, results in
+eval/results/r-retrieval/). The app does not: decision 0012 chose stemmed BM25 and a reranker, because a
+0.5 to 1 GB vector index on what was then a 4 GB server (8 GB since decision 0015), and embedding the corpus again on every rebuild, were not worth
+0.04 nDCG@10.
 """
 
 import json
@@ -23,6 +31,7 @@ CHUNK_WORDS = 300  # about 400 tokens, under the 512-token limit of BERT-sized m
 
 
 def chunks(text: str, n: int = CHUNK_WORDS) -> list[str]:
+    """Cut a text into windows of at most n words; an empty text gives one empty window."""
     words = text.split()
     return [" ".join(words[i:i + n]) for i in range(0, max(len(words), 1), n)]
 
@@ -48,6 +57,8 @@ def build(utts: list[tuple[str, str, str]], out: Path, model_name: str = MODEL, 
 
 
 class DenseSearch:
+    """A loaded dense index that can be searched many times."""
+
     def __init__(self, index: Path, encode=None):
         """`encode(list[str]) -> array` turns queries into normalised vectors; by default the index's own model."""
         rows = json.loads((index / "rows.json").read_text())
@@ -62,11 +73,25 @@ class DenseSearch:
             prefix = QUERY_PREFIX.get(rows["model"], "")
 
             def encode(qs):
+                """Embed queries with the index's model and its query prefix."""
                 return model.encode([prefix + q for q in qs], normalize_embeddings=True)
 
         self.encode = encode
 
     def search(self, query: str, mp_id: str | None = None, k: int = 10) -> list[Hit]:
+        """The k best speeches for a query by cosine similarity, best first, optionally only one MP's.
+
+        The vectors are normalised, so a dot product is the cosine. Windows are ranked best first and
+        each speech is kept at its first (best) window, until k speeches are found.
+
+        Args:
+            query: the question; a blank one gives no hits.
+            mp_id: only this MP's speeches; None or "" means everyone's.
+            k: how many hits to return.
+
+        Returns:
+            Hits (utt_id, score of the speech's best window).
+        """
         if not query.strip():
             return []
         # filter to the MP before ranking, as in bm25.py

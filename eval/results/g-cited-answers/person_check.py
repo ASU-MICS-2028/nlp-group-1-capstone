@@ -3,6 +3,11 @@
     uv run python eval/results/g-cited-answers/person_check.py make    # writes data/checks/g_claims.csv (quotes speeches: never commit)
     # fill the `person` column: yes / no / partly, without looking at the judge's verdict
     uv run python eval/results/g-cited-answers/person_check.py score   # writes person.csv (IDs and verdicts only) and person_scores.json
+
+Reads: scores.json (run_eval.py's answers, claims and judge verdicts) and, for make, data/utterances_corpus.csv.
+In the end the sheet also went through ../j-jev-check/jev_check.py, which pre-filled a second opinion, and
+Joseph decided the rows where Jev and the Opus pre-fill disagreed (see ../j-jev-check/run.md).
+../j-jev-check/verify_eval.py reads the same sheet to test the app's live claim check.
 """
 
 import csv
@@ -17,12 +22,18 @@ MAX_CHARS = 3000  # what the writer and the judge saw
 
 
 def claims():
+    """Yield (claim_id, question, claim) for every claim in scores.json; claim_id is "<qid>-c<n>"."""
     for q in json.load(open(HERE / "scores.json"))["per_question"]:
         for i, c in enumerate(q["claims"], 1):
             yield f"{q['qid']}-c{i}", q, c
 
 
 def make():
+    """Write data/checks/g_claims.csv: one row per claim with its question, text and cited speeches, `person` empty.
+
+    Each cited speech is cut at MAX_CHARS, the same 3,000 characters the writer and the judge saw, so the
+    person judges the same evidence.
+    """
     sys.path.insert(0, str(ROOT))
     from common.contracts import read_utterances
 
@@ -39,6 +50,11 @@ def make():
 
 
 def score():
+    """Compare the person's labels with the judge's and write person.csv and person_scores.json.
+
+    Only rows marked yes, no or partly count. "partly" counts as not supported when agreement is worked
+    out, because the judge only answers true or false.
+    """
     judge = {cid: c["supported"] for cid, _, c in claims()}
     rows = [r for r in csv.DictReader(open(SHEET, encoding="utf-8")) if r["person"].strip().lower() in ("yes", "no", "partly")]
     with open(HERE / "person.csv", "w", newline="") as f:

@@ -1,9 +1,24 @@
 """Build common/mps.csv for the 4th to 9th Parliaments (2005 onward) from Wikipedia (decision 0003).
 
+Run:
+
     uv run python scripts/build_mps.py
 
-Six HTTP requests, one page per election. The pages are CC BY-SA 4.0; common/README.md carries the attribution.
-One row per MP per Parliament; one mp_id per person across Parliaments.
+Reads:
+    - six Wikipedia pages, "List of MPs elected in the <year> Ghanaian ... election", one per Parliament
+      (six HTTP requests). The pages are CC BY-SA 4.0; common/README.md carries the attribution.
+Writes:
+    - common/mps.csv: one row per MP per Parliament (mp_id, name, name_variants, party, constituency,
+      region, parliament, start_date, end_date); one mp_id per person across Parliaments. Today's file
+      has 1,563 rows for 923 people.
+
+Steps: read each page's MP table, give each person one id across Parliaments (link_people), then
+close and open rows for the 9th Parliament's by-elections (apply_by_elections).
+
+Place in the pipeline: common/contracts.py reads the file (read_mps). The speaker linker
+(pipeline/data/link_speakers.py) links Hansard names to these rows, and the app (app/find_mp.py,
+app/service.py) shows them. After a rebuild that changes ids, scripts/merge_mp_ids.py moves old
+links (issue #103).
 """
 
 import csv
@@ -37,18 +52,31 @@ GHANAIAN_LETTERS = str.maketrans({"Ɛ": "E", "ɛ": "e", "Ɔ": "O", "ɔ": "o", "�
 
 
 def clean_name(name: str) -> str:
+    """Drop footnote marks ("[a]"), bracketed roles ("(Majority Leader)") and titles ("Hon.", "Dr") from a name."""
     name = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", str(name))  # footnote marks like [a], and roles like (Majority Leader)
     words = [w for w in name.split() if w.lower().rstrip(".,") not in TITLES]
     return " ".join(words).strip(" ,")
 
 
 def slug(name: str) -> str:
+    """Turn a name into an id: "Ɛkua Dɔnkɔ" -> "ekua-donko".
+
+    Ghanaian letters (Ɛ, Ɔ, Ŋ) are mapped by hand first, because Unicode decomposition does not turn
+    them into Latin letters and they would otherwise be dropped.
+    """
     ascii_name = unicodedata.normalize("NFKD", name.translate(GHANAIAN_LETTERS)).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
 
 
 def name_variants(name: str) -> list[str]:
-    """Forms the Hansard uses for one MP: full name, initials + surname, first name + surname, surname."""
+    """Forms the Hansard uses for one MP: full name, initials + surname, first name + surname, surname.
+
+    Args:
+        name: the cleaned full name, surname last.
+
+    Returns:
+        The forms with duplicates removed, in that order; a one-word name gives just itself.
+    """
     parts = name.split()
     if len(parts) < 2:
         return [name]
@@ -58,7 +86,24 @@ def name_variants(name: str) -> list[str]:
 
 
 def table_to_mps(html: str, parliament: int, start_date: str) -> list[dict]:
-    """Read the page's MP table: region heading rows, header rows, then one row per seat."""
+    """Read the page's MP table: region heading rows, header rows, then one row per seat.
+
+    Steps:
+      1. Take the first table with a "Constituency" header cell; the pages have other tables too.
+      2. Walk its rows. A row with one cell "<Name> Region" sets the region for the rows below it.
+         A header row says which column holds the constituency, because the 2020 page has an extra
+         "No." column first.
+      3. Every other row is one seat: constituency, MP name, party. Seats with no MP listed are skipped
+         (decision 0003). A name seen twice on one page gets "-2" on its id.
+
+    Args:
+        html: the page's HTML.
+        parliament: the Parliament's number (4 to 9).
+        start_date: its first sitting, ISO date.
+
+    Returns:
+        One dict per seat with the COLUMNS keys; name_variants is a list and end_date is None.
+    """
     doc = lxml_html.fromstring(html)
     table = None
     for t in doc.iter("table"):  # the MP table is the first one with a "Constituency" header cell
@@ -106,6 +151,7 @@ def seat_key(seat: str) -> str:
 
 
 def _day_before(iso: str) -> str:
+    """The ISO date one day earlier: a term or seat ends the day before the next one starts."""
     return (date.fromisoformat(iso) - timedelta(days=1)).isoformat()
 
 
@@ -117,6 +163,16 @@ def link_people(by_parliament: dict[int, list[dict]]) -> list[dict]:
     the same person (moved seat). Anything else: a new person with a -2, -3 suffix. A wrong MP is worse
     than two ids for one person (decision 0003).
     ponytail: exact slugs only, so a name spelled differently on two pages becomes two ids.
+
+    Each person is matched at most once per Parliament (`used`), so two MPs with the same name in one
+    Parliament never share an id. Each row's start_date becomes its Parliament's first sitting and its
+    end_date the day before the next Parliament's (None for the 9th, which is still sitting).
+
+    Args:
+        by_parliament: {Parliament number: rows from table_to_mps}.
+
+    Returns:
+        All rows, newest Parliament first, with mp_id, start_date and end_date set.
     """
     people, out = [], []
     for parl in sorted(by_parliament, reverse=True):
@@ -160,7 +216,19 @@ def link_people(by_parliament: dict[int, list[dict]]) -> list[dict]:
 
 
 def apply_by_elections(rows: list[dict], by_elections) -> list[dict]:
-    """Close the sitting MP's row the day before each by-election and add the winner's row."""
+    """Close the sitting MP's row the day before each by-election and add the winner's row.
+
+    The winner gets a new id (slug, or slug-2, slug-3 if taken) and the old row's constituency, region
+    and Parliament. A seat missing from the table (Akwatia: the 2024 winner was never sworn in) takes
+    its region from the by-election entry and the 9th Parliament.
+
+    Args:
+        rows: the rows from link_people; they are copied, not changed.
+        by_elections: (seat, winner, party, ISO date[, region]) tuples, like BY_ELECTIONS.
+
+    Returns:
+        The copied rows plus one new row per by-election.
+    """
     ids = {r["mp_id"] for r in rows}
     rows = [dict(r) for r in rows]  # copies, so the caller's rows are not changed
     for b in by_elections:
@@ -193,6 +261,7 @@ def apply_by_elections(rows: list[dict], by_elections) -> list[dict]:
 
 
 def write_csv(rows: list[dict], path) -> None:
+    """Write the rows as common/mps.csv's format: name variants joined with ";", no end date as ""."""
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
@@ -204,6 +273,7 @@ def write_csv(rows: list[dict], path) -> None:
 
 
 def main() -> int:
+    """Fetch the six pages (one second apart, to be polite), build the rows and write common/mps.csv."""
     by_parliament = {}
     for parl, page in PAGES.items():
         req = urllib.request.Request(URL.format(page), headers={"User-Agent": "nlp-group-1-capstone/0.1"})

@@ -37,3 +37,7 @@ Due Wednesday 16 Dec, 6 pm (user-study sessions by Tuesday 15 Dec). Joseph finis
 - Every member has a measured result in their own name for the contributions table.
 - Nothing in the live app depends on an extension: an extension that is late is left out of the report, not half-merged.
 - Members who call Claude (#81, #83) need an API key with a spending limit from Joseph; the total ceiling stays US$100 (decision 0006).
+
+## Later (notes added 18 Dec 2026, #142; the decision above stands as written)
+
+- Joseph ran the test half of #80 (the 30-clip voice test) and the fairness audit #82 on 17 Dec so their results could go in the report; Michael built the voice input in the app (#111). Michael, Alice and Bernard ran the user-study sessions (#84).

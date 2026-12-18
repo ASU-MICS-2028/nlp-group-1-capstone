@@ -28,3 +28,7 @@ Keep the MP app at **full scope**, every slot and owner unchanged, and submit by
 - GPU runs (MeMo fine-tuning) must be queued on Kaggle early; there is no slack for a failed 10-hour run.
 - The instructor named the code and the presentation as the deliverables (Lecture 15, 74:46); the brief also asks for a report on Canvas. Plan for all three unless he says otherwise.
 - Promise tracking (#25) stays parked.
+
+## Later (notes added 18 Dec 2026, #142; the decision above stands as written)
+
+- The deadline moved to Friday 18 December (decision 0016). Promise tracking was later brought into scope (decision 0010).

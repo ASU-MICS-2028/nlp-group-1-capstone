@@ -3,6 +3,11 @@
     uv run python eval/results/c-distil/topic_precision.py > eval/results/c-distil/topic_precision.log
 
 Speeches eval/questions.csv marks relevant to a question, test speeches left out; right = the topic of that question.
+
+Reads: eval/questions.csv, eval/results/c-stance/pairs.csv and data/topics/assign_bge-base.csv.
+Writes: to stdout (saved as topic_precision.log): for each quarter of the speeches by topic score, the
+score range and the share whose topic is right. sample.py's rule "keep the better-scored half of each
+group" rests on this log.
 """
 
 import csv

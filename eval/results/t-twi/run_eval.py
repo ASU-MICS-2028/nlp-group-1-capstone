@@ -5,6 +5,13 @@ speeches as the English original, with the app's search (stemmed BM25 top 50 rer
 
 "none" searches the Twi as it is (the baseline). Khaya runs only if KHAYA_API_KEY is set. Writes translations.csv and
 scores.json next to this file. Costs under US$0.10 of Claude.
+
+The gold for each question is the top 3 that the English original finds, not a set of labelled speeches,
+so the score says whether a translation finds the same speeches, not whether they are relevant.
+Reads: questions.csv (qid, mp_id, topic, case, english, twi, twi_google) and the full speech tables (read_tables()).
+Writes: translations.csv (one row per question and translator: the English, any error, the overlap and
+both top-3 lists) and scores.json (same_top3 and top3_overlap per translator, and the cost). khaya_web.py
+later adds the Khaya and NLLB rows to both files.
 """
 
 import csv
@@ -24,10 +31,14 @@ spent = 0.0
 
 
 class Metered:  # counts what each Claude call costs
+    """A stand-in for the Anthropic client that adds each call's cost to the global `spent`."""
+
     def __init__(self):
+        """Make the real client; `messages` points back here so callers can use messages.create."""
         self.inner, self.messages = client(), self
 
     def create(self, **kw):
+        """Send the call on, add its cost for the model used, and return the response."""
         global spent
         r = self.inner.messages.create(**kw)
         spent += cost_usd(r.usage, kw["model"])
@@ -47,6 +58,7 @@ search = reranked_search(bm25, texts, CrossEncoder(APP_RERANKER, device="cpu").p
 
 
 def top3(text: str, mp_id: str) -> list[str]:
+    """The app's top 3 speech IDs for this text, filtered to the MP."""
     return [h.utt_id for h in search(text, mp_id=mp_id, k=3)]
 
 

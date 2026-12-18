@@ -5,6 +5,12 @@
 The first visitor to open a pledge pays for one Opus call with web search (about US$0.18, under the daily cap);
 everyone after gets the saved result until it is 30 days old. An item whose link was not in the search results is
 dropped, as cited answers drop a claim with no real source. Evidence only: never "kept" or "broken".
+
+Run: no command of its own. app/service.py calls check() when a voter opens a pledge; streamlit_app.py shows saved()
+results; eval/results/p-news/run_sample.py ran it on 20 random pledges (news found for 18, US$0.07 to 0.13 each).
+Reads and writes: data/promise_checks.sqlite, one row per pledge (git-ignored).
+Place in the pipeline: the last step of promise tracking, after extract.py and followups.py, and the only one that
+runs live in the app.
 """
 
 import json
@@ -37,6 +43,7 @@ SCHEMA = {
 
 
 def _db(path: Path) -> sqlite3.Connection:
+    """Open the SQLite file, creating its folder and the checks table if they are missing."""
     path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path)
     con.execute("CREATE TABLE IF NOT EXISTS checks (pledge_id TEXT PRIMARY KEY, checked_on TEXT, result TEXT)")
@@ -44,15 +51,36 @@ def _db(path: Path) -> sqlite3.Connection:
 
 
 def saved(pledge_id: str, db: Path = DB) -> dict | None:
+    """The saved check for a pledge, whatever its age, or None if it was never checked."""
     row = _db(db).execute("SELECT result FROM checks WHERE pledge_id = ?", (pledge_id,)).fetchone()
     return json.loads(row[0]) if row else None
 
 
 def _today() -> str:
+    """Today's date as YYYY-MM-DD."""
     return date.today().isoformat()
 
 
 def check(pledge: dict, client, db: Path = DB, today=_today) -> dict:
+    """What the news says about one pledge: the saved result if it is fresh, otherwise a new search, saved.
+
+    Steps:
+      1. A saved result less than FRESH_DAYS old is returned with no call.
+      2. One Opus call (effort low) with the web search tool (at most 3 searches) and the answer forced into SCHEMA.
+      3. If Opus ran no search, return a "try again" result and do not save it, so the next visit retries. In the
+         first p-news sample 3 of 20 checks never searched and would have shown "nothing found" for 30 days.
+      4. Keep only the items whose URL came back from the search, so a made-up link is never shown.
+      5. Save the result, replacing any older one.
+
+    Args:
+        pledge: one pledge from pledges.jsonl.
+        client: an Anthropic client; the app passes one with a daily spend cap.
+        db: the SQLite file; tests pass a temporary one.
+        today: today's date as YYYY-MM-DD; tests pass a fixed one.
+
+    Returns:
+        {"pledge_id", "checked_on", "summary", "items": [{status, what, url, date}, ...]}.
+    """
     old = saved(pledge["pledge_id"], db)
     if old and (date.fromisoformat(today()) - date.fromisoformat(old["checked_on"])).days < FRESH_DAYS:
         return old

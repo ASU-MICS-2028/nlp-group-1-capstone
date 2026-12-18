@@ -8,6 +8,10 @@
 
 The inputs are corpus text (CC BY-NC-ND): they live only on the private volume. Everything the job prints goes to
 /vol/<name>/run.log, with nvidia-smi and the commit first, as proof for run.md.
+
+Reads: the branch, cloned fresh from GitHub inside the job, and the inputs put on the mp-capstone volume.
+Writes: /vol/<name>/ on the volume (run.log and whatever the command writes there).
+Used for the runs in eval/results/r-retrieval/, c-topics/ and m-memo/ (see each run.md).
 """
 
 import subprocess
@@ -24,6 +28,16 @@ image = (modal.Image.debian_slim(python_version="3.12").apt_install("git")
 
 @app.function(gpu="L4", image=image, volumes={"/vol": volume}, timeout=8 * 3600)
 def run(branch: str, name: str, cmd: str):
+    """On the GPU: run nvidia-smi, clone the branch, then the command, each logged to /vol/<name>/run.log.
+
+    Each line of output goes to the terminal and the log as it comes, and the volume is saved after every step. A
+    step that fails stops the job with its exit code.
+
+    Args:
+        branch: the git branch to clone.
+        name: the run's folder on the volume.
+        cmd: the shell command to run, from /root (the clone is in /root/repo).
+    """
     out = f"/vol/{name}"
     subprocess.run(["mkdir", "-p", out], check=True)
     with open(f"{out}/run.log", "a") as log:
@@ -44,4 +58,5 @@ def run(branch: str, name: str, cmd: str):
 
 @app.local_entrypoint()
 def main(branch: str, name: str, cmd: str):
+    """What `modal run` calls on the laptop: start run() on Modal with the same arguments."""
     run.remote(branch, name, cmd)

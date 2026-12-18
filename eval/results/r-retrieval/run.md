@@ -69,11 +69,11 @@ What it means:
   say "nothing found" from a low reranker score instead of always showing 8 speeches.
 - **For the app:** MiniLM over BM25 + stemming needs no corpus embeddings and runs on the server's CPU (50 pairs a
   question); hybrid needs the whole corpus embedded (about 10 GPU minutes) and a 0.5 to 1 GB vector index in a 4 GB
-  VM. Choosing between them is a decision record.
+  VM. Decision 0012 chose MiniLM over BM25 + stemming for the app.
 
 ## Limits
 
 - **Labels are machine-drafted and incomplete** (`eval/results/r-question-set/run.md`): about 1 in 10 "relevant" may be a near-miss, and an unlabelled hit counts as wrong here though it may be relevant. Numbers are lower bounds, fair between methods except for the plain-BM25 pooling bias noted above. Dense methods may find relevant speeches no pool source saw, which this set would score as misses.
 - 93 answered questions: differences under about 0.02 nDCG are within noise.
-- Stemming is not in the app yet: adopting it needs PyStemmer as a dependency (with a decision record) and a rebuilt index; wait for the Kaggle results first, since the winner may be hybrid.
+- Stemming is now in the app (decision 0012, with PyStemmer), under the MiniLM reranker.
 - The app would need the **whole** corpus embedded (326,637 speeches, about 4.5x this run) before it can use dense or hybrid search for every MP.

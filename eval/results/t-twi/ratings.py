@@ -10,6 +10,10 @@ what the English says; fluency = it reads like natural Twi. Costs about US$1 of 
 
 score: mean meaning and fluency per translator (both raters together), and how often the raters agree, exactly and
 within 1 point.
+
+Reads: questions.csv and the full speech tables (make); sheet.csv and key.csv (score).
+Writes: sheet.csv and key.csv (make); ratings.json (score). Khaya was left out of the ratings (run.md).
+The two raters were not independent (run.md says why), so the agreement numbers are not two separate judgements.
 """
 
 import csv
@@ -23,6 +27,16 @@ RATE = ["meaning_1", "fluency_1", "meaning_2", "fluency_2"]
 
 
 def make():
+    """Write one cited answer per question, translate it with each translator, and write the blind sheet and its key.
+
+    Steps:
+      1. Search like the app (stemmed BM25 then the MiniLM reranker, top 8, filtered to the MP) for the
+         English question, and write an Opus cited answer from those speeches.
+      2. Translate the summary and every claim with each translator (pipeline.answer.twi.to_twi). A failed
+         translation is written in as "(no translation: ...)", so the rater sees the failure.
+      3. Shuffle the versions of each question with seed 81 and number the items, so the order does not
+         give away the translator. key.csv maps each item to its translator.
+    """
     from sentence_transformers import CrossEncoder
 
     from common.llm import HAIKU, MODEL, client, cost_usd, env
@@ -34,10 +48,14 @@ def make():
     spent = [0.0]
 
     class Metered:  # counts what each Claude call costs
+        """A stand-in for the Anthropic client that adds each call's cost to spent[0]."""
+
         def __init__(self):
+            """Make the real client; `messages` points back here so callers can use messages.create."""
             self.inner, self.messages = client(), self
 
         def create(self, **kw):
+            """Send the call on, add its cost for the model used, and return the response."""
             r = self.inner.messages.create(**kw)
             spent[0] += cost_usd(r.usage, kw["model"])
             return r
@@ -74,6 +92,12 @@ def make():
 
 
 def score():
+    """Average the ratings per translator and measure how often the two raters agree.
+
+    Only items with all four ratings filled count. Meaning and fluency are the mean of both raters'
+    scores. Agreement is the share of items where the two scores are equal, and where they are at most
+    1 point apart.
+    """
     who = {r["item"]: r["translator"] for r in csv.DictReader(open(HERE / "key.csv", encoding="utf-8"))}
     rows = [r for r in csv.DictReader(open(HERE / "sheet.csv", encoding="utf-8")) if all(r[c].strip() for c in RATE)]
     out = {"rated_items": len(rows), "by_translator": {}, "rater_agreement": {}}

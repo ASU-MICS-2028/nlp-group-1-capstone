@@ -2,7 +2,25 @@
 
     uv run streamlit run app/streamlit_app.py
 
-Needs data/utterances_corpus.csv and data/index/bm25/ (see README "Start here").
+Needs data/utterances_corpus.csv and data/index/bm25/ (see README "Reproduce it").
+
+The page, top to bottom:
+  1. Where do you live? The person types a place or picks a seat from a list; find_mp gives the MP (several
+     matches: the person chooses).
+  2. The MP card. If this MP has no speeches yet, the person can pick an earlier MP for the seat. Then the topic
+     chart (decision 0013) and the promises (decision 0010).
+  3. What do you want to know? Typed, a tapped topic, or by voice (app/voice.py). The page shows the cited summary
+     after the Jev check (decision 0017), then the 8 speeches it came from, each with a stance dot.
+In Twi mode the page's own words come from app/twi_ui.csv, and the question and the summary are translated
+(decision 0018); the speeches stay in English, with a button to read one in Twi.
+
+Reads: common/places.csv, common/topics.csv, common/topic_counts.csv, data/promises_twi.json, and everything
+app/service.py reads.
+Writes: nothing itself. The day's Claude spend goes to data/spend.json, and a news check is saved in
+data/promise_checks.sqlite.
+
+Place in the pipeline: the last step. The live copy runs at https://34-38-179-68.sslip.io (decision 0008), set up by
+deploy/setup_server.sh.
 """
 
 import csv
@@ -28,11 +46,13 @@ st.set_page_config(page_title="What did my MP say?", page_icon=str(ROOT / "app" 
 
 @st.cache_resource(show_spinner="Loading 20 years of Parliament speeches...")
 def service():
+    """The Service with the real data, built once per server process and shared by every visitor."""
     return load_default()
 
 
 @st.cache_data
 def constituencies_by_region() -> dict[str, list[str]]:
+    """Seat names by region from common/places.csv, regions and seats both A to Z, for the pick-from-a-list boxes."""
     out: dict[str, set[str]] = {}
     with open(ROOT / "common" / "places.csv", encoding="utf-8", newline="") as f:
         for p in csv.DictReader(f):
@@ -41,6 +61,7 @@ def constituencies_by_region() -> dict[str, list[str]]:
 
 
 def label(m) -> str:
+    """How an MP shows in the "which one is yours?" choice: name (party), constituency."""
     return f"{m.name} ({m.party}), {m.constituency}"
 
 
@@ -121,6 +142,7 @@ def promise_twi() -> dict:
 
 
 def pt(s: str) -> str:
+    """A promise text in Twi when the page is in Twi and data/promises_twi.json has it, else as it is."""
     if twi:
         return promise_twi().get(s, s)  # a text with no Twi stays English
     return s

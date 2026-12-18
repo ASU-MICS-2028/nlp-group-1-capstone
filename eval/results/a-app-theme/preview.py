@@ -1,3 +1,15 @@
+"""A preview page for the app's theme (issue #105), filled with made-up placeholder text.
+
+It uses the real app/theme.py and .streamlit/config.toml, so it shows the deck's look (palette, Georgia
+headings, seal, paper cards) and its motion, but it loads no speeches and calls no API.
+
+Run (from this folder):
+
+    streamlit run preview.py
+
+Reads: app/theme.py and .streamlit/config.toml. Writes nothing; preview.jpg is a screenshot of the page,
+and motion.py opens the same page to check its motion.
+"""
 # Theme preview with made-up placeholder content (no data, no API calls). Issue #105.
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root
 import streamlit as st

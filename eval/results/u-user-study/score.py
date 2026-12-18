@@ -7,6 +7,12 @@ data/user_study.csv (git-ignored, never commit it), then:
 
 SUS (Brooke 1996): odd statements score answer - 1, even ones 5 - answer; the sum times 2.5 gives 0 to 100.
 About 68 is average; above 80 is good.
+
+An optional first argument names another CSV in place of data/user_study.csv.
+Reads: the form's CSV export (one row per form; P5's two people gave one joint form, so 6 people gave 5 rows).
+Writes: scores.json (to stdout): forms counted, SUS mean, min and max, each task's done / done with help /
+not done counts and median minutes, and the mean, min and max of each trust statement. run.md's tables
+come from it; the protocol is protocol.md.
 """
 
 import csv
@@ -32,6 +38,11 @@ RESULTS = {"Done": "done", "Done with help": "done_with_help", "Not done": "not_
 
 
 def sus(answers: list[int]) -> float:
+    """SUS score (0 to 100) from the ten 1-to-5 answers, in form order.
+
+    The odd statements (index 0, 2, ...) are worded for the site and the even ones against it, so odd
+    answers count answer - 1 and even answers count 5 - answer; the sum times 2.5 gives 0 to 100.
+    """
     return 2.5 * sum(a - 1 if i % 2 == 0 else 5 - a for i, a in enumerate(answers))
 
 
@@ -41,6 +52,14 @@ def _col(row: dict, text: str) -> str:
 
 
 def summary(path: Path) -> dict:
+    """Read the form export and work out the SUS, task and trust totals.
+
+    Args:
+        path: the CSV downloaded from the form's Sheet.
+
+    Returns:
+        {"participants": forms, "sus": {...}, "tasks": {...}, "trust": {...}}.
+    """
     rows = list(csv.DictReader(open(path, encoding="utf-8")))
     scores = [sus([int(_col(r, s)) for s in SUS]) for r in rows]
     tasks = {}

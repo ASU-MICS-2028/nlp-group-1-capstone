@@ -7,6 +7,14 @@ Wikipedia lists some MPs with their name words in another order in one Parliamen
 which used to give one person two ids on the same seat. Every pair was checked by hand: same seat,
 same party, terms that follow on. The id kept is the newest Parliament's word order.
 Afterwards rebuild the BM25 indexes and common/topic_counts.csv (see the README).
+
+Reads and rewrites in place (nothing else is written):
+    - data/utterances_corpus.csv and data/utterances_hansard.csv (the mp_id column);
+    - data/promises/candidates.jsonl and data/promises/pledges_haiku.jsonl, if they exist.
+Reads common/mps.csv to check it was rebuilt first, and afterwards checks every table with
+read_utterances, which fails on an mp_id that common/mps.csv does not have (decision 0003).
+
+The run for #103 moved 1,507 corpus speeches (eval/results/a-merge-mp-ids/run.md).
 """
 
 import csv
@@ -45,6 +53,18 @@ JSONL = ["data/promises/candidates.jsonl", "data/promises/pledges_haiku.jsonl"] 
 
 
 def remap_csv(path: Path, dry: bool) -> int:
+    """Count the rows of an utterance table linked to an old id and, unless dry, change them to the new id.
+
+    The table is written to a .tmp file first and then renamed over the old one, so a crash halfway
+    never leaves a half-written table. Nothing is written when no row needs moving.
+
+    Args:
+        path: the CSV table.
+        dry: only count.
+
+    Returns:
+        The number of rows with an old id.
+    """
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     n = 0  # rows linked to an old id
@@ -64,6 +84,15 @@ def remap_csv(path: Path, dry: bool) -> int:
 
 
 def remap_jsonl(path: Path, dry: bool) -> int:
+    """The same as remap_csv for a JSON-lines file; rows with no mp_id are left as they are.
+
+    Args:
+        path: the .jsonl file.
+        dry: only count.
+
+    Returns:
+        The number of rows with an old id.
+    """
     rows = [json.loads(line) for line in open(path, encoding="utf-8")]
     n = 0  # rows linked to an old id
     for r in rows:
@@ -79,6 +108,14 @@ def remap_jsonl(path: Path, dry: bool) -> int:
 
 
 def main(dry: bool) -> int:
+    """Check common/mps.csv has only the new ids, move the old links, then check the tables still load.
+
+    Args:
+        dry: only count (--dry-run).
+
+    Returns:
+        0. A common/mps.csv that still has an old id stops the run with an AssertionError.
+    """
     mps = read_mps(ROOT / "common" / "mps.csv")
     ids = {m.mp_id for m in mps}
     assert not ids & set(OLD_TO_NEW) and set(OLD_TO_NEW.values()) <= ids, "rebuild common/mps.csv with build_mps.py first"

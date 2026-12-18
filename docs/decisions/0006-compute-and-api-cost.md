@@ -29,3 +29,7 @@ Stance fine-tuning (C), embedding the corpus (R) and the MeMo memory model (M) n
 
 - Each member has their own weekly Kaggle GPU quota, so plan big runs early.
 - The $100 ceiling covers development, evaluation and the live app together. The live app is capped at **US$2 a day** (set 2026-12-06; `DAILY_CAP_USD` in `app/service.py`, spend kept in `data/spend.json` on the server). After that it still shows the speeches, without summaries, until the next day.
+
+## Later (notes added 18 Dec 2026, #142; the decision above stands as written)
+
+- Every recorded GPU run used a Modal L4 through `deploy/modal_gpu.py` (retrieval, MeMo, topics, stance NLI, the small stance model, NLLB), because Kaggle runs stayed queued (`eval/results/r-retrieval/run.md`). The budget rule did not change: about US$7 of Modal in all, outside the US$100 Claude budget.

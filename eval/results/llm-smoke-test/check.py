@@ -1,4 +1,14 @@
-"""One tiny live call to prove the Claude key and model work. Prints no secrets."""
+"""One tiny live call to prove the Claude key and model work. Prints no secrets.
+
+Issue #12. Asks common.llm.MODEL one fixed question at low effort, with at most 300 tokens.
+
+Run (from the repo root; needs the Claude key, read by common.llm):
+
+    PYTHONPATH=. uv run python eval/results/llm-smoke-test/check.py > eval/results/llm-smoke-test/scores.json
+
+Writes: scores.json (to stdout): model, stop reason, seconds, the answer, tokens, cost and request id.
+A failed call raises before anything is printed; the two failed attempts are in error.log.
+"""
 import json, time
 from common.llm import MODEL, client, cost_usd
 t = time.perf_counter()

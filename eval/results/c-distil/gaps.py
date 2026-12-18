@@ -4,6 +4,11 @@
 
 Bootstrap: draw 120 test pairs with replacement 2,000 times and recompute the gap in macro-F1 (seed-averaged) each
 time. If the middle 95% of gaps is all above 0, the gap is unlikely to be luck.
+
+Reads: ../c-stance/labels.csv (Opus and Haiku), ../c-stance/nli.csv (zero-shot NLI) and train.py's
+preds/pred_<inputs>_s<seed>.csv. The draws use random.Random(83), so a rerun gives the same ranges.
+Writes: to stdout (saved as gaps.log): for Haiku, NLI and each ablation, the full model's gap on the
+whole test set and the 2.5th to 97.5th percentile of the 2,000 gaps. run.md's ablation table uses it.
 """
 
 import random
@@ -15,11 +20,13 @@ gold = [r["opus"] for r in labels]
 
 
 def trained(inputs: str) -> list[list[str]]:
+    """Load one input set's test answers as one list per seed, in the order of labels.csv (empty if never trained)."""
     by_id = [{r["pair_id"]: r["stance"] for r in rows(f)} for f in sorted((HERE / "preds").glob(f"pred_{inputs}_s*.csv"))]
     return [[p[r["pair_id"]] for r in labels] for p in by_id]
 
 
 def mean_f1(preds: list[list[str]], pick: list[int]) -> float:
+    """Macro-F1 against Opus on the pairs at positions pick (repeats allowed), averaged over the seeds in preds."""
     return sum(macro_f1([gold[i] for i in pick], [p[i] for i in pick]) for p in preds) / len(preds)
 
 

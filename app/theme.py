@@ -4,6 +4,10 @@ Colours and fonts are in .streamlit/config.toml; this adds what the theme file c
 Georgia headings, the seal, pill-shaped search bars with a round ink search button, a card for the MP and the answer,
 and the seal stamping the checked summary. All motion stops for people who ask their device for reduced motion.
 Seal: Kontire ne akwamu (Adinkra), drawing by Pablo Busatto, CC BY-SA 4.0 (credited in the footer).
+
+Run: not on its own. app/streamlit_app.py calls head, step, search and stamp; the question bar in app/voice.py is
+styled here through its "ask-" key. Looked at in eval/results/a-app-theme/.
+Reads: app/seal.png, once, when the module is imported. Writes: nothing.
 """
 
 import base64
@@ -19,11 +23,18 @@ ICONS = {  # drawn at the left of each search bar
 
 
 def _icon(name: str) -> str:
+    """One of ICONS as a data: URL, so the CSS can draw it with no extra file."""
     return "data:image/svg+xml;utf8," + quote(ICONS[name])
 
 
 def css() -> str:
+    """All the page's extra CSS, as one string to go inside a <style> tag (head() puts it there).
+
+    The place bar has a fixed key ("where") and gets its styles from pill(). The question bars have one key per MP
+    ("ask-<mp_id>"), so they are matched with [class*="st-key-ask-"] and their block is written out in full.
+    """
     def pill(key: str, icon: str) -> str:  # the styles for one search bar, found by its st-key- class
+        """The CSS for the search bar with this key, with ICONS[icon] drawn at its left."""
         return f"""
 .st-key-{key} {{ background: linear-gradient(90deg, {CARD} 0%, {PAPER} 70%, {TINT} 100%); border: 1px solid {LINE};
   border-radius: 999px; padding: .45rem .5rem .45rem 3.1rem; box-shadow: 0 6px 24px rgba(28,37,65,.08);
@@ -88,7 +99,15 @@ def step(st, text: str) -> None:
 
 
 def search(st, key: str, label: str, placeholder: str, value: str = "") -> str | None:
-    """A pill-shaped search bar with a round search button. Returns the text when submitted, else None."""
+    """A pill-shaped search bar with a round search button. Returns the text when submitted, else None.
+
+    Args:
+        st: the streamlit module.
+        key: the bar's key; its CSS class is st-key-<key>.
+        label: the label of the text box and of the button; neither shows on the page (collapsed, and hidden by the CSS).
+        placeholder: the grey hint in the empty bar.
+        value: the text to show in the bar.
+    """
     with st.container(key=key), st.form(f"{key}-form", border=False, enter_to_submit=True):  # forms get no st-key- class
         box, button = st.columns([0.86, 0.14], vertical_alignment="center")
         text = box.text_input(label, value=value, placeholder=placeholder, label_visibility="collapsed")

@@ -6,6 +6,11 @@ Three parts, one row each, `gold` left empty for a person:
 - detect: 100 random candidate sentences (did Haiku keep the real pledges?) and 50 random commitment-sounding
   sentences the keyword filter dropped (what does the filter miss?). gold = yes / no
 - link:   50 random (pledge, later speech) pairs. gold = done / in_progress / not_done / repeated / unrelated
+
+Reads: data/promises/candidates.jsonl, pledges.jsonl, followups.jsonl and followup_pairs.jsonl (from
+pipeline/promises/), and data/utterances_corpus.csv for the sentences the keyword filter dropped.
+Writes: data/promises/label_sheet.csv, 200 rows (100 + 50 + 50) with part, id, machine, gold, text, context.
+Next step: score.py judge, then score.py.
 """
 
 import csv
@@ -21,6 +26,13 @@ SEED = 2026  # 554 drew the sample the prompts were tuned on (run.md)
 
 
 def main():
+    """Draw the three parts with one seeded generator and write the sheet.
+
+    A "dropped" sentence is one the pledge pattern matches but the filter rejects: it has no work word,
+    or it has a work word and a procedure word. The same patterns as pipeline/promises/candidates.py are
+    used, so these are exactly the sentences the filter threw away. A link pair with no saved label counts
+    as "unrelated", which is what the pipeline does with it.
+    """
     rng = random.Random(SEED)
     cands = [json.loads(line) for line in open(OUT / "candidates.jsonl")]
     kept = {p["pledge_id"] for p in map(json.loads, open(OUT / "pledges.jsonl"))}

@@ -536,8 +536,8 @@
   },
   "Ashanti": {
    "rows": 6,
-   "exact": 3,
-   "hit": 4,
+   "exact": 4,
+   "hit": 6,
    "wrong": 0
   },
   "Bono": {
@@ -554,15 +554,15 @@
   },
   "Central": {
    "rows": 4,
-   "exact": 3,
-   "hit": 3,
+   "exact": 4,
+   "hit": 4,
    "wrong": 0
   },
   "Greater Accra": {
    "rows": 20,
    "exact": 6,
-   "hit": 6,
-   "wrong": 1
+   "hit": 12,
+   "wrong": 2
   },
   "Northern": {
    "rows": 3,
@@ -578,7 +578,7 @@
   },
   "Upper East": {
    "rows": 3,
-   "exact": 2,
+   "exact": 1,
    "hit": 3,
    "wrong": 0
   },

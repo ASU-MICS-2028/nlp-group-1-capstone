@@ -5,6 +5,10 @@
 Uses the existing plain index in <data>/index/bm25/ and builds a stemmed one in <data>/index/bm25_stem/ if missing.
 Also writes <data>/kaggle/speeches.csv: utt_id, mp_id, text of every searchable speech (>= 5 words) by the
 question set's MPs, the only speeches the Kaggle run embeds. That file is corpus text (CC BY-NC-ND): never commit it.
+
+Reads: eval/questions.csv and <data>/utterances_corpus.csv. Writes: rankings/bm25.csv and rankings/bm25_stem.csv
+here, which score.py scores. The GPU run (deploy/modal_gpu.py, the Kaggle copy stayed queued) read
+speeches.csv and wrote the dense, hybrid and rerank files in rankings/; run.md has its details.
 """
 
 import argparse
@@ -23,6 +27,13 @@ DEPTH = 50  # deep enough for the reranker and for fusion
 
 
 def write_ranking(path: Path, questions: list[dict], search) -> None:
+    """Write the top DEPTH hits of search for every question, filtered to its MP, as qid, rank, utt_id, score.
+
+    Args:
+        path: the CSV to write.
+        questions: rows of eval/questions.csv.
+        search: a BM25Search.search method, called as search(question, mp_id, k).
+    """
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["qid", "rank", "utt_id", "score"])

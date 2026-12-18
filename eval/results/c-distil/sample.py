@@ -4,6 +4,15 @@
 
 33 speeches for each topic under each of the four governments (2005 to 2026), so the model cannot learn "NPP means
 support". The corpus already has topics (data/topics, #72); the Daily Reports get theirs here, from the same code.
+
+Steps: keep speeches by a known MP, of 40 words or more, from days not in the c-stance test set; give each
+a topic (data/topics/assign_bge-base.csv for the corpus, pipeline.stance.topics.assign with bge-base for
+the Daily Reports); drop "procedure"; group by (topic, government); in each group keep the better-scored
+half (see topic_precision.py) and draw 33 with seed 83; shuffle, so the first 100 rows are a fair pilot.
+
+Reads: data/utterances_corpus.csv, data/utterances_hansard.csv, common/mps.csv,
+data/topics/assign_bge-base.csv and eval/results/c-stance/pairs.csv.
+Writes: train_pairs.csv (utt_id, topic) and one count line per group to stdout. Next step: label.py.
 """
 
 import csv
@@ -29,6 +38,7 @@ test_days = {p["utt_id"].split(":")[1] for p in csv.DictReader(open(ROOT / "eval
 
 
 def usable(table: str) -> dict:
+    """Speeches in data/<table> by a known MP, of MIN_WORDS words or more, not from a test day, keyed by utt_id."""
     return {u.utt_id: u for u in read_utterances(ROOT / "data" / table, mps)
             if u.mp_id and u.sitting_date not in test_days and len(u.text.split()) >= MIN_WORDS}
 

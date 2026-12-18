@@ -66,7 +66,7 @@ US$0.0448 for 62 calls; 203 training pairs (131 from memo speeches, 72 from dist
 - About 1.3M words of QA, so about 2.5M tokens an epoch with the chat template: well under the plan's 6M, so 1xN training should take about 30-40 minutes an epoch on one T4, not 70.
 - Not re-checked by hand after the pilot: the full run used the same prompts.
 
-## What is left (for the lead)
+## Plan before training (7 Dec; done on Modal instead, see Training above and `../m-rag-vs-memo/`)
 
 Code is ready; nothing has run on Kaggle and no data has been uploaded.
 

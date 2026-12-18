@@ -4,6 +4,12 @@
     uv run python eval/results/p-promises/score.py         # scores.json; a person's `gold` beats `opus`
 
 Writes labels.csv here (ids and labels only, no corpus text) and prints scores.json.
+
+Reads: data/promises/label_sheet.csv (sample.py), and for judge also pledges.jsonl and data/utterances_corpus.csv.
+judge asks Opus (common.llm.MODEL) at low effort with the pipeline's own prompts (pipeline.promises.extract.SYSTEM
+for detect, pipeline.promises.followups.SYSTEM for link), so the judge answers the same question as the machine.
+The person's labels came later, through the Jev check (../j-jev-check/run.md). Earlier versions are kept as
+labels_v1.csv, labels_v2.csv, scores_v1.json and scores_v2.json.
 """
 
 import csv
@@ -22,6 +28,11 @@ COLS = ["part", "id", "machine", "gold", "opus", "text", "context"]
 
 
 def _ask(system, content, enum):
+    """Ask Opus for one label from enum, forced by a JSON schema.
+
+    Returns:
+        (label, cost in US$).
+    """
     schema = {"type": "object", "properties": {"label": {"type": "string", "enum": enum}},
               "required": ["label"], "additionalProperties": False}
     r = client().messages.create(model=MODEL, max_tokens=2000, system=system,
@@ -31,6 +42,11 @@ def _ask(system, content, enum):
 
 
 def judge():
+    """Fill the empty `opus` cells of the sheet, one Opus call per row, and print the cost.
+
+    A detect row is shown the sentence and the sentences around it; a link row is shown the pledge (date,
+    what, places, words) and the later speech cut at the pipeline's MAX_CHARS.
+    """
     rows = list(csv.DictReader(open(SHEET)))
     csv.field_size_limit(sys.maxsize)
     want = {r["context"] for r in rows if r["part"] == "link"}
@@ -56,6 +72,13 @@ def judge():
 
 
 def score():
+    """Score the machine against the truth, where truth is the person's `gold` if filled, else `opus`.
+
+    Pledge precision and recall use the 100 candidate rows only; recall is "within candidates" because
+    pledges the keyword filter dropped never reach Haiku. The 50 filtered rows give a separate count of
+    real pledges the filter dropped. Link precision asks only whether a later speech is about the same
+    pledge (any label but "unrelated"); link label accuracy asks for the exact status.
+    """
     rows = list(csv.DictReader(open(SHEET)))
     for r in rows:
         r["truth"] = r["gold"] or r["opus"]
