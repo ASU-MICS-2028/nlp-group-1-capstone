@@ -18,4 +18,4 @@ metric: "83.0% of named-member speeches linked; 60/60 spot-checked links correct
 
 **Spot check:** 60 random distinct links were all the right MP. Reading every fallback link found one real bug, now fixed and tested: "Mr George" (398 speeches) linked to George Andah when it meant Sam George, whom Wikipedia lists as "Samuel George Nartey". A fallback is now skipped when a sitting MP has the word as a middle name.
 
-**Limits:** coverage, not accuracy. The real accuracy number comes from the ~300 hand-checked links in #7. The biggest remaining unknowns are surnames shared by two sitting MPs ("Dr Prempeh"), non-MP ministers (correctly unknown), and names Wikipedia spells differently ("Owusu-Agyemang"). Corpus text has its digits stripped (decision 0005).
+**Limits:** coverage, not accuracy. Accuracy was checked in #7: all 97 judgeable links in a random 100 name the right MP (`../d-link-check/scores.json`, `../j-jev-check/run.md`). The biggest remaining unknowns are surnames shared by two sitting MPs ("Dr Prempeh"), non-MP ministers (correctly unknown), and names Wikipedia spells differently ("Owusu-Agyemang"). Corpus text has its digits stripped (decision 0005).

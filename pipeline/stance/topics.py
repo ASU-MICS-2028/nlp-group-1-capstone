@@ -5,7 +5,7 @@ common/topics.csv, or to "procedure", by embedding similarity. No training and n
 
 The GPU half runs on Modal (deploy/modal_gpu.py):
     python repo/pipeline/stance/topics.py --table /vol/in/utterances_corpus.csv --out /vol/topics
-Then, locally: uv run python -m pipeline.stance.topics --counts data/topics --margin <from c-topics/margin.json>
+Then, locally: uv run python -m pipeline.stance.topics --counts data/topics --margin <from eval/results/c-topics/margin_bge-base.json>
 (the app's counts were made with `--model bge-base --margin 0`, eval/results/c-topics/run.md).
 
 Reads: data/utterances_corpus.csv (or --table) and common/topics.csv; the local step also reads the GPU output.
@@ -169,7 +169,7 @@ if __name__ == "__main__":
     a.add_argument("--out", type=Path)
     a.add_argument("--counts", type=Path, help="folder with the GPU output: write common/topic_counts.csv from it")
     a.add_argument("--model", default="bge-base")
-    a.add_argument("--margin", type=float, default=0.0, help="chosen in eval/results/c-topics/margin.json")
+    a.add_argument("--margin", type=float, default=0.0, help="chosen in eval/results/c-topics/margin_bge-base.json")
     args = a.parse_args()
     if args.counts:  # locally, from the GPU output
         _write_counts(args.counts, args.model, args.margin, args.table)

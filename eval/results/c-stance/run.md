@@ -8,13 +8,13 @@ metric: "macro-F1 vs Opus labels on 120 speeches, both told the date, the govern
 # Zero-shot stance toward the government
 
 - **Issue:** #72 (the smaller version of #14/#15, decision 0013)
-- **Commands:** `uv run python eval/results/c-stance/sample.py` (seed 72) → `uv run python eval/results/c-stance/label.py` (v2 passes each speech's date) → on Modal, `nli_modal.py` (in the `c-run` job, see `../c-topics/run.md`) → `uv run python eval/results/c-stance/score.py > scores.json`
+- **Commands:** `uv run python eval/results/c-stance/sample.py` (seed 72) → `uv run python eval/results/c-stance/label.py` (v2 passes each speech's date; v3 also the speaker and their party) → on Modal, `nli_modal.py` (in the `c-run` job, see `../c-topics/run.md`) → `uv run python eval/results/c-stance/score.py > scores.json`
 - **Data:** `pairs.csv`: 8 speeches per topic, 120 in all, each one the question set (`eval/questions.csv`) marks relevant to a question on that topic, so every speech is on its topic. IDs only.
 - **Task:** support / oppose / neutral toward the **government's** policy, actions or record on the topic, as the speaker's own position (`pipeline/stance/stance.py`, `DEFINITION`). "Stance toward a topic" alone has no meaning for a topic like health; in Ghana's Parliament the real divide is backing or criticising the government.
 - **Reference:** Opus 5.5 with the same prompt (low effort). A `person` column in `labels.csv` overrides it where filled; none filled yet.
 - **Methods:** Haiku 5.5, same prompt, thinking off. `MoritzLaurer/deberta-v3-large-zeroshot-v2.0` with three hypotheses ("The speaker supports / criticises / takes no side on the government's policy or record on {topic}"), first 350 words, on a Modal L4.
 - **Files:** `pairs.csv`, `labels.csv`, `nli.csv`, `calls.log` (one line per Claude call with cost), `scores.json`, the scripts.
-- **Cost:** US$0.62 (Opus US$0.60, Haiku US$0.015); DeBERTa ran inside the c-topics GPU job. A first attempt failed before any call: Opus refuses `thinking: disabled`, so Opus now thinks at low effort and Haiku keeps thinking off.
+- **Cost:** about US$2.0 in all: v1 US$0.62 (Opus US$0.60, Haiku US$0.015), the v2 re-run US$0.64, the v3 re-run US$0.68 and the v3 Haiku variants about US$0.05 (`calls_v1.log`, `calls_v2.log`, `calls.log`, `variants_v3.log`); DeBERTa ran inside the c-topics GPU job. A first attempt failed before any call: Opus refuses `thinking: disabled`, so Opus now thinks at low effort and Haiku keeps thinking off.
 
 ## Result
 
@@ -46,7 +46,7 @@ Haiku's errors, v2 (rows: reference, columns: Haiku):
 
 ## What it shows
 
-- **Haiku is the app's stance method** (decision 0013): 0.85 macro-F1 for about US$0.0001 a speech, fast enough to label the 8 speeches of an answer live.
+- **Haiku is the app's stance method** (decision 0013): 0.818 macro-F1 with the shipped v3 prompt, for about US$0.0001 a speech, fast enough to label the 8 speeches of an answer live.
 - **"The government" has to be pinned to a date.** Power changed hands in 2009, 2017 and 2025, so the same words ("this government failed on galamsey") back or attack the government depending on when they were said. Giving the date lifted agreement from 0.79 to 0.85.
 - **Support and oppose are rarely swapped** (3 of 120); most errors are between a side and neutral. In v1 the main error was reading criticism into neutral speeches (11 of 41); in v2 it is 4 of 36.
 - **Zero-shot NLI is far weaker** (0.54 in v2, 0.52 in v3) and mixes support with oppose both ways (10 and 9). Parliamentary speech is long and indirect; an NLI model trained on short premises loses the speaker's position.
@@ -65,7 +65,7 @@ Re-run on the same 120 pairs, Opus (the reference) and Haiku both with the v3 pr
 | v3 speaker, party only when it governs | 0.822 |
 | **v3 speaker and party (shipped)** | **0.818** |
 
-Against its own (v2) reference v2 Haiku scored 0.849; the reference changed with the prompt (Opus changed 7 of 120 labels), so compare within the table. The speaker variants are within one or two speeches of each other; the shipped one is kept. Telling Haiku a speaker is in opposition makes it call more neutral speeches "oppose" (11 of 36, from 4). Few of the 120 pairs are from 2025, so the Forson case itself is rare in this set. `variants_v3.log` has the Haiku-only runs (about US$0.05).
+Against its own (v2) reference v2 Haiku scored 0.849; the reference changed with the prompt (Opus changed 7 of 120 labels), so compare within the table. The speaker variants are within one or two speeches of each other; the shipped one is kept. Telling Haiku a speaker is in opposition makes it call more neutral speeches "oppose" (11 of 36, from 4). None of the 120 pairs is from 2025 (the latest is 20 Mar 2024), so this set cannot show the Forson case itself. `variants_v3.log` has the Haiku-only runs (about US$0.05).
 
 ## Limits
 

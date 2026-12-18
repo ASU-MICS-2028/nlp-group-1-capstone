@@ -12,8 +12,6 @@
 | `05-contributions.md` | Each member's contribution | — |
 | `references.md` | References (APA, every entry checked) | — |
 
-**Build:** `uv run --with pypandoc_binary python report/build.py`. It writes the Word file and a PDF to the team Drive (`NLP-GROUP-1/final project/report/`) and prints the page count. The body must end by page 7 (it ended at page 7, line 35 of 10 on 11 Dec). Style: `reference.docx`, made by `make_style.py`.
-
-**Adding your extension (#80–#84):** replace your "To add" block in `03-solution-and-evaluation.md` (and in `04-ethics.md` for #81 and #82) with 80–120 words and at most one small table: what you compared, on what data, the main number, and one limit. Name your `eval/results/` folder in brackets. Every number must come from your `run.md`. Then fill your row in `05-contributions.md`.
+**Build:** `uv run --with pypandoc_binary python report/build.py`. It writes the Word file and a PDF to the team Drive (`NLP-GROUP-1/final project/report/`) and prints the page count. The body must end by page 7 (on 18 Dec the body ended on page 7, references on pages 8 to 10). Style: `reference.docx`, made by `make_style.py`.
 
 Rules: plain words, every number from a saved run in `eval/results/`, cite papers with author and year.

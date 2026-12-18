@@ -4,7 +4,7 @@
 
 Reads common/mps.csv (with gender from gender.py), data/utterances_*.csv (not in git), the saved app ranking
 eval/results/r-retrieval/rankings/rerank_minilm_bm25_stem.csv with eval/questions.csv, and the saved find-MP
-results in eval/results/a-find-mp-verified/scores.json. Nothing is re-run; no model is loaded.
+results in eval/results/a-find-mp-gazetteer/scores.json. Nothing is re-run; no model is loaded.
 
 Per MP term (one mps.csv row of parliament 8 or 9), counting only sittings inside the term:
 - speeches: utterances linked to the MP.
@@ -154,7 +154,7 @@ def search_by_group(rows):
 
 
 def find_mp_by_region():
-    """Count find-MP results (rows, exact, hit, wrong) per region, from the saved a-find-mp-verified/scores.json.
+    """Count find-MP results (rows, exact, hit, wrong) per region, from the saved a-find-mp-gazetteer/scores.json.
 
     A place's region is the region of its first expected seat, as today's mps.csv gives it; places with no
     expected seat form their own group.
@@ -163,7 +163,7 @@ def find_mp_by_region():
     for r in sorted(csv.DictReader(open(ROOT / "common/mps.csv", encoding="utf-8")), key=lambda r: int(r["parliament"])):
         region[re.sub(r"[^a-z]", "", r["constituency"].lower())] = r["region"]
     groups = defaultdict(list)
-    for row in json.load(open(ROOT / "eval/results/a-find-mp-verified/scores.json"))["per_row"]:
+    for row in json.load(open(ROOT / "eval/results/a-find-mp-gazetteer/scores.json"))["per_row"]:
         seats = [s for s in row["expected"].split(";") if s]
         reg = region.get(re.sub(r"[^a-z]", "", seats[0].lower()), "unknown") if seats else "no seat expected"
         groups[reg].append(row)

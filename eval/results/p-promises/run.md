@@ -60,7 +60,7 @@ sod-cutting and the ministry's progress figures, with 2 searches, for about US$0
 search results). The newer `web_search_20260318` spent its search budget inside code execution and returned nothing;
 `web_search_20250305` is used. Ghana is not an accepted search location, so the prompt names the news sites instead.
 
-## Not yet
+## Follow-ups
 
-- A person's labels on the sheet.
-- A measured sample of news checks (about 20, read by a person); demo pledges checked before the presentation.
+- Done: a person's labels on the sheet (11 Dec, see the person check above).
+- Done: a sample of 20 news checks in `../p-news/`; a person has not yet read whether each item is relevant.

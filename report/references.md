@@ -1,6 +1,6 @@
 # References
 
-APA style, alphabetical. Every entry was checked against its publisher, the ACL Anthology, arXiv, PMLR or the organisation's site on 10 Dec 2026. Where two works share an author and year they are marked a and b in order of arXiv number (Azunre et al., 2021a: the English–Twi corpus; 2021b: NLP for Ghanaian languages).
+APA style, alphabetical. Every entry was checked against its publisher, the ACL Anthology, arXiv, PMLR or the organisation's site on 10 Dec 2026, the eight added on 18 Dec (#138) and Brooke (1996, #142) on that day. Where two works share an author and year they are marked a and b in order of arXiv number (Azunre et al., 2021a: the English–Twi corpus; 2021b: NLP for Ghanaian languages).
 
 - Abercrombie, G., & Batista-Navarro, R. (2020). Sentiment and position-taking analysis of parliamentary debates: A systematic literature review. *Journal of Computational Social Science, 3*(1), 245–270. https://doi.org/10.1007/s42001-019-00060-w
 - Afrobarometer. (2022, August 26). *Ghanaians split on impact of current 'hung' Parliament, Afrobarometer survey shows* [News release]. https://afrobarometer.org/wp-content/uploads/2022/08/R9-News-release-Ghanaians-split-on-impact-of-hung-Parliament-Afrobarometer-26august2022-final.pdf
@@ -8,6 +8,7 @@ APA style, alphabetical. Every entry was checked against its publisher, the ACL 
 - Azunre, P., Osei, S., Addo, S., Adu-Gyamfi, L. A., Moore, S., Adabankah, B., et al. (2021b). *NLP for Ghanaian languages* (arXiv:2103.15475). Paper presented at the AfricaNLP Workshop, EACL 2021. https://arxiv.org/abs/2103.15475
 - Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? In *Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21)* (pp. 610–623). https://doi.org/10.1145/3442188.3445922
 - Blodgett, S. L., Barocas, S., Daumé III, H., & Wallach, H. (2020). Language (technology) is power: A critical survey of "bias" in NLP. In *Proceedings of the 58th Annual Meeting of the ACL* (pp. 5454–5476). https://doi.org/10.18653/v1/2020.acl-main.485
+- Brooke, J. (1996). SUS: A "quick and dirty" usability scale. In P. W. Jordan, B. Thomas, B. A. Weerdmeester, & I. L. McClelland (Eds.), *Usability evaluation in industry* (pp. 189–194). Taylor & Francis.
 - Christen, P. (2012). *Data matching: Concepts and techniques for record linkage, entity resolution, and duplicate detection*. Springer. https://doi.org/10.1007/978-3-642-31164-2
 - Dore, D., Cabrio, E., & Villata, S. (2025). *RooseBERT: A new deal for political language modelling* (arXiv:2508.03250). arXiv. https://doi.org/10.48550/arXiv.2508.03250
 - Dubreuil, A., Gourru, A., Largeron, C., & Trabelsi, A. (2025). Are stereotypes leading LLMs' zero-shot stance detection? In *Proceedings of EMNLP 2025* (pp. 31517–31530). https://doi.org/10.18653/v1/2025.emnlp-main.1605

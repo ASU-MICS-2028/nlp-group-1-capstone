@@ -17,10 +17,12 @@ ai-use: Claude Code ran the comparison and wrote this note; Alice wrote the Twi 
 | No translation (search the Twi as typed) | 0.03 | 0.24 |
 | Claude Haiku 5.5 | 0.27 | 0.48 |
 | **Claude Opus 5.5** | **0.60** | **0.78** |
-| GhanaNLP Khaya | not measured: every call refused (HTTP 401, bad key) | |
+| GhanaNLP Khaya (web API, 18 Dec) | 0.30 | 0.53 |
+| Meta NLLB-200 600M (18 Dec) | 0.40 | 0.59 |
+| Meta NLLB-200 3.3B (18 Dec) | 0.37 | 0.53 |
 
 **Winner and why:** Opus. Its English is closest to what the person meant, so the search finds the same speeches 6 times in 10, against under 3 in 10 for Haiku. Searching the Twi without translating almost never works, so translation is needed. Opus led on plain questions, on questions with place names and on questions with English loanwords. Its one full miss turned "rent" into "rent arrears".
 
-**Limits:** 30 questions, Asante Twi only. Matching speeches does not prove they are relevant. Khaya was never measured, so we cannot say it is worse. This covers only the question going in; the native-speaker ratings test the answer coming out.
+**Limits:** 30 questions, Asante Twi only. Matching speeches does not prove they are relevant. Khaya and NLLB-200, measured on 18 Dec, find the same top 3 less often than Opus (0.30 and 0.40 against 0.60). This covers only the question going in; the native-speaker ratings test the answer coming out.
 
 Related: [[hansard-vs-wikipedia-name-forms]]

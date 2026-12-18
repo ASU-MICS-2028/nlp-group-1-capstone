@@ -38,6 +38,8 @@ bge-base per topic ranges from 0.07 (corruption and accountability; foreign affa
 | 0.06 | — | 0.554 | 44% |
 | 0.13 (best on odd questions) | 56.5% | 0.537 | 10% |
 
+The precision and "to procedure" columns were not saved to a file in this folder; `margin_bge-base.json` holds the accuracies and the procedure share at the chosen margin.
+
 The tuned margin looks better on accuracy, but the test set has only on-topic speeches, so it rewards never saying "procedure". At 0.13 the procedural remarks of a party leader flood one topic (Haruna Iddrisu showed 1,529 "local government" speeches). For a chart of counts, how often a named topic is right matters more, so **the app uses margin 0**.
 
 ## What it shows

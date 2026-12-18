@@ -19,6 +19,6 @@ ai-use: Claude Code wrote the scripts and this note; the numbers are copied from
 | NDC, governing (187) | 11 | 28 | 0.929 |
 | NPP, opposition (87) | 42 | 4 | 0.980 |
 
-**Winner and why:** the gaps come mostly from how much each MP speaks: the linker's share is close for every group in the 9th Parliament. In the 8th the linker did lose more of women's speeches (0.858 against 0.933), mostly one MP (Dzifa Gomashie, 106 maybe missed). Find-MP is the clearer unfairness: 14 of 20 Greater Accra places are neighbourhood names it does not know.
+**Winner and why:** the gaps come mostly from how much each MP speaks: the linker's share is close for every group in the 9th Parliament. In the 8th the linker did lose more of women's speeches (0.858 against 0.933), mostly one MP (Dzifa Gomashie, 106 maybe missed). Find-MP is the clearer unfairness: before the town gazetteer (#43) it found 6 of 20 Greater Accra places; with it, 12 of 20, often as a long list, and 6 neighbourhood names still return nothing (f-fairness re-run 18 Dec).
 
 **Limits:** "maybe missed" is rough and blind to common surnames. 3 search questions are about women MPs, too few to compare search quality.

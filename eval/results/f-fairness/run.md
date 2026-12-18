@@ -2,7 +2,7 @@
 title: Coverage and fairness audit by region, party and gender (8th and 9th Parliaments)
 stage: F
 owner: Joseph Delali Kodzo Etse (run by Claude Code; #82 was Bernard's, taken over on 17 Dec)
-metric: "median linked speeches per MP, 9th Parliament: women 12, men 20; NPP 42, NDC 11. MPs with no linked speech: NDC 28 of 187, NPP 4 of 87. Find-MP for Greater Accra places: 6 of 20 found (14 neighbourhood names missed)"
+metric: "median linked speeches per MP, 9th Parliament: women 12, men 20; NPP 42, NDC 11. MPs with no linked speech: NDC 28 of 187, NPP 4 of 87. Find-MP for Greater Accra places: 12 of 20 found, 2 wrong, 6 neighbourhood names missed (with the town gazetteer; 6 of 20 before it)"
 ai-use: Claude Code wrote both scripts, ran them and wrote this page; Joseph set the scope
 ---
 
@@ -12,7 +12,7 @@ ai-use: Claude Code wrote both scripts, ran them and wrote this page; Joseph set
 - **Commands:**
   1. `uv run python eval/results/f-fairness/gender.py` (needs the internet) → `gender` and `gender_source` columns in `common/mps.csv`, `gender_evidence.csv`, `gender_check.txt`
   2. `uv run python eval/results/f-fairness/fairness.py > eval/results/f-fairness/scores.json`
-- **Data:** `common/mps.csv` (8th Parliament 275 seats, 9th 278 rows), `data/utterances_corpus.csv` and `data/utterances_hansard.csv` (402,308 speeches, built 2026-12-14, not in git). The corpus ends 2024-07-30 and the Daily Reports start 2024-09-03, so the 8th Parliament's last months are missing for everyone. Search: the saved app ranking `r-retrieval/rankings/rerank_minilm_bm25_stem.csv` on the 71 answered questions in `eval/questions.csv`. Find-MP: the saved `a-find-mp-verified/scores.json` (48 places). Nothing was re-run; no model was loaded.
+- **Data:** `common/mps.csv` (8th Parliament 275 seats, 9th 278 rows), `data/utterances_corpus.csv` and `data/utterances_hansard.csv` (402,308 speeches, built 2026-12-14, not in git). The corpus ends 2024-07-30 and the Daily Reports start 2024-09-03, so the 8th Parliament's last months are missing for everyone. Search: the saved app ranking `r-retrieval/rankings/rerank_minilm_bm25_stem.csv` on the 71 of the 93 answered questions in `eval/questions.csv` whose MP sat in the 8th or 9th Parliament. Find-MP: the saved `a-find-mp-gazetteer/scores.json` (48 places; the app's lookup since #43). Until 18 Dec this audit read the older `a-find-mp-verified/scores.json`, from before the gazetteer; the re-run (#142) changed only the find-MP table. Nothing was re-run; no model was loaded.
 - **Gender source:** Wikidata's "sex or gender" (P21) for each MP's English Wikipedia article, reached from the 2020 and 2024 "List of MPs elected" pages by constituency. `unknown` when there is no article, no Wikidata item or no P21. 8th Parliament: 40 women, 230 men, 5 unknown. 9th: 41 women, 214 men, 23 unknown. Earlier parliaments stay `unknown`.
 - **Check of the gender source** (`gender_check.txt`): Wikipedia's list of the 40 women in the 8th Parliament. 35 of its rows matched a seat in `mps.csv` (the other 5 are spelt differently); Wikidata says female for 34 of them and male for 1 (Talensi, Akuka Albert Alalzuuga, so the list row or the seat match is wrong there, not checked further). The 8th Parliament total of 40 women matches the 40 that the list and its four news sources report.
 - **Settings:** per MP term, only sittings inside the term count. "Maybe missed" = unlinked speeches whose printed speaker contains the MP's surname, where no other MP of that parliament has that word anywhere in their name (so Mensah, Owusu or Alhassan are skipped). It is rough: it can count a non-MP with the same surname, and it cannot see MPs with common names at all.
@@ -57,7 +57,7 @@ In both parliaments the opposition (NDC in the 8th, NPP in the 9th) has the high
 
 **5. Search quality by group is too thin to judge.** nDCG@10 of the app's search on the 71 answered questions: NDC MPs 0.631 (47 questions), NPP 0.541 (24); men 0.594 (68), women 0.769 (3). By region the counts are 3 to 17 questions each. The question set was not built to compare groups, and 3 questions about women MPs say nothing.
 
-**6. Find-MP misses Accra neighbourhoods.** Of the 48 verified places, Greater Accra has 20, and only 6 are found; the 14 misses are all neighbourhood names (Legon, Adabraka, Jamestown, Old Fadama...). Elsewhere 24 of 28 are found; the 4 misses are one old name (Ejisu Juaben) and three neighbourhoods (Fiapre, Ayeduase, Buduburam). What it means for a user: someone in Accra who types their neighbourhood is told nothing, and has to know their constituency.
+**6. Find-MP still misses some Accra neighbourhoods.** Of the 48 verified places, Greater Accra has 20. With the town gazetteer (#43) 12 are found, often as a list of up to 15 old-Accra seats to pick from; 6 return nothing (East Legon, Labadi, Old Fadama, Maamobi, Frafraha, Sakumono) and 2 give only wrong seats (Lashibi gets Ashaiman; Ablekuma gets the three Ablekuma seats, none the expected one). Elsewhere 27 of 28 are found; the miss is Fiapre. Before the gazetteer it was 6 of 20 and 24 of 28. What it means for a user: someone in Accra who types their neighbourhood often gets a long list, and for some neighbourhoods nothing, and has to know their constituency.
 
 ## Limits
 

@@ -1,5 +1,5 @@
 ---
-title: Twi questions and answers - search agreement and native-speaker ratings of three translators
+title: Twi questions and answers - search agreement and search agreement of five translators and native-speaker ratings of two
 stage: T
 owner: Alice Kara-Acquah
 metric: "same top 3 / top-3 overlap (search): Opus 0.60 / 0.78, Haiku 0.27 / 0.48, Khaya 0.30 / 0.53, NLLB-200 600M 0.40 / 0.59, NLLB-200 3.3B 0.37 / 0.53, no translation 0.03 / 0.24; ratings meaning / fluency: both 5.0 / 5.0"
@@ -14,9 +14,9 @@ ai-use: Claude Code wrote the scripts and this page's method and copied Google T
   - `uv run python eval/results/t-twi/ratings.py make` → `sheet.csv` (blind) and `key.csv`
   - after rating: `uv run python eval/results/t-twi/ratings.py score` → `ratings.json`
 - **Data:** `questions.csv`: 30 questions from `eval/questions.csv`, 2 per topic in `common/topics.csv`, 21 MPs. The English is the team's. The Twi was drafted with Google Translate (not one of the translators tested; Claude and Khaya were kept out so neither writes its own test), then read line by line by a native speaker (Alice), who put the names people say in English back in English: 3 of 30 lines changed (Lands Commission, Auditor-General, malaria). Google's raw draft is kept in the `twi_google` column. 7 name a place, 9 use an English loanword (IMF, ECOWAS, free SHS, dumsor...). Speeches: the full corpus (`data/`, 326,637 speeches, built 2026-12-14).
-- **Settings:** the app's search (stemmed BM25 top 50 reranked by MiniLM, decision 0012). Translators: `none` (search the Twi as it is, the baseline), Claude Haiku 5.5, Claude Opus 5.5, GhanaNLP Khaya. Answers for rating: Opus cited answer from the top 8 speeches, not passed through the Jev check (the check does not change the translation being rated). Sheet shuffle seed 81.
+- **Settings:** the app's search (stemmed BM25 top 50 reranked by MiniLM, decision 0012). Translators: `none` (search the Twi as it is, the baseline), Claude Haiku 5.5, Claude Opus 5.5, GhanaNLP Khaya, and Meta NLLB-200 600M and 3.3B (18 Dec, on Modal). Answers for rating: Opus cited answer from the top 8 speeches, not passed through the Jev check (the check does not change the translation being rated). Sheet shuffle seed 81.
 - **Files:** `questions.csv`, `translations.csv`, `scores.json`, `sheet.csv`, `key.csv`, `ratings.json`, `prefs.csv` (dropped A/B picks).
-- **Cost:** search US$0.09; ratings to come (expected about US$1).
+- **Cost:** search US$0.09; the ratings needed no extra Claude calls; NLLB under US$0.10 of Modal GPU.
 
 **Result (search agreement, 30 questions, `scores.json`):**
 
