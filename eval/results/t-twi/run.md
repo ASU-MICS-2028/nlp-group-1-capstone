@@ -2,7 +2,7 @@
 title: Twi questions and answers - search agreement and native-speaker ratings of three translators
 stage: T
 owner: Alice Kara-Acquah
-metric: "same top 3 / top-3 overlap (search): Opus 0.60 / 0.78, Haiku 0.27 / 0.48, no translation 0.03 / 0.24; ratings meaning / fluency: both 5.0 / 5.0"
+metric: "same top 3 / top-3 overlap (search): Opus 0.60 / 0.78, Haiku 0.27 / 0.48, Khaya 0.30 / 0.53, no translation 0.03 / 0.24; ratings meaning / fluency: both 5.0 / 5.0"
 ai-use: Claude Code wrote the scripts and this page's method and copied Google Translate's Twi drafts into questions.csv unchanged; Alice corrected the Twi and rated the answers
 ---
 
@@ -25,12 +25,12 @@ ai-use: Claude Code wrote the scripts and this page's method and copied Google T
 | none (Twi searched as typed) | 0.03 | 0.24 | 0 |
 | Claude Haiku 5.5 | 0.27 | 0.48 | 0 |
 | **Claude Opus 5.5** | **0.60** | **0.78** | 0 |
-| GhanaNLP Khaya | - | - | 30 (HTTP 401) |
+| GhanaNLP Khaya (re-run 18 Dec, web API) | 0.30 | 0.53 | 0 |
 
 - Translating is needed: the Twi as typed almost never finds the English question's speeches.
 - Opus keeps the meaning best on every kind of question (overlap: plain 0.79, place name 0.67, loanword 0.85; Haiku 0.33, 0.57, 0.63).
 - Opus's only full miss, q090, turned "rent" into "rent arrears", which finds other speeches.
-- **Khaya was not measured:** every call was refused with HTTP 401 ("invalid subscription key") on 2026-12-16, and the key could not be fixed before the deadline. Its row is a failed run, not a score of zero quality, and it is left out of the ratings.
+- **Khaya, measured on 18 Dec 2026:** the 16 Dec key was refused (HTTP 401), so Joseph ran the same 30 Twi questions through Khaya's web API (`api.khaya.ai`, his free account) with `khaya_curl.sh`; the replies are in `khaya_raw.tsv` and were searched and scored by `khaya_web.py` (log `khaya_web.log`) without re-running Claude, so the other rows did not change. **Khaya gets 0.30 same top 3, half of Opus's 0.60** and about level with Haiku (0.27). Question by question, Opus found more of the right speeches 13 times and Khaya 3 times. Khaya's English is fluent but loses the subject or the topic word: "What have I said about unemployed youth?", "What has been said about the visit?", "What has my MP said about the drummer?". Khaya is still left out of the ratings.
 - Cost: US$0.09 of Claude (this run; an earlier run stopped before any call because no Claude key was set).
 
 **Result (native-speaker ratings, 60 answers, `ratings.json`):**
