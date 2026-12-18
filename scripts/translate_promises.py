@@ -56,7 +56,7 @@ def main(limit: int | None) -> None:
             done.update(zip(todo, tw))
             OUT.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(16) as pool:
         list(pool.map(one, pledges))
     chars = sum(len(t) for p in pledges for t in texts(p))
     print(json.dumps({"promises": len(pledges), "calls": calls, "english_chars": chars, "texts_in_file": len(done),
