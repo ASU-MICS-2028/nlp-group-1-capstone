@@ -65,7 +65,10 @@ def load_memory(adapter: str | None = None):
     adapter = adapter or os.environ["MEMO_ADAPTER"]
     model = AutoPeftModelForCausalLM.from_pretrained(adapter, torch_dtype=torch.float16, device_map="cuda").eval()
     tok = AutoTokenizer.from_pretrained(adapter)
-    return lambda q: ask(model, tok, q)
+
+    def memory(q):
+        return ask(model, tok, q)
+    return memory
 
 
 def _norm(name: str) -> str:
@@ -82,7 +85,7 @@ def _index(subset: Path = SUBSET, mps_csv: Path = ROOT / "common" / "mps.csv"):
     names = {}
     for r in csv.DictReader(open(mps_csv, encoding="utf-8")):
         if r["mp_id"] in ids:
-            for n in [r["name"], *r["name_variants"].split(";")]:
+            for n in [r["name"]] + r["name_variants"].split(";"):
                 names.setdefault(_norm(n), set()).add(r["mp_id"])
     return names, by_day
 
@@ -90,7 +93,10 @@ def _index(subset: Path = SUBSET, mps_csv: Path = ROOT / "common" / "mps.csv"):
 def utt_ids(speaker: str, date: str) -> tuple[str, ...]:
     names, by_day = _index()
     mp = names.get(_norm(speaker), set())
-    return tuple(sorted(by_day.get((next(iter(mp)), date), []))) if len(mp) == 1 else ()  # ambiguous name: no link
+    if len(mp) != 1:  # no MP or an ambiguous name: no link
+        return ()
+    mp_id = list(mp)[0]  # the one MP the name matches
+    return tuple(sorted(by_day.get((mp_id, date), [])))
 
 
 def memo_answer(question: str, memory=None, client=None, trace: list | None = None) -> Answer:
