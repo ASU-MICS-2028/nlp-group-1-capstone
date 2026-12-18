@@ -18,9 +18,7 @@ from common.contracts import Hit
 
 MODEL = "BAAI/bge-base-en-v1.5"
 QUERY_PREFIX = {"BAAI/bge-base-en-v1.5": "Represent this sentence for searching relevant passages: ",
-                "BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: ",
-                "intfloat/e5-base-v2": "query: "}
-PASSAGE_PREFIX = {"intfloat/e5-base-v2": "passage: "}
+                "BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: "}
 CHUNK_WORDS = 300  # about 400 tokens, under the 512-token limit of BERT-sized models
 
 
@@ -38,7 +36,7 @@ def build(utts: list[tuple[str, str, str]], out: Path, model_name: str = MODEL, 
         for c in chunks(text):
             ids.append(utt_id)
             mps.append(mp_id)
-            texts.append(PASSAGE_PREFIX.get(model_name, "") + c)
+            texts.append(c)
     model = SentenceTransformer(model_name, device="cuda")
     model.half()
     model.max_seq_length = 512
@@ -62,7 +60,10 @@ class DenseSearch:
 
             model = SentenceTransformer(rows["model"])
             prefix = QUERY_PREFIX.get(rows["model"], "")
-            encode = lambda qs: model.encode([prefix + q for q in qs], normalize_embeddings=True)  # noqa: E731
+
+            def encode(qs):
+                return model.encode([prefix + q for q in qs], normalize_embeddings=True)
+
         self.encode = encode
 
     def search(self, query: str, mp_id: str | None = None, k: int = 10) -> list[Hit]:

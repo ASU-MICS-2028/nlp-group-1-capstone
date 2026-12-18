@@ -34,11 +34,18 @@ def _tokens(texts: list[str], stem: bool = False) -> list[list[str]]:
 
 def read_tables(tables: list[Path] = TABLES) -> list:
     """Every utterance table that exists: the corpus to July 2024, then the Daily Report PDFs if parsed."""
-    return [u for t in tables if t.exists() for u in read_utterances(t)]
+    utts = []
+    for t in tables:
+        if t.exists():  # the Hansard table is only there once the PDFs are parsed
+            utts.extend(read_utterances(t))
+    return utts
 
 
 def build(table: Path | None = None, out: Path = INDEX, stem: bool = False) -> int:
-    utts = [u for u in (read_utterances(table) if table else read_tables()) if len(u.text.split()) >= MIN_WORDS]
+    utts = []
+    for u in read_utterances(table) if table else read_tables():
+        if len(u.text.split()) >= MIN_WORDS:
+            utts.append(u)
     retriever = bm25s.BM25()
     retriever.index(_tokens([u.text for u in utts], stem), show_progress=False)
     out.mkdir(parents=True, exist_ok=True)
@@ -60,7 +67,10 @@ class BM25Search:
             self.by_mp[mp] = np.flatnonzero(mp_ids == mp)
 
     def search(self, query: str, mp_id: str | None = None, k: int = 10) -> list[Hit]:
-        words = [w for w in _tokens([query], self.stem)[0] if w in self.retriever.vocab_dict]
+        words = []
+        for w in _tokens([query], self.stem)[0]:
+            if w in self.retriever.vocab_dict:  # a word no speech uses cannot score
+                words.append(w)
         if not words:
             return []
         scores = self.retriever.get_scores(words)
