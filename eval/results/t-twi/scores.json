@@ -18,9 +18,10 @@
    "errors": 0
   },
   "khaya": {
-   "same_top3": 0.0,
-   "top3_overlap": 0.0,
-   "errors": 30
+   "same_top3": 0.3,
+   "top3_overlap": 0.533,
+   "errors": 0,
+   "api": "https://api.khaya.ai/translate/v1/translate"
   }
  }
 }

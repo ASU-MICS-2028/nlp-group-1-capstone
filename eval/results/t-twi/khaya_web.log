@@ -1,0 +1,54 @@
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 12149.69it/s]
+q001 0 Has my MP said anything about road taxes?
+q002 1 What's he said about the Battle of Bawku?
+q003 3 What do my MP think of galamsey destroying our rivers?
+q005 2 What does my MP say about Ghana which goes to the IMF for help?
+q006 1 What has been said about the health insurance program?
+q007 1 What has my MP said about the loan we borrow from China?
+q012 0 Has my MP spoken about the fertilizer for farmers?
+q013 3 What has my MP said about the Ghana debt rate?
+q016 2 Did Ketu North MP mention floods?
+q020 3 What has the Wa West MP said about the District Assembly Common Fund?
+q025 3 What has my MP said about teachers?
+q033 3 What is my MP position with regard to free SHS?
+q036 3 What has he said about the land titles and the Lands Commission?
+q037 2 What has been said about the findings of the Auditor-General?
+q042 0 What has my MP said about how a road agreement is made?
+q043 1 What have I said about unemployed youth?
+q047 0 What has been said about ECOWAS?
+q049 1 What has been said about the visit?
+q050 1 What do my MPs say about the price of fuel?
+q053 2 Have you spoken about armed robbery?
+q060 0 What has the Banda MP said about the Common Fund?
+q062 3 What has my MP said about Black Stars and football?
+q066 2 What has he said about road accidents?
+q068 1 What has my MP said about the drummer?
+q070 3 What has the Ellembelle MP said about small businesses?
+q072 3 What has been said about cocoa farmers and COCOBOD?
+q082 1 What has the Bimilla MP said about diseases like malaria?
+q083 1 What has my MP said about drinking good water?
+q086 1 Have you spoken about forests and climate change?
+q090 1 Did the Zebilla MP mention rents and homeowners?
+{
+ "none": {
+  "same_top3": 0.033,
+  "top3_overlap": 0.244,
+  "errors": 0
+ },
+ "haiku": {
+  "same_top3": 0.267,
+  "top3_overlap": 0.478,
+  "errors": 0
+ },
+ "opus": {
+  "same_top3": 0.6,
+  "top3_overlap": 0.778,
+  "errors": 0
+ },
+ "khaya": {
+  "same_top3": 0.3,
+  "top3_overlap": 0.533,
+  "errors": 0,
+  "api": "https://api.khaya.ai/translate/v1/translate"
+ }
+}
