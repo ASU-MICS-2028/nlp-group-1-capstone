@@ -3,6 +3,8 @@
     bash eval/results/t-twi/khaya_curl.sh          # 30 calls to Khaya's web API (free tier) -> khaya_raw.tsv
     uv run python eval/results/t-twi/khaya_web.py  # search with those translations, score
 
+    uv run python eval/results/t-twi/khaya_web.py nllb-3.3b   # the same for any <name>_raw.tsv (NLLB: nllb_modal.py)
+
 The calls were run from Joseph's laptop, with the anonymous token the app.khaya.ai web page uses. Adds "khaya" rows to translations.csv and a "khaya" entry to scores.json; the other
 translators' rows are kept as they are.
 """
@@ -21,10 +23,12 @@ from pipeline.retrieval.hybrid import APP_RERANKER, reranked_search  # noqa: E40
 
 HERE = Path(__file__).parent
 URL = "https://api.khaya.ai/translate/v1/translate"
+NAME = sys.argv[1] if len(sys.argv) > 1 else "khaya"
+SOURCE = {"khaya": URL, "nllb-600m": "facebook/nllb-200-distilled-600M", "nllb-3.3b": "facebook/nllb-200-3.3B"}[NAME]
 
 
 RAW = {}  # khaya_raw.tsv from khaya_curl.sh: qid, HTTP code, reply (a JSON string when it worked)
-for line in (HERE / "khaya_raw.tsv").read_text(encoding="utf-8").splitlines():
+for line in (HERE / f"{NAME}_raw.tsv").read_text(encoding="utf-8").splitlines():
     qid, code, reply = line.split("\t", 2)
     RAW[qid] = (code, reply)
 
@@ -40,7 +44,7 @@ def saved(qid):
 
 
 qs = [q for q in csv.DictReader(open(HERE / "questions.csv", encoding="utf-8")) if q["twi"].strip()]
-rows = [r for r in csv.DictReader(open(HERE / "translations.csv", encoding="utf-8")) if r["translator"] != "khaya"]
+rows = [r for r in csv.DictReader(open(HERE / "translations.csv", encoding="utf-8")) if r["translator"] != NAME]
 gold = {r["qid"]: r["gold"].split(";") if r["gold"] else [] for r in rows}
 search = reranked_search(bm25, {u.utt_id: u.text for u in read_tables()}, CrossEncoder(APP_RERANKER, device="cpu").predict)
 
@@ -52,7 +56,7 @@ for q in qs:
         en, error = "", f"{type(e).__name__}: {e}"[:120]
     got = [h.utt_id for h in search(en, mp_id=q["mp_id"], k=3)] if en else []
     g = gold[q["qid"]]
-    new.append({"qid": q["qid"], "case": q["case"], "translator": "khaya", "english": en, "error": error,
+    new.append({"qid": q["qid"], "case": q["case"], "translator": NAME, "english": en, "error": error,
                 "overlap": len(set(g) & set(got)), "of": len(g), "same_top3": bool(g) and set(g) == set(got),
                 "gold": ";".join(g), "got": ";".join(got)})
     print(q["qid"], new[-1]["overlap"], en or error, file=sys.stderr)
@@ -62,9 +66,9 @@ with open(HERE / "translations.csv", "w", encoding="utf-8", newline="") as f:
     w.writeheader()
     w.writerows(rows + new)
 scores = json.loads((HERE / "scores.json").read_text())
-scores["by_translator"]["khaya"] = {
+scores["by_translator"][NAME] = {
     "same_top3": round(sum(r["same_top3"] for r in new) / len(new), 3),
     "top3_overlap": round(sum(r["overlap"] for r in new) / max(1, sum(r["of"] for r in new)), 3),
-    "errors": sum(bool(r["error"]) for r in new), "api": URL}
+    "errors": sum(bool(r["error"]) for r in new), "api": SOURCE}
 (HERE / "scores.json").write_text(json.dumps(scores, indent=1) + "\n")
 print(json.dumps(scores["by_translator"], indent=1))

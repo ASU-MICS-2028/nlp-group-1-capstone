@@ -1,0 +1,60 @@
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 9790.19it/s]
+q001 0 Has my MP said anything about road taxation?
+q002 0 What did he say about the Battle of the Bulge?
+q003 0 What does my MP think about the rampant destruction of our rivers?
+q005 3 What did my MP say about Ghana going to the IMF for help?
+q006 0 What did he say about health insurance coverage?
+q007 2 What has my MP said about our loans from China?
+q012 0 Has my MP mentioned fertilizer for farmers?
+q013 3 What has my MP said about the amount of debt Ghana owes?
+q016 2 Has the Ketu North MP announced a flood?
+q020 3 What has the Wa West MP said about the District Assemblies Common Fund?
+q025 3 What has my MP said about teachers?
+q033 3 What is my MP position on free SHS?
+q036 2 What has he said about land grants and the Lands Commission?
+q037 3 What did he say about the Auditor-General's findings?
+q042 0 What has my MP said about the way traffic contracts are handled?
+q043 3 What has my MP said about youth unemployment?
+q047 1 What has he said about ECOWAS?
+q049 1 What did he say about visits?
+q050 2 What has my MP said about the price of fuel?
+q053 1 Has he mentioned theft of weapons?
+q060 0 What has Banda MP said about the Common Fund?
+q062 3 What has my MP said about Black Stars and football?
+q066 2 What did he say about road accidents?
+q068 3 What has my MP said about dumsor?
+q070 3 What has Ellembelle MP said about small businesses?
+q072 3 What has he said about cocoa farmers and COCOBOD?
+q082 2 What has Bimbilla MP said about diseases such as malaria?
+q083 3 What has my MP said about drinking clean water?
+q086 2 Has he spoken of forests and climate change?
+q090 0 Has Zebilla's MP spoken about his housewives?
+{
+ "none": {
+  "same_top3": 0.033,
+  "top3_overlap": 0.244,
+  "errors": 0
+ },
+ "haiku": {
+  "same_top3": 0.267,
+  "top3_overlap": 0.478,
+  "errors": 0
+ },
+ "opus": {
+  "same_top3": 0.6,
+  "top3_overlap": 0.778,
+  "errors": 0
+ },
+ "khaya": {
+  "same_top3": 0.3,
+  "top3_overlap": 0.533,
+  "errors": 0,
+  "api": "https://api.khaya.ai/translate/v1/translate"
+ },
+ "nllb-600m": {
+  "same_top3": 0.4,
+  "top3_overlap": 0.589,
+  "errors": 0,
+  "api": "facebook/nllb-200-distilled-600M"
+ }
+}
