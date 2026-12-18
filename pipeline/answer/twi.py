@@ -27,9 +27,11 @@ KHAYA_URL = "https://translation-api.ghananlp.org/v1/translate"  # not yet check
 
 def claude(model: str = HAIKU, client=None):
     def translate(text: str, src: str, dst: str) -> str:
-        r = (client or default_client()).messages.create(
-            model=model, max_tokens=1000, system=SYSTEM.format(src=LANGS[src], dst=LANGS[dst]) + (TWI_WORDS if dst == "tw" else ""),
-            messages=[{"role": "user", "content": text}])
+        api = client or default_client()
+        system = SYSTEM.format(src=LANGS[src], dst=LANGS[dst])
+        if dst == "tw":
+            system += TWI_WORDS  # the native speaker's word list
+        r = api.messages.create(model=model, max_tokens=1000, system=system, messages=[{"role": "user", "content": text}])
         return "".join(b.text for b in r.content if b.type == "text")
     return translate
 
@@ -59,6 +61,9 @@ def to_english(question: str, translate) -> str:
 
 def to_twi(answer: Answer, translate) -> Answer:
     texts = [answer.summary] + [c.text for c in answer.claims]
+
+    def one(t):
+        return _one(translate, t, "en", "tw")
     with ThreadPoolExecutor(8) as pool:
-        out = list(pool.map(lambda t: _one(translate, t, "en", "tw"), texts))
+        out = list(pool.map(one, texts))  # in the same order as texts
     return Answer(out[0], tuple(Claim(t, c.utt_ids) for t, c in zip(out[1:], answer.claims)))

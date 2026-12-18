@@ -47,6 +47,11 @@ def check(question: str, answer: Answer, utterances, jev) -> tuple[Answer, set[s
     except Exception as e:  # a bad key, a timeout: show the claims, but say they were not checked
         log.warning("%s", repr(e))  # in journalctl; the voter sees a plain sentence
         return answer, set(), "The claims below were not checked against the speeches this time."
-    kept = tuple(c for c, v in zip(answer.claims, verdicts) if v not in DROP)
-    partly = {c.text for c, v in zip(answer.claims, verdicts) if v == "partly_supports"}
+    kept, partly = [], set()
+    for c, v in zip(answer.claims, verdicts):
+        if v not in DROP:
+            kept.append(c)
+        if v == "partly_supports":  # kept, but marked on the page
+            partly.add(c.text)
+    kept = tuple(kept)
     return Answer(answer.summary if kept else REFUSAL, kept), partly, ""
