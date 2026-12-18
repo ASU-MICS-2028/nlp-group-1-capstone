@@ -13,7 +13,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so `streamlit run` finds common/, pipeline/, app/
 
-from app import theme  # noqa: E402
+from app import theme, twi_ui  # noqa: E402
 from app.find_mp import find_mp  # noqa: E402
 from app.service import ROOT, load_default  # noqa: E402
 from app.voice import question_input  # noqa: E402
@@ -43,16 +43,23 @@ def label(m) -> str:
     return f"{m.name} ({m.party}), {m.constituency}"
 
 
-theme.head(st, "What did my MP say?", "Find out what your Member of Parliament has said in Parliament, on any topic, with the record to prove it.")
-twi = st.segmented_control("Language", ["English", "Twi"], default="English") == "Twi"  # #81: ask and read in Twi
+twi = st.session_state.get("lang") == "Twi"  # #81, #119: the whole page in Twi, not only the summary
+t = twi_ui.translator(twi)
+theme.head(st, t("What did my MP say?"), t("Find out what your MP has said in Parliament, with the record to prove it."))
+st.segmented_control("Language", ["English", "Twi"], default="English", key="lang", label_visibility="collapsed")
 
 # 1. Where do you live?
-place = st.text_input("Your town or constituency", placeholder="e.g. Tamale, Ejisu, Ketu South")
-with st.expander("Or pick your constituency from a list"):
+theme.step(st, t("1 · Where do you live?"))
+typed = theme.search(st, "where", t("Search"), t("Your town or constituency, e.g. Tamale, Ejisu, Ketu South"),
+                     st.session_state.get("place", ""))
+if typed is not None:
+    st.session_state["place"] = typed
+place = st.session_state.get("place", "")
+with st.expander(t("Or pick your constituency from a list")):
     regions = constituencies_by_region()
-    region = st.selectbox("Region", [""] + list(regions), format_func=lambda r: r or "Choose a region")
+    region = st.selectbox(t("Region"), [""] + list(regions), format_func=lambda r: r or t("Choose a region"))
     if region:
-        seat = st.selectbox("Constituency", [""] + regions[region], format_func=lambda s: s or "Choose a constituency")
+        seat = st.selectbox(t("Constituency"), [""] + regions[region], format_func=lambda s: s or t("Choose a constituency"))
         place = seat or place
 
 if not place.strip():
@@ -61,85 +68,45 @@ if not place.strip():
 svc = service()
 found = find_mp(place)
 if not found:
-    st.warning(f"We could not find a constituency for **{place}**. Try a nearby district capital, or pick from the list above.")
+    st.warning(t("We could not find a constituency for {place}. Try a nearby district capital, or pick from the list above.").format(place=f"**{place}**"))
     st.stop()
 
-mp = found[0] if len(found) == 1 else st.radio("More than one constituency matches. Which one is yours?", found, format_func=label)
+mp = found[0] if len(found) == 1 else st.radio(t("More than one constituency matches. Which one is yours?"), found, format_func=label)
 
-# 2. Whose speeches? (A new MP may have none yet: the records end in the latest Daily Report we parsed.)
+# The MP (a new MP may have no speeches yet: the records end in the latest Daily Report we parsed)
 history = svc.seat_mps(mp)
-st.subheader(mp.name)
-st.caption(f"{mp.party} · {mp.constituency}, {mp.region} Region · MP since {svc.since(mp)[:4]}")
 speaker = mp
-if svc.speech_count(mp.mp_id) == 0:
-    st.info(f"We have no speeches from {mp.name} yet. Our records run from 2005 to {svc.last_date}. "
-            "You can read what earlier MPs for this seat said.")
-    earlier = [m for m in history if m.mp_id != mp.mp_id and svc.speech_count(m.mp_id) > 0]
-    if not earlier:
-        st.stop()
-    speaker = st.selectbox("Earlier MPs for this seat", earlier,
-                           format_func=lambda m: f"{m.name} ({m.party}), until {(m.end_date or 'now')[:4]}")
-st.caption(f"{svc.speech_count(speaker.mp_id):,} speeches on record from {speaker.name}.")
+with st.container(key="mp-card"):
+    st.markdown(f"### {mp.name}")
+    st.caption(t("{party} · {constituency}, {region} Region · MP since {year}").format(
+        party=mp.party, constituency=mp.constituency, region=mp.region, year=svc.since(mp)[:4]))
+    if svc.speech_count(mp.mp_id) == 0:
+        st.info(t("We have no speeches from {name} yet. Our records run from 2005 to {last}. You can read what earlier MPs for this seat said.").format(name=mp.name, last=svc.last_date))
+        earlier = [m for m in history if m.mp_id != mp.mp_id and svc.speech_count(m.mp_id) > 0]
+        if not earlier:
+            st.stop()
+        speaker = st.selectbox(t("Earlier MPs for this seat"), earlier,
+                               format_func=lambda m: f"{m.name} ({m.party}), {(m.end_date or 'now')[:4]}")
+    st.caption(t("{n} speeches on record from {name}.").format(n=f"{svc.speech_count(speaker.mp_id):,}", name=speaker.name))
+first = speaker.name.split()[0]
 
-# Most-discussed topics by year (decision 0013): counts only, from common/topic_counts.csv
-top = topics(speaker.mp_id)[:5] if COUNTS.exists() else []
-if top:
-    with st.expander(f"What {speaker.name.split()[0]} spoke about most, year by year"):
-        rows = [(str(y), t, n) for t, c in top for y, n in sorted(c.items())]
-        st.bar_chart({"year": [r[0] for r in rows], "topic": [r[1] for r in rows], "speeches": [r[2] for r in rows]},
-                     x="year", y="speeches", color="topic")
-        st.caption("Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines "
-                   "and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, "
-                   "so read this as a rough picture.")
-
-# 3. Promises made in Parliament, and the evidence since (issue #25, decision 0010). Evidence only, never a verdict.
-STATUS = {"done": "✅ reported done", "in_progress": "🚧 reported in progress", "not_done": "⛔ reported not done",
-          "repeated": "🔁 promised again", "unclear": "❔ unclear"}
-pledges = svc.promises.get(speaker.mp_id, [])
-if pledges:
-    with st.expander(f"Promises {speaker.name.split()[0]} made in Parliament ({len(pledges)})"):
-        st.caption("Found by AI in the speeches and checked against later speeches and the news. We show the evidence; "
-                   "we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news "
-                   "does not mean nothing happened.")
-        for n, p in enumerate(pledges[:15]):
-            who = "" if p["promiser"] == "mp" else " (for the government)"
-            st.markdown(f"**{p['date'][:4]}: {p['what']}**{who}")
-            st.caption(f"“{p['sentence']}”")
-            for f in p["followups"]:
-                u = svc.utts.get(f["utt_id"])
-                st.markdown(f"- {f['utt_id'].split(':')[1]}, in Parliament: {STATUS[f['label']]}: {f['why']}"
-                            + (f" ({u.speaker_raw})" if u else ""))
-            news = saved(p["pledge_id"])
-            if news is None and st.button("Check the news", key=f"news{n}"):
-                with st.spinner("Searching Ghanaian news (about 30 seconds)..."):
-                    news, note = svc.news(p)
-                if note:
-                    st.caption(note)
-            if news:
-                st.markdown(f"- News, checked {news['checked_on']}: {news['summary']}")
-                for i in news["items"]:
-                    st.markdown(f"  - {i['date']}: {STATUS[i['status']]}: [{i['what']}]({i['url']})")
-
-# 4. Ask
-topics = read_topics(ROOT / "common" / "topics.csv")
-question = question_input(
-    f"What has {speaker.name.split()[0]} said about...",
-    topics,
-    speaker.mp_id,
-    env("WHISPER_MODEL_DIR"),
-)
+# 2. Ask
+theme.step(st, t("2 · What do you want to know?"))
+topics_list = read_topics(ROOT / "common" / "topics.csv")
+question = question_input(t("Search"), topics_list, speaker.mp_id, env("WHISPER_MODEL_DIR"), t,
+                          t("What has {name} said about... e.g. roads, galamsey").format(name=first))
 if not question.strip():
     st.stop()
-if twi:  # search and write in English, the language of the record; translate the checked answer back
+if twi and st.session_state.get(f"source-{speaker.mp_id}") == "typed":  # topics and voice are already English
     question, twi_note = svc.from_twi(question)
     if question is None:
-        st.warning(twi_note)
+        st.warning(t(twi_note))
         st.stop()
-    st.caption(f"Searched for: *{question}*")
+    st.caption(t("Your question in English, for the search: {q}").format(q=f"*{question}*"))
 
 results = svc.speeches(speaker.mp_id, question, k=8)
 if not results:
-    st.warning(f"No speech by {speaker.name} on record mentions that. Try other words.")
+    st.warning(t("No speech by {name} on record mentions that. Try other words.").format(name=speaker.name))
     st.stop()
 
 answer, note = svc.cited_answer(question, results)
@@ -150,30 +117,75 @@ if answer:
     if twi:
         answer, twi_note = svc.to_twi(answer)
         if twi_note:
-            st.caption(twi_note)
-    with st.container(key="answer"):  # inks in, then the seal stamps it (app/theme.py)
+            st.warning(t(twi_note))
+    with st.container(key="answer"):  # the seal stamps the checked summary (app/theme.py)
         theme.stamp(st)
-        st.markdown("#### In short")
+        st.markdown(f"#### {t('In short')}")
         st.write(answer.summary)
         st.markdown("\n".join(f"- {c.text} " + " ".join(f":red[**[{number[u]}]**]" for u in c.utt_ids if u in number)
-                               + (" *(partly in the speech: one detail is not)*" if f else "") for c, f in zip(answer.claims, flags)))
-        st.caption(checked_note or "Each point was checked against the speech it cites by a second AI model; points the speech "
-                   "does not back are left out.")
+                               + (f" *{t('(partly in the speech: one detail is not)')}*" if f else "") for c, f in zip(answer.claims, flags)))
+        st.caption(t(checked_note) if checked_note else t("Each point was checked against the speech it cites by a second AI model; points the speech does not back are left out."))
 elif note:
-    st.caption(note)
+    st.caption(t(note))
 
-STANCE = {"support": ":blue[●] backs the government", "oppose": ":red[●] criticises the government", "neutral": "○ no clear side"}  # the deck's colours
+STANCE = {"support": ":blue[●] " + t("backs the government"), "oppose": ":red[●] " + t("criticises the government"),
+          "neutral": "○ " + t("no clear side")}  # the deck's colours
 leans = svc.stances(question, results)
-st.markdown("#### What they said")
+st.markdown(f"#### {t('What they said')}")
 if leans:
-    st.caption("Next to each speech: where the speaker stands on the government's handling of your question, as read by AI. "
-               "It agrees with a stronger AI model on about 8 in 10 speeches; read the speech to be sure.")
+    st.caption(t("Next to each speech: where the speaker stands on the government's handling of your question, as read by AI. It agrees with a stronger AI model on about 8 in 10 speeches; read the speech to be sure."))
+if twi:
+    st.caption(t("The speeches are the record, so they are shown as spoken, in English. Tap \"Read it in Twi\" under a speech."))
 with st.container(key="said"):
     for i, (h, u) in enumerate(results, 1):
         lean = f" · {STANCE[leans[u.utt_id][0]]}" if u.utt_id in leans else ""
         with st.expander(f":red[**[{i}]**] {u.sitting_date} · {u.speaker_raw}{lean}", expanded=i <= 2):
-            st.write(u.text if len(u.text) < 1500 else u.text[:1500] + "…")
-            st.caption(f"Source: Parliament of Ghana Hansard, sitting of {u.sitting_date} ({'Daily Report' if u.source == 'hansard_pdf' else 'corpus record'} {u.source_ref})")
+            text = u.text if len(u.text) < 1500 else u.text[:1500] + "…"
+            if twi and st.button(t("Read it in Twi"), key=f"tw-{u.utt_id}"):
+                with st.spinner(t("Translating...")):
+                    tw, tw_note = svc.text_to_twi(text)
+                if tw:
+                    st.write(tw)
+                else:
+                    st.warning(t(tw_note))
+            st.write(text)
+            st.caption(t("Source: Parliament of Ghana Hansard, sitting of {date}").format(date=u.sitting_date)
+                       + f" ({'Daily Report' if u.source == 'hansard_pdf' else 'corpus record'} {u.source_ref})")
+
+# More about the MP: the topic chart (decision 0013) and promises (issue #25, decision 0010)
+top = topics(speaker.mp_id)[:5] if COUNTS.exists() else []
+pledges = svc.promises.get(speaker.mp_id, [])
+if top or pledges:
+    st.markdown(f"#### {t('More about {name}').format(name=speaker.name)}")
+if top:
+    with st.expander(t("What {name} spoke about most, year by year").format(name=first)):
+        rows = [(str(y), tp, n) for tp, c in top for y, n in sorted(c.items())]
+        st.bar_chart({"year": [r[0] for r in rows], "topic": [t(r[1]) for r in rows], "speeches": [r[2] for r in rows]},
+                     x="year", y="speeches", color="topic")
+        st.caption(t("Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, so read this as a rough picture."))
+STATUS = {"done": "✅ " + t("reported done"), "in_progress": "🚧 " + t("reported in progress"), "not_done": "⛔ " + t("reported not done"),
+          "repeated": "🔁 " + t("promised again"), "unclear": "❔ " + t("unclear")}
+if pledges:
+    with st.expander(t("Promises {name} made in Parliament ({n})").format(name=first, n=len(pledges))):
+        st.caption(t("Found by AI in the speeches and checked against later speeches and the news. We show the evidence; we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news does not mean nothing happened."))
+        for n, p in enumerate(pledges[:15]):
+            who = "" if p["promiser"] == "mp" else " " + t("(for the government)")
+            st.markdown(f"**{p['date'][:4]}: {p['what']}**{who}")
+            st.caption(f"“{p['sentence']}”")
+            for f in p["followups"]:
+                u = svc.utts.get(f["utt_id"])
+                st.markdown(f"- {f['utt_id'].split(':')[1]}, {t('in Parliament')}: {STATUS[f['label']]}: {f['why']}"
+                            + (f" ({u.speaker_raw})" if u else ""))
+            news = saved(p["pledge_id"])
+            if news is None and st.button(t("Check the news"), key=f"news{n}"):
+                with st.spinner(t("Searching Ghanaian news (about 30 seconds)...")):
+                    news, note = svc.news(p)
+                if note:
+                    st.caption(t(note))
+            if news:
+                st.markdown(f"- {t('News, checked {date}:').format(date=news['checked_on'])} {news['summary']}")
+                for i in news["items"]:
+                    st.markdown(f"  - {i['date']}: {STATUS[i['status']]}: [{i['what']}]({i['url']})")
 
 st.divider()
 st.caption("Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the "

@@ -79,44 +79,51 @@ def transcribe(model_dir: str, recording: bytes) -> str:
     return load_whisper(model_dir)(audio, generate_kwargs=GENERATE_KWARGS.copy())["text"].strip()
 
 
-def question_input(label: str, topics: list[str], speaker_id: str, model_dir: str) -> str:
-    """Use the normal typed search and wait for confirmation after transcription."""
-    placeholder = "e.g. roads, galamsey, teachers' pay"
-    if not model_dir:
-        pick = st.pills("Popular topics", topics, selection_mode="single")
-        return st.text_input(label, value=pick or "", placeholder=placeholder)
+def question_input(label: str, topics: list[str], speaker_id: str, model_dir: str, t=str,
+                   placeholder: str = "e.g. roads, galamsey, teachers' pay") -> str:
+    """One search bar: type and press search, tap a topic, or speak. Returns the question last searched ("" before).
 
-    draft_key = f"question-{speaker_id}"
-    pending_key = f"voice-review-{speaker_id}"
-    topic_key = f"topic-{speaker_id}"
+    How it was asked is kept in st.session_state[f"source-{speaker_id}"]: "typed", "topic" or "voice". Topics and
+    voice transcripts are English (Whisper is forced to English), so only typed questions may need translating.
+    A transcript fills the bar and waits for the search button, so the person can fix it first. t translates the
+    page's own words (app/twi_ui.csv).
+    """
+    draft, asked, source = f"question-{speaker_id}", f"asked-{speaker_id}", f"source-{speaker_id}"
+    topic_key, heard = f"topic-{speaker_id}", f"heard-{speaker_id}"
+    if heard in st.session_state:  # a transcript from the last run goes into the bar before the bar is drawn
+        st.session_state[draft] = st.session_state.pop(heard)
+        st.session_state[source] = "voice"
 
-    def select_topic():
-        st.session_state[draft_key] = st.session_state[topic_key] or ""
-        st.session_state[pending_key] = False
+    with st.container(key=f"ask-{speaker_id}"), st.form(f"form-{speaker_id}", border=False, enter_to_submit=True):
+        box, button = st.columns([0.86, 0.14], vertical_alignment="center")
+        box.text_input(label, key=draft, placeholder=placeholder, label_visibility="collapsed")
+        if button.form_submit_button(t("Search"), icon=":material/search:", type="primary", key=f"search-{speaker_id}"):
+            st.session_state[asked] = st.session_state[draft]
+            if st.session_state.get(source) != "voice":
+                st.session_state[source] = "typed"
 
-    st.pills(
-        "Popular topics", topics, selection_mode="single", key=topic_key, on_change=select_topic,
-    )
-    recording = st.audio_input("Record a question", sample_rate=SAMPLE_RATE, key=f"audio-{speaker_id}")
-    if recording is not None and st.button("Transcribe", key=f"transcribe-{speaker_id}"):
-        try:
-            with st.spinner("Transcribing your question..."):
-                transcript = transcribe(model_dir, recording.getvalue())
-        except RecordingError as exc:
-            st.warning(str(exc))
-        except Exception:
-            LOGGER.exception("Whisper transcription failed")
-            st.warning("Voice transcription is unavailable. You can type your question below.")
-        else:
-            if transcript:
-                st.session_state[draft_key] = transcript
-                st.session_state[pending_key] = True
+    def pick():
+        if st.session_state[topic_key]:
+            st.session_state[asked] = st.session_state[topic_key]  # the search runs on the English topic
+            st.session_state[draft] = t(st.session_state[topic_key])  # the bar shows it in the page's language
+            st.session_state[source] = "topic"
+
+    st.pills(t("Or tap a topic"), topics, selection_mode="single", key=topic_key, on_change=pick, format_func=t)
+
+    if model_dir:
+        recording = st.audio_input(t("Or ask by voice"), sample_rate=SAMPLE_RATE, key=f"audio-{speaker_id}")
+        if recording is not None and st.button(t("Write down what I said"), key=f"transcribe-{speaker_id}"):
+            try:
+                with st.spinner(t("Writing down your question (about 7 seconds)...")):
+                    transcript = transcribe(model_dir, recording.getvalue())
+            except RecordingError as exc:
+                st.warning(str(exc))
+            except Exception:
+                LOGGER.exception("Whisper transcription failed")
+                st.warning(t("Voice is not working right now. Please type your question."))
             else:
-                st.warning("No speech was transcribed. Try recording again or type your question.")
-
-    question = st.text_input(label, key=draft_key, placeholder=placeholder)
-    if st.session_state.get(pending_key):
-        if not st.button("Search", key=f"search-{speaker_id}"):
-            return ""
-        st.session_state[pending_key] = False
-    return question
+                if transcript:
+                    st.session_state[heard] = transcript
+                    st.rerun()
+                st.warning(t("No speech was heard. Try again, or type your question."))
+    return st.session_state.get(asked, "")

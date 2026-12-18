@@ -7,12 +7,15 @@ Measured on the 63 person-checked claims in eval/results/j-jev-check/run.md. A f
 the claims are kept and the note says they were not checked.
 """
 
+import logging
 from concurrent.futures import ThreadPoolExecutor
 
 from typesafe_sdk import Choice
 
 from common.contracts import Answer
 from pipeline.answer.cited import MAX_CHARS, REFUSAL
+
+log = logging.getLogger(__name__)
 
 MODEL = "jev-latest"
 Q_SUPPORT = {
@@ -42,7 +45,8 @@ def check(question: str, answer: Answer, utterances, jev) -> tuple[Answer, set[s
         with ThreadPoolExecutor(8) as pool:
             verdicts = list(pool.map(one, answer.claims))
     except Exception as e:  # a bad key, a timeout: show the claims, but say they were not checked
-        return answer, set(), f"The claims below were not checked against the speeches this time ({type(e).__name__})."
+        log.warning("%s", repr(e))  # in journalctl; the voter sees a plain sentence
+        return answer, set(), "The claims below were not checked against the speeches this time."
     kept = tuple(c for c, v in zip(answer.claims, verdicts) if v not in DROP)
     partly = {c.text for c, v in zip(answer.claims, verdicts) if v == "partly_supports"}
     return Answer(answer.summary if kept else REFUSAL, kept), partly, ""

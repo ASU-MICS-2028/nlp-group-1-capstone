@@ -1,6 +1,7 @@
 """What the page needs, as plain functions, so it can be tested without Streamlit (issue #19)."""
 
 import json
+import logging
 import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -10,6 +11,8 @@ from pathlib import Path
 from common.contracts import MP, Answer, Hit, Utterance, read_mps, read_utterances
 from common.llm import MODEL, DailyCapped, SpendCapReached, client, env
 from pipeline.answer.twi import claude as claude_translator, to_english, to_twi
+
+log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[1]
 DAILY_CAP_USD = 2.0  # about 60 answers a day for public visitors (decision 0006: US$100 in total)
@@ -56,7 +59,8 @@ class Service:
         except SpendCapReached:
             return None, "Today's written summaries are used up; they come back tomorrow. The speeches below are the source."
         except Exception as e:  # a bad key, a timeout, a refusal: show the speeches anyway
-            return None, f"The summary could not be written this time ({type(e).__name__}). The speeches below are the source."
+            log.warning("%s", repr(e))  # in journalctl; the voter sees a plain sentence
+            return None, "The summary could not be written this time. The speeches below are the source."
 
     def check_claims(self, question: str, answer: Answer) -> tuple[Answer, set[str], str]:
         """(answer without unsupported claims, partly-supported claim texts, note). Never raises: verify.check catches."""
@@ -73,7 +77,8 @@ class Service:
         except SpendCapReached:
             return None, "Today's translations are used up; they come back tomorrow. Please ask in English."
         except Exception as e:
-            return None, f"Your question could not be translated this time ({type(e).__name__}). Please ask in English."
+            log.warning("%s", repr(e))  # in journalctl; the voter sees a plain sentence
+            return None, "Your question could not be translated this time. Please ask in English."
 
     def to_twi(self, answer: Answer) -> tuple[Answer, str]:
         """(the answer in Twi, note). Never raises: on failure the English answer comes back with a note."""
@@ -82,7 +87,20 @@ class Service:
         except SpendCapReached:
             return answer, "Today's translations are used up, so the summary is in English."
         except Exception as e:
-            return answer, f"The summary could not be translated this time ({type(e).__name__}), so it is in English."
+            log.warning("%s", repr(e))  # in journalctl; the voter sees a plain sentence
+            return answer, "The summary could not be translated this time, so it is in English."
+
+    def text_to_twi(self, text: str) -> tuple[str | None, str]:
+        """(a speech in Twi, note), on request only. Never raises: None means it could not be translated."""
+        if self.translate_fn is None:
+            return None, "Twi is not switched on yet. Please ask in English."
+        try:
+            return self.translate_fn(text, "en", "tw").strip() or None, "The speech could not be translated this time."
+        except SpendCapReached:
+            return None, "Today's translations are used up; they come back tomorrow."
+        except Exception as e:
+            log.warning("%s", repr(e))  # in journalctl; the voter sees a plain sentence
+            return None, "The speech could not be translated this time."
 
     def party(self, mp_id: str, date: str) -> str | None:
         """The MP's party on that date (some MPs changed party between parliaments)."""
@@ -112,7 +130,8 @@ class Service:
         except SpendCapReached:
             return None, "Today's news checks are used up; try again tomorrow."
         except Exception as e:
-            return None, f"The news check failed this time ({type(e).__name__})."
+            log.warning("%s", repr(e))  # in journalctl; the voter sees a plain sentence
+            return None, "The news check failed this time."
 
 
 def load_promises(*folders: Path) -> dict[str, list[dict]]:

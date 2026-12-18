@@ -1,0 +1,83 @@
+en,tw
+What did my MP say?,Dɛn na me MP no aka?
+"Find out what your MP has said in Parliament, with the record to prove it.","Hu nea wo MP aka wɔ Mmarahyɛbadwa mu, ne krataa a ɛkyerɛ sɛ ɛyɛ nokware."
+1 · Where do you live?,1 · Ɛhe na wote?
+Search,Hwehwɛ
+"Your town or constituency, e.g. Tamale, Ejisu, Ketu South","Wo kurow anaa wo constituency, te sɛ Tamale, Ejisu, Ketu South"
+Or pick your constituency from a list,Anaa yi wo constituency fi din a ɛwɔ ha no mu
+Region,Ɔmantam
+Choose a region,Yi ɔmantam bi
+Constituency,Constituency
+Choose a constituency,Yi constituency bi
+"We could not find a constituency for {place}. Try a nearby district capital, or pick from the list above.","Yɛanhu constituency biara mma {place}. Sɔ district kuropɔn bi a ɛbɛn hɔ hwɛ, anaa yi fi din a ɛwɔ soro hɔ no mu."
+More than one constituency matches. Which one is yours?,Constituency bɛboro baako na ɛne eyi hyia. Ɛwɔ he na ɛyɛ wo de?
+"{party} · {constituency}, {region} Region · MP since {year}","{party} · {constituency}, {region} Ɔmantam · MP fi {year}"
+We have no speeches from {name} yet. Our records run from 2005 to {last}. You can read what earlier MPs for this seat said.,Yɛnnya {name} kasa biara ɛ. Yɛn nkrataa fi 2005 kosi {last}. Wobɛtumi akenkan nea MP a wodii kan maa constituency yi kae.
+Earlier MPs for this seat,MP a wodii kan maa constituency yi
+{n} speeches on record from {name}.,{name} kasa {n} na ɛwɔ krataa so.
+2 · What do you want to know?,2 · Dɛn na wopɛ sɛ wohu?
+"What has {name} said about... e.g. roads, galamsey","Dɛn na {name} aka afa ... ho? Te sɛ akwan, galamsey"
+"Your question in English, for the search: {q}","Wo nsɛmmisa no wɔ Borɔfo mu, ma nhwehwɛmu no: {q}"
+No speech by {name} on record mentions that. Try other words.,{name} kasa biara a ɛwɔ krataa so nka saa asɛm no. Sɔ nsɛmfua foforo hwɛ.
+In short,Ne tiawa mu
+(partly in the speech: one detail is not),(ɛfa bi wɔ kasa no mu: asɛm ketewa baako nni mu)
+Each point was checked against the speech it cites by a second AI model; points the speech does not back are left out.,"AI foforo hwɛɛ asɛm biara ne kasa a ɛfa ho no; nea kasa no nnyina akyi no, yɛayi afi mu."
+backs the government,ɔgyina aban no akyi
+criticises the government,ɔkasa tia aban no
+no clear side,ɔmfa afa biara pefee
+What they said,Nea wɔkae
+"Next to each speech: where the speaker stands on the government's handling of your question, as read by AI. It agrees with a stronger AI model on about 8 in 10 speeches; read the speech to be sure.","Kasa biara ho: baabi a ɔkasafo no gyina wɔ ɔkwan a aban no fa so di wo asɛm yi ho dwuma ho, sɛnea AI te ase. Ɛne AI a ɛyɛ den sen no yɛ adwene wɔ kasa 10 biara mu bɛyɛ 8; kenkan kasa no na wo ho atɔ wo."
+"The speeches are the record, so they are shown as spoken, in English. Tap ""Read it in Twi"" under a speech.","Kasa no ne krataa no ankasa, enti yɛde ma sɛnea wɔkae, wɔ Borɔfo mu. Mia ""Kenkan no wɔ Twi mu"" wɔ kasa bi ase."
+Read it in Twi,Kenkan no wɔ Twi mu
+Translating...,Ɛrekyerɛ ase...
+"Source: Parliament of Ghana Hansard, sitting of {date}","Fibea: Ghana Mmarahyɛbadwa Hansard, nhyiam a ɛkɔɔ so {date}"
+More about {name},Nsɛm foforo fa {name} ho
+"What {name} spoke about most, year by year","Nea {name} kaa ho asɛm pii, afe biara"
+"Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, so read this as a rough picture.","Kasa dodow a ɛfa asɛmti biara ho. AI de kasa biara hyɛ asɛmti 15 no mu baako ase, ɛfi ne mfiase nsɛm so, na ɛgyaw nhyiam nhyehyɛe ho kasa; sɛ ɛbɔ asɛmti bi din a, ɛyɛ nokware bɛyɛ mpɛn 6 wɔ 10 mu wɔ yɛn sɔhwɛ mu, enti fa yi sɛ mfonini a ɛnyɛ pɛpɛɛpɛ."
+reported done,wɔka sɛ wɔayɛ
+reported in progress,wɔka sɛ ɛrekɔ so
+reported not done,wɔka sɛ wɔnyɛɛ
+promised again,ɔsan hyɛɛ bɔ
+unclear,ɛnna hɔ pefee
+Promises {name} made in Parliament ({n}),Bɔ a {name} hyɛɛ wɔ Mmarahyɛbadwa mu ({n})
+"Found by AI in the speeches and checked against later speeches and the news. We show the evidence; we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news does not mean nothing happened.","AI na ɛhuu eyi wɔ kasa no mu, na ɛde toto kasa a edii akyi ne kaseɛbɔ ho. Yɛkyerɛ adanse no; yɛmmu atɛn sɛ wodii bɔ no so anaa. Kaseɛbɔ nka mantam mu nnwuma ho asɛm daa, enti sɛ kaseɛbɔ biara nni hɔ a, ɛnkyerɛ sɛ biribiara anyɛ."
+(for the government),(ma aban no)
+in Parliament,wɔ Mmarahyɛbadwa mu
+Check the news,Hwɛ kaseɛbɔ no
+Searching Ghanaian news (about 30 seconds)...,Yɛrehwehwɛ Ghana kaseɛbɔ mu (bɛyɛ simasin 30)...
+"News, checked {date}:","Kaseɛbɔ, yɛhwɛɛ no {date}:"
+Or tap a topic,Anaa mia asɛmti bi so
+Or ask by voice,Anaa fa wo nne bisa
+Write down what I said,Kyerɛw nea mekae no
+Writing down your question (about 7 seconds)...,Yɛrekyerɛw wo nsɛmmisa no (bɛyɛ simasin 7)...
+Voice is not working right now. Please type your question.,"Nne no nyɛ adwuma seesei. Mesrɛ wo, kyerɛw wo nsɛmmisa no."
+"No speech was heard. Try again, or type your question.","Yɛante nne biara. San sɔ hwɛ, anaa kyerɛw wo nsɛmmisa no."
+roads and transport,akwan ne akwantu
+health,apɔmuden
+education,nhomasua
+energy and electricity,ahoɔden ne anyinam ahoɔden
+agriculture,kuayɛ
+security and policing,ahobammɔ ne polisifo
+economy and budget,sikasɛm ne budget
+jobs and youth,nnwuma ne mmabun
+water and sanitation,nsuo ne ahoteɛ
+galamsey and environment,galamsey ne yɛn atenaeɛ
+housing,afie
+corruption and accountability,porɔwee ne akontaabu
+local government and decentralisation,mantam aban ne tumi kyekyɛ
+sports and culture,agodie ne amammerɛ
+foreign affairs and trade,amannɔne nsɛm ne aguadie
+The written summary is not switched on yet.,Nsɛm tiawa no nnya mfii ase ɛ.
+Today's written summaries are used up; they come back tomorrow. The speeches below are the source.,Ɛnnɛ nsɛm tiawa no asa; ɛbɛsan aba ɔkyena. Kasa a ɛwɔ ase hɔ no ne fibea.
+The summary could not be written this time. The speeches below are the source.,Yɛantumi ankyerɛw nsɛm tiawa no saa bere yi. Kasa a ɛwɔ ase hɔ no ne fibea.
+Twi is not switched on yet. Please ask in English.,"Twi nnya mfii ase ɛ. Mesrɛ wo, bisa wɔ Borɔfo mu."
+Today's translations are used up; they come back tomorrow. Please ask in English.,"Ɛnnɛ nkyerɛase no asa; ɛbɛsan aba ɔkyena. Mesrɛ wo, bisa wɔ Borɔfo mu."
+Your question could not be translated this time. Please ask in English.,"Yɛantumi ankyerɛ wo nsɛmmisa no ase saa bere yi. Mesrɛ wo, bisa wɔ Borɔfo mu."
+"Today's translations are used up, so the summary is in English.","Ɛnnɛ nkyerɛase no asa, enti nsɛm tiawa no wɔ Borɔfo mu."
+"The summary could not be translated this time, so it is in English.","Yɛantumi ankyerɛ nsɛm tiawa no ase saa bere yi, enti ɛwɔ Borɔfo mu."
+Today's translations are used up; they come back tomorrow.,Ɛnnɛ nkyerɛase no asa; ɛbɛsan aba ɔkyena.
+The speech could not be translated this time.,Yɛantumi ankyerɛ kasa no ase saa bere yi.
+News checks are not switched on yet.,Kaseɛbɔ nhwehwɛmu nnya mfii ase ɛ.
+Today's news checks are used up; try again tomorrow.,Ɛnnɛ kaseɛbɔ nhwehwɛmu asa; san sɔ hwɛ ɔkyena.
+The news check failed this time.,Kaseɛbɔ nhwehwɛmu no anyɛ yie saa bere yi.
+The claims below were not checked against the speeches this time.,"Saa bere yi, yɛanhwɛ nsɛm a ɛwɔ ase hɔ no ne kasa no."
