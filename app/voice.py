@@ -1,6 +1,8 @@
 """Optional Whisper transcription for a citizen's question."""
 
+import json
 import logging
+import urllib.request
 import wave
 from io import BytesIO
 from pathlib import Path
@@ -79,12 +81,26 @@ def transcribe(model_dir: str, recording: bytes) -> str:
     return load_whisper(model_dir)(audio, generate_kwargs=GENERATE_KWARGS.copy())["text"].strip()
 
 
+KHAYA_ASR = "https://api.khaya.ai/asr/v1/transcribe?language=twi"
+
+
+def khaya_asr(key: str, urlopen=urllib.request.urlopen):
+    """Twi speech to Twi text with GhanaNLP's Khaya (docs.khaya.ai/asr): the browser's WAV as the body."""
+    def transcribe_twi(recording: bytes) -> str:
+        req = urllib.request.Request(KHAYA_ASR, data=recording, method="POST",
+                                     headers={"Content-Type": "audio/wav", "Authorization": f"Bearer {key}"})
+        with urlopen(req, timeout=60) as r:
+            return json.loads(r.read())["text"].strip()
+    return transcribe_twi
+
+
 def question_input(label: str, topics: list[str], speaker_id: str, model_dir: str, t=str,
-                   placeholder: str = "e.g. roads, galamsey, teachers' pay") -> str:
+                   placeholder: str = "e.g. roads, galamsey, teachers' pay", twi_asr=None) -> str:
     """One search bar: type and press search, tap a topic, or speak. Returns the question last searched ("" before).
 
-    How it was asked is kept in st.session_state[f"source-{speaker_id}"]: "typed", "topic" or "voice". Topics and
-    voice transcripts are English (Whisper is forced to English), so only typed questions may need translating.
+    How it was asked is kept in st.session_state[f"source-{speaker_id}"]: "typed", "topic", "voice" or
+    "voice-twi". Topics and Whisper transcripts are English (Whisper is forced to English); with twi_asr (Khaya, in
+    Twi mode) the recording is written down in Twi, so typed and "voice-twi" questions may need translating.
     A transcript fills the bar and waits for the search button, so the person can fix it first. t translates the
     page's own words (app/twi_ui.csv).
     """
@@ -92,14 +108,14 @@ def question_input(label: str, topics: list[str], speaker_id: str, model_dir: st
     topic_key, heard = f"topic-{speaker_id}", f"heard-{speaker_id}"
     if heard in st.session_state:  # a transcript from the last run goes into the bar before the bar is drawn
         st.session_state[draft] = st.session_state.pop(heard)
-        st.session_state[source] = "voice"
+        st.session_state[source] = "voice-twi" if twi_asr else "voice"
 
     with st.container(key=f"ask-{speaker_id}"), st.form(f"form-{speaker_id}", border=False, enter_to_submit=True):
         box, button = st.columns([0.86, 0.14], vertical_alignment="center")
         box.text_input(label, key=draft, placeholder=placeholder, label_visibility="collapsed")
         if button.form_submit_button(t("Search"), icon=":material/search:", type="primary", key=f"search-{speaker_id}"):
             st.session_state[asked] = st.session_state[draft]
-            if st.session_state.get(source) != "voice":
+            if not str(st.session_state.get(source, "")).startswith("voice"):
                 st.session_state[source] = "typed"
 
     def pick():
@@ -110,16 +126,16 @@ def question_input(label: str, topics: list[str], speaker_id: str, model_dir: st
 
     st.pills(t("Or tap a topic"), topics, selection_mode="single", key=topic_key, on_change=pick, format_func=t)
 
-    if model_dir:
-        recording = st.audio_input(t("Or ask by voice, in English"), sample_rate=SAMPLE_RATE, key=f"audio-{speaker_id}")
+    if model_dir or twi_asr:
+        recording = st.audio_input(t("Or ask by voice, in Twi") if twi_asr else t("Or ask by voice, in English"), sample_rate=SAMPLE_RATE, key=f"audio-{speaker_id}")
         if recording is not None and st.button(t("Write down what I said"), key=f"transcribe-{speaker_id}"):
             try:
                 with st.spinner(t("Writing down your question (about 7 seconds)...")):
-                    transcript = transcribe(model_dir, recording.getvalue())
+                    transcript = twi_asr(recording.getvalue()) if twi_asr else transcribe(model_dir, recording.getvalue())
             except RecordingError as exc:
                 st.warning(str(exc))
             except Exception:
-                LOGGER.exception("Whisper transcription failed")
+                LOGGER.exception("Transcription failed")
                 st.warning(t("Voice is not working right now. Please type your question."))
             else:
                 if transcript:

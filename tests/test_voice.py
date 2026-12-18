@@ -106,3 +106,42 @@ def test_a_ctranslate2_folder_runs_with_faster_whisper(tmp_path, monkeypatch):
     (tmp_path / "model.bin").write_bytes(b"")
     monkeypatch.setattr(voice, "faster", lambda checkpoint: ("faster", checkpoint))
     assert voice.load_whisper.__wrapped__(str(tmp_path)) == ("faster", tmp_path.resolve())
+
+
+def test_twi_voice_goes_to_khaya_and_is_marked_for_translation(monkeypatch):
+    def whisper(model_dir, recording):
+        raise AssertionError("Whisper must not hear Twi")
+
+    monkeypatch.setattr(voice, "transcribe", whisper)
+    app = APP.format(model="").replace(
+        '"mp", "")', '"mp", "", twi_asr=lambda audio: "Akwan ne akwantu" if audio == b"recording" else "")')
+    at = AppTest.from_string(app).run()
+    at.audio_input[0].upload("clip.wav", b"recording").run()
+    at.button(key="transcribe-mp").click().run()
+    assert at.text_input[0].value == "Akwan ne akwantu"
+    at.text_input[0].set_value("Akwan ne akwantu")
+    at.button(key="search-mp").click().run()
+    assert at.markdown[0].value == "Akwan ne akwantu voice-twi"
+    assert not at.exception
+
+
+def test_khaya_asr_sends_raw_wav_and_reads_text():
+    sent = {}
+
+    class Reply:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b'{"text": "Akwan ne akwantu "}'
+
+    def urlopen(req, timeout):
+        sent.update(url=req.full_url, body=req.data, type=req.get_header("Content-type"), auth=req.get_header("Authorization"))
+        return Reply()
+
+    assert voice.khaya_asr("k", urlopen)(b"RIFF") == "Akwan ne akwantu"
+    assert sent == {"url": "https://api.khaya.ai/asr/v1/transcribe?language=twi", "body": b"RIFF",
+                    "type": "audio/wav", "auth": "Bearer k"}
