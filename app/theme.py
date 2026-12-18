@@ -23,7 +23,8 @@ def _icon(name: str) -> str:
 
 
 def css() -> str:
-    pill = lambda key, icon: f"""
+    def pill(key: str, icon: str) -> str:  # the styles for one search bar, found by its st-key- class
+        return f"""
 .st-key-{key} {{ background: linear-gradient(90deg, {CARD} 0%, {PAPER} 70%, {TINT} 100%); border: 1px solid {LINE};
   border-radius: 999px; padding: .45rem .5rem .45rem 3.1rem; box-shadow: 0 6px 24px rgba(28,37,65,.08);
   background-image: url("{_icon(icon)}"), linear-gradient(90deg, {CARD} 0%, {PAPER} 70%, {TINT} 100%);
