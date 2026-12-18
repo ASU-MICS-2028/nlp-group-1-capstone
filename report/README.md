@@ -10,8 +10,9 @@
 | `03-solution-and-evaluation.md` | Solution and evaluation | 50% |
 | `04-ethics.md` | Ethical analysis | 10% |
 | `05-contributions.md` | Each member's contribution | — |
-| `references.md` | References (APA, every entry checked) | — |
+| `references.bib` | References (every entry checked), cited as `[@key]` | — |
+| `ieee.csl` | IEEE citation style (Zotero style repository, CC BY-SA 3.0) | — |
 
-**Build:** `uv run --with pypandoc_binary python report/build.py`. It writes the Word file and a PDF to the team Drive (`NLP-GROUP-1/final project/report/`) and prints the page count. The body must end by page 7 (on 18 Dec the body ended on page 7, references on pages 8 to 10). Style: `reference.docx`, made by `make_style.py`.
+**Build:** `uv run --with pypandoc_binary python report/build.py` (needs `brew install tectonic`). It writes an IEEE-format PDF (IEEEtran, two columns, numbered references) and a Word copy to the team Drive (`NLP-GROUP-1/final project/report/`) and prints the PDF's page count. The body must end by page 7 (on 18 Dec, in IEEE format, the body ended on page 5 and the references ran to page 7). Word style: `reference.docx`, made by `make_style.py`.
 
-Rules: plain words, every number from a saved run in `eval/results/`, cite papers with author and year.
+Rules: plain words, every number from a saved run in `eval/results/`, cite every source with its key from `references.bib`, for example `[@lewis2020]`.

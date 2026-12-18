@@ -39,7 +39,7 @@ The retrieval test set (`r-question-set`) has **103 questions** about 26 MPs, co
 | **BM25 + stemming → MiniLM reranker (the app)** | **0.597** | 0.314 |
 | Hybrid → MiniLM reranker | 0.641 | 0.346 |
 
-The reranker beats stemmed BM25 on 71 questions and loses on 16 (sign test, p = 2×10⁻⁹). Hybrid with the reranker is best (p = 0.0009) but needs a 0.5–1 GB vector index on what was then a 4 GB server, so the app reranks stemmed BM25 (decision 0012). 
+The reranker beats stemmed BM25 on 71 questions and loses on 16 (sign test, p = 2×10^−9^). Hybrid with the reranker is best (p = 0.0009) but needs a 0.5–1 GB vector index on what was then a 4 GB server, so the app reranks stemmed BM25 (decision 0012). 
 
 **Cited answers** (`g-cited-answers`, `j-jev-check`, 13 questions). All 63 claims cite a speech the writer was given; a person judged 61 of 63 supported and 2 partly supported. All 3 off-topic questions were refused. The live Jev check dropped none of the 63 claims against their own speeches, 62 against speeches from other questions and 60 against other speeches on the same question.
 
@@ -75,7 +75,7 @@ Two dedicated translators do worse: GhanaNLP's Khaya gets 0.30 and Meta's open N
 
 **Fairness audit (f-fairness, 8th and 9th Parliaments).** We added each MP's gender from Wikidata (9th Parliament: 41 women, 214 men, 23 unknown) and counted linked speeches per MP. In the 9th Parliament the median woman MP has 12 linked speeches against 20 for men, and the median NDC MP 11 against 42 for the NPP. Most of this is how often MPs speak, not the linker, which links 0.971 of women's speeches and 0.951 of men's. Linking was weakest in the north in the 8th Parliament (0.83 to 0.85).
 
-**User study (`u-user-study`).** Six people (five forms; two answered together) used the live site on 18 December; the other two planned sessions were not run. All five forms found the MP and an answer, mostly within two minutes (two needed help finding the MP, one finding the answer). The System Usability Scale (Brooke, 1996) averaged 76 (82.5 without one participant who agreed with every statement). Trust was high: "I trust the summary" averaged 4.4 of 5. But three of five could not tell whether the opened speech backed the summary, nobody noticed the AI-check line without being shown it, and only one could explain the stance dot, with help and wrongly. People trusted the summary more than they checked it (section 4.5). We have since made the dot legend and the check line into visible boxes (#135), not yet retested.
+**User study (`u-user-study`).** Six people (five forms; two answered together) used the live site on 18 December; the other two planned sessions were not run. All five forms found the MP and an answer, mostly within two minutes (two needed help finding the MP, one finding the answer). The System Usability Scale [@brooke1996] averaged 76 (82.5 without one participant who agreed with every statement). Trust was high: "I trust the summary" averaged 4.4 of 5. But three of five could not tell whether the opened speech backed the summary, nobody noticed the AI-check line without being shown it, and only one could explain the stance dot, with help and wrongly. People trusted the summary more than they checked it (section 4.5). We have since made the dot legend and the check line into visible boxes (#135), not yet retested.
 
 ## 3.4 Cost and engineering
 
@@ -87,5 +87,5 @@ The project spent about US$43 of its US$100 Claude budget, under US$1 of Jev and
 - Most reference labels come from Opus, a model from the same company as most of our methods; the person checks cover samples, not every row.
 - Speeches before August 2024 have no figures, because the corpus lost its digits.
 - Place lookup is weakest on city neighbourhoods.
-- Speakers who share a surname stay unlinked; weighing constituency, date and party together (Fellegi & Sunter, 1969) could link more.
+- Speakers who share a surname stay unlinked; weighing constituency, date and party together [@fellegi1969] could link more.
 - The user study had six people, mostly aged 18 to 25, recruited by the team.
