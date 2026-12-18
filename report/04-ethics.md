@@ -26,4 +26,4 @@ Hansard records MPs' public role, and the app does not log visitors' questions. 
 
 ## 4.5 Misuse and over-trust
 
-Citations make selective quoting easy to check but do not prevent it. A larger risk is over-trust: a fluent summary can feel more authoritative than it is (Weidinger et al., 2021). And a US$2 daily cap stops one visitor running up the bill, at the cost of answers pausing for everyone until the next day.
+Citations make selective quoting easy to check but do not prevent it. A larger risk is over-trust: a fluent summary can feel more authoritative than it is (Weidinger et al., 2021). Our six testers showed it: they rated their trust 4.4 of 5, though three of five could not tell whether the speech backed the summary (section 3.3). And a US$2 daily cap stops one visitor running up the bill, at the cost of answers pausing for everyone until the next day.

@@ -20,7 +20,7 @@
 
 Ghanaians elect 276 MPs, but most cannot find out what their own MP has said on their behalf. The record is public: Parliament prints a Daily Report (Hansard) for every sitting, and the Right to Information Act gives everyone a right to it. But each sitting is a separate two-column PDF, a median of 79 pages, and one MP turns up under several names. **A voter types a town and a question ("what has my MP said about our roads?"); the app finds the constituency and its MP, searches that MP's speeches from 2005 to 2026, and writes a short answer in which every claim cites a speech the voter can open.** It also shows where each speech stands on the government and the MP's pledges in the House. You can ask by voice or in Twi.
 
-Status: finished on 18 December 2026. There was no presentation (#24 was closed). The live app still runs at https://34-38-179-68.sslip.io, capped at US$2 a day. The user study (#84) was planned, with a protocol and consent script, but no sessions were run before the deadline.
+Status: finished on 18 December 2026. There was no presentation (#24 was closed). The live app still runs at https://34-38-179-68.sslip.io, capped at US$2 a day. Six people tried the live app in a user study on 18 December (#84).
 
 ## Why this matters
 
@@ -212,7 +212,7 @@ What the numbers do not prove: the test sets are small (13 to 120 items), so dif
 
 <p float="left" align="center">
   <img src="docs/media/pledges.gif" width="400" alt="226 of 229 pledges were made by ministers; 3 by backbench MPs, circled">
-  <img src="docs/media/jury.gif" width="400" alt="Eight empty seats and a checklist (System Usability Scale, task success and time, trust in the summary) marked ready, but no answers: 0 of 8 sessions run before the deadline">
+  <img src="docs/media/jury.gif" width="400" alt="Eight seats, six filled; a clipboard ticks usability 76 (about 68 is average), trust 4.4 of 5, and in red: 3 of 5 could not tell if the speech backed the summary">
 </p>
 
 Promise tracking ran on the real record. Haiku picks pledges and Sonnet re-checks them: pledge precision 0.875 and recall 0.78 within the candidates, and later speeches linked to the same pledge at precision 0.89 ([p-promises](eval/results/p-promises/run.md)). The app holds 229 pledges from the corpus and 119 from the Daily Reports ([p-promises-hansard](eval/results/p-promises-hansard/run.md)). **226 of the 229 were made on behalf of the government by ministers; backbench MPs almost never pledge in the House.** On request the app checks the news for a pledge: it found news for 18 of 20 at US$0.07 to 0.13 each ([p-news](eval/results/p-news/run.md)). The page shows evidence only, never a verdict on whether a promise was kept ([decision 0010](docs/decisions/0010-promise-tracking-in-scope.md)).
@@ -223,7 +223,7 @@ Promise tracking ran on the real record. Haiku picks pledges and Sonnet re-check
 
 Voice: Joseph recorded 30 questions, each naming a 9th Parliament MP or seat, two per region ([v-voice](eval/results/v-voice/run.md)). The Whisper-small we fine-tuned on African-accented speech in Prosit 3 beat zero-shot Whisper-small, but one speaker and 30 clips cannot show the gap is real. Ghanaian names fail ("Jaman North" became "German Nord"), so the MP always comes from the place box and the transcript fills a question box you can edit. Running the model with faster-whisper in int8 brought a clip from 16 s to 7.0 s on the server, at a small cost (WER 0.245, topic words right 16 of 30) ([decision 0019](docs/decisions/0019-voice-faster-whisper-int8.md)).
 
-Caveat: the user study was planned for 8 people with tasks, the System Usability Scale and three trust questions ([protocol](eval/results/u-user-study/protocol.md)), but none were run, so we have no measure of whether people trust or over-trust the summaries.
+User study: six people (five forms, as two answered together) tried four tasks on the live site, then the System Usability Scale and three trust questions ([u-user-study](eval/results/u-user-study/run.md)). All found their MP and an answer, mostly within two minutes, and the usability score was 76 (about 68 is average). **They rated their trust in the summary 4.4 of 5, but 3 of 5 could not tell whether the speech they opened backed it, and nobody noticed the AI-check line or understood the stance dot without help.** So we turned the dot legend and the check line into boxes people can see, and the place box now reads a full sentence ("I stay at Ejisu") (#135). Six people, mostly aged 18 to 25 and found by the team, is a sign, not a measurement, and the changes have not been retested.
 
 ## Fairness and harm
 
@@ -324,7 +324,7 @@ The script is [`deploy/setup_server.sh`](deploy/setup_server.sh). Keys go in `/h
 - The test sets are small (13 to 120 items), and most reference labels come from Opus; the person checks cover samples, not every row.
 - Speeches before August 2024 have no figures, because the corpus lost its digits in PDF extraction.
 - Place lookup is weakest on city neighbourhoods (Accra and Kumasi); all 14 Greater Accra misses are neighbourhood names, so a neighbourhood list is the next fix.
-- The user study (#84) is ready to run, with a protocol, consent script and scorer; it is the next step before anyone relies on the summaries.
+- The user study had six people and showed trust running ahead of checking; the fixes (#135) need testing with new people before anyone relies on the summaries.
 
 ## AI-use declaration
 

@@ -61,5 +61,8 @@ def find_mp(place: str, day: str | None = None, mps: list[MP] | None = None, pla
     if places is None:
         places, towns = _default_places(), _default_towns() if towns is None else towns
     seats = matching_seats(place, places, towns or ())
+    words = key(place).split()
+    for n in range(min(len(words) - 1, 3), 0, -1):  # "I live in Tema": try the last 3, 2, 1 words, exact names only
+        seats = seats or matching_seats(" ".join(words[-n:]), places, towns or (), close=False)
     mps = _default_mps() if mps is None else mps
     return [m for m in mps if key(m.constituency) in seats and m.start_date <= day <= (m.end_date or "9999")]
