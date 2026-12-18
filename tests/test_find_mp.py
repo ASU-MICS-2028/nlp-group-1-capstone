@@ -86,3 +86,10 @@ def test_old_seat_name_finds_its_successors():
     mps = [mp("e", "Ejisu"), mp("j", "Juaben")]
     assert sorted(m.mp_id for m in fm.find_mp("Ejisu Juaben", day="2026-01-01", mps=mps, places=places)) == ["e", "j"]
     assert [m.mp_id for m in fm.find_mp("Ejisu", day="2026-01-01", mps=mps, places=places)] == ["e"]  # today's name wins
+
+
+def test_a_full_sentence_finds_the_place_at_its_end():
+    # #135: a user-study participant typed a sentence, not a place name
+    assert ids("I live in Tamale South") == ["haruna-iddrisu"]
+    assert ids("my town is Goaso") == ["g"]
+    assert ids("I live in Zzyzx") == []

@@ -53,6 +53,7 @@ st.segmented_control("Language", ["English", "Twi"], default="English", key="lan
 theme.step(st, t("1 · Where do you live?"))
 typed = theme.search(st, "where", t("Search"), t("Your town or constituency, e.g. Tamale, Ejisu, Ketu South"),
                      st.session_state.get("place", ""))
+st.caption(t("Just type the name of your town. You do not need to know your constituency or your MP."))
 if typed is not None:
     st.session_state["place"] = typed
 place = st.session_state.get("place", "")
@@ -188,7 +189,7 @@ if answer:
         st.write(answer.summary)
         st.markdown("\n".join(f"- {c.text} " + " ".join(f":red[**[{number[u]}]**]" for u in c.utt_ids if u in number)
                                + (f" *{t('(partly in the speech: one detail is not)')}*" if f else "") for c, f in zip(answer.claims, flags)))
-        st.caption(t(checked_note) if checked_note else t("Each point was checked against the speech it cites by a second AI model; points the speech does not back are left out."))
+        st.info(t(checked_note) if checked_note else t("Each point was checked against the speech it cites by a second AI model; points the speech does not back are left out. Open the numbered speeches below to check for yourself."), icon=":material/verified:")
 elif note:
     st.caption(t(note))
 
@@ -197,7 +198,9 @@ STANCE = {"support": ":blue[●] " + t("backs the government"), "oppose": ":red[
 leans = svc.stances(question, results)
 st.markdown(f"#### {t('What they said')}")
 if leans:
-    st.caption(t("Next to each speech: where the speaker stands on the government's handling of your question, as read by AI. It agrees with a stronger AI model on about 8 in 10 speeches; read the speech to be sure."))
+    st.info(f"**{t('What the dots mean')}:** {STANCE['support']} · {STANCE['oppose']} · {STANCE['neutral']}. "
+            + t("An AI reads each speech for where the speaker stands on the government's handling of your question. It agrees with a stronger AI model on about 8 in 10 speeches, so read the speech to be sure."),
+            icon=":material/info:")
 if twi:
     st.caption(t("The speeches are the record, so they are shown as spoken, in English. Tap \"Read it in Twi\" under a speech."))
 with st.container(key="said"):

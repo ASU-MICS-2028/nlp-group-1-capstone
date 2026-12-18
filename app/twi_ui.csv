@@ -21,12 +21,10 @@ Earlier MPs for this seat,MP a wodii kan maa constituency yi
 No speech by {name} on record mentions that. Try other words.,{name} kasa biara a ɛwɔ krataa so nka saa asɛm no. Sɔ nsɛmfua foforo hwɛ.
 In short,Ne tiawa mu
 (partly in the speech: one detail is not),(ɛfa bi wɔ kasa no mu: asɛm ketewa baako nni mu)
-Each point was checked against the speech it cites by a second AI model; points the speech does not back are left out.,"AI foforo hwɛɛ asɛm biara ne kasa a ɛfa ho no; nea kasa no nnyina akyi no, yɛayi afi mu."
 backs the government,ɔgyina aban no akyi
 criticises the government,ɔkasa tia aban no
 no clear side,ɔmfa afa biara pefee
 What they said,Nea wɔkae
-"Next to each speech: where the speaker stands on the government's handling of your question, as read by AI. It agrees with a stronger AI model on about 8 in 10 speeches; read the speech to be sure.","Kasa biara ho: baabi a ɔkasafo no gyina wɔ ɔkwan a aban no fa so di wo asɛm yi ho dwuma ho, sɛnea AI te ase. Ɛne AI a ɛyɛ den sen no yɛ adwene wɔ kasa 10 biara mu bɛyɛ 8; kenkan kasa no na wo ho atɔ wo."
 "The speeches are the record, so they are shown as spoken, in English. Tap ""Read it in Twi"" under a speech.","Kasa no ne krataa no ankasa, enti yɛde ma sɛnea wɔkae, wɔ Borɔfo mu. Mia ""Kenkan no wɔ Twi mu"" wɔ kasa bi ase."
 Read it in Twi,Kenkan no wɔ Twi mu
 Translating...,Ɛrekyerɛ ase...
@@ -80,9 +78,13 @@ News checks are not switched on yet.,Kaseɛbɔ nhwehwɛmu nnya mfii ase ɛ.
 Today's news checks are used up; try again tomorrow.,Ɛnnɛ kaseɛbɔ nhwehwɛmu asa; san sɔ hwɛ ɔkyena.
 The news check failed this time.,Kaseɛbɔ nhwehwɛmu no anyɛ yie saa bere yi.
 The claims below were not checked against the speeches this time.,"Saa bere yi, yɛanhwɛ nsɛm a ɛwɔ ase hɔ no ne kasa no."
-"Or ask by voice, in English","Anaa fa wo nne bisa, wɔ Borɔfo kasa mu (ɛnte Twi ase)"
 no later mention found,yɛnhuu asɛm biara a ɛfa ho akyiri yi
 Latest on record:,Nea ɛwɔ krataa so a ɛyɛ foforo:
 See {name}'s promises and what happened ({n}),Hwɛ bɔ a {name} ahyɛ ne nea esii ({n})
-"Or ask by voice, in Twi",Anaa fa wo nne bisa wɔ Twi mu
 "We found no promises by {name} in Parliament. We only keep clear, checkable pledges (""we will build X by next year""), and most of those were made by ministers.","Yɛanhu bɔ biara a {name} hyɛɛ wɔ Mmarahyɛbadwa mu. Bɔ a ɛda adi pefee na yebetumi ahwɛ so nkutoo na yɛkora (""yɛbɛsi X afe a ɛreba""), na ɛno mu dodoɔ no ara yɛ asoafoɔ na wɔhyɛeɛ."
+Just type the name of your town. You do not need to know your constituency or your MP.,Kyerɛw wo kurow din ara kɛkɛ. Ɛnhia sɛ wunim wo constituency anaa wo MP.
+Each point was checked against the speech it cites by a second AI model; points the speech does not back are left out. Open the numbered speeches below to check for yourself.,"AI foforo hwɛɛ asɛm biara ne kasa a ɛfa ho no; nea kasa no nnyina akyi no, yɛayi afi mu. Bue kasa a wɔde nɔma ahyɛ ase wɔ ase ha no na hwɛ ma wo ho."
+What the dots mean,Nea nsensanee no kyerɛ
+"An AI reads each speech for where the speaker stands on the government's handling of your question. It agrees with a stronger AI model on about 8 in 10 speeches, so read the speech to be sure.","AI kenkan kasa biara hwɛ baabi a ɔkasafo no gyina wɔ ɔkwan a aban no fa so di wo asɛm yi ho dwuma ho. Ɛne AI a ɛyɛ den sen no yɛ adwene wɔ kasa 10 biara mu bɛyɛ 8, enti kenkan kasa no na wo ho atɔ wo."
+"Or ask by voice, in English: tap the microphone, speak, then tap it again to stop","Anaa fa wo nne bisa wɔ Borɔfo kasa mu (ɛnte Twi ase): mia microphone no, kasa, na mia bio na gyae"
+"Or ask by voice, in Twi: tap the microphone, speak, then tap it again to stop","Anaa fa wo nne bisa wɔ Twi mu: mia microphone no, kasa, na mia bio na gyae"

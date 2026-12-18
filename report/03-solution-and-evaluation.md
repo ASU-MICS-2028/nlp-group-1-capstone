@@ -73,7 +73,7 @@ GhanaNLP's Khaya, run later through its web API, gets 0.30: its English reads we
 
 **Fairness audit (f-fairness, 8th and 9th Parliaments).** We added each MP's gender from Wikidata (9th Parliament: 41 women, 214 men, 23 unknown) and counted linked speeches per MP. In the 9th Parliament the median woman MP has 12 linked speeches against 20 for men, and the median NDC MP 11 against 42 for the NPP (28 of 187 NDC MPs have none). Most of this is how often MPs speak, not the linker: in the 9th it links 0.971 of women's speeches and 0.951 of men's. Linking was weakest in the north in the 8th Parliament (0.83 to 0.85, against 0.93 to 0.99 in most southern regions), and find-MP found only 6 of 20 Greater Accra places, all misses neighbourhood names. Only 3 test questions are about women MPs, too few to compare search quality.
 
-**User study (`u-user-study`).** We planned sessions with 8 people (tasks, the System Usability Scale and three trust questions), with a protocol and consent script, but none were run before the deadline, so we have no measure of whether people trust or over-trust the summaries.
+**User study (`u-user-study`).** Six people (five forms; two answered together) used the live site on 18 December; the other two planned sessions were not run. All five forms found the MP and an answer, two with help, mostly within two minutes. The System Usability Scale averaged 76 (range 50 to 92.5; 82.5 without one participant who agreed with every statement, positive and negative). Trust was high: "I trust the summary" averaged 4.4 of 5. But three of five could not tell whether the opened speech backed the summary, nobody noticed the AI-check line without being shown it, and only one could explain the stance dot, with help and wrongly. So people trusted the summary more than they checked it, the over-trust of section 4.5. We then made the dot legend and the check line into visible boxes and let the place box read a full sentence (#135); those changes have not been retested.
 
 ## 3.4 Cost and engineering
 
@@ -85,3 +85,4 @@ The project spent about US$41 of its US$100 Claude budget, under US$1 of Jev and
 - Most reference labels come from Opus, a model from the same company as most of our methods; the person checks cover samples, not every row.
 - Speeches before August 2024 have no figures, because the corpus lost its digits.
 - Place lookup is weakest on city neighbourhoods.
+- The user study had six people, mostly aged 18 to 25, recruited by the team.

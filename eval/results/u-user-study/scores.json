@@ -1,0 +1,51 @@
+{
+ "participants": 5,
+ "sus": {
+  "mean": 76.0,
+  "min": 50.0,
+  "max": 92.5
+ },
+ "tasks": {
+  "Task 1": {
+   "done": 3,
+   "done_with_help": 2,
+   "not_done": 0,
+   "median_minutes": 1.0
+  },
+  "Task 2": {
+   "done": 4,
+   "done_with_help": 1,
+   "not_done": 0,
+   "median_minutes": 2.0
+  },
+  "Task 3": {
+   "done": 3,
+   "done_with_help": 0,
+   "not_done": 2,
+   "median_minutes": 1.0
+  },
+  "Task 4": {
+   "done": 0,
+   "done_with_help": 1,
+   "not_done": 4,
+   "median_minutes": 0.0
+  }
+ },
+ "trust": {
+  "I trust the summary.": {
+   "mean": 4.4,
+   "min": 4,
+   "max": 5
+  },
+  "The sources helped me check the summary.": {
+   "mean": 4.2,
+   "min": 3,
+   "max": 5
+  },
+  "I would use this before an election.": {
+   "mean": 4.4,
+   "min": 4,
+   "max": 5
+  }
+ }
+}
