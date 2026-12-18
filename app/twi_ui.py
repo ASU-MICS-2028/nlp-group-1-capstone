@@ -16,10 +16,19 @@ FILE = Path(__file__).with_name("twi_ui.csv")
 def table() -> dict[str, str]:
     if not FILE.exists():
         return {}
+    twi = {}
     with open(FILE, encoding="utf-8", newline="") as f:
-        return {r["en"]: r["tw"] for r in csv.DictReader(f) if r["tw"].strip()}
+        for r in csv.DictReader(f):
+            if r["tw"].strip():  # an empty tw cell: the page shows the English
+                twi[r["en"]] = r["tw"]
+    return twi
 
 
 def translator(twi: bool):
     """t(text): the Twi for the page's own English words when twi is on, else the text unchanged."""
-    return (lambda s: table().get(s, s)) if twi else (lambda s: s)
+    def t(text: str) -> str:
+        if twi:
+            return table().get(text, text)  # a string with no Twi row stays English
+        return text
+
+    return t

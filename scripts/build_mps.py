@@ -60,7 +60,12 @@ def name_variants(name: str) -> list[str]:
 def table_to_mps(html: str, parliament: int, start_date: str) -> list[dict]:
     """Read the page's MP table: region heading rows, header rows, then one row per seat."""
     doc = lxml_html.fromstring(html)
-    table = next(t for t in doc.iter("table") if any(c.text_content().strip() == "Constituency" for c in t.iter("th")))
+    table = None
+    for t in doc.iter("table"):  # the MP table is the first one with a "Constituency" header cell
+        headers = [c.text_content().strip() for c in t.iter("th")]
+        if "Constituency" in headers:
+            table = t
+            break
     rows, seen, region, col = [], {}, "", 0
     for tr in table.iter("tr"):
         cells = [re.sub(r"\[[^\]]*\]", "", c.text_content()).strip() for c in tr.xpath("./th|./td")]
@@ -119,39 +124,70 @@ def link_people(by_parliament: dict[int, list[dict]]) -> list[dict]:
         for r in by_parliament[parl]:
             s, seat = slug(r["name"]), seat_key(r["constituency"])
             words = sorted(s.split("-"))
-            match = next((p for p in people if p["words"] == words and seat in p["seats"] and p["id"] not in used), None)
-            cands = [p for p in people if s in p["slugs"] and p["id"] not in used]  # any name form seen for that person
+            # 1. the same name words on the same seat
+            match = None
+            for p in people:
+                if p["words"] == words and seat in p["seats"] and p["id"] not in used:
+                    match = p
+                    break
+            # 2. the same slug (any name form seen for that person) and the same party, if only one person fits
             if match is None:
-                same_party = [p for p in cands if p["party"] == r["party"]]
-                match = same_party[0] if len(same_party) == 1 else None
+                same_party = []
+                for p in people:
+                    if s in p["slugs"] and p["id"] not in used and p["party"] == r["party"]:
+                        same_party.append(p)
+                if len(same_party) == 1:
+                    match = same_party[0]
+            # 3. a new person; the second one with this slug gets "-2", the third "-3"
             if match is None:
-                n = sum(p["slug"] == s for p in people)
-                match = {"id": s if n == 0 else f"{s}-{n + 1}", "slug": s, "slugs": set(), "words": words, "seats": set(), "party": r["party"]}
+                n = 0
+                for p in people:
+                    if p["slug"] == s:
+                        n += 1
+                new_id = s if n == 0 else f"{s}-{n + 1}"
+                match = {"id": new_id, "slug": s, "slugs": set(), "words": words, "seats": set(), "party": r["party"]}
                 people.append(match)
             match["seats"].add(seat)
             match["slugs"].add(s)
             used.add(match["id"])
             nxt = TERMS.get(parl + 1)
-            out.append({**r, "mp_id": match["id"], "start_date": TERMS[parl], "end_date": _day_before(nxt) if nxt else None})
+            row = dict(r)
+            row["mp_id"] = match["id"]
+            row["start_date"] = TERMS[parl]
+            row["end_date"] = _day_before(nxt) if nxt else None  # the newest Parliament is still sitting
+            out.append(row)
     return out
 
 
 def apply_by_elections(rows: list[dict], by_elections) -> list[dict]:
     """Close the sitting MP's row the day before each by-election and add the winner's row."""
-    rows, ids = [dict(r) for r in rows], {r["mp_id"] for r in rows}
-    for seat, name, party, day, *region in by_elections:
-        old = next((r for r in rows if seat_key(r["constituency"]) == seat_key(seat) and r["end_date"] is None), None)
+    ids = {r["mp_id"] for r in rows}
+    rows = [dict(r) for r in rows]  # copies, so the caller's rows are not changed
+    for b in by_elections:
+        seat, name, party, day = b[:4]
+        # the MP sitting on that seat when the by-election came
+        old = None
+        for r in rows:
+            if seat_key(r["constituency"]) == seat_key(seat) and r["end_date"] is None:
+                old = r
+                break
         if old:
             old["end_date"] = _day_before(day)
-        base, n = slug(name), 1
-        while (f"{base}-{n}" if n > 1 else base) in ids:
+        # the winner's id: the slug, or slug-2, slug-3 if it is taken
+        base = slug(name)
+        mp_id, n = base, 1
+        while mp_id in ids:
             n += 1
-        mp_id = f"{base}-{n}" if n > 1 else base
+            mp_id = f"{base}-{n}"
         ids.add(mp_id)
+        if old:
+            constituency, region, parliament = old["constituency"], old["region"], old["parliament"]
+        else:  # a seat missing from the table: the by-election entry gives its region
+            constituency, region, parliament = seat, b[4], max(TERMS)
         rows.append({
             "mp_id": mp_id, "name": name, "name_variants": name_variants(name), "party": party,
-            "constituency": old["constituency"] if old else seat, "region": old["region"] if old else region[0],
-            "parliament": old["parliament"] if old else max(TERMS), "start_date": day, "end_date": None,
+            "constituency": constituency, "region": region,
+            "parliament": parliament, "start_date": day, "end_date": None,
         })
     return rows
 
@@ -161,7 +197,10 @@ def write_csv(rows: list[dict], path) -> None:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
         for r in rows:
-            w.writerow({**r, "name_variants": ";".join(r["name_variants"]), "end_date": r["end_date"] or ""})
+            row = dict(r)
+            row["name_variants"] = ";".join(r["name_variants"])
+            row["end_date"] = r["end_date"] or ""  # a sitting MP has no end date
+            w.writerow(row)
 
 
 def main() -> int:

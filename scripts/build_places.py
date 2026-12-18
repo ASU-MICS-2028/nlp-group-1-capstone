@@ -35,17 +35,19 @@ def table_rows(table_html, region: str) -> list[tuple[str, str, str, str]]:
         table = next(table.iter("table"))
     out, carry = [], {}  # carry: column -> [text, rows left]
     for tr in table.iter("tr"):
-        cells, row, col = list(tr.xpath("./th|./td")), [], 0
+        cells = list(tr.xpath("./th|./td"))
+        row = []
+        col = 0
         while cells or col in carry:
-            if col in carry:
-                text, left = carry[col]
-                row.append(text)
+            if col in carry:  # a cell from a row above still spans this one
+                row.append(carry[col][0])
                 carry[col][1] -= 1
                 if carry[col][1] == 0:
                     del carry[col]
             else:
                 c = cells.pop(0)
-                text, span = _text(c), int(c.get("rowspan", "1") or 1)
+                text = _text(c)
+                span = int(c.get("rowspan", "1") or 1)
                 row.append(text)
                 if span > 1:
                     carry[col] = [text, span - 1]
@@ -63,7 +65,8 @@ _SAME = {_k(a): b for a, b in SAME_SEAT.items()}
 
 
 def to_places(rows) -> list[dict]:
-    seen, out = set(), []
+    seen = set()
+    out = []
     for district, capital, seat, region in rows:
         seat = _SAME.get(_k(seat), seat)
         capital = re.sub(r",\s*Ghana$", "", capital)  # "Tease, Ghana"
@@ -77,8 +80,11 @@ def to_places(rows) -> list[dict]:
 def old_name_places(old_rows, places) -> list[dict]:
     """Seats renamed or split since 2004 (common/old_constituencies.csv, each row sourced) as extra place names."""
     region = {p["constituency"]: p["region"] for p in places}
-    return [{"place": r["old_name"], "kind": "old_name", "constituency": seat, "region": region.get(seat, "")}
-            for r in old_rows for seat in r["current"].split(";")]
+    out = []
+    for r in old_rows:
+        for seat in r["current"].split(";"):  # a split seat lists each of today's seats
+            out.append({"place": r["old_name"], "kind": "old_name", "constituency": seat, "region": region.get(seat, "")})
+    return out
 
 
 def main() -> int:

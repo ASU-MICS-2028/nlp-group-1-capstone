@@ -45,3 +45,17 @@ def test_probe_needs_the_same_date_and_most_of_the_words():
     assert remembered(gold.replace("passed", "approved"), gold)
     assert not remembered(gold.replace("2011-03-31", "2012-03-31"), gold)
     assert not remembered("On 2011-03-31, he spoke.", gold)
+
+
+def test_subset_uses_only_current_mp_ids():
+    """Every speaker in the MeMo subset is an MP in common/mps.csv (none of the ids #103 merged away)."""
+    import csv
+    from pathlib import Path
+
+    from common.contracts import read_mps
+
+    root = Path(__file__).resolve().parents[1]
+    current = {m.mp_id for m in read_mps(root / "common" / "mps.csv")}
+    rows = csv.DictReader(open(root / "eval" / "results" / "m-memo" / "subset.csv", encoding="utf-8"))
+    unknown = sorted({r["mp_id"] for r in rows} - current)
+    assert unknown == []

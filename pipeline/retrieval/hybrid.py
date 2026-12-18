@@ -10,7 +10,6 @@ from common.contracts import Hit
 from pipeline.retrieval.dense import chunks
 
 RRF_K = 60  # the constant from Cormack et al. (2009); larger flattens the difference between ranks
-RERANKER = "BAAI/bge-reranker-base"
 APP_RERANKER = "cross-encoder/ms-marco-MiniLM-L-6-v2"  # the #8 winner on CPU (decision 0012)
 
 
@@ -30,10 +29,12 @@ def rerank(query: str, hits: list[Hit], texts: dict[str, str], score_pairs, k: i
         for c in chunks(texts[h.utt_id]):
             pairs.append((query, c))
             owner.append(h.utt_id)
-    best: dict[str, float] = {}
-    for u, s in zip(owner, score_pairs(pairs) if pairs else []):
+    scores = score_pairs(pairs) if pairs else []  # no call to the model when there is nothing to score
+    best: dict[str, float] = {}  # a speech scores as its best window
+    for u, s in zip(owner, scores):
         best[u] = max(best.get(u, float("-inf")), float(s))
-    return [Hit(u, s) for u, s in sorted(best.items(), key=lambda x: -x[1])[:k]]
+    top = sorted(best.items(), key=lambda x: -x[1])[:k]  # sorted is stable: ties keep the input order
+    return [Hit(u, s) for u, s in top]
 
 
 def reranked_search(search, texts: dict[str, str], score_pairs, depth: int = 50):

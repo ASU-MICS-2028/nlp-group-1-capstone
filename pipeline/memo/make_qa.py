@@ -83,15 +83,21 @@ def mp_info(mps_csv: Path) -> dict:
 
 def header(info: list, date: str) -> tuple[str, str]:
     """(name, 'Name, MP for X (Party)') for the seat held on that date (or the earliest one)."""
-    _, name, seat, party = next((r for r in info if r[0] <= date), info[-1])
+    row = info[-1]  # the earliest seat, if none started by that date
+    for r in info:  # latest first, so the first match is the seat held on that date
+        if r[0] <= date:
+            row = r
+            break
+    _, name, seat, party = row
     return name, f"{name}, MP for {seat} ({party})"
 
 
 class Gen:
     def __init__(self, out: Path):
         self.out, self.lock, self.client = out, threading.Lock(), None
-        self.spent = sum(float(line.rsplit("cost=", 1)[1].split()[0]) for line in LOG.read_text().splitlines()) \
-            if LOG.exists() else 0.0
+        self.spent = 0.0  # the cost of every call in the log so far
+        if LOG.exists():
+            self.spent = sum(float(line.rsplit("cost=", 1)[1].split()[0]) for line in LOG.read_text().splitlines())
         self.done = {}
         if out.exists():
             for line in out.read_text().splitlines():

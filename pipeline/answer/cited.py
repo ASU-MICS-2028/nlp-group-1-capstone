@@ -48,7 +48,10 @@ def answer(question: str, hits: list[Hit], utterances: dict[str, Utterance], cli
     out = json.loads("".join(b.text for b in r.content if b.type == "text"))
     claims = []
     for c in out["claims"]:
-        ids = tuple(utts[n - 1].utt_id for n in c["sources"] if 1 <= n <= len(utts))
+        ids = []  # the speeches it cites; a number we did not give is dropped
+        for n in c["sources"]:
+            if 1 <= n <= len(utts):
+                ids.append(utts[n - 1].utt_id)
         if ids:
-            claims.append(Claim(c["text"], ids))
+            claims.append(Claim(c["text"], tuple(ids)))
     return Answer(out["summary"] if claims or out["summary"] else REFUSAL, tuple(claims))

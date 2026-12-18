@@ -30,4 +30,7 @@ class Memory:
 
 def remote_memory(adapter: str):
     m = modal.Cls.from_name("mp-memo-memory", "Memory")(adapter=adapter)
-    return lambda q: m.ask.remote(q)
+
+    def memory(q):
+        return m.ask.remote(q)
+    return memory

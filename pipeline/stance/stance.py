@@ -29,16 +29,22 @@ GOVERNMENTS = [("2025-01-07", "NDC (President Mahama)"), ("2017-01-07", "NPP (Pr
 
 
 def government(date: str) -> str | None:
-    return next((g for start, g in GOVERNMENTS if date >= start), None)
+    for start, g in GOVERNMENTS:  # latest first, so the first one started by that date
+        if date >= start:
+            return g
+    return None
 
 
 def request(text: str, topic: str, model: str = HAIKU, date: str | None = None, speaker: str | None = None,
             party: str | None = None) -> dict:
+    params = {"model": model, "max_tokens": 200 if model == HAIKU else 2000}
     # Haiku runs out of tokens thinking before the JSON (promise tracking), so it is off; Opus refuses "disabled"
-    thinking = {"thinking": {"type": "disabled"}} if model == HAIKU else {}
-    return {"model": model, "max_tokens": 200 if model == HAIKU else 2000, **thinking, "system": DEFINITION,
-            "messages": [{"role": "user", "content": f"Topic: {topic}\n{_when(date)}{_who(speaker, party, date)}\nSpeech:\n{text[:MAX_CHARS]}"}],
-            "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}}}
+    if model == HAIKU:
+        params["thinking"] = {"type": "disabled"}
+    params["system"] = DEFINITION
+    params["messages"] = [{"role": "user", "content": f"Topic: {topic}\n{_when(date)}{_who(speaker, party, date)}\nSpeech:\n{text[:MAX_CHARS]}"}]
+    params["output_config"] = {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}}
+    return params
 
 
 def _when(date: str | None) -> str:
@@ -52,7 +58,12 @@ def _who(speaker: str | None, party: str | None, date: str | None) -> str:
     if not speaker:
         return ""
     g = government(date) if date else None
-    side = f", {party}, the governing party" if party and g and g.startswith(party) else f", {party}, in opposition" if party and g else ""
+    side = ""  # no party or no government on that date: say nothing about the side
+    if party and g:
+        if g.startswith(party):
+            side = f", {party}, the governing party"
+        else:
+            side = f", {party}, in opposition"
     return f"Speaker: {speaker}{side}.\n"
 
 

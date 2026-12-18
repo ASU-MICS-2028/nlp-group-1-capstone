@@ -70,11 +70,13 @@ def settings(model: str) -> dict:
 
 
 def request(c: dict, model: str = MODEL) -> dict:
-    return {"custom_id": _cid(c["pledge_id"]), "params": {
-        **settings(model), "system": SYSTEM,
-        "messages": [{"role": "user", "content": f"{c['date']}, {c['speaker']}.\nSentence: {c['sentence']}\n"
-                                                 f"Around it: {c['context']}"}],
-        "output_config": {"format": {"type": "json_schema", "schema": SCHEMA}}}}
+    custom_id = _cid(c["pledge_id"])
+    params = settings(model)  # model, max_tokens, thinking; then the rest in this order
+    params["system"] = SYSTEM
+    params["messages"] = [{"role": "user", "content": f"{c['date']}, {c['speaker']}.\nSentence: {c['sentence']}\n"
+                                                      f"Around it: {c['context']}"}]
+    params["output_config"] = {"format": {"type": "json_schema", "schema": SCHEMA}}
+    return {"custom_id": custom_id, "params": params}
 
 
 def parse(text: str) -> dict | None:
@@ -125,7 +127,13 @@ def retry():
 def collect():
     by_cid = {_cid(c["pledge_id"]): c for c in map(json.loads, open(OUT / "candidates.jsonl"))}
     done, cost = _results(client())
-    kept = [{**by_cid[cid], **p} for cid, text in done.items() if (p := parse(text))]
+    kept = []
+    for cid, text in done.items():
+        p = parse(text)
+        if p:  # a real pledge: the candidate, with Haiku's fields added
+            row = dict(by_cid[cid])
+            row.update(p)
+            kept.append(row)
     (OUT / "pledges.jsonl").write_text("".join(json.dumps(p) + "\n" for p in kept))
     print(f"{len(kept)} pledges of {len(by_cid)} candidates; {len(by_cid) - len(done)} without an answer; ${cost:.2f}")
 
@@ -141,7 +149,13 @@ def verify():
 def collect_verified():
     ps = {_cid(p["pledge_id"]): p for p in map(json.loads, open(OUT / "pledges_haiku.jsonl"))}
     done, cost = _results(client(), "verify_batch_id.txt")
-    kept = [{**ps[cid], **p} for cid, text in done.items() if (p := parse(text))]
+    kept = []
+    for cid, text in done.items():
+        p = parse(text)
+        if p:  # Sonnet agrees it is a pledge: its fields replace Haiku's
+            row = dict(ps[cid])
+            row.update(p)
+            kept.append(row)
     (OUT / "pledges.jsonl").write_text("".join(json.dumps(p) + "\n" for p in kept))
     print(f"{len(kept)} of {len(ps)} pledges confirmed; {len(ps) - len(done)} without an answer; ${cost:.2f}")
 

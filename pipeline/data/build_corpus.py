@@ -26,14 +26,17 @@ def build(src: Path, out: Path, mps: list[MP]) -> int:
             if r["ID"].startswith("GhanaParliament_") and r["text"].strip():
                 d, m, y = r["date"].split("-")
                 sittings[f"{y}-{m}-{d}"].append((r["ID"], r["speaker"], r["text"]))
-    linker, n = Linker(mps), 0
+    linker = Linker(mps)
+    n = 0
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(COLUMNS)
         for day in sorted(sittings):
             rows = sittings[day]
-            for seq, ((cid, speaker, text), (mp_id, method)) in enumerate(zip(rows, linker.link_sitting(day, [s for _, s, _ in rows])), 1):
+            speakers = [speaker for _, speaker, _ in rows]
+            links = linker.link_sitting(day, speakers)  # one (mp_id, link_method) per row, same order
+            for seq, ((cid, speaker, text), (mp_id, method)) in enumerate(zip(rows, links), 1):
                 u = Utterance(f"corpus:{day}:{seq:05d}", day, "corpus", f"{cid}#{seq}", speaker, mp_id, method, text)
                 w.writerow([u.utt_id, u.sitting_date, u.source, u.source_ref, u.speaker_raw, u.mp_id or "", u.link_method, u.text])
                 n += 1

@@ -47,7 +47,10 @@ JSONL = ["data/promises/candidates.jsonl", "data/promises/pledges_haiku.jsonl"] 
 def remap_csv(path: Path, dry: bool) -> int:
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    n = sum(r["mp_id"] in OLD_TO_NEW for r in rows)
+    n = 0  # rows linked to an old id
+    for r in rows:
+        if r["mp_id"] in OLD_TO_NEW:
+            n += 1
     if n and not dry:
         for r in rows:
             r["mp_id"] = OLD_TO_NEW.get(r["mp_id"], r["mp_id"])
@@ -62,7 +65,10 @@ def remap_csv(path: Path, dry: bool) -> int:
 
 def remap_jsonl(path: Path, dry: bool) -> int:
     rows = [json.loads(line) for line in open(path, encoding="utf-8")]
-    n = sum(r.get("mp_id") in OLD_TO_NEW for r in rows)
+    n = 0  # rows linked to an old id
+    for r in rows:
+        if r.get("mp_id") in OLD_TO_NEW:
+            n += 1
     if n and not dry:
         with open(path, "w", encoding="utf-8") as f:
             for r in rows:

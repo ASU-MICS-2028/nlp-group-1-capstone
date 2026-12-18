@@ -43,13 +43,25 @@ def read_frontmatter(path: Path, required: tuple[str, ...] = NOTE) -> dict[str, 
 
 
 def table(folder: Path, pattern: str, columns: list[str], required: tuple[str, ...]) -> str:
-    files = sorted(p for p in folder.glob(pattern) if p.name != "README.md" and not p.name.startswith("TEMPLATE"))
-    cell = lambda s: s.replace("|", "\\|")
-    rows = ["| Title | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
+    files = []
+    for p in folder.glob(pattern):
+        if p.name != "README.md" and not p.name.startswith("TEMPLATE"):  # skip the index itself and templates
+            files.append(p)
+    files.sort()
+
+    def cell(s):
+        return s.replace("|", "\\|")  # a "|" in a value would break the table's columns
+
+    header = "| Title | " + " | ".join(columns) + " |"
+    divider = "|---" * (len(columns) + 1) + "|"  # one "|---" per column, e.g. "|---|---|" for two columns
+    rows = [header, divider]
     for p in files:
         meta = read_frontmatter(p, required)
         link = f"[{cell(meta['title'])}]({p.relative_to(folder).as_posix()})"
-        rows.append("| " + " | ".join([link] + [cell(meta.get(c, "")) for c in columns]) + " |")
+        cells = [link]
+        for c in columns:
+            cells.append(cell(meta.get(c, "")))  # "" when the file has no such frontmatter key
+        rows.append("| " + " | ".join(cells) + " |")
     return "\n".join(rows) + "\n"
 
 
@@ -87,7 +99,10 @@ def main(argv=None) -> int:
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1
-    stale = [p for p, text in new.items() if p.read_text() != text]
+    stale = []  # the indexes whose text would change
+    for p, text in new.items():
+        if p.read_text() != text:
+            stale.append(p)
     if args.check:
         for p in stale:
             print(f"stale index: {p} (run python3 scripts/build_indexes.py)", file=sys.stderr)

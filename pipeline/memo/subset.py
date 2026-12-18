@@ -37,7 +37,11 @@ def main():
 
     rows, others = {}, {q["qid"]: [] for q in spec}
     for u in csv.DictReader(open(a.data / "utterances_corpus.csv", encoding="utf-8")):
-        topic = next((t for t, rx in rxs if rx.search(u["text"])), "")
+        topic = ""  # the topic of the first question whose pattern matches
+        for t, rx in rxs:
+            if rx.search(u["text"]):
+                topic = t
+                break
         if u["utt_id"] in memo:
             rows[u["utt_id"]] = [u["utt_id"], u["mp_id"], "memo", topic]
         elif u["mp_id"] and u["mp_id"] not in MPS and len(u["text"].split()) >= MIN_WORDS:
@@ -55,7 +59,10 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["utt_id", "mp_id", "role", "topic"])
         w.writerows(sorted(rows.values()))
-    n = sum(r[2] == "memo" for r in rows.values())
+    n = 0  # memo speeches; the rest are distractors
+    for r in rows.values():
+        if r[2] == "memo":
+            n += 1
     print(f"{len(spec)} questions, {n} memo speeches, {len(rows) - n} distractors", file=sys.stderr)
 
 

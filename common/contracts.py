@@ -81,7 +81,11 @@ def _rows(path, columns):
     csv.field_size_limit(sys.maxsize)  # some speeches are longer than csv's default 131,072 characters
     with open(Path(path), newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
-        missing = [c for c in columns if c not in (reader.fieldnames or [])]
+        header = reader.fieldnames or []  # None for an empty file
+        missing = []
+        for c in columns:
+            if c not in header:
+                missing.append(c)
         if missing:
             raise ValueError(f"{path}: missing column(s) {', '.join(missing)}")
         for n, row in enumerate(reader, start=2):
@@ -101,10 +105,13 @@ def read_mps(path) -> list[MP]:
         for d in ("start_date", "end_date"):
             _check(path, n, not r[d] or ISO_DATE.fullmatch(r[d]), f"{d} must be YYYY-MM-DD, got {r[d]!r}")
         _check(path, n, r["parliament"].isdigit(), f"parliament must be a number, got {r['parliament']!r}")
-        out.append(MP(
-            **{**r, "name_variants": tuple(v.strip() for v in r["name_variants"].split(";") if v.strip()),
-               "parliament": int(r["parliament"]), "end_date": r["end_date"] or None},
-        ))
+        variants = []  # "Mohammed Haruna;M. Haruna;Haruna" -> three names; empty parts dropped
+        for v in r["name_variants"].split(";"):
+            if v.strip():
+                variants.append(v.strip())
+        out.append(MP(mp_id=r["mp_id"], name=r["name"], name_variants=tuple(variants), party=r["party"],
+                      constituency=r["constituency"], region=r["region"], parliament=int(r["parliament"]),
+                      start_date=r["start_date"], end_date=r["end_date"] or None))  # an empty end_date: still sitting
     return out
 
 
@@ -122,7 +129,9 @@ def read_utterances(path, mps: list[MP] | None = None) -> list[Utterance]:
         _check(path, n, bool(r["mp_id"]) != (r["link_method"] == "unknown"),
                f"mp_id {r['mp_id']!r} does not match link_method {r['link_method']!r} (empty mp_id if and only if 'unknown')")
         _check(path, n, known is None or not r["mp_id"] or r["mp_id"] in known, f"mp_id {r['mp_id']!r} is not in the MP list")
-        out.append(Utterance(**{**r, "mp_id": r["mp_id"] or None}))
+        out.append(Utterance(utt_id=r["utt_id"], sitting_date=r["sitting_date"], source=r["source"],
+                             source_ref=r["source_ref"], speaker_raw=r["speaker_raw"], mp_id=r["mp_id"] or None,
+                             link_method=r["link_method"], text=r["text"]))
     return out
 
 

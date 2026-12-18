@@ -241,7 +241,7 @@ corpus:2007-10-30:00078,joseph-yieleh-chireh,memo,health
 corpus:2007-10-31:00003,kwamena-bartels,distractor,foreign affairs and trade
 corpus:2007-10-31:00096,joseph-yieleh-chireh,memo,
 corpus:2007-11-01:00067,stephen-asamoah-boateng,distractor,water and sanitation
-corpus:2007-11-01:00079,seidu-amadu,distractor,sports and culture
+corpus:2007-11-01:00079,amadu-seidu,distractor,sports and culture
 corpus:2007-11-01:00128,joseph-kofi-adda,distractor,foreign affairs and trade
 corpus:2007-11-06:00093,kwamena-bartels,distractor,security and policing
 corpus:2007-11-06:00104,benjamin-bewa-nyog-kunbuor,distractor,security and policing
@@ -1349,7 +1349,7 @@ corpus:2017-02-14:00088,james-agalga,distractor,security and policing
 corpus:2017-02-14:00091,samuel-abdulai-jabanyite,distractor,foreign affairs and trade
 corpus:2017-02-17:00117,joseph-osei-owusu,distractor,galamsey and environment
 corpus:2017-02-17:00131,zenator-agyeman-rawlings,distractor,sports and culture
-corpus:2017-02-22:00035,kobena-mensah-wisdom-woyome,distractor,sports and culture
+corpus:2017-02-22:00035,wisdom-kobena-mensah-woyome,distractor,sports and culture
 corpus:2017-02-23:00002,osei-kyei-mensah-bonsu,memo,security and policing
 corpus:2017-02-23:00043,anthony-akoto-osei,memo,economy and budget
 corpus:2017-02-23:00047,anthony-akoto-osei,memo,economy and budget
@@ -1362,8 +1362,8 @@ corpus:2017-02-28:00119,samuel-okudzeto-ablakwa,memo,education
 corpus:2017-02-28:00122,samuel-okudzeto-ablakwa,memo,education
 corpus:2017-02-28:00208,alexander-r-hottordze,distractor,health
 corpus:2017-03-01:00006,joseph-yieleh-chireh,memo,health
-corpus:2017-03-01:00059,muntaka-mohammed-mubarak,distractor,health
-corpus:2017-03-01:00070,muntaka-mohammed-mubarak,distractor,education
+corpus:2017-03-01:00059,mubarak-mohammed-muntaka,distractor,health
+corpus:2017-03-01:00070,mubarak-mohammed-muntaka,distractor,education
 corpus:2017-03-03:00030,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
 corpus:2017-03-03:00053,george-mireku-duker,distractor,galamsey and environment
 corpus:2017-03-03:00061,kwabena-mintah-akandoh,distractor,galamsey and environment
@@ -1397,7 +1397,7 @@ corpus:2017-03-24:00038,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
 corpus:2017-03-24:00129,haruna-iddrisu,distractor,roads and transport
 corpus:2017-03-24:00131,haruna-iddrisu,distractor,roads and transport
 corpus:2017-03-24:00166,anthony-akoto-osei,memo,health
-corpus:2017-03-24:00207,muntaka-mohammed-mubarak,distractor,health
+corpus:2017-03-24:00207,mubarak-mohammed-muntaka,distractor,health
 corpus:2017-03-24:00259,haruna-iddrisu,distractor,local government and decentralisation
 corpus:2017-03-24:00275,daniel-nii-kwartey-titus-glover,distractor,energy and electricity
 corpus:2017-03-27:00064,kwabena-okyere-darko-mensah,distractor,sports and culture
@@ -1607,7 +1607,7 @@ corpus:2018-06-05:00018,joseph-yieleh-chireh,memo,water and sanitation
 corpus:2018-06-05:00020,sarah-adwoa-safo,distractor,water and sanitation
 corpus:2018-06-06:00311,haruna-iddrisu,distractor,education
 corpus:2018-06-07:00032,william-agyapong-quaittoo,distractor,roads and transport
-corpus:2018-06-07:00061,muntaka-mohammed-mubarak,distractor,foreign affairs and trade
+corpus:2018-06-07:00061,mubarak-mohammed-muntaka,distractor,foreign affairs and trade
 corpus:2018-06-07:00122,frederick-opare-ansah,distractor,roads and transport
 corpus:2018-06-07:00125,kojo-oppong-nkrumah,distractor,water and sanitation
 corpus:2018-06-12:00074,osei-kyei-mensah-bonsu,memo,
@@ -1629,7 +1629,7 @@ corpus:2018-07-12:00036,asamoa-yaw-buaben,distractor,foreign affairs and trade
 corpus:2018-07-13:00070,k-e-rockson-nelson-dafeamekpor,distractor,foreign affairs and trade
 corpus:2018-07-13:00091,samuel-okudzeto-ablakwa,memo,
 corpus:2018-07-18:00148,osei-kyei-mensah-bonsu,memo,foreign affairs and trade
-corpus:2018-07-20:00025,kobena-mensah-wisdom-woyome,distractor,foreign affairs and trade
+corpus:2018-07-20:00025,wisdom-kobena-mensah-woyome,distractor,foreign affairs and trade
 corpus:2018-07-20:00118,emmanuel-akwasi-gyamfi,distractor,water and sanitation
 corpus:2018-07-24:00038,samuel-okudzeto-ablakwa,memo,foreign affairs and trade
 corpus:2018-07-24:00173,mark-assibey-yeboah,distractor,roads and transport
@@ -1663,7 +1663,7 @@ corpus:2018-11-17:00031,joseph-yieleh-chireh,memo,
 corpus:2018-11-20:00112,kwame-asafu-adjei,distractor,foreign affairs and trade
 corpus:2018-11-23:00020,anthony-akoto-osei,memo,health
 corpus:2018-11-23:00111,benjamin-yeboah-sekyere,distractor,local government and decentralisation
-corpus:2018-11-26:00037,kobena-mensah-wisdom-woyome,distractor,local government and decentralisation
+corpus:2018-11-26:00037,wisdom-kobena-mensah-woyome,distractor,local government and decentralisation
 corpus:2018-11-26:00062,alfred-okoe-vanderpuije,distractor,education
 corpus:2018-11-27:00026,samuel-okudzeto-ablakwa,memo,
 corpus:2018-11-27:00040,collins-owusu-amankwah,distractor,housing

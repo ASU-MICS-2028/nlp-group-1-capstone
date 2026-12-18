@@ -84,7 +84,10 @@ with st.container(key="mp-card"):
         party=mp.party, constituency=mp.constituency, region=mp.region, year=svc.since(mp)[:4]))
     if svc.speech_count(mp.mp_id) == 0:
         st.info(t("We have no speeches from {name} yet. Our records run from 2005 to {last}. You can read what earlier MPs for this seat said.").format(name=mp.name, last=svc.last_date))
-        earlier = [m for m in history if m.mp_id != mp.mp_id and svc.speech_count(m.mp_id) > 0]
+        earlier = []  # earlier MPs for this seat who have speeches on record
+        for m in history:
+            if m.mp_id != mp.mp_id and svc.speech_count(m.mp_id) > 0:
+                earlier.append(m)
         if not earlier:
             st.stop()
         speaker = st.selectbox(t("Earlier MPs for this seat"), earlier,
@@ -99,7 +102,10 @@ if top or pledges:
     st.markdown(f"#### {t('More about {name}').format(name=speaker.name)}")
 if top:
     with st.expander(t("What {name} spoke about most, year by year").format(name=first)):
-        rows = [(str(y), tp, n) for tp, c in top for y, n in sorted(c.items())]
+        rows = []  # (year, topic, number of speeches), one row per topic per year
+        for tp, c in top:
+            for y, n in sorted(c.items()):
+                rows.append((str(y), tp, n))
         st.bar_chart({"year": [r[0] for r in rows], "topic": [t(r[1]) for r in rows], "speeches": [r[2] for r in rows]},
                      x="year", y="speeches", color="topic")
         st.caption(t("Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, so read this as a rough picture."))
@@ -114,17 +120,31 @@ def promise_twi() -> dict:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
-pt = (lambda s: promise_twi().get(s, s)) if twi else (lambda s: s)  # a text with no Twi stays English
+def pt(s: str) -> str:
+    if twi:
+        return promise_twi().get(s, s)  # a text with no Twi stays English
+    return s
 
 
 @st.dialog(t("Promises {name} made in Parliament ({n})").format(name=first, n=len(pledges)), width="large")
 def promise_list():
     """All the MP's promises, each with what the record says since. Evidence only, never a verdict (decision 0010)."""
     st.caption(t("Found by AI in the speeches and checked against later speeches and the news. We show the evidence; we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news does not mean nothing happened."))
-    latest = [p["followups"][-1]["label"] if p["followups"] else None for p in pledges]
-    tally = {k: latest.count(k) for k in STATUS if latest.count(k)}
-    st.markdown(" · ".join(f"{STATUS[k]} {n}" for k, n in tally.items())
-                + (f" · ➖ {t('no later mention found')} {latest.count(None)}" if None in latest else ""))
+    latest = []  # the label of each promise's latest mention, None if it has none
+    for p in pledges:
+        if p["followups"]:
+            latest.append(p["followups"][-1]["label"])
+        else:
+            latest.append(None)
+    parts = []  # e.g. "✅ reported done 3", in STATUS order, only the labels that occur
+    for k, status in STATUS.items():
+        count = latest.count(k)
+        if count:
+            parts.append(f"{status} {count}")
+    line = " · ".join(parts)
+    if None in latest:
+        line += f" · ➖ {t('no later mention found')} {latest.count(None)}"
+    st.markdown(line)
     for n, p in enumerate(pledges):
         who = "" if p["promiser"] == "mp" else " " + t("(for the government)")
         last = STATUS[latest[n]] if latest[n] else "➖ " + t("no later mention found")
@@ -187,8 +207,17 @@ if answer:
         theme.stamp(st)
         st.markdown(f"#### {t('In short')}")
         st.write(answer.summary)
-        st.markdown("\n".join(f"- {c.text} " + " ".join(f":red[**[{number[u]}]**]" for u in c.utt_ids if u in number)
-                               + (f" *{t('(partly in the speech: one detail is not)')}*" if f else "") for c, f in zip(answer.claims, flags)))
+        lines = []  # one bullet per claim, with the numbers of the speeches it cites
+        for c, f in zip(answer.claims, flags):
+            cites = []
+            for u in c.utt_ids:
+                if u in number:
+                    cites.append(f":red[**[{number[u]}]**]")
+            line = f"- {c.text} " + " ".join(cites)
+            if f:
+                line += f" *{t('(partly in the speech: one detail is not)')}*"
+            lines.append(line)
+        st.markdown("\n".join(lines))
         st.info(t(checked_note) if checked_note else t("Each point was checked against the speech it cites by a second AI model; points the speech does not back are left out. Open the numbered speeches below to check for yourself."), icon=":material/verified:")
 elif note:
     st.caption(t(note))
