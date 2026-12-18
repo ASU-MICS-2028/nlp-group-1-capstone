@@ -4,6 +4,14 @@
     uv run python -m pipeline.promises.followups collect   # -> data/promises/followups.jsonl
 
 Haiku labels each pair; "unrelated" is dropped (a different road with the same name is the usual case).
+
+Two more commands, as in extract.py: `followups verify` (Sonnet re-checks the pairs Haiku kept, followups_haiku.jsonl
+kept) and `followups collect-verified` (-> followups.jsonl).
+Reads: data/promises/pledges.jsonl, the BM25 index (pipeline/retrieval/bm25.py) and data/utterances_*.csv.
+Writes, in data/promises/: followup_pairs.jsonl and followup_batch_id.txt (submit), followups.jsonl (collect), then
+followups_haiku.jsonl and followup_verify_batch_id.txt (verify) and followups.jsonl again (collect-verified).
+Place in the pipeline: after extract.py; the app shows followups.jsonl under each pledge. Measured: a later speech
+is about the same pledge with precision 0.89 after Sonnet's re-check (eval/results/p-promises/run.md).
 """
 
 import csv
@@ -27,12 +35,36 @@ SCHEMA = {"type": "object", "properties": {"label": {"type": "string", "enum": L
 
 
 def later(pledge: dict, search_fn, k: int = K) -> list[str]:
+    """The k speeches most like the pledge, made on or after its date, leaving out the pledge's own speech.
+
+    The query is the pledge's "what" and its places. Six times k hits are asked for, because many are earlier
+    speeches and get filtered out.
+
+    Args:
+        pledge: one line of pledges.jsonl.
+        search_fn: search(query, k) -> hits, best first.
+        k: how many to keep.
+
+    Returns:
+        utt_ids, best first.
+    """
     hits = search_fn(f"{pledge['what']} {pledge['place'].replace(';', ' ')}", k * 6)
     keep = [h.utt_id for h in hits if h.utt_id.split(":")[1] >= pledge["date"] and h.utt_id != pledge["utt_id"]]
     return keep[:k]
 
 
 def request(pledge: dict, utt_id: str, text: str, model: str = MODEL) -> dict:
+    """One Batch API request asking for the label of a (pledge, later speech) pair, forced into SCHEMA.
+
+    Args:
+        pledge: one pledge.
+        utt_id: the later speech's id; its date is shown to the model.
+        text: the later speech, cut to MAX_CHARS.
+        model: MODEL (Haiku) or VERIFY (Sonnet).
+
+    Returns:
+        {"custom_id": "<pledge>__<utt_id>", "params": ...}.
+    """
     custom_id = f"{_cid(pledge['pledge_id'])}__{_cid(utt_id)}"
     params = settings(model)  # model, max_tokens, thinking; then the rest in this order
     params["system"] = SYSTEM
@@ -44,11 +76,13 @@ def request(pledge: dict, utt_id: str, text: str, model: str = MODEL) -> dict:
 
 
 def parse(text: str) -> dict | None:
+    """The model's label and reason, or None when the label is "unrelated"."""
     out = json.loads(text)
     return None if out["label"] == "unrelated" else out
 
 
 def _texts(want: set[str]) -> dict[str, str]:
+    """utt_id -> text for the wanted speeches, from every utterances_*.csv table in data/."""
     csv.field_size_limit(sys.maxsize)
     out = {}
     for t in sorted(OUT.parent.glob("utterances_*.csv")):  # later speeches can be in either table
@@ -59,10 +93,12 @@ def _texts(want: set[str]) -> dict[str, str]:
 
 
 def submit():
+    """Find the later speeches for every pledge, save the pairs, and send them to Haiku as one batch."""
     from pipeline.retrieval.bm25 import search
     pledges = [json.loads(line) for line in open(OUT / "pledges.jsonl")]
 
     def search_fn(q, k):
+        """BM25 search with k given by name."""
         return search(q, k=k)
     pairs = {}  # (pledge_id, later utt_id) -> pledge
     for p in pledges:
@@ -78,6 +114,11 @@ def submit():
 
 
 def collect():
+    """Keep the pairs Haiku did not call unrelated, with its label and reason, in followups.jsonl.
+
+    A failed request or an answer cut off before the end of the JSON counts as failed. The cost uses Haiku's batch
+    price (US$0.10 and US$0.50 per million tokens, halved).
+    """
     pairs = {f"{_cid(r['pledge_id'])}__{_cid(r['utt_id'])}": r for r in map(json.loads, open(OUT / "followup_pairs.jsonl"))}
     kept, failed, cost = [], 0, 0.0
     for r in client().messages.batches.results((OUT / "followup_batch_id.txt").read_text().strip()):
@@ -112,6 +153,7 @@ def verify():
 
 
 def collect_verified():
+    """Keep only the pairs Sonnet does not call unrelated, with Sonnet's label, in followups.jsonl."""
     fs = {f"{_cid(f['pledge_id'])}__{_cid(f['utt_id'])}": f for f in map(json.loads, open(OUT / "followups_haiku.jsonl"))}
     done, cost = _results(client(), "followup_verify_batch_id.txt")
     kept = []
