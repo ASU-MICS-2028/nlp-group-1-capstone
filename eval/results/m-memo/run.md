@@ -100,3 +100,7 @@ the volume: they quote the corpus).
 - **The retry:** the plan allowed one change (rank 64); the epochs were also doubled. That is a deviation, recorded here.
 - **The rank-64 1xN probe:** the laptop's connection dropped after training, which stopped the detached job before
   its probe. `--probe-only` re-ran the probe on the saved adapter.
+
+## Speaker ids updated after #103 (18 Dec 2026)
+
+Issue #103 merged 20 pairs of mp_ids that split one MP in two, after this subset was drawn. On 18 Dec (issue #142) the 8 rows of `subset.csv` that still used a retired id were moved to the kept one, with the mapping in `scripts/merge_mp_ids.py`: `seidu-amadu` (1 row), `kobena-mensah-wisdom-woyome` (3) and `muntaka-mohammed-mubarak` (4). All 8 are distractors, and scoring only filters on the five memo MPs, so no number above changes. Every row now matches `data/utterances_corpus.csv` (2,224 of 2,224), and `tests/test_memo.py::test_subset_uses_only_current_mp_ids` keeps it that way.
