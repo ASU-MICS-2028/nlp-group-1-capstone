@@ -28,7 +28,11 @@ CLEAR_WIN = 10  # the biggest place of that name must be 10x the next one in ano
 
 
 def _strip(district: str) -> str:
-    return " ".join(w for w in key(district).split() if w not in SUFFIXES)
+    words = []
+    for w in key(district).split():
+        if w not in SUFFIXES:  # "Tamale Metropolitan" -> "tamale"
+            words.append(w)
+    return " ".join(words)
 
 
 def pick_districts(rows) -> dict[str, str]:
@@ -38,8 +42,11 @@ def pick_districts(rows) -> dict[str, str]:
         by_name[name].append((int(pop or 0), district))
     out = {}
     for name, found in by_name.items():
-        found.sort(reverse=True)
-        others = [p for p, d in found if d != found[0][1]]
+        found.sort(reverse=True)  # the biggest place first
+        others = []  # populations of the places with this name in other districts
+        for p, d in found:
+            if d != found[0][1]:
+                others.append(p)
         if not others or (found[0][0] > 0 and found[0][0] >= CLEAR_WIN * max(others)):
             out[name] = found[0][1]
     return out
@@ -47,10 +54,15 @@ def pick_districts(rows) -> dict[str, str]:
 
 def district_seats(district: str, places: list[dict], splits: list[dict]) -> set[str]:
     n = _strip(district)
-    seats = {p["constituency"] for p in places if p["kind"] == "district" and _strip(p["place"]) == n}
-    if not seats:
+    seats = set()
+    for p in places:
+        if p["kind"] == "district" and _strip(p["place"]) == n:
+            seats.add(p["constituency"])
+    if not seats:  # no district of that name: try it as a seat name
         names = {key(p["constituency"]): p["constituency"] for p in places}
-        seats = {names[s] for s in matching_seats(n, places, close=False) if s in names}
+        for s in matching_seats(n, places, close=False):
+            if s in names:
+                seats.add(names[s])
     for s in splits:
         if _strip(s["parent"]) == n and _strip(s["child"]) != n:
             seats |= district_seats(s["child"], places, splits)
@@ -58,12 +70,16 @@ def district_seats(district: str, places: list[dict], splits: list[dict]) -> set
 
 
 def town_rows(districts: dict[str, str], places: list[dict], splits: list[dict]) -> list[dict]:
-    known = {key(p["place"]) for p in places} | {key(p["constituency"]) for p in places}
+    known = set()  # names find_mp already knows: every place and every seat
+    for p in places:
+        known.add(key(p["place"]))
+        known.add(key(p["constituency"]))
     region = {p["constituency"]: p["region"] for p in places}
     out = []
     for town, district in sorted(districts.items()):
         if key(town) not in known:
-            out += [{"town": town, "constituency": s, "region": region[s]} for s in sorted(district_seats(district, places, splits))]
+            for s in sorted(district_seats(district, places, splits)):
+                out.append({"town": town, "constituency": s, "region": region[s]})
     return out
 
 
@@ -87,8 +103,10 @@ def main() -> int:
         f = line.split("\t")
         if f[6] == "P" and f"GH.{f[10]}.{f[11]}" in admin2:  # populated places with a district
             rows.append((re.sub(r"\s+", " ", f[1]).strip(), admin2[f"GH.{f[10]}.{f[11]}"], f[14]))
-    read = lambda p: list(csv.DictReader(open(p, encoding="utf-8", newline="")))
-    places, splits = read(ROOT / "common" / "places.csv"), read(ROOT / "common" / "district_splits.csv")
+    with open(ROOT / "common" / "places.csv", encoding="utf-8", newline="") as f:
+        places = list(csv.DictReader(f))
+    with open(ROOT / "common" / "district_splits.csv", encoding="utf-8", newline="") as f:
+        splits = list(csv.DictReader(f))
     towns = town_rows(pick_districts(rows), places, splits)
     with open(ROOT / "common" / "towns.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, ["town", "constituency", "region"])
