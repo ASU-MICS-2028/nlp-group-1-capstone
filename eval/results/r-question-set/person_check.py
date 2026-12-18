@@ -4,6 +4,10 @@ called relevant and 25 not, shown blind.
     uv run python eval/results/r-question-set/person_check.py make    # writes data/checks/q_pairs.csv (quotes speeches: never commit)
     # fill `person` with yes / no: does this speech answer the question for this MP?
     uv run python eval/results/r-question-set/person_check.py score   # writes person.csv (IDs only) and person_scores.json
+
+Reads: pool.csv (build.py's verdicts), eval/questions.csv and, for make, data/utterances_corpus.csv.
+The sheet was also given to ../j-jev-check/jev_check.py, and Joseph decided the rows where the
+machines disagreed (../j-jev-check/run.md).
 """
 
 import csv
@@ -18,6 +22,7 @@ SHEET = ROOT / "data" / "checks" / "q_pairs.csv"
 
 
 def make():
+    """Draw 25 "yes" and 25 "no" pairs from pool.csv with seed 62, shuffle them so the verdict cannot be guessed from the order, and write the sheet with each speech cut at 4,000 characters."""
     sys.path.insert(0, str(ROOT))
     from common.contracts import read_utterances
 
@@ -39,6 +44,11 @@ def make():
 
 
 def score():
+    """Compare the person's yes / no with the machine's verdict; write person.csv and person_scores.json.
+
+    Reports overall agreement and, separately, how many machine "yes" and machine "no" verdicts the
+    person upheld, since the two kinds of mistake matter differently.
+    """
     machine = {(r["qid"], r["utt_id"]): r["relevant"] for r in csv.DictReader(open(HERE / "pool.csv"))}
     rows = [r for r in csv.DictReader(open(SHEET, encoding="utf-8")) if r["person"].strip().lower() in ("yes", "no")]
     with open(HERE / "person.csv", "w", newline="") as f:

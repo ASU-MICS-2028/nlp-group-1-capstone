@@ -3,6 +3,11 @@
     uv run python eval/results/d-link-check/score.py > eval/results/d-link-check/scores.json
 
 sheet.csv: fill `correct` with yes / no / unsure (unsure rows are left out of the share).
+
+Reads: sheet.csv (pre-filled by prefill.py, then reviewed by a person).
+Writes: scores.json (to stdout): checked, correct and share for "all", per source (the part of utt_id
+before the first ":", such as hansard_pdf) and per link method. The README and report cite its
+97 of 97 result.
 """
 
 import csv

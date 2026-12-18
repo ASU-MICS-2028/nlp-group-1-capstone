@@ -6,6 +6,11 @@ Source: Wikidata's "sex or gender" (P21) for the MP's English Wikipedia article,
 in the 2020 / 2024 Ghanaian general election" by constituency. No linked article, no Wikidata item or no P21 gives
 "unknown". Other parliaments stay "unknown". Checked against Wikipedia's list of the women in the 8th Parliament
 (gender_check.txt). Writes gender_evidence.csv (mp_id, parliament, constituency, article, wikidata, gender).
+
+Reads and rewrites common/mps.csv, adding the gender and gender_source columns. Also writes gender_check.txt
+(the check against the women list and the totals per parliament), printed as well. API answers are cached in
+/tmp/f-fairness-wiki-cache, so a rerun after a dropped network picks up where it stopped.
+Next step: fairness.py, which reads the new columns.
 """
 
 import csv
@@ -32,6 +37,17 @@ CACHE = Path("/tmp/f-fairness-wiki-cache")  # ponytail: plain URL cache so a dro
 
 
 def fetch(url: str) -> dict:
+    """GET a JSON API URL, through the on-disk cache.
+
+    On HTTP 429 (too many requests) it waits 5, 15 and then 45 seconds before giving up; any other error is
+    raised at once. After each real call it sleeps 1 second to stay polite to the free APIs.
+
+    Args:
+        url: the full API URL.
+
+    Returns:
+        The parsed JSON.
+    """
     CACHE.mkdir(exist_ok=True)
     hit = CACHE / (hashlib.md5(url.encode()).hexdigest() + ".json")
     if hit.exists():
@@ -52,19 +68,26 @@ def fetch(url: str) -> dict:
 
 
 def wiki(**params) -> dict:
+    """Call the English Wikipedia API with these parameters, asking for JSON."""
     return fetch(WIKI + urllib.parse.urlencode({"format": "json", **params}))
 
 
 def wikitext(title: str) -> str:
+    """The raw wikitext of one Wikipedia page."""
     return wiki(action="parse", prop="wikitext", page=title)["parse"]["wikitext"]["*"]
 
 
 def key(name: str) -> str:
+    """A constituency name reduced to lowercase letters, with notes in brackets dropped, for matching across sources."""
     return re.sub(r"[^a-z]", "", re.sub(r"\(.*?\)", "", name).lower())
 
 
 def elected(title: str) -> dict[str, str]:
-    """constituency key -> the elected MP's article title."""
+    """constituency key -> the elected MP's article title, read from the table rows of a "List of MPs elected" page.
+
+    ROW matches lines like "| [[Seat]] || [[MP article]]": the seat link's shown text (or its target) gives
+    the key, and the second link gives the MP's article.
+    """
     out = {}
     for line in wikitext(title).splitlines():
         m = ROW.match(line)
@@ -74,7 +97,10 @@ def elected(title: str) -> dict[str, str]:
 
 
 def items(titles: list[str]) -> dict[str, str]:
-    """article title -> Wikidata item id (normalised titles and redirects followed)."""
+    """article title -> Wikidata item id (normalised titles and redirects followed).
+
+    Asks 50 titles at a time, the API's limit. A title with no Wikidata item is left out.
+    """
     out = {}
     for i in range(0, len(titles), 50):
         d = wiki(action="query", prop="pageprops", ppprop="wikibase_item", redirects=1, titles="|".join(titles[i:i + 50]))["query"]
@@ -88,7 +114,11 @@ def items(titles: list[str]) -> dict[str, str]:
 
 
 def sex(ids: list[str]) -> dict[str, str]:
-    """Wikidata item id -> "female", "male" or "unknown" from P21 (sex or gender)."""
+    """Wikidata item id -> "female", "male" or "unknown" from P21 (sex or gender).
+
+    Asks 50 items at a time. An item with no P21, or with more than one value, is "unknown", so the script
+    never has to choose between two claims.
+    """
     out = {}
     for i in range(0, len(ids), 50):
         d = fetch(WIKIDATA + urllib.parse.urlencode({"format": "json", "action": "wbgetentities", "props": "claims",
@@ -100,6 +130,16 @@ def sex(ids: list[str]) -> dict[str, str]:
 
 
 def main():
+    """Fill gender for the 8th and 9th Parliaments, write the evidence, then check it against the women list.
+
+    Steps:
+      1. Set every MP to "unknown".
+      2. For each parliament, match its rows to the elected list by constituency, then article to Wikidata
+         item, then item to P21.
+      3. Write common/mps.csv and gender_evidence.csv.
+      4. Read Wikipedia's list of the women in the 8th Parliament, match its rows to seats, and write
+         gender_check.txt: how many matched, what Wikidata says for them, and the totals per parliament.
+    """
     rows = list(csv.DictReader(open(MPS, newline="", encoding="utf-8")))
     header = list(rows[0].keys()) + [c for c in ("gender", "gender_source") if c not in rows[0]]
     for r in rows:

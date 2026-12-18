@@ -2,6 +2,10 @@
 `person` column, `vs_person` also scores Opus, Haiku and NLI against the person. Macro-F1 over support / oppose / neutral, plus accuracy and the confusion matrix.
 
     uv run python eval/results/c-stance/score.py > eval/results/c-stance/scores.json
+
+Reads: labels.csv (label.py) and nli.csv (nli_modal.py).
+Writes: scores.json (to stdout): the reference counts, then macro-F1, accuracy and the confusion counts for
+Haiku, NLI and an "always neutral" baseline. The v1 and v2 results are kept as scores_v1.json and scores_v2.json.
 """
 
 import csv
@@ -13,6 +17,18 @@ LABELS = ("support", "oppose", "neutral")
 
 
 def macro_f1(gold: list[str], pred: list[str]) -> float:
+    """Macro-F1 over support / oppose / neutral: F1 per stance, 2*TP / (2*TP + FP + FN), then the plain mean.
+
+    The plain mean makes each stance count the same, so a method cannot score well by getting only the
+    common stances right. A stance with no true positive scores 0.
+
+    Args:
+        gold: the reference stances.
+        pred: the predicted stances, in the same order.
+
+    Returns:
+        Macro-F1 between 0 and 1.
+    """
     f1s = []
     for c in LABELS:
         tp = sum(g == c and p == c for g, p in zip(gold, pred))

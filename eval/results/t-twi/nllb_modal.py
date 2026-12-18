@@ -6,6 +6,9 @@
 
 Translates each Twi question (twi_Latn) to English (eng_Latn) with beam search 4, nothing else changed. The raw
 files have the same shape as khaya_raw.tsv (qid, 200, reply as a JSON string), so the same scorer reads them.
+
+Reads: questions.csv (the twi column). Writes: nllb-600m_raw.tsv and nllb-3.3b_raw.tsv here, and prints every
+translation (saved as nllb_modal.log). Runs on a Modal L4; the run cost under US$0.10 (run.md).
 """
 
 import csv
@@ -21,6 +24,17 @@ image = modal.Image.debian_slim(python_version="3.12").pip_install("torch", "tra
 
 @app.function(gpu="L4", image=image, timeout=1800)
 def translate(model: str, texts: list[str]) -> list[str]:
+    """On the GPU: translate each Twi text to English with one NLLB model, one text at a time.
+
+    The model is loaded in float16 (half precision) and each output is at most 80 new tokens.
+
+    Args:
+        model: the Hugging Face model name.
+        texts: the Twi questions.
+
+    Returns:
+        The English translations, in the same order.
+    """
     import torch
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model, src_lang="twi_Latn")
@@ -35,6 +49,7 @@ def translate(model: str, texts: list[str]) -> list[str]:
 
 @app.local_entrypoint()
 def main():
+    """On the laptop: send the questions to each model on Modal and write its _raw.tsv file."""
     here = Path(__file__).parent
     qs = [q for q in csv.DictReader(open(here / "questions.csv", encoding="utf-8")) if q["twi"].strip()]
     for name, model in MODELS.items():

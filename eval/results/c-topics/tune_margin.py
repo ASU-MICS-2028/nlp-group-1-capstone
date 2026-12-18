@@ -2,6 +2,13 @@
 accuracy is not tuned on its own test speeches. Reads sims_<model>.npy and assign_<model>.csv (same row order).
 
     uv run python eval/results/c-topics/tune_margin.py data/topics bge-base > eval/results/c-topics/margin.json
+
+The saved files are named per model, margin_bge-base.json and margin_bge-small.json (run.md step 3).
+The margin grid is 0 to 0.15 in steps of 0.01; ties go to the smaller margin. A speech goes to
+"procedure" only if procedure beats the best real topic by more than the margin (pipeline.stance.topics.pick).
+Writes: JSON to stdout: tune accuracy per margin, the chosen margin, test accuracy at 0 and at the chosen
+margin, and the share of all speeches sent to procedure at the chosen margin. The app kept margin 0
+(run.md explains why).
 """
 
 import csv
@@ -28,6 +35,15 @@ for r in csv.DictReader(open(ROOT / "eval" / "questions.csv")):
 
 
 def score(margin: float, gold: dict) -> float:
+    """Share of the speeches in gold whose picked topic is one of their labelled topics, at this margin.
+
+    Args:
+        margin: how much procedure must beat the best real topic by.
+        gold: {utt_id: set of topics} for one half of the questions.
+
+    Returns:
+        Accuracy between 0 and 1.
+    """
     ids = sorted(gold)
     got = pick(sims[[row[u] for u in ids]], names, margin)
     return sum(t in gold[u] for u, (t, _) in zip(ids, got)) / len(ids)

@@ -5,6 +5,11 @@
 
 Each answer is saved as it arrives, so a crash loses nothing: run it again and it carries on.
 Writes train_labels.csv (no speech text) and calls.log (one line per call, with its cost).
+
+Reads: train_pairs.csv (sample.py), data/utterances_corpus.csv and data/utterances_hansard.csv for the
+speech, its date and speaker, and common/mps.csv for the speaker's party on that day.
+Spend goes through common.llm.DailyCapped with its ledger in data/distil_spend.json, so the US$0.50 cap
+holds across restarts. Next step: prepare.py. run.md has the cost (US$0.223 for 1,980 calls).
 """
 
 import csv
@@ -40,6 +45,16 @@ lock = threading.Lock()
 
 
 def one(p):
+    """Ask Haiku for the stance of one (speech, topic) pair and append the answer to calls.log and train_labels.csv.
+
+    The request is built by pipeline.stance.stance.request, the same prompt the app uses (date, government,
+    speaker, party), so the small model learns from the labels the app would give. The party is the one
+    the MP sat for on the sitting date. Eight threads call at once, so the two appends share a lock.
+    A reply that is not JSON is logged as "failed" and gets no label, so a rerun asks again.
+
+    Args:
+        p: a row of train_pairs.csv, with utt_id and topic.
+    """
     u = utt[p["utt_id"]]
     party = next((m.party for m in mps if m.mp_id == u.mp_id and m.start_date <= u.sitting_date <= (m.end_date or "9999")), None)
     r = api.create(**request(u.text, p["topic"], HAIKU, u.sitting_date, u.speaker_raw, party))

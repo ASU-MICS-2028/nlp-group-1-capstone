@@ -1,4 +1,16 @@
-"""Build the BM25 index and time it and a fixed set of queries. Output: scores.json."""
+"""Build the BM25 index and time it and a fixed set of queries. Output: scores.json.
+
+Issue #34. Measures speed only; search quality is measured in r-retrieval.
+
+Run (from the repo root; the run used /usr/bin/time -l, saved in build.log, for peak memory):
+
+    PYTHONPATH=. uv run python eval/results/r-bm25-baseline/timing.py > eval/results/r-bm25-baseline/scores.json
+
+Reads: data/utterances_corpus.csv, which was bm25.TABLE when this ran (the module now has TABLES instead,
+so this script would need that name changed to run today). Writes: the BM25 index, through pipeline.retrieval.bm25.build,
+and scores.json (to stdout): speeches indexed, build and load seconds, the median query time over the six
+queries, and each query's time and top 3 hits. Three queries are filtered to one MP.
+"""
 import json, time
 from pipeline.retrieval import bm25
 from common.contracts import read_utterances

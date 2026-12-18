@@ -8,6 +8,15 @@ unsure, so the person only has to read those rows. Adds `jev` and `review` colum
 labels only (no speech text) to this folder.
 
 Jev makes the judgements; the rules that turn them into a label are the functions below (decisions in code).
+
+Reads (and rewrites, adding the two columns): ../d-link-check/sheet.csv (100 speaker links),
+data/checks/g_claims.csv (63 cited claims), data/checks/q_pairs.csv (50 question pairs) and
+data/checks/promise_sheet.csv (200 promise rows); common/mps.csv for the link questions. The sheets in
+data/checks/ hold speech text and stay out of git.
+Writes: links.jsonl, claims.jsonl, pairs.jsonl and promises.jsonl (Jev's raw answers, ids and probabilities)
+and summary.json (rows, agree and to_review per sheet). After this, Joseph decided the rows marked
+review=yes (person_decisions.csv), and each folder's scorer (d-link-check, g-cited-answers/person_check.py,
+r-question-set/person_check.py, p-promises/score.py) scores the final labels. run.md has the counts.
 """
 
 import csv
@@ -62,11 +71,22 @@ Q_FOLLOWUP = {
 
 
 def noul_label(p: float) -> str:
+    """Turn Jev's probability into "yes" (0.7 or more), "no" (0.3 or less) or "unsure" (between)."""
     return "yes" if p >= YES else "no" if p <= NO else "unsure"
 
 
 def link_label(a) -> str:
-    """Another sitting MP with the printed surname is asked about only when code finds one."""
+    """Label a link answer: "no" if Jev doubts it is the same person, "yes" only if no other MP could be meant.
+
+    Another sitting MP with the printed surname is asked about only when code finds one; when none is
+    found, could_be_other counts as 0.
+
+    Args:
+        a: Jev's answer to Q_LINK or Q_LINK_OTHERS.
+
+    Returns:
+        "yes", "no" or "unsure".
+    """
     same = a.nouls["same_person"].noul
     other = a.nouls["could_be_other"].noul if "could_be_other" in a.nouls else 0.0
     if same <= NO:
@@ -80,11 +100,13 @@ CLAIM_MAP = {"supports": "yes", "partly_supports": "partly", "says_nothing": "no
 
 
 def _rows(path):
+    """Read a sheet into a list of dicts; the field size limit is raised because some cells hold a whole speech."""
     csv.field_size_limit(sys.maxsize)
     return list(csv.DictReader(open(path, encoding="utf-8")))
 
 
 def _write(path, rows):
+    """Write the rows back to the sheet, keeping the column order of the first row."""
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, rows[0].keys())
         w.writeheader()
@@ -92,10 +114,27 @@ def _write(path, rows):
 
 
 def run(client, name, path, id_col, claude_col, ask):
-    """ask(row) -> (state, questions, to_label). Fills `jev` and `review`; returns the saved summary."""
+    """Ask Jev about every row of one sheet, fill `jev` and `review`, and save Jev's raw answers.
+
+    ask(row) -> (state, questions, to_label). Rows where ask returns state None are skipped. Eight
+    threads call Jev at once. review is "yes" wherever Jev's label differs from Claude's; an "unsure" from
+    Jev differs from any firm label of Claude's, so it is flagged too.
+
+    Args:
+        client: an open TypeSafeClient.
+        name: the sheet's short name, used for <name>.jsonl.
+        path: the sheet's CSV file.
+        id_col: the column with the row id.
+        claude_col: the column with Claude's label.
+        ask: builds Jev's state, questions and label rule for a row.
+
+    Returns:
+        {"rows": n, "agree": n, "to_review": n}.
+    """
     rows = _rows(path)
 
     def one(r):
+        """Ask Jev about one row; (None, None) when ask() skips it, else (label, Jev's raw answer as a dict)."""
         state, qs, to_label = ask(r)
         if state is None:
             return None, None
@@ -118,6 +157,10 @@ def run(client, name, path, id_col, claude_col, ask):
 
 
 def main():
+    """Run Jev on the sheets named on the command line (all four if none) and update summary.json.
+
+    The summary of sheets not rerun is kept from the old summary.json, so one sheet can be redone alone.
+    """
     sys.path.insert(0, str(ROOT))
     from common.contracts import read_mps
     from pipeline.data.link_speakers import key, speaker_tokens
@@ -135,6 +178,7 @@ def main():
                        and (sur in {key(w) for w in m.name.replace("-", " ").split()} or sur in key(m.name))})
 
     def link(r):
+        """Build Jev's state and questions for one link row, adding the other MPs only when there are some."""
         state = {"printed_speaker": r["speaker_raw"], "date": r["sitting_date"],
                  "linked_mp": f"{r['linked_mp']} ({r['party']}, {r['constituency']})"}
         alt = others(r)
@@ -148,6 +192,7 @@ def main():
                           lambda a: noul_label(a.nouls["answers_question"].noul))
 
     def promise(r):
+        """Build Jev's state and questions for one promise row: pledge detection or follow-up status."""
         if r["part"] == "detect":
             return ({"sentence": r["promise_or_sentence"], "sentences_around_it": r["around_it_or_later_speech"]}, Q_PLEDGE,
                     lambda a: noul_label(a.nouls["concrete_pledge"].noul))

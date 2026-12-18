@@ -3,6 +3,13 @@ each such speech is labelled with that question's topic (several if several ques
 is one of them. Also: how often each topic is assigned overall, and how many speeches go to "procedure".
 
     uv run python eval/results/c-topics/score.py data/topics > eval/results/c-topics/scores.json
+
+Reads: eval/questions.csv and every data/topics/assign_<model>.csv, written by pipeline/stance/topics.py
+in the Modal job (run.md step 1). data/topics is not committed.
+Writes: scores.json (to stdout), one block per model: labelled speeches, accuracy, how many labelled
+speeches went to procedure, the share of all speeches sent to procedure, accuracy per topic and the
+count of each topic assigned. The labels are machine-drafted (r-question-set), so this is agreement
+with those labels.
 """
 
 import csv

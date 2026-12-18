@@ -3,6 +3,10 @@
 In the app the MP is chosen before the question (place box), so the words after "about" are what the search uses.
 A topic counts as right when every word of it is in the transcript (score.words: lower case, no punctuation).
     uv run python eval/results/v-voice/topics.py [folder with predictions.csv]   -> topics.json in that folder
+
+Reads: references.csv here (the topic is the text after the first " about ") and the folder's predictions.csv.
+Writes: topics.json in that folder (per model: clips, topic right, topic accuracy and the clips it got
+wrong) and a short summary to stdout.
 """
 
 import csv

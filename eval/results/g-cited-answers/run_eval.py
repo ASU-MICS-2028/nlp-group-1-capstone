@@ -1,5 +1,18 @@
 """Live eval of the cited answer writer (#12): BM25 top 8 per question, one answer each, then a Claude judge
-reads every claim against the speeches it cites. Prints JSON; spends real money (~US$1)."""
+reads every claim against the speeches it cites. Prints JSON; spends real money (~US$1).
+
+Run (from the repo root):
+
+    PYTHONPATH=. uv run python eval/results/g-cited-answers/run_eval.py > eval/results/g-cited-answers/scores.json 2> eval/results/g-cited-answers/run.log
+
+Reads: questions.csv here (qid, mp_id, question, expect = answer or refuse), data/utterances_corpus.csv and
+the BM25 index through pipeline.retrieval.bm25.search.
+Writes: scores.json (to stdout): totals (claims citing a speech they were given, claims the judge
+supported, real questions answered, off-topic questions refused, cost) and every answer with its
+claims and verdicts; one progress line per question to stderr (run.log).
+The judge is the same model as the writer (common.llm.MODEL) and sees only the claim and the cited text.
+person_check.py has a person check the judge on these claims. The run cost US$0.58 (run.md).
+"""
 import csv, json, sys
 from common.contracts import read_utterances
 from common.llm import MODEL, client, cost_usd
@@ -10,10 +23,16 @@ c, spent = client(), 0.0
 
 
 class Metered:  # counts what each call costs
+    """A stand-in for the Anthropic client that adds each call's cost to the global `spent`.
+
+    answer() calls client.messages.create, so `messages` points back at this object.
+    """
     def __init__(self):
+        """Make `self.messages.create` resolve to create() below."""
         self.messages = self
 
     def create(self, **kw):
+        """Send the call to the real client, add its cost to `spent`, and return the response."""
         global spent
         r = c.messages.create(**kw)
         spent += cost_usd(r.usage)

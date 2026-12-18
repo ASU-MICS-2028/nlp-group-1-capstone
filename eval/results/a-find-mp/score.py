@@ -1,5 +1,21 @@
 """Score find_mp on eval/places.csv. A row is right when the returned seats equal the expected seats;
-'hit' when at least one expected seat is returned; 'wrong' when seats come back but none is expected."""
+'hit' when at least one expected seat is returned; 'wrong' when seats come back but none is expected.
+
+Issue #18: the first run: 29 places drafted from general knowledge, every label still unchecked. The same
+scorer was copied into each a-find-mp* folder, so every run is scored the same way and the numbers can be
+compared. Seat names are compared through app.find_mp.key, so case, punctuation and notes in brackets in
+the labels do not count. 'unchecked_labels' counts rows whose checked column is not "yes".
+
+Run (from the repo root):
+
+    PYTHONPATH=. uv run python eval/results/a-find-mp/score.py > eval/results/a-find-mp/scores.json
+
+eval/places.csv has 48 rows now, so a run today scores those, not the 29 in scores.json.
+
+Reads: eval/places.csv (place, expected seats separated by ";", kind, checked, source) and, through
+app/find_mp.py, common/mps.csv and common/places.csv.
+Writes: JSON to stdout (saved as scores.json): the share of rows that are exact and hit, the number of
+wrong-only rows, the number of unchecked labels, and every row with the seats that came back."""
 import csv, json
 from app.find_mp import find_mp, key
 rows, out = list(csv.DictReader(open("eval/places.csv", encoding="utf-8"))), []
