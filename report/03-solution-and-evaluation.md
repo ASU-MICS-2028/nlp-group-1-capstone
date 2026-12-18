@@ -77,7 +77,7 @@ GhanaNLP's Khaya, run later through its web API, gets 0.30: its English reads we
 
 ## 3.4 Cost and engineering
 
-The project spent about US$41 of its US$100 Claude budget, under US$1 of Jev and about US$6 of GPU time on Modal, plus free Kaggle T4s. The public app is capped at US$2 a day. The code has 200 tests, 19 decision records and one change record per merged pull request saying who did the work and how AI was used.
+The project spent about US$41 of its US$100 Claude budget, under US$1 of Jev and about US$6 of GPU time on Modal, plus free Kaggle T4s. The public app is capped at US$2 a day. The code has 208 tests, 19 decision records and one change record per merged pull request saying who did the work and how AI was used.
 
 ## 3.5 Limits
 
