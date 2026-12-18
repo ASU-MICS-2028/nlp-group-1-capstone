@@ -90,6 +90,42 @@ with st.container(key="mp-card"):
     st.caption(t("{n} speeches on record from {name}.").format(n=f"{svc.speech_count(speaker.mp_id):,}", name=speaker.name))
 first = speaker.name.split()[0]
 
+# More about the MP, before any question (as before #119): the topic chart (decision 0013) and promises (issue #25, decision 0010)
+top = topics(speaker.mp_id)[:5] if COUNTS.exists() else []
+pledges = svc.promises.get(speaker.mp_id, [])
+if top or pledges:
+    st.markdown(f"#### {t('More about {name}').format(name=speaker.name)}")
+if top:
+    with st.expander(t("What {name} spoke about most, year by year").format(name=first)):
+        rows = [(str(y), tp, n) for tp, c in top for y, n in sorted(c.items())]
+        st.bar_chart({"year": [r[0] for r in rows], "topic": [t(r[1]) for r in rows], "speeches": [r[2] for r in rows]},
+                     x="year", y="speeches", color="topic")
+        st.caption(t("Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, so read this as a rough picture."))
+STATUS = {"done": "✅ " + t("reported done"), "in_progress": "🚧 " + t("reported in progress"), "not_done": "⛔ " + t("reported not done"),
+          "repeated": "🔁 " + t("promised again"), "unclear": "❔ " + t("unclear")}
+if pledges:
+    with st.expander(t("Promises {name} made in Parliament ({n})").format(name=first, n=len(pledges))):
+        st.caption(t("Found by AI in the speeches and checked against later speeches and the news. We show the evidence; we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news does not mean nothing happened."))
+        for n, p in enumerate(pledges[:15]):
+            who = "" if p["promiser"] == "mp" else " " + t("(for the government)")
+            st.markdown(f"**{p['date'][:4]}: {p['what']}**{who}")
+            st.caption(f"“{p['sentence']}”")
+            for f in p["followups"]:
+                u = svc.utts.get(f["utt_id"])
+                st.markdown(f"- {f['utt_id'].split(':')[1]}, {t('in Parliament')}: {STATUS[f['label']]}: {f['why']}"
+                            + (f" ({u.speaker_raw})" if u else ""))
+            news = saved(p["pledge_id"])
+            if news is None and st.button(t("Check the news"), key=f"news{n}"):
+                with st.spinner(t("Searching Ghanaian news (about 30 seconds)...")):
+                    news, note = svc.news(p)
+                if note:
+                    st.caption(t(note))
+            if news:
+                st.markdown(f"- {t('News, checked {date}:').format(date=news['checked_on'])} {news['summary']}")
+                for i in news["items"]:
+                    st.markdown(f"  - {i['date']}: {STATUS[i['status']]}: [{i['what']}]({i['url']})")
+
+
 # 2. Ask
 theme.step(st, t("2 · What do you want to know?"))
 topics_list = read_topics(ROOT / "common" / "topics.csv")
@@ -151,41 +187,6 @@ with st.container(key="said"):
             st.write(text)
             st.caption(t("Source: Parliament of Ghana Hansard, sitting of {date}").format(date=u.sitting_date)
                        + f" ({'Daily Report' if u.source == 'hansard_pdf' else 'corpus record'} {u.source_ref})")
-
-# More about the MP: the topic chart (decision 0013) and promises (issue #25, decision 0010)
-top = topics(speaker.mp_id)[:5] if COUNTS.exists() else []
-pledges = svc.promises.get(speaker.mp_id, [])
-if top or pledges:
-    st.markdown(f"#### {t('More about {name}').format(name=speaker.name)}")
-if top:
-    with st.expander(t("What {name} spoke about most, year by year").format(name=first)):
-        rows = [(str(y), tp, n) for tp, c in top for y, n in sorted(c.items())]
-        st.bar_chart({"year": [r[0] for r in rows], "topic": [t(r[1]) for r in rows], "speeches": [r[2] for r in rows]},
-                     x="year", y="speeches", color="topic")
-        st.caption(t("Number of speeches on each topic. AI sorts each speech into one of 15 topics from its opening lines and leaves out procedural ones; when it names a topic, it is right about 6 times in 10 in our tests, so read this as a rough picture."))
-STATUS = {"done": "✅ " + t("reported done"), "in_progress": "🚧 " + t("reported in progress"), "not_done": "⛔ " + t("reported not done"),
-          "repeated": "🔁 " + t("promised again"), "unclear": "❔ " + t("unclear")}
-if pledges:
-    with st.expander(t("Promises {name} made in Parliament ({n})").format(name=first, n=len(pledges))):
-        st.caption(t("Found by AI in the speeches and checked against later speeches and the news. We show the evidence; we do not judge whether a promise was kept. News coverage of local projects is patchy, so no news does not mean nothing happened."))
-        for n, p in enumerate(pledges[:15]):
-            who = "" if p["promiser"] == "mp" else " " + t("(for the government)")
-            st.markdown(f"**{p['date'][:4]}: {p['what']}**{who}")
-            st.caption(f"“{p['sentence']}”")
-            for f in p["followups"]:
-                u = svc.utts.get(f["utt_id"])
-                st.markdown(f"- {f['utt_id'].split(':')[1]}, {t('in Parliament')}: {STATUS[f['label']]}: {f['why']}"
-                            + (f" ({u.speaker_raw})" if u else ""))
-            news = saved(p["pledge_id"])
-            if news is None and st.button(t("Check the news"), key=f"news{n}"):
-                with st.spinner(t("Searching Ghanaian news (about 30 seconds)...")):
-                    news, note = svc.news(p)
-                if note:
-                    st.caption(t(note))
-            if news:
-                st.markdown(f"- {t('News, checked {date}:').format(date=news['checked_on'])} {news['summary']}")
-                for i in news["items"]:
-                    st.markdown(f"  - {i['date']}: {STATUS[i['status']]}: [{i['what']}]({i['url']})")
 
 st.divider()
 st.caption("Speeches 2005 to July 2024 come from the Political Debates Corpus (CC BY-NC-ND 4.0), which lost the numbers in the "
