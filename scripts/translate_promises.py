@@ -10,7 +10,9 @@ speech is not translated: it is the record. One Claude Opus call per promise, it
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -32,24 +34,30 @@ def main(limit: int | None) -> None:
     done = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     pledges = [p for ps in load_promises(ROOT / "data" / "promises", ROOT / "data" / "promises_hansard").values() for p in ps]
     pledges = pledges[:limit] if limit else pledges
-    c, spent, calls = client(), 0.0, 0
-    for p in pledges:
+    c, spent, calls, lock = client(), 0.0, 0, Lock()
+
+    def one(p):
+        nonlocal spent, calls
         todo = [t for t in dict.fromkeys(texts(p)) if t not in done]
         if not todo:
-            continue
+            return
         r = c.messages.create(model=MODEL, max_tokens=4000, system=ASK,
                               messages=[{"role": "user", "content": json.dumps(todo, ensure_ascii=False)}])
-        spent, calls = spent + cost_usd(r.usage, MODEL), calls + 1
         reply = "".join(b.text for b in r.content if b.type == "text").strip()
         try:
             tw = json.loads(reply[reply.index("["):reply.rindex("]") + 1])
         except ValueError:
             tw = []
-        if len(tw) != len(todo):  # a bad reply leaves these texts in English; a re-run tries again
-            print(p["pledge_id"], "skipped: reply did not match", file=sys.stderr)
-            continue
-        done.update(zip(todo, tw))
-        OUT.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
+        with lock:
+            spent, calls = spent + cost_usd(r.usage, MODEL), calls + 1
+            if len(tw) != len(todo):  # a bad reply leaves these texts in English; a re-run tries again
+                print(p["pledge_id"], "skipped: reply did not match", file=sys.stderr)
+                return
+            done.update(zip(todo, tw))
+            OUT.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(one, pledges))
     chars = sum(len(t) for p in pledges for t in texts(p))
     print(json.dumps({"promises": len(pledges), "calls": calls, "english_chars": chars, "texts_in_file": len(done),
                       "cost_usd": round(spent, 4)}))

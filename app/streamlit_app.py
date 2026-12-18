@@ -6,6 +6,7 @@ Needs data/utterances_corpus.csv and data/index/bm25/ (see README "Start here").
 """
 
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -16,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so `streamlit ru
 from app import theme, twi_ui  # noqa: E402
 from app.find_mp import find_mp  # noqa: E402
 from app.service import ROOT, load_default  # noqa: E402
-from app.voice import question_input  # noqa: E402
+from app.voice import khaya_asr, question_input  # noqa: E402
 from common.contracts import read_topics  # noqa: E402
 from common.llm import env  # noqa: E402
 from pipeline.promises.news import saved  # noqa: E402
@@ -105,6 +106,16 @@ STATUS = {"done": "✅ " + t("reported done"), "in_progress": "🚧 " + t("repor
           "repeated": "🔁 " + t("promised again"), "unclear": "❔ " + t("unclear")}
 
 
+@st.cache_data
+def promise_twi() -> dict:
+    """The promise texts in Twi, translated once by scripts/translate_promises.py (data/, not in git)."""
+    f = ROOT / "data" / "promises_twi.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+pt = (lambda s: promise_twi().get(s, s)) if twi else (lambda s: s)  # a text with no Twi stays English
+
+
 @st.dialog(t("Promises {name} made in Parliament ({n})").format(name=first, n=len(pledges)), width="large")
 def promise_list():
     """All the MP's promises, each with what the record says since. Evidence only, never a verdict (decision 0010)."""
@@ -117,12 +128,12 @@ def promise_list():
         who = "" if p["promiser"] == "mp" else " " + t("(for the government)")
         last = STATUS[latest[n]] if latest[n] else "➖ " + t("no later mention found")
         with st.container(border=True):
-            st.markdown(f"**{p['date'][:4]}: {p['what']}**{who}")
+            st.markdown(f"**{p['date'][:4]}: {pt(p['what'])}**{who}")
             st.markdown(f"{t('Latest on record:')} {last}")
             st.caption(f"“{p['sentence']}”")
             for f in p["followups"]:
                 u = svc.utts.get(f["utt_id"])
-                st.markdown(f"- {f['utt_id'].split(':')[1]}, {t('in Parliament')}: {STATUS[f['label']]}: {f['why']}"
+                st.markdown(f"- {f['utt_id'].split(':')[1]}, {t('in Parliament')}: {STATUS[f['label']]}: {pt(f['why'])}"
                             + (f" ({u.speaker_raw})" if u else ""))
             news = saved(p["pledge_id"])
             if news is None and st.button(t("Check the news"), key=f"news{n}"):
@@ -144,10 +155,11 @@ if pledges and st.button(t("See {name}'s promises and what happened ({n})").form
 theme.step(st, t("2 · What do you want to know?"))
 topics_list = read_topics(ROOT / "common" / "topics.csv")
 question = question_input(t("Search"), topics_list, speaker.mp_id, env("WHISPER_MODEL_DIR"), t,
-                          t("What has {name} said about... e.g. roads, galamsey").format(name=first))
+                          t("What has {name} said about... e.g. roads, galamsey").format(name=first),
+                          twi_asr=khaya_asr(env("KHAYA_API_KEY")) if twi and env("KHAYA_API_KEY") else None)
 if not question.strip():
     st.stop()
-if twi and st.session_state.get(f"source-{speaker.mp_id}") == "typed":  # topics and voice are already English
+if twi and st.session_state.get(f"source-{speaker.mp_id}") in ("typed", "voice-twi"):  # topics and Whisper are English
     question, twi_note = svc.from_twi(question)
     if question is None:
         st.warning(t(twi_note))
