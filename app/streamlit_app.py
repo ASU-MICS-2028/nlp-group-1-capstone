@@ -147,7 +147,9 @@ def promise_list():
                     st.markdown(f"  - {i['date']}: {STATUS[i['status']]}: [{i['what']}]({i['url']})")
 
 
-if pledges and st.button(t("See {name}'s promises and what happened ({n})").format(name=first, n=len(pledges)),
+if not pledges:
+    st.caption(t("We found no promises by {name} in Parliament. We only keep clear, checkable pledges (\"we will build X by next year\"), and most of those were made by ministers.").format(name=speaker.name))
+elif st.button(t("See {name}'s promises and what happened ({n})").format(name=first, n=len(pledges)),
                          icon=":material/fact_check:", type="primary", use_container_width=True):
     promise_list()
 
