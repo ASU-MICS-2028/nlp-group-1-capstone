@@ -234,7 +234,7 @@ Caveat: the user study was planned for 8 people with tasks, the System Usability
 The audit ([f-fairness](eval/results/f-fairness/run.md)) asked who the app serves worst. In the 9th Parliament the median woman MP has 12 linked speeches against 20 for men, and the median NDC MP 11 against 42 for the NPP (28 of 187 NDC MPs have none). **Most of this is how often MPs speak, not the linker: it links 0.971 of women's speeches and 0.951 of men's.** Linking was weakest in the north in the 8th Parliament (0.83 to 0.85, against 0.93 to 0.99 in most southern regions), and find-MP found only 6 of 20 Greater Accra places. Only 3 test questions are about women MPs, too few to compare search quality.
 
 <p align="center">
-  <img src="docs/media/twi.gif" width="720" alt="Same top 3 and top-3 overlap with the English question: Twi as typed, no translation 0.03 and 0.24; Claude Haiku 5.5 0.27 and 0.48; Claude Opus 5.5 (the app) 0.60 and 0.78; Khaya (GhanaNLP) not measured, every call refused (HTTP 401)">
+  <img src="docs/media/twi.gif" width="720" alt="Same top 3 and top-3 overlap with the English question: Twi as typed, no translation 0.03 and 0.24; Claude Haiku 5.5 0.27 and 0.48; Claude Opus 5.5 (the app) 0.60 and 0.78; Khaya (GhanaNLP) 0.30 and 0.53">
 </p>
 
 What we changed, and how much it helped:
