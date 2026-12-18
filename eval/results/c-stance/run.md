@@ -18,13 +18,21 @@ metric: "macro-F1 vs Opus labels on 120 speeches, both told the date, the govern
 
 ## Result
 
-**v2 (10 Dec, the current prompt):** the prompt now gives the speech's date and the party in government then, and says that attacking an earlier government while defending this one is support. Without it, Haiku read Finance Minister Ato Forson defending the new NDC government on galamsey (28 Mar 2025) as opposing the government (`date_check.log`: oppose without the date, support with it). Opus and Haiku were both re-run on the same 120 pairs (US$0.64); the dates changed 11 of Opus's labels and 15 of Haiku's. v1 files are kept as `labels_v1.csv`, `calls_v1.log`, `scores_v1.json`.
+**Shipped (v3, 11 Dec, `scores.json`):** scored against the v3 Opus labels (41 support, 43 oppose, 36 neutral). v3 is described below, after v2.
+
+| Method | Macro-F1 | Accuracy |
+|---|---|---|
+| **Haiku 5.5, zero-shot (shipped)** | **0.818** | **0.825** |
+| DeBERTa-v3-large NLI, zero-shot | 0.523 | 0.533 |
+| Always "neutral" | 0.154 | 0.300 |
+
+**v2 (10 Dec; replaced by v3 on 11 Dec, below):** the prompt now gives the speech's date and the party in government then, and says that attacking an earlier government while defending this one is support. Without it, Haiku read Finance Minister Ato Forson defending the new NDC government on galamsey (28 Mar 2025) as opposing the government (`date_check.log`: oppose without the date, support with it). Opus and Haiku were both re-run on the same 120 pairs (US$0.64); the dates changed 11 of Opus's labels and 15 of Haiku's. v1 files are kept as `labels_v1.csv`, `calls_v1.log`, `scores_v1.json`.
 
 Reference labels (v2): 41 support, 43 oppose, 36 neutral.
 
 | Method | Macro-F1 v2 (with date) | Accuracy v2 | Macro-F1 v1 (no date) |
 |---|---|---|---|
-| **Haiku 5.5, zero-shot** | **0.849** | **0.850** | 0.792 |
+| Haiku 5.5, zero-shot | 0.849 | 0.850 | 0.792 |
 | DeBERTa-v3-large NLI, zero-shot (never sees the date) | 0.538 | 0.550 | 0.522 |
 | Always "neutral" | 0.154 | 0.300 | 0.170 |
 
@@ -41,7 +49,7 @@ Haiku's errors, v2 (rows: reference, columns: Haiku):
 - **Haiku is the app's stance method** (decision 0013): 0.85 macro-F1 for about US$0.0001 a speech, fast enough to label the 8 speeches of an answer live.
 - **"The government" has to be pinned to a date.** Power changed hands in 2009, 2017 and 2025, so the same words ("this government failed on galamsey") back or attack the government depending on when they were said. Giving the date lifted agreement from 0.79 to 0.85.
 - **Support and oppose are rarely swapped** (3 of 120); most errors are between a side and neutral. In v1 the main error was reading criticism into neutral speeches (11 of 41); in v2 it is 4 of 36.
-- **Zero-shot NLI is far weaker** (0.54) and mixes support with oppose both ways (10 and 9). Parliamentary speech is long and indirect; an NLI model trained on short premises loses the speaker's position.
+- **Zero-shot NLI is far weaker** (0.54 in v2, 0.52 in v3) and mixes support with oppose both ways (10 and 9). Parliamentary speech is long and indirect; an NLI model trained on short premises loses the speaker's position.
 
 ## v3: the speaker and their party (2026-12-11)
 
@@ -63,4 +71,4 @@ Against its own (v2) reference v2 Haiku scored 0.849; the reference changed with
 
 - The reference is a stronger model from the same family, not a person: these numbers are agreement with Opus. A person's check of a sample is still to do.
 - 120 speeches: a difference of about 0.1 macro-F1 is clear; smaller ones would not be.
-- No fine-tuned model: the plan's fine-tuned DeBERTa (#14) needed ~500 person-labelled pairs (#15), which do not exist.
+- No fine-tuned model in this run: the plan's fine-tuned DeBERTa (#14) needed ~500 person-labelled pairs (#15), which do not exist. Eric's DeBERTa-v3-base trained on 1,980 Haiku labels instead (#83) is in [`../c-distil/run.md`](../c-distil/run.md): macro-F1 0.697 on these 120 speeches.
