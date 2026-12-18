@@ -18,6 +18,11 @@ Conventions:
 - a name variant in mps.csv can belong to more than one MP (surnames like "Mensah", initials like "H. Iddrisu").
   A variant that matches more than one MP must never decide a link on its own: narrow it down (same sitting,
   constituency, party) or link as "unknown"
+
+Run: not on its own; every stage imports it. tests/test_contracts.py checks the readers on good and broken files.
+Reads: the CSV path each reader is given (common/mps.csv, common/topics.csv, the utterance tables in data/).
+Writes: nothing. A reader stops with a ValueError naming the file and row as soon as a row breaks the contract, so a
+bad table fails at load time and not later as a wrong MP on the page.
 """
 
 import csv
@@ -35,6 +40,8 @@ UTT_ID = re.compile(r"(corpus|hansard_pdf):\d{4}-\d{2}-\d{2}:\d{5}")
 
 @dataclass(frozen=True)
 class MP:
+    """One MP in one Parliament: a row of common/mps.csv. end_date is None while the MP is sitting."""
+
     mp_id: str
     name: str
     name_variants: tuple[str, ...]
@@ -48,6 +55,8 @@ class MP:
 
 @dataclass(frozen=True)
 class Utterance:
+    """One speech: a row of an utterance table. mp_id is None if and only if link_method is "unknown"."""
+
     utt_id: str
     sitting_date: str
     source: str
@@ -60,18 +69,24 @@ class Utterance:
 
 @dataclass(frozen=True)
 class Hit:
+    """One search result: the speech's utt_id and its search score (higher is better)."""
+
     utt_id: str
     score: float
 
 
 @dataclass(frozen=True)
 class Claim:
+    """One point of a summary, with the utt_ids of the speeches it cites."""
+
     text: str
     utt_ids: tuple[str, ...]
 
 
 @dataclass(frozen=True)
 class Answer:
+    """A cited answer: the short summary and its claims."""
+
     summary: str
     claims: tuple[Claim, ...]
 
@@ -95,11 +110,26 @@ def _rows(path, columns):
 
 
 def _check(path, n, ok, message):
+    """Raise ValueError("<path>: row <n>: <message>") unless ok."""
     if not ok:
         raise ValueError(f"{path}: row {n}: {message}")
 
 
 def read_mps(path) -> list[MP]:
+    """Read an MP table, checking every row against the contract.
+
+    Checks: the dates are YYYY-MM-DD (end_date may be empty) and parliament is a whole number. name_variants is
+    split on ";" with empty parts dropped, and an empty end_date becomes None.
+
+    Args:
+        path: the CSV, usually common/mps.csv.
+
+    Returns:
+        The MPs, in file order.
+
+    Raises:
+        ValueError: a column is missing, a row has too many cells, or a check fails.
+    """
     out = []
     for n, r in _rows(path, [f.name for f in fields(MP)]):
         for d in ("start_date", "end_date"):
@@ -116,7 +146,22 @@ def read_mps(path) -> list[MP]:
 
 
 def read_utterances(path, mps: list[MP] | None = None) -> list[Utterance]:
-    """Pass mps (from read_mps) to also check that every mp_id exists in the MP list."""
+    """Read an utterance table, checking every row against the contract (decision 0003).
+
+    Checks: utt_id has the form source:YYYY-MM-DD:00000 and is not repeated; source and link_method are known
+    values; sitting_date is YYYY-MM-DD; mp_id is empty if and only if link_method is "unknown". Pass mps (from
+    read_mps) to also check that every mp_id exists in the MP list. An empty mp_id becomes None.
+
+    Args:
+        path: the CSV, e.g. data/utterances_corpus.csv.
+        mps: the MP list, or None to skip that last check.
+
+    Returns:
+        The speeches, in file order.
+
+    Raises:
+        ValueError: a column is missing, a row has too many cells, or a check fails.
+    """
     known = {m.mp_id for m in mps} if mps is not None else None
     out, seen = [], set()
     for n, r in _rows(path, [f.name for f in fields(Utterance)]):
@@ -136,4 +181,5 @@ def read_utterances(path, mps: list[MP] | None = None) -> list[Utterance]:
 
 
 def read_topics(path) -> list[str]:
+    """The topic names in a topics CSV (common/topics.csv), in file order."""
     return [r["topic"] for _, r in _rows(path, ["topic"])]

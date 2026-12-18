@@ -1,4 +1,20 @@
-"""Optional Whisper transcription for a citizen's question."""
+"""Optional Whisper transcription for a citizen's question, and the question bar it fills.
+
+English speech goes through the Prosit 3 Whisper-small (M3) on the server's CPU, forced to English, with Prosit 3's
+decoding settings (GENERATE_KWARGS). In Twi mode the recording goes to GhanaNLP's Khaya speech API instead. The
+microphone only shows when WHISPER_MODEL_DIR is set, or in Twi mode when KHAYA_API_KEY is set.
+
+Run: not on its own; app/streamlit_app.py calls question_input. To switch English voice on locally:
+
+    WHISPER_MODEL_DIR=/path/to/checkpoint uv run streamlit run app/streamlit_app.py
+
+Reads: the model folder in WHISPER_MODEL_DIR (on the server, a CTranslate2 int8 conversion, decision 0019) and the
+browser's recording, in memory. Writes: nothing; the app does not save recordings.
+
+Place in the pipeline: before the search. The transcript fills the question bar and waits for the search button, so
+the person can fix it first: Ghanaian names often come out wrong ("Jaman North" became "German Nord",
+eval/results/v-voice/run.md).
+"""
 
 import json
 import logging
@@ -31,6 +47,18 @@ def load_whisper(model_dir: str):
 
     A folder with model.bin is a CTranslate2 conversion (int8), run with faster-whisper: about 4x faster on the
     server's CPU (eval/results/v-voice). Otherwise the Hugging Face checkpoint, run with transformers.
+
+    Kept once per server process (st.cache_resource), so only the first question waits for the model to load.
+
+    Args:
+        model_dir: the model folder (WHISPER_MODEL_DIR).
+
+    Returns:
+        The function above.
+
+    Raises:
+        FileNotFoundError: the folder does not exist.
+        NotADirectoryError: the path is a file.
     """
     checkpoint = Path(model_dir).expanduser().resolve(strict=True)
     if not checkpoint.is_dir():
@@ -43,11 +71,20 @@ def load_whisper(model_dir: str):
 
 
 def faster(checkpoint: Path):
+    """A CTranslate2 Whisper folder loaded with faster-whisper, wrapped to be called like the transformers pipeline.
+
+    Args:
+        checkpoint: the folder with model.bin.
+
+    Returns:
+        A function (audio, generate_kwargs) -> {"text": ...}.
+    """
     from faster_whisper import WhisperModel
 
     model = WhisperModel(str(checkpoint), device="cpu", compute_type="default")  # as converted (int8 or float32)
 
     def run(audio, generate_kwargs):
+        """Transcribe one clip (float32 samples at 16 kHz) into {"text": ...}."""
         k = generate_kwargs  # the same settings as the transformers path; greedy, as its generation config is
         segments, _ = model.transcribe(
             audio, language=k["language"], task=k["task"], beam_size=1, temperature=list(k["temperature"]),
@@ -59,7 +96,27 @@ def faster(checkpoint: Path):
 
 
 def transcribe(model_dir: str, recording: bytes) -> str:
-    """Read the browser's WAV in memory and follow the Prosit 3 decoding settings."""
+    """Read the browser's WAV in memory and follow the Prosit 3 decoding settings.
+
+    Steps:
+      1. Open the WAV from memory (nothing is written to disk). It must be mono, 16-bit, 16 kHz, which is what
+         st.audio_input(sample_rate=SAMPLE_RATE) sends.
+      2. Check it is between 1 frame and MAX_SECONDS (30 s) long, and that all its frames are there.
+      3. Turn the 16-bit samples into floats between -1 and 1 (divide by 32,768), as Whisper expects.
+      4. Refuse a recording that is all silence.
+      5. Transcribe with a copy of GENERATE_KWARGS, so a call cannot change the shared settings.
+
+    Args:
+        model_dir: the model folder (WHISPER_MODEL_DIR).
+        recording: the WAV bytes from the browser.
+
+    Returns:
+        The transcript, trimmed.
+
+    Raises:
+        RecordingError: the recording is in the wrong format, too long, cut short or silent; the message tells the
+            person what to do.
+    """
     import numpy as np
 
     try:
@@ -85,8 +142,17 @@ KHAYA_ASR = "https://api.khaya.ai/asr/v1/transcribe?language=twi"
 
 
 def khaya_asr(key: str, urlopen=urllib.request.urlopen):
-    """Twi speech to Twi text with GhanaNLP's Khaya (docs.khaya.ai/asr): the browser's WAV as the body."""
+    """Twi speech to Twi text with GhanaNLP's Khaya (docs.khaya.ai/asr): the browser's WAV as the body.
+
+    Args:
+        key: the KHAYA_API_KEY.
+        urlopen: urllib's urlopen; tests pass a fake, so no call leaves the machine.
+
+    Returns:
+        A function recording -> Twi text. It raises on a network or API error; question_input catches that.
+    """
     def transcribe_twi(recording: bytes) -> str:
+        """Send one WAV to Khaya and return its Twi text, trimmed."""
         req = urllib.request.Request(KHAYA_ASR, data=recording, method="POST",
                                      headers={"Content-Type": "audio/wav", "Authorization": f"Bearer {key}"})
         with urlopen(req, timeout=60) as r:
@@ -103,6 +169,18 @@ def question_input(label: str, topics: list[str], speaker_id: str, model_dir: st
     Twi mode) the recording is written down in Twi, so typed and "voice-twi" questions may need translating.
     A transcript fills the bar and waits for the search button, so the person can fix it first. t translates the
     page's own words (app/twi_ui.csv).
+
+    Args:
+        label: the question box's label (hidden on the page).
+        topics: the topic pills (common/topics.csv).
+        speaker_id: the MP's mp_id; every key ends with it, so each MP has their own bar and last question.
+        model_dir: the Whisper folder; "" or None for no English voice.
+        t: the translator from app/twi_ui.py.
+        placeholder: the grey hint in the empty bar.
+        twi_asr: khaya_asr(...) in Twi mode with a Khaya key, else None.
+
+    Returns:
+        The question last searched for this MP, or "" before the first search.
     """
     draft, asked, source = f"question-{speaker_id}", f"asked-{speaker_id}", f"source-{speaker_id}"
     topic_key, heard = f"topic-{speaker_id}", f"heard-{speaker_id}"
@@ -119,6 +197,7 @@ def question_input(label: str, topics: list[str], speaker_id: str, model_dir: st
                 st.session_state[source] = "typed"
 
     def pick():
+        """A topic was tapped: search the English topic and show it in the bar in the page's language."""
         if st.session_state[topic_key]:
             st.session_state[asked] = st.session_state[topic_key]  # the search runs on the English topic
             st.session_state[draft] = t(st.session_state[topic_key])  # the bar shows it in the page's language
