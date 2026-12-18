@@ -5,6 +5,12 @@
 
 Each input set is trained with three seeds. One day in ten is held out (dev) to choose the epoch; the 120 test speeches
 are only predicted, and their answers are not in the data. Writes pred_<inputs>_s<seed>.csv and dev_<inputs>_s<seed>.csv.
+
+On Modal it is started through deploy/modal_gpu.py; run.md step 3 has the full --cmd for each run.
+Reads: --data, the speeches.csv from prepare.py on the Modal volume.
+Writes, in --out: pred_*.csv (the 120 test pairs), dev_*.csv (the held-out speeches with Haiku's label
+next to the model's) and, for --inputs all, the model folder model_s<seed>. One "RESULT" line per model
+goes to the log. The pred and dev files were copied into preds/ here for score.py, failures.py and gaps.py.
 """
 
 import argparse
@@ -36,6 +42,18 @@ def fields(r: dict, inputs: str) -> str:
 
 
 def macro_f1(gold, pred) -> float:
+    """Macro-F1 over the three label indices, on numpy arrays; the same formula as score.py's macro_f1.
+
+    Used by the Trainer to pick the best epoch on the held-out days. 2*TP / (gold count + predicted count)
+    equals 2*TP / (2*TP + FP + FN).
+
+    Args:
+        gold: array of label indices.
+        pred: array of predicted indices.
+
+    Returns:
+        The mean F1 of the three labels.
+    """
     f1s = []
     for c in range(len(LABELS)):
         tp = sum((gold == c) & (pred == c))
@@ -51,9 +69,29 @@ def split_dev(rows: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def run(rows, test, inputs: str, seed: int, args) -> None:
+    """Train one model for one input set and seed, then write its dev and test answers.
+
+    Steps:
+      1. Encode each row as the fields (topic, date, speaker, ...) and the speech as a pair, cut at 512
+         tokens from the speech only ("only_second"), so a long speech loses its end but never the fields.
+         For no_speech the speech is an empty string.
+      2. Load the model in float32 with a new 3-way classification layer (seeded by torch.manual_seed).
+      3. Split the training rows by sitting day (split_dev) and train for args.epochs epochs (batch 8,
+         learning rate 2e-5), keeping the epoch with the best dev macro-F1.
+      4. Predict the dev and test rows and write dev_<name>.csv and pred_<name>.csv with each answer's
+         softmax confidence. For "all", save the model as model_s<seed>.
+
+    Args:
+        rows: the training rows of speeches.csv (with labels).
+        test: the 120 test rows (no labels).
+        inputs: which fields the model sees, one of INPUTS.
+        seed: the training seed.
+        args: the parsed command line (model, epochs, out).
+    """
     tok = AutoTokenizer.from_pretrained(args.model)
 
     def encode(part):
+        """Tokenise rows as (fields, speech) pairs, adding the label index for rows that have one."""
         # 512 tokens is all the model reads: a long speech loses its end, the fields stay whole
         enc = [tok(fields(r, inputs), "" if inputs == "no_speech" else r["text"], truncation="only_second", max_length=512)
                for r in part]

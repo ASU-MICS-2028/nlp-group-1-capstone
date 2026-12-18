@@ -7,6 +7,13 @@
 
 The calls were run from Joseph's laptop, with the anonymous token the app.khaya.ai web page uses. Adds "khaya" rows to translations.csv and a "khaya" entry to scores.json; the other
 translators' rows are kept as they are.
+
+Each saved reply is fed to pipeline.answer.twi.to_english through saved(), in place of a live translator,
+so the English goes through the same steps as in run_eval.py. The gold top 3 is read back from the rows
+already in translations.csv, so it is the same English search run_eval.py did.
+Reads: <name>_raw.tsv, questions.csv, translations.csv, scores.json and the full speech tables (for search).
+Writes: translations.csv and scores.json in place; one progress line per question to stderr (khaya_web.log,
+nllb-600m.log, nllb-3.3b.log).
 """
 
 import csv
@@ -34,7 +41,16 @@ for line in (HERE / f"{NAME}_raw.tsv").read_text(encoding="utf-8").splitlines():
 
 
 def saved(qid):
+    """Return a translator function that answers with the saved reply for this question.
+
+    It has the same shape as the live translators in pipeline.answer.twi (text, src, dst -> English), so
+    to_english can use it unchanged.
+
+    Raises (from the returned function):
+        RuntimeError: when the saved call did not return HTTP 200.
+    """
     def translate(text: str, src: str, dst: str) -> str:
+        """The saved reply as a string (a JSON reply that is not a string is passed on as JSON text)."""
         code, reply = RAW[qid]
         if code != "200":
             raise RuntimeError(f"HTTP {code} {reply[:80]}")

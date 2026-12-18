@@ -1,3 +1,16 @@
+"""Check the topic chart's tooltip field names (issue #107).
+
+Tapping a bar on a phone used to show "value" and "color". The chart now gets rows of year, topic and
+speeches. This renders a bar chart built the same way, with made-up counts, headless through Streamlit's
+AppTest, reads the Vega-Lite spec and asserts that the tooltip fields are exactly year, speeches and topic.
+
+Run:
+
+    uv run python eval/results/a-chart-card/check.py
+
+Reads: nothing from the repo (the chart source is in SRC below). Writes: the element types and the
+tooltip fields to stdout (saved as check.txt); fails with an AssertionError if the fields are wrong.
+"""
 from streamlit.testing.v1 import AppTest
 SRC = '''
 import streamlit as st

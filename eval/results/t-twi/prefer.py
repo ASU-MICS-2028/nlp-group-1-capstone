@@ -6,6 +6,10 @@
 For each question the rater sees the English answer and its two Twi translations, labelled only A and B (the order in
 sheet.csv is already shuffled, seed 81). Choose the one that says what the English says better, in better Twi.
 score: wins per translator, and a two-sided sign test (ties left out) for "could this gap be chance?".
+
+Dropped after 3 questions (run.md): the rater picked the answer in her own dialect each time, which says
+nothing about the translation. Kept because prefs.csv is in the folder. Reads sheet.csv and key.csv from
+ratings.py make; writes prefs.csv (rate) and prefs.json (score).
 """
 
 import csv
@@ -19,6 +23,7 @@ PREFS = HERE / "prefs.csv"
 
 
 def pairs():
+    """Group sheet.csv by question and keep the questions with exactly two Twi answers, as (qid, [row A, row B])."""
     by_q = {}
     for row in csv.DictReader(open(HERE / "sheet.csv", encoding="utf-8")):
         by_q.setdefault(row["qid"], []).append(row)
@@ -26,6 +31,11 @@ def pairs():
 
 
 def rate():
+    """Show each unrated pair in the terminal and append the rater's pick to prefs.csv.
+
+    Each pick is flushed at once, so quitting (q) or a crash keeps every pick made so far, and the next
+    run starts from the first question not yet in prefs.csv.
+    """
     done = {r["qid"] for r in csv.DictReader(open(PREFS, encoding="utf-8"))} if PREFS.exists() else set()
     todo = [p for p in pairs() if p[0] not in done]
     new = not PREFS.exists()
@@ -46,6 +56,7 @@ def rate():
 
 
 def score():
+    """Count wins per translator through key.csv and run a two-sided sign test, ties left out; write prefs.json."""
     key = {r["item"]: r["translator"] for r in csv.DictReader(open(HERE / "key.csv", encoding="utf-8"))}
     wins, ties = {}, 0
     for r in csv.DictReader(open(PREFS, encoding="utf-8")):

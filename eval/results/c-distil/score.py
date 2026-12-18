@@ -4,6 +4,12 @@
 
 Next to Haiku and NLI: `party_only` never reads the speech (governing party = support, opposition = oppose), so a
 trained model must beat it to show it reads. train.py's preds/pred_<inputs>_s<seed>.csv are scored too, averaged over seeds.
+
+Reads: ../c-stance/pairs.csv, ../c-stance/labels.csv (Opus, the reference, and Haiku), ../c-stance/nli.csv,
+data/utterances_corpus.csv and common/mps.csv (for the party guess) and preds/pred_*.csv.
+Writes: scores.json (to stdout): per method, macro-F1 averaged over seeds, each seed's macro-F1, accuracy
+and the confusion counts over all seeds. run.md's result table comes from it. failures.py and gaps.py
+import rows, macro_f1, HERE and STANCE from here.
 """
 
 import csv
@@ -19,10 +25,23 @@ from pipeline.stance.stance import government  # noqa: E402
 
 
 def rows(path: Path) -> list[dict]:
+    """Read a CSV file into a list of dicts, one per row."""
     return list(csv.DictReader(open(path)))
 
 
 def macro_f1(gold: list[str], pred: list[str]) -> float:  # the same formula as c-stance/score.py
+    """Macro-F1 over the three stances: F1 per stance, then the plain mean.
+
+    F1 for a stance is 2*TP / (2*TP + FP + FN); a stance with no true positive scores 0. The plain mean
+    makes "neutral", the stance the models find hardest, count as much as the other two.
+
+    Args:
+        gold: the reference stances.
+        pred: the predicted stances, in the same order.
+
+    Returns:
+        Macro-F1 between 0 and 1.
+    """
     f1s = []
     for c in STANCES:
         tp = sum(g == c and p == c for g, p in zip(gold, pred))
@@ -32,6 +51,15 @@ def macro_f1(gold: list[str], pred: list[str]) -> float:  # the same formula as 
 
 
 def guess_from_party(u, mps) -> str:
+    """The party-only baseline: "support" if the speaker's party governed on the sitting date, else "oppose".
+
+    Args:
+        u: the utterance (needs mp_id and sitting_date).
+        mps: the rows of common/mps.csv, to find the party the MP sat for on that date.
+
+    Returns:
+        "support" or "oppose"; this baseline never says "neutral".
+    """
     party = next(m.party for m in mps if m.mp_id == u.mp_id and m.start_date <= u.sitting_date <= (m.end_date or "9999"))
     return "support" if government(u.sitting_date).startswith(party) else "oppose"
 

@@ -14,6 +14,10 @@ No-answer questions (empty relevant_utt_ids), for refusing to answer:
 - no_hits: how many get zero hits (the app can only refuse those without a threshold).
 - top1_auc: probability that an answered question's top-1 score beats a no-answer question's (0.5 = a score
   threshold cannot tell them apart, 1.0 = it separates them perfectly). Ties count half.
+
+Writes: scores.json (to stdout): per ranking file, the means, counts and per-question numbers; a short
+table to stderr (saved as score.log). f-fairness/fairness.py loads ndcg_at_k from this file, and
+tests/test_retrieval_eval.py tests the metric functions.
 """
 
 import csv
@@ -29,16 +33,31 @@ K = 10
 
 
 def recall_at_k(ranked: list[str], relevant: set[str], k: int = K) -> float:
+    """Share of the relevant speeches that are in the top k."""
     return len(set(ranked[:k]) & relevant) / len(relevant)
 
 
 def ndcg_at_k(ranked: list[str], relevant: set[str], k: int = K) -> float:
+    """nDCG@k with binary gain: the discounted count of relevant hits over the best possible for this question.
+
+    The ideal puts min(#relevant, k) relevant speeches at the top, so a question with 3 relevant speeches
+    can still reach 1.0.
+
+    Args:
+        ranked: utt_ids, best first.
+        relevant: the labelled relevant utt_ids (not empty).
+        k: the cut-off.
+
+    Returns:
+        A number between 0 and 1.
+    """
     dcg = sum(1 / math.log2(i + 2) for i, u in enumerate(ranked[:k]) if u in relevant)
     ideal = sum(1 / math.log2(i + 2) for i in range(min(len(relevant), k)))
     return dcg / ideal
 
 
 def mrr_at_k(ranked: list[str], relevant: set[str], k: int = K) -> float:
+    """1 / rank of the first relevant speech in the top k, or 0 if there is none."""
     return next((1 / (i + 1) for i, u in enumerate(ranked[:k]) if u in relevant), 0.0)
 
 
@@ -49,6 +68,7 @@ def auc(pos: list[float], neg: list[float]) -> float:
 
 
 def read_ranking(path: Path) -> dict[str, list[tuple[str, float]]]:
+    """Read a ranking file into {qid: [(utt_id, score), ...]}, sorted by rank whatever the file's row order."""
     out = defaultdict(list)
     for r in sorted(csv.DictReader(open(path, newline="")), key=lambda r: (r["qid"], int(r["rank"]))):
         out[r["qid"]].append((r["utt_id"], float(r["score"])))
@@ -56,6 +76,19 @@ def read_ranking(path: Path) -> dict[str, list[tuple[str, float]]]:
 
 
 def score(questions: list[dict], ranking: dict[str, list[tuple[str, float]]]) -> dict:
+    """Score one ranking: mean Recall@10, nDCG@10 and MRR@10 on answered questions, and the no-answer numbers.
+
+    A question with no hits gets a top-1 score of minus infinity, so it always counts as the most
+    refusable in the AUC.
+
+    Args:
+        questions: rows of eval/questions.csv.
+        ranking: read_ranking's output.
+
+    Returns:
+        The means (rounded to 4 places), the counts, top1_auc (None if there are no no-answer questions)
+        and the per-question numbers.
+    """
     per_q, top1_pos, top1_neg = {}, [], []
     for q in questions:
         relevant = set(filter(None, q["relevant_utt_ids"].split(";")))

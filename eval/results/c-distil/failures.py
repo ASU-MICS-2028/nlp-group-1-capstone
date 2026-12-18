@@ -3,6 +3,13 @@
     uv run python eval/results/c-distil/failures.py > eval/results/c-distil/failures.log
 
 Needs data/distil/speeches.csv (prepare.py). Accuracy against the Opus labels, the model's averaged over its seeds.
+
+Reads: data/distil/speeches.csv (test rows: speech text, party, whether it governs), ../c-stance/labels.csv
+(the Opus and Haiku answers), preds/pred_all_s*.csv and preds/pred_speech_only_s*.csv from train.py, and
+preds/dev_all_s*.csv for the held-out Daily Reports speeches.
+Writes: to stdout (saved as failures.log): the share right per group for the full model, the speech-only
+model and Haiku; the pairs every seed got wrong; and, per seed, macro-F1 against Haiku on the held-out
+Daily Reports speeches. run.md's "Where it fails" table comes from this log.
 """
 
 from score import HERE, macro_f1, rows
@@ -15,6 +22,7 @@ labels = {r["pair_id"]: r for r in rows(HERE.parent / "c-stance" / "labels.csv")
 
 
 def trained(inputs: str) -> list[dict]:
+    """Load one input set's test answers, one {pair_id: stance} dict per seed, in seed order."""
     return [{r["pair_id"]: r["stance"] for r in rows(f)} for f in sorted((HERE / "preds").glob(f"pred_{inputs}_s*.csv"))]
 
 
@@ -22,6 +30,7 @@ models, speech_only = trained("all"), trained("speech_only")
 
 
 def line(i: str) -> str:  # what the party alone suggests
+    """The party line for pair i: "support" if the speaker's party governs, else "oppose"."""
     return "support" if test[i]["governs"] == "yes" else "oppose"
 
 
@@ -38,6 +47,15 @@ groups = {
 
 
 def right(preds: list[dict], ids: list[str]) -> float:
+    """Share of the pairs in ids that agree with Opus, averaged over the seeds in preds.
+
+    Args:
+        preds: one {pair_id: stance} dict per seed (a single dict for Haiku).
+        ids: the pair IDs in one group.
+
+    Returns:
+        Right answers over (pairs x seeds), between 0 and 1.
+    """
     return sum(p[i] == labels[i]["opus"] for p in preds for i in ids) / len(ids) / len(preds)
 
 

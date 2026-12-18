@@ -7,6 +7,15 @@ The questions, MPs, topics and keyword patterns are hand-written in spec.csv. Ca
 BM25 (top 30 for the MP), a keyword scan of all the MP's speeches (spec.csv pattern), and 15 random speeches by the
 MP, so the labels do not only reward what BM25 already finds. Verdicts are cached in judgments.jsonl, so a re-run
 spends nothing on pairs already judged. Spends real money (cap MAX_USD).
+
+The final run was `--recheck q093,...,q103` (Opus re-judges every Haiku "yes" in the questions meant to have no
+answer); run.md has the three commands in order, with their output files.
+Reads: spec.csv, common/topics.csv, common/mps.csv, <data>/utterances_corpus.csv and <data>/index/bm25/.
+Writes: eval/questions.csv (qid, question, mp_id, topic, relevant_utt_ids), pool.csv (every candidate with
+its sources, verdict and reason), judgments.jsonl (every raw verdict, appended), scores.json (to stdout:
+counts, relevant speeches per source, spot-check and recheck agreement, spend) and one line per call to
+stderr (run.log). eval/questions.csv is the question set that r-retrieval, c-topics, c-stance and
+f-fairness use; person_check.py samples pool.csv.
 """
 
 import argparse
@@ -71,7 +80,17 @@ def pool(bm25_ids: list[str], mp_utts: list[tuple[str, str]], rx: re.Pattern, rn
 
 
 class Judge:
+    """Ask Claude for relevance verdicts, keep a running cost, and cache every verdict in judgments.jsonl.
+
+    One object is shared by eight threads, so the spend, the cache and the file appends go through a lock.
+    The client is made on the first call, so a run where everything is cached needs no key.
+    """
     def __init__(self, make_client):
+        """Load the cached verdicts, keyed by (qid, utt_id, model).
+
+        Args:
+            make_client: a function that returns an Anthropic client (common.llm.client).
+        """
         self.make_client, self.client, self.spent, self.lock = make_client, None, 0.0, threading.Lock()
         self.done = {}
         if JUDGMENTS.exists():
@@ -80,7 +99,22 @@ class Judge:
                 self.done[(j["qid"], j["utt_id"], j["model"])] = j
 
     def __call__(self, model: str, q: dict, name: str, cands: list, rx: re.Pattern) -> None:
-        """Judge cands [(utt_id, date, text)] for question q; append verdicts to judgments.jsonl."""
+        """Judge cands [(utt_id, date, text)] for question q; append verdicts to judgments.jsonl.
+
+        All candidates go in one call, numbered, each cut by snippet(). Cost is worked out from
+        PRICE_PER_MTOK. A verdict whose number is out of range is dropped, so a speech left without
+        a verdict shows as unjudged in the stats.
+
+        Args:
+            model: BULK (Haiku) or CHECK (Opus).
+            q: a row of spec.csv.
+            name: the MP's name, used in the prompt.
+            cands: [(utt_id, sitting_date, text)].
+            rx: the question's keyword pattern, for snippet().
+
+        Raises:
+            RuntimeError: when the spend so far has reached MAX_USD.
+        """
         with self.lock:
             if self.spent >= MAX_USD:
                 raise RuntimeError(f"spend cap US${MAX_USD} reached")
@@ -108,6 +142,18 @@ class Judge:
 
 
 def main():
+    """Pool candidates, run the Haiku calls (and any Opus checks), then write questions.csv, pool.csv and the stats.
+
+    Steps:
+      1. Check every spec.csv row names a real topic and MP.
+      2. For each question, pool candidates (BM25 top 30, keyword scan, 15 random speeches) with its own
+         seed ("9-<qid>"), so adding a question does not change another's pool. Queue Haiku calls of 15
+         speeches for the pairs not yet judged.
+      3. --spot-check: Opus re-judges a seeded sample of Haiku verdicts, half "yes" and half "no", one
+         speech per call. --recheck: Opus re-judges every Haiku "yes" of the named questions.
+      4. Run all calls on 8 threads.
+      5. Label each candidate with Opus's verdict where Opus was asked, else Haiku's, and write the files.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     ap.add_argument("--only", help="comma-separated qids (for a smoke test)")

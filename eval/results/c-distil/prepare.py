@@ -3,6 +3,13 @@
     uv run python eval/results/c-distil/prepare.py    # writes data/distil/speeches.csv (speech text: never commit)
 
 The test rows have no label: the training job never sees the answers.
+
+Reads: train_labels.csv (label.py), ../c-stance/pairs.csv (the 120 test pairs), data/utterances_corpus.csv
+and data/utterances_hansard.csv, and common/mps.csv.
+Writes: data/distil/speeches.csv, one row per speech with split, id, topic, label, date, government,
+speaker, party, governs and text. The text is cut at pipeline.stance.stance.MAX_CHARS, the same cut the
+app uses. "governs" is "yes" when the government's name starts with the speaker's party.
+Next step: upload it to the Modal volume (run.md step 2) for train.py and speed.py; failures.py reads it too.
 """
 
 import csv

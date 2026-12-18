@@ -29,7 +29,7 @@ Work in small steps. For **each** step:
 5. **Write it down** (next section). A step is not finished until it is written down.
 6. **Commit** on the issue's branch with a message that says what the step did.
 
-Your member must be able to explain and defend every line in the viva **without AI** (course AI policy). Write the **smallest code that works**. The instructor said "code is liability": more code means more to attack and more to explain. Prefer plain code over clever code.
+Your member must be able to explain and defend every line **without AI** (course AI policy). Write the **smallest code that works**. The instructor said "code is liability": more code means more to attack and more to explain. Prefer plain code over clever code.
 
 ## Where things go
 
@@ -67,7 +67,7 @@ They are written as Claude Code skills, but they are plain Markdown, so any assi
 - **Use the contract.** Read and write data only through `common/contracts.py` and the formats in decision 0003. Changing the contract needs a new decision that supersedes 0003.
 - **Every stage scores on its own fixed test set in `eval/`.** Never change a test set or a scorer in the same PR as the thing it measures.
 - **Data:** the Ghana Parliament corpus (`MARIANNE-INRIA/PoliticalDebatesCorpus-EN`) is CC-BY-NC-ND: download it by script into `data/`, never commit it. Hansard PDFs come from parliament.gh; respect `robots.txt` (decision 0005).
-- **Compute:** no training or speed runs on a member's laptop. Use Kaggle (decision 0006). State the expected GPU or API cost in the issue before a run.
+- **Compute:** no training or speed runs on a member's laptop. Use Kaggle or Modal (`deploy/modal_gpu.py`; decision 0006 and its later note). State the expected GPU or API cost in the issue before a run.
 - **Python through `uv`** (`uv sync`, `uv add`, `uv run`). Keep dependencies few. Each new one gets a decision record.
 - **One branch per issue** (`<issue#>-<slug>`), merged into `main` by a pull request with the template filled in.
 
@@ -76,15 +76,17 @@ They are written as Claude Code skills, but they are plain Markdown, so any assi
 | Path | What | Owner |
 |---|---|---|
 | `common/` | The day-1 contract: `contracts.py`, `mps.csv`, `topics.csv` | Joseph |
-| `samples/` | The day-1 sample utterances | Bernard |
-| `pipeline/data/` | D: corpus loader, Hansard scraper, PDF → text, speaker → MP linking | Bernard |
-| `pipeline/retrieval/` | R: BM25, dense, hybrid, reranker | Michael |
-| `pipeline/memo/` | M: the RAG-vs-MeMo experiment | Michael |
+| `pipeline/data/` | D: corpus loader, Daily Report PDF → text, speaker → MP linking | Bernard (built by Joseph, #6) |
+| `pipeline/retrieval/` | R: BM25, dense, hybrid and the reranker (in `hybrid.py`) | Joseph (decision 0009) |
+| `pipeline/memo/` | M: the RAG-vs-MeMo experiment | Joseph (decision 0009) |
 | `pipeline/answer/` | G: the cited answer writer | Alice |
-| `pipeline/stance/` | C: stance and topics over time | Eric |
+| `pipeline/stance/` | C: stance and topics over time | Eric (built by Joseph, decision 0013) |
+| `pipeline/promises/` | P: promise tracking | Joseph (decision 0010) |
 | `app/` | A: location → MP and the Streamlit app | Joseph |
 | `eval/` | The fixed test sets and scorers; `eval/results/` holds every saved result | Each set's owner |
 | `report/` | The report and its figures | Joseph (assembly), everyone (content) |
 | `knowledge/`, `learnings/` | Atomic notes and their indexes | Everyone |
 | `docs/` | Decisions, changes, meetings, design docs | Everyone |
-| `scripts/` | `check_secrets.py`, `build_indexes.py`, `pr_to_change.py` | Joseph |
+| `scripts/` | Repo tools (`check_secrets.py`, `build_indexes.py`, `pr_to_change.py`) and the builders of `common/` (`build_mps.py`, `build_places.py`, `build_towns.py`) | Joseph |
+| `deploy/` | The server setup script and the Modal GPU launcher | Joseph |
+| `tests/` | The test suite (`uv run pytest -q`) | Each module's owner |

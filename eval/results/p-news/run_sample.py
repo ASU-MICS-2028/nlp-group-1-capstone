@@ -6,6 +6,11 @@ Writes results.jsonl and cost.json here (news summaries and URLs, no corpus text
 data/promises/news_label_sheet.csv (holds the pledge sentence, so it stays in data/) for a person to fill in:
 same_pledge = yes / no (is the news item about this pledge?), status_ok = yes / no (does the page support the status?).
 Checks are saved in data/promise_checks.sqlite, so a re-run costs nothing.
+
+Issue #68 (decision 0010). Reads data/promises/pledges.jsonl (from pipeline/promises/extract.py) and draws 20
+pledges with seed 2026. Each check is Opus with web search, through pipeline.promises.news.check, the code
+the app runs. cost.json also counts the links that open for a plain script. The v1 round is kept as
+results_v1.jsonl, cost_v1.json and run_v1.log; run.md has both rounds.
 """
 
 import csv
@@ -29,16 +34,23 @@ spent = []
 class Recording:
     """Passes calls to the real client and keeps each call's cost."""
     def __init__(self, real):
+        """Wrap the real client; `messages` points back here so check() can call messages.create."""
         self.messages = self
         self.real = real
 
     def create(self, **kw):
+        """Send the call on, add its cost to `spent`, and return the response."""
         r = self.real.messages.create(**kw)
         spent.append(cost_usd(r.usage))
         return r
 
 
 def reachable(url: str) -> bool:
+    """True if a GET with a browser User-Agent answers below 400 within 20 seconds.
+
+    Any error counts as not reachable, so a site that blocks scripts or times out reads the same as a
+    dead link; run.md tells them apart by hand.
+    """
     try:
         req = urllib.request.Request(url, method="GET", headers={"User-Agent": "Mozilla/5.0"})
         return urllib.request.urlopen(req, timeout=20).status < 400
@@ -47,6 +59,11 @@ def reachable(url: str) -> bool:
 
 
 def main():
+    """Draw the 20 pledges, run the checks (5 at a time), test every link, and write the four outputs.
+
+    `checked_now` counts the pledges that were not saved before the run, so it shows how many checks
+    were paid for this time.
+    """
     pledges = [json.loads(line) for line in open(OUT / "pledges.jsonl")]
     sample = random.Random(SEED).sample(pledges, N)
     fresh = [p for p in sample if not saved(p["pledge_id"])]

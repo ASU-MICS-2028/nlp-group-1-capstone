@@ -16,7 +16,7 @@ ai-use: Claude wrote the matching code and tests and ran the checks below; Josep
 |---|---|
 | Exact name only | Merges different people who share a name (one `George Kwame Aboagye` sat for Ahanta West, another for Asene-Akroso-Manso) |
 | Exact name + exact seat | Splits real people: seats are renamed or split ("Akrofuom" → "Adansi-Akrofuom"), and pages have typos ("Suamee", "Pru Westf") |
-| **Exact name + seat with spelling ignored, or same party with one candidate** | 943 people, 394 in two or more Parliaments; the 15 cross-seat merges checked were all the same person; 1 name correctly split |
+| **Exact name + seat with spelling ignored, or same party with one candidate** | 943 people (923 after #103 merged 20 word-order duplicates), 394 in two or more Parliaments; the 15 cross-seat merges checked were all the same person; 1 name correctly split |
 | Fuzzy name matching | Not tried: it would merge different people, and a wrong MP is worse than a missing one (decision 0003) |
 
 **Winner and why:** the third option. Seat spelling is ignored (dashes, spaces, "(formerly …)"), and someone who moved seats is still matched if they kept their party and nobody else shares the name.

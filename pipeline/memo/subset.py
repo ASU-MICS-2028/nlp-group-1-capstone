@@ -7,6 +7,11 @@ Writes eval/results/m-memo/subset.csv (IDs only, no corpus text): utt_id, mp_id,
 - role "distractor": speeches by OTHER linked MPs that match the same questions' keyword patterns (added for 1xN).
 - topic: the topic of the first chosen question whose keyword pattern the speech matches, else empty.
   make_qa.py groups speeches by (mp_id, topic) for cross-speech pairs; it never sees the questions.
+
+Reads: eval/results/r-question-set/spec.csv (each question's MP, topic and keyword pattern), pool.csv (#9's
+candidate speeches per question) and <dir>/utterances_corpus.csv.
+Place in the pipeline: the first step of MeMo (#11). make_qa.py, answer.py and compare.py all read subset.csv.
+The committed file has 2,224 speeches: 1,269 memo and 955 distractors (eval/results/m-memo/run.md).
 """
 
 import argparse
@@ -25,6 +30,20 @@ N_DISTRACTORS, MIN_WORDS, SEED = 1000, 40, 11
 
 
 def main():
+    """Pick the memo and distractor speeches and write subset.csv.
+
+    Steps:
+      1. Take #9's questions for the 5 MPs in MPS, and every pool speech for them: these are the memo speeches.
+      2. Scan the whole corpus once. A memo speech gets the topic of the first question whose pattern matches it.
+         A speech by another linked MP, at least MIN_WORDS words long, that matches a question's pattern is a
+         near miss for that question.
+      3. Draw the same number of near misses for each question (N_DISTRACTORS split evenly, seed SEED), so every
+         topic gets distractors. A speech drawn for two questions is kept once.
+      4. Write the rows sorted by utt_id and print the counts.
+
+    Raises:
+        AssertionError: when a pool speech is missing from the corpus.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     a = ap.parse_args()

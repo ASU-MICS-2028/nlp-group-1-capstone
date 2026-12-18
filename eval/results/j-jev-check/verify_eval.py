@@ -5,6 +5,14 @@
 The 63 person-checked claims (data/checks/g_claims.csv, #13) are each checked three ways:
 own = the speech it really cites; other_topic = a speech cited for a different question (an easy negative);
 same_topic = a different speech cited for the same question (a hard negative). Writes ids and verdicts only.
+
+The same question, Q_SUPPORT, and the same DROP set as the app (pipeline/answer/verify.py, decision 0017)
+are used, so this measures the app's claim check itself. Negatives are drawn with random.Random(2026).
+A claim with no other speech cited for its question gets no same_topic case.
+Reads: data/checks/g_claims.csv (git-ignored: it holds speech text).
+Writes: verify_eval.jsonl (one line per case: claim, kind, whose speech, the person's label, Jev's verdict)
+and verify_eval.json (cases, dropped and marked partly per kind), also printed. run.md's last table comes
+from verify_eval.json.
 """
 
 import csv
@@ -36,6 +44,7 @@ for r in rows:
 
 with TypeSafeClient(model=MODEL, api_key=env("TYPESAFE_JEV_API_KEY"), timeout=60.0) as jev:
     def one(case):
+        """Ask Jev whether one speech backs one claim; return the ids and Jev's verdict."""
         r, kind, src = case
         a = jev.system_one(state={"question": r["question"], "claim": r["claim"], "speech": src["cited_speech"]},
                            questions=Q_SUPPORT)

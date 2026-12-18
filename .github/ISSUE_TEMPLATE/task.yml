@@ -12,7 +12,7 @@ body:
     id: slot
     attributes:
       label: Slot
-      options: [setup, D, R, M, G, C, A, knowledge, report, slides, reading, eval-set]
+      options: [setup, D, R, M, G, C, A, P, F, T, U, V, knowledge, report, slides, reading, eval-set]
     validations:
       required: true
   - type: textarea

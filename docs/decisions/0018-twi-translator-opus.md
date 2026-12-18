@@ -28,3 +28,7 @@ Use Claude Opus 5.5 for both directions (`claude_translator(MODEL, ...)` in `app
 ## Consequences
 
 Opus costs more per call than Haiku (US$4 / 20 against 0.10 / 0.50 per million tokens), but a question and a short answer are a few hundred tokens, and the daily spend cap still applies. The answer going back into Twi has not yet been rated by native speakers; if the ratings come in, they may change this. Khaya, measured later, finds the same top 3 half as often as Opus, so it does not change this.
+
+## Later (notes added 18 Dec 2026, #142; the decision above stands as written)
+
+- The native-speaker ratings came in: every Haiku and Opus answer got 5 of 5 for meaning and fluency, so they do not change this. Meta's NLLB-200 was also measured on 18 Dec: same top 3 0.40 (600M) and 0.37 (3.3B), below Opus's 0.60 (`eval/results/t-twi/run.md`).

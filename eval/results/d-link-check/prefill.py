@@ -4,6 +4,12 @@
 
 Opus sees the printed speaker name, the linked MP, and every MP sitting that day who shares a name word with it,
 so it can say "unsure" when the name fits more than one person. Fills only empty cells; the reason goes in `note`.
+
+Reads: sheet.csv (100 random linked speeches: check_id, utt_id, date, printed name, linked MP, party,
+seat, link method) and common/mps.csv. Calls Opus (common.llm.MODEL) at low effort with a JSON schema,
+so every answer is yes, no or unsure. Costs money; prints the total.
+Writes: sheet.csv in place. A person then reviews the `correct` column (#79 adds the jev and review
+columns through ../j-jev-check/jev_check.py) and score.py scores it.
 """
 
 import csv
@@ -29,6 +35,11 @@ api = client()
 
 
 def similar(row):
+    """MPs sitting on the row's date who share a name word with the printed speaker, as "name (party, seat)".
+
+    Name words are compared through pipeline.data.link_speakers.key, and hyphenated MP names are split into
+    their parts. This is the list Opus needs to answer "unsure".
+    """
     words = {key(w) for w in speaker_tokens(row["speaker_raw"]) or row["speaker_raw"].split()}
     day = row["sitting_date"]
     return sorted({f"{m.name} ({m.party}, {m.constituency})" for m in mps
@@ -36,6 +47,14 @@ def similar(row):
 
 
 def judge(row):
+    """Ask Opus whether the printed speaker is the linked MP.
+
+    Args:
+        row: one row of sheet.csv.
+
+    Returns:
+        ({"correct": "yes" | "no" | "unsure", "why": str}, cost in US$).
+    """
     msg = (f"Date: {row['sitting_date']}\nPrinted speaker: {row['speaker_raw']}\nLinked MP: {row['linked_mp']} "
            f"({row['party']}, {row['constituency']})\nMPs sitting that day sharing a name word: {'; '.join(similar(row)) or 'none'}")
     r = api.messages.create(model=MODEL, max_tokens=2000, system=SYSTEM, messages=[{"role": "user", "content": msg}],

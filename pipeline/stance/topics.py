@@ -5,7 +5,14 @@ common/topics.csv, or to "procedure", by embedding similarity. No training and n
 
 The GPU half runs on Modal (deploy/modal_gpu.py):
     python repo/pipeline/stance/topics.py --table /vol/in/utterances_corpus.csv --out /vol/topics
-Then, locally: uv run python -m pipeline.stance.topics --counts data/topics --margin <from c-topics/margin.json>
+Then, locally: uv run python -m pipeline.stance.topics --counts data/topics --margin <from eval/results/c-topics/margin_bge-base.json>
+(the app's counts were made with `--model bge-base --margin 0`, eval/results/c-topics/run.md).
+
+Reads: data/utterances_corpus.csv (or --table) and common/topics.csv; the local step also reads the GPU output.
+Writes: on the GPU, sims_<model>.npy and assign_<model>.csv per model in --out (kept in data/topics/, not
+committed); locally, common/topic_counts.csv (counts only, no corpus text).
+Place in the pipeline: the app's topics chart reads common/topic_counts.csv through topics(). Measured: bge-base
+gave 42.5% of 1,808 on-topic speeches their topic, bge-small 27.5% (eval/results/c-topics/run.md).
 """
 
 import argparse
@@ -28,6 +35,14 @@ WORDS = 300  # the opening of a speech: about 400 tokens, under the 512 limit
 
 
 def topic_texts() -> tuple[list[str], list[str]]:
+    """The topic names and the texts to embed for them: the 15 topics of common/topics.csv, then "procedure" last.
+
+    Each text is bge's query prefix (QUERY) plus "topic: description", since the topic is the short side of the
+    match and the speech the long one.
+
+    Returns:
+        (names, texts), in the same order.
+    """
     rows = list(csv.DictReader(open(ROOT / "common" / "topics.csv")))
     return ([r["topic"] for r in rows] + [PROCEDURE],
             [QUERY + f"{r['topic']}: {r['description']}" for r in rows] + [QUERY + PROCEDURE_TEXT])
@@ -53,6 +68,7 @@ def pick(sims, names: list[str], margin: float = 0.0) -> list[tuple[str, float]]
 
 
 def assign(texts: list[str], encode, names: list[str], descriptions: list[str], margin: float = 0.0):
+    """The nearest topic for each speech, with its cosine: similarities() then pick()."""
     return pick(similarities(texts, encode, descriptions), names, margin)
 
 
@@ -66,6 +82,15 @@ def count_by_year(rows) -> dict:
 
 
 def topics(mp_id: str, path: Path = COUNTS) -> list[tuple[str, dict[int, int]]]:
+    """One MP's speech counts per topic and year, for the app's chart.
+
+    Args:
+        mp_id: the MP.
+        path: the counts file; tests pass a small one.
+
+    Returns:
+        [(topic, {year: count}), ...], the topic with the most speeches first; [] for an MP with no counts.
+    """
     by = defaultdict(dict)
     for r in csv.DictReader(open(path)):
         if r["mp_id"] == mp_id:
@@ -74,6 +99,18 @@ def topics(mp_id: str, path: Path = COUNTS) -> list[tuple[str, dict[int, int]]]:
 
 
 def _gpu(table: Path, out: Path) -> None:
+    """On Modal: embed every linked speech of 5 words or more with both MODELS and save the similarities and topics.
+
+    The similarities are saved (as float16, to halve the file) so the procedure margin can be chosen later without
+    the GPU. The topics saved here use margin 0.
+
+    Args:
+        table: the utterance table.
+        out: the folder for sims_<model>.npy and assign_<model>.csv.
+
+    Raises:
+        AssertionError: when topics.csv no longer matches common.contracts.read_topics.
+    """
     from sentence_transformers import SentenceTransformer
 
     from common.contracts import read_utterances
@@ -96,6 +133,15 @@ def _gpu(table: Path, out: Path) -> None:
 
 
 def _write_counts(folder: Path, model: str, margin: float, table: Path, out: Path = COUNTS) -> None:
+    """Pick each speech's topic again from the saved similarities, with the chosen margin, and write the counts.
+
+    Args:
+        folder: the GPU output (data/topics).
+        model: "bge-small" or "bge-base".
+        margin: how much "procedure" must beat the best real topic by; the app uses 0.
+        table: the utterance table, for each speech's MP and date.
+        out: the counts file, sorted by MP, topic and year.
+    """
     import numpy as np
 
     from common.contracts import read_utterances
@@ -123,7 +169,7 @@ if __name__ == "__main__":
     a.add_argument("--out", type=Path)
     a.add_argument("--counts", type=Path, help="folder with the GPU output: write common/topic_counts.csv from it")
     a.add_argument("--model", default="bge-base")
-    a.add_argument("--margin", type=float, default=0.0, help="chosen in eval/results/c-topics/margin.json")
+    a.add_argument("--margin", type=float, default=0.0, help="chosen in eval/results/c-topics/margin_bge-base.json")
     args = a.parse_args()
     if args.counts:  # locally, from the GPU output
         _write_counts(args.counts, args.model, args.margin, args.table)

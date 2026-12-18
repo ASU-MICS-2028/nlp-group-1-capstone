@@ -1,3 +1,16 @@
+"""Measure how many corpus speeches link to an MP (issue #6). Counts only: coverage, not accuracy.
+
+Run (from the repo root, after building the corpus table):
+
+    uv run python -m pipeline.data.build_corpus && PYTHONPATH=. uv run python eval/results/d-corpus-linking/measure.py > eval/results/d-corpus-linking/scores.json
+
+Reads: common/mps.csv and data/utterances_corpus.csv (written by pipeline.data.build_corpus).
+Writes: scores.json (to stdout): rows, rows per link method, named-member rows (those whose printed name
+has a name word, by pipeline.data.link_speakers.speaker_tokens) and their link methods, the share of
+those that link, the number of different MPs linked, the number of sittings, and the 40 named speakers
+that most often stay unlinked. The presiding Speaker and groups are not named members, so they are not
+counted against the share. d-link-check measures how many of the links are right.
+"""
 import collections, json, sys
 from common.contracts import read_utterances, read_mps
 from pipeline.data.link_speakers import speaker_tokens

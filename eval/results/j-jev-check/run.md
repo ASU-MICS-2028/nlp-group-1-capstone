@@ -2,7 +2,7 @@
 title: Person check of the machine labels (links, cited claims, question pairs, promises)
 stage: D
 owner: Joseph Etse
-metric: "links 97/97 right; claims 61 of 63 supported, 2 partly; relevance 0.86 agreement; promises pledge precision 0.875, link label accuracy 0.80"
+metric: "links 97/97 right; claims 61 of 63 supported, 2 partly; relevance 0.86 agreement; promises pledge precision 0.875, status label accuracy 0.80"
 ---
 
 # Person check of the machine labels (#7, #13, #62)

@@ -3,6 +3,11 @@
     CUDA_VISIBLE_DEVICES= python speed.py --data /vol/in/speeches.csv --model /vol/distil-all/model_s1
 
 The GPU must be hidden: transformers otherwise loads GPU-only code that crashes on the CPU.
+
+Run inside the Modal job (deploy/modal_gpu.py), from this folder, after train.py saved model_s1.
+Reads: the test rows of the uploaded speeches.csv (prepare.py) and a saved model folder.
+Writes: one "SPEED" line to stdout (it is in distil-all.log). Uses 2 threads and one speech at a time,
+with the same fields and 512-token cut as train.py, so the time is what the app would see on a small CPU.
 """
 
 import argparse

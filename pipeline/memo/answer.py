@@ -9,6 +9,13 @@ matches no subset MP (or more than one), or a date with no speech, gives empty u
 The question must name the MP (the eval prepends "<name>, MP for <seat>:" to the voter's question). The real memory
 model needs a GPU: on Kaggle, set MEMO_ADAPTER=<adapter dir> and LLM_API_KEY (a Kaggle Secret). Tests pass a fake
 memory and a fake client. Speeches are looked up in the whole 1xN subset, at 0xN too.
+
+Run: no command of its own. compare.py calls memo_answer once per question (`compare memo 1xN` or `memo 0xN`), with
+the memory model running on Modal (modal_memory.py).
+Reads: eval/results/m-memo/subset.csv (which speeches each MP gave on each day) and common/mps.csv (MP names).
+Writes: nothing; the trace list it is given gets the token counts of each Claude call and every question and reply.
+Place in the pipeline: subset.py picks the speeches, make_qa.py writes the training pairs, train_kaggle.py trains the
+memory model, this file answers with it, and compare.py scores the answers against RAG (eval/results/m-rag-vs-memo).
 """
 
 import csv
@@ -48,7 +55,20 @@ REFUSAL = "The memory model knows nothing about that."
 
 
 def ask(model, tok, question: str, max_new_tokens: int = 200) -> str:
-    """One greedy answer from the memory model (also used by train_kaggle.py's probe)."""
+    """One greedy answer from the memory model (also used by train_kaggle.py's probe).
+
+    The question goes through the model's chat template, as in training, so the model sees the same format it
+    learned. Greedy decoding (no sampling) gives the same reply to the same question every time.
+
+    Args:
+        model: the Qwen2.5-1.5B-Instruct model with the LoRA adapter.
+        tok: its tokenizer.
+        question: one question, naming the MP.
+        max_new_tokens: the longest reply, in tokens.
+
+    Returns:
+        The reply text only (the prompt tokens are cut off), stripped of spaces.
+    """
     import torch
     prompt = tok.apply_chat_template([{"role": "user", "content": question}], add_generation_prompt=True, tokenize=False)
     ids = tok(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
@@ -59,6 +79,16 @@ def ask(model, tok, question: str, max_new_tokens: int = 200) -> str:
 
 @cache
 def load_memory(adapter: str | None = None):
+    """Load the memory model once (cached) and return a function that asks it one question.
+
+    Needs a CUDA GPU: it runs on Kaggle or inside modal_memory.py, never on a laptop (decision 0006).
+
+    Args:
+        adapter: the folder train_kaggle.py saved the adapter to; defaults to the MEMO_ADAPTER environment variable.
+
+    Returns:
+        memory(question) -> reply text.
+    """
     import torch
     from peft import AutoPeftModelForCausalLM
     from transformers import AutoTokenizer
@@ -67,17 +97,31 @@ def load_memory(adapter: str | None = None):
     tok = AutoTokenizer.from_pretrained(adapter)
 
     def memory(q):
+        """Ask the loaded memory model one question."""
         return ask(model, tok, q)
     return memory
 
 
 def _norm(name: str) -> str:
+    """Lowercase a name and keep only its letters, one space between words, so spellings can be matched."""
     return " ".join(re.sub(r"[^a-z]+", " ", name.lower()).split())
 
 
 @cache
 def _index(subset: Path = SUBSET, mps_csv: Path = ROOT / "common" / "mps.csv"):
-    """(name -> mp_ids, (mp_id, date) -> utt_ids) for the MPs and speeches in the subset."""
+    """(name -> mp_ids, (mp_id, date) -> utt_ids) for the MPs and speeches in the subset.
+
+    Every name and name variant in mps.csv is indexed, but only for MPs who have a speech in the subset, so a
+    claim can only link to a speech the memory model was trained on. The date is the middle part of the utt_id
+    ("corpus:2019-03-12:00042"). Cached: the two files are read once.
+
+    Args:
+        subset: subset.csv, written by subset.py.
+        mps_csv: common/mps.csv.
+
+    Returns:
+        (names, by_day): normalised name -> set of mp_ids, and (mp_id, date) -> list of utt_ids.
+    """
     by_day, ids = {}, set()
     for r in csv.DictReader(open(subset, encoding="utf-8")):
         by_day.setdefault((r["mp_id"], r["utt_id"].split(":")[1]), []).append(r["utt_id"])
@@ -91,6 +135,18 @@ def _index(subset: Path = SUBSET, mps_csv: Path = ROOT / "common" / "mps.csv"):
 
 
 def utt_ids(speaker: str, date: str) -> tuple[str, ...]:
+    """The subset speeches a MeMo claim points to: those by that MP on that date.
+
+    A name that matches no subset MP, or more than one, links to nothing: a wrong MP is worse than none
+    (decision 0003). An empty result is how MeMo's untraceable claims show up in the scores.
+
+    Args:
+        speaker: the MP's name as the executive wrote it in the claim.
+        date: the date the memory model gave, YYYY-MM-DD.
+
+    Returns:
+        The matching utt_ids, sorted; () if the name or the date matches nothing.
+    """
     names, by_day = _index()
     mp = names.get(_norm(speaker), set())
     if len(mp) != 1:  # no MP or an ambiguous name: no link
@@ -100,6 +156,25 @@ def utt_ids(speaker: str, date: str) -> tuple[str, ...]:
 
 
 def memo_answer(question: str, memory=None, client=None, trace: list | None = None) -> Answer:
+    """Answer a voter's question from the memory model alone, in the same Answer format as the cited answers.
+
+    Steps:
+      1. The executive (Claude, MODEL in common/llm.py, effort low) writes up to MAX_ASK questions for the memory
+         model, and each is asked.
+      2. Seeing those replies, it writes up to MAX_ASK follow-ups, and each is asked. So at most 8 questions.
+      3. It writes the answer from the replies only, each claim with the MP's name and a date.
+      4. Each claim gets its utt_ids from utt_ids(speaker, date), the only way to trace MeMo back to a speech.
+    Every call uses a JSON schema, so the reply always parses.
+
+    Args:
+        question: the voter's question, prefixed with "<name>, MP for <seat>:".
+        memory: memory(question) -> reply; defaults to load_memory() (needs a GPU).
+        client: an Anthropic client; defaults to common.llm.client(). Tests pass a fake one.
+        trace: if a list is given, each call's token counts and all the questions and replies are added to it.
+
+    Returns:
+        An Answer; its summary is REFUSAL when the executive wrote an empty one.
+    """
     if client is None:
         from common.llm import client as make_client
         client = make_client()
@@ -107,6 +182,7 @@ def memo_answer(question: str, memory=None, client=None, trace: list | None = No
     from common.llm import MODEL
 
     def call(prompt, schema):
+        """One executive call with SYSTEM and a JSON schema; returns the parsed JSON."""
         r = client.messages.create(model=MODEL, max_tokens=3000, system=SYSTEM,
                                    messages=[{"role": "user", "content": prompt}],
                                    output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}})

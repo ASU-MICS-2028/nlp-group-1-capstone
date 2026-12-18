@@ -16,7 +16,7 @@ ai-use: Claude wrote the tables from decisions 0001-0002; Joseph checked them
 | Eric Sunu | `ElikplimSunu` | C: stance and topics (Joseph's smaller version merged, decision 0013); from 10 Dec: #83 small stance model, #84 user study (decision 0016) |
 | Joseph Etse | `josetseph` | A: MP lists, location → MP, the app; R: retrieval; M: RAG vs MeMo (decision 0009); D: Hansard PDFs (#32); lead; from 10 Dec: hand checks #7 #13 #62, report sections #20–#22, report #23, slides #24 (decision 0016) |
 
-Bernard took data as he proposed; the other slots were drawn at random (decision 0002). From 2026-12-06 Joseph holds R and M so nobody waits on anybody (decision 0009).
+Bernard took data as he proposed; the other slots were drawn at random (decision 0002). From 2026-12-06 Joseph holds R and M so nobody waits on anybody (decision 0009). On 17 Dec, to meet the deadline, Joseph ran the test half of #80 and the #82 audit, and Michael built the server voice setup (#111). Michael, Alice and Bernard each ran user-study sessions (#84).
 
 | What | Where |
 |---|---|

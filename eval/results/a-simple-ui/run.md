@@ -31,7 +31,7 @@ ai-use: Claude Code wrote the page changes, drafted the Twi table, took the scre
 | `2-mp-*.png` | after typing "Ejisu": the MP card and the question bar |
 | `3-answer-twi-1280.png`, `3-answer-twi-page-text.txt` | a roads question for Ejisu in Twi; the page text is cut before the speeches (corpus licence) |
 
-- **The answer came back in Twi**: the heading, summary, eight claims, the check note, the stance tags and the "Read it in Twi" buttons. The speeches stay in English, as the record.
+- **The answer came back in Twi**: the heading, summary, nine claims, the check note, the stance tags and the "Read it in Twi" buttons. The speeches stay in English, as the record.
 - **One translated claim was cut short** ("Ɔbɔɔ amaneɛ sɛ Kitawonsa 2025 mu no, drɔfoɔ a wɔwɔ mpɔtam hɔ no yɛɛ [4]"): the English claim was longer. The translator dropped the end of a sentence once in nine claims. Worth a look by a Twi speaker before anyone relies on it.
 - **Not translated yet:** the microphone's own error messages ("Record again using the microphone above."), which come from `app/voice.py` with a number in them.
 - **On the server:** if Twi still shows English there, `sudo journalctl -u mpapp --since "-1 day" | grep -i warning` now names the error.

@@ -8,6 +8,13 @@
 Set PROMISES_SOURCE=hansard to run every step on the Daily Reports (#87): data/utterances_hansard.csv -> data/promises_hansard/.
 
 Output stays in data/ (git-ignored): it quotes the corpus, which is CC BY-NC-ND.
+
+Reads: data/utterances_corpus.csv (or utterances_hansard.csv), then the files each step before wrote.
+Writes, in data/promises/: candidates.jsonl and batch_id.txt (submit, retry), pledges.jsonl (collect), then
+pledges_haiku.jsonl and verify_batch_id.txt (verify) and pledges.jsonl again (collect-verified).
+Place in the pipeline: candidates.py finds the sentences; followups.py finds later speeches about each pledge; the
+app shows data/promises/pledges.jsonl. Measured: pledge precision 0.875, recall 0.78 within the candidates
+(eval/results/p-promises/run.md).
 """
 
 import csv
@@ -46,6 +53,17 @@ SCHEMA = {
 
 
 def find(utterances) -> list[dict]:
+    """Every candidate sentence in the speeches, with the sentence before and after it as context.
+
+    Each sentence is passed to candidates() on its own. The context helps Haiku see what "it" or "the road" is.
+
+    Args:
+        utterances: Utterances (only linked ones are passed).
+
+    Returns:
+        One dict per candidate: pledge_id ("<utt_id>#<n>", n counting from 1 within the speech), utt_id, mp_id,
+        speaker, date, sentence and context.
+    """
     out = []
     for u in utterances:
         sents, n = sentences(u.text), 0
@@ -59,6 +77,7 @@ def find(utterances) -> list[dict]:
 
 
 def _cid(pledge_id: str) -> str:
+    """The pledge_id as a Batch API custom_id, which does not allow ":" or "#"."""
     return pledge_id.replace(":", "_").replace("#", "_")
 
 
@@ -70,6 +89,15 @@ def settings(model: str) -> dict:
 
 
 def request(c: dict, model: str = MODEL) -> dict:
+    """One Batch API request asking the model whether candidate c is a pledge, with the answer forced into SCHEMA.
+
+    Args:
+        c: a candidate from find(), or a pledge when Sonnet re-checks it.
+        model: MODEL (Haiku) or VERIFY (Sonnet).
+
+    Returns:
+        {"custom_id": ..., "params": ...} for messages.batches.create.
+    """
     custom_id = _cid(c["pledge_id"])
     params = settings(model)  # model, max_tokens, thinking; then the rest in this order
     params["system"] = SYSTEM
@@ -80,11 +108,13 @@ def request(c: dict, model: str = MODEL) -> dict:
 
 
 def parse(text: str) -> dict | None:
+    """The model's JSON answer if it says the sentence is a pledge, else None."""
     out = json.loads(text)
     return out if out["is_pledge"] else None
 
 
 def _linked():
+    """Yield the speeches in TABLE that are linked to an MP; unlinked ones cannot be shown on an MP's page."""
     csv.field_size_limit(sys.maxsize)
     for r in csv.DictReader(open(TABLE)):
         if r["mp_id"]:
@@ -92,6 +122,7 @@ def _linked():
 
 
 def submit():
+    """Find the candidates, save them, and send them to Haiku as one batch."""
     OUT.mkdir(parents=True, exist_ok=True)
     cands = find(_linked())
     (OUT / "candidates.jsonl").write_text("".join(json.dumps(c) + "\n" for c in cands))
@@ -101,7 +132,18 @@ def submit():
 
 
 def _results(api, ids: str = "batch_id.txt"):
-    """custom_id -> answer text, over every batch in the ids file (one id a line; later batches win)."""
+    """custom_id -> answer text, over every batch in the ids file (one id a line; later batches win).
+
+    Only answers that finished ("end_turn") count; one cut off before the end of the JSON is left out, so
+    `retry` sends it again. The cost uses PRICE at half (Batch API), with Sonnet's price for any other model.
+
+    Args:
+        api: an Anthropic client.
+        ids: the file in OUT holding the batch ids.
+
+    Returns:
+        (custom_id -> answer text, cost in US$).
+    """
     out, cost = {}, 0.0
     for bid in (OUT / ids).read_text().split():
         for r in api.messages.batches.results(bid):
@@ -115,6 +157,7 @@ def _results(api, ids: str = "batch_id.txt"):
 
 
 def retry():
+    """Send again, as a new batch, every candidate with no finished answer, and add the batch id to batch_id.txt."""
     api = client()
     done, _ = _results(api)
     todo = [c for c in map(json.loads, open(OUT / "candidates.jsonl")) if _cid(c["pledge_id"]) not in done]
@@ -125,6 +168,7 @@ def retry():
 
 
 def collect():
+    """Keep the candidates Haiku calls pledges, with its fields added, in pledges.jsonl, and print the counts."""
     by_cid = {_cid(c["pledge_id"]): c for c in map(json.loads, open(OUT / "candidates.jsonl"))}
     done, cost = _results(client())
     kept = []
@@ -139,6 +183,10 @@ def collect():
 
 
 def verify():
+    """Save Haiku's pledges as pledges_haiku.jsonl and send them all to Sonnet as one batch.
+
+    Haiku alone was right on 54% of the pledges it kept (eval/results/p-promises/run.md), so Sonnet re-checks them.
+    """
     ps = (OUT / "pledges.jsonl").read_text()
     (OUT / "pledges_haiku.jsonl").write_text(ps)
     batch = client().messages.batches.create(requests=[request(json.loads(line), VERIFY) for line in ps.splitlines()])
@@ -147,6 +195,7 @@ def verify():
 
 
 def collect_verified():
+    """Keep only the pledges Sonnet confirms, with Sonnet's fields, in pledges.jsonl, and print the counts."""
     ps = {_cid(p["pledge_id"]): p for p in map(json.loads, open(OUT / "pledges_haiku.jsonl"))}
     done, cost = _results(client(), "verify_batch_id.txt")
     kept = []

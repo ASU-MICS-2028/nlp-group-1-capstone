@@ -16,7 +16,7 @@ metric: "214 sittings → 56,135 speeches; 88.9% of named-member speeches linked
 
 | | Daily Reports (this run) | Corpus 2005–Jul 2024 (`../d-corpus-linking/`) |
 |---|---|---|
-| Speeches | 56,135 from 214 sittings (median 244 a sitting) | 346,173 |
+| Speeches | 56,135 from 214 sittings (median 242.5 a sitting in the table as rebuilt today; 244 was recorded at the time) | 346,173 |
 | Words | 7.0 million | |
 | Named-member speeches linked | 88.9% (of 26,409) | 83.0% |
 | Linked by: exact / parliament list / same day | 13.9% / 25.4% / 2.6% of all speeches | 7.9% / 41.0% / 1.1% |
