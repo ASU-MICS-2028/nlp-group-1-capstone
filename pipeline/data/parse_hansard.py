@@ -39,22 +39,30 @@ def _heading(lines: list[str], i: int) -> tuple[str, str, int] | None:
         joined = f"{joined} {lines[j]}".strip()
         if ":" in lines[j]:
             who, rest = joined.split(":", 1)
-            outside = re.sub(r"\([^)]*\)", " ", who).split()
-            ok = (len(who) <= 150 and not re.search(r"[,.;?!\"“”]", who) and len(who.split()) <= 16
-                  and all(w[0].isupper() or w in SMALL for w in outside))
-            return (" ".join(who.split()), rest.strip(), j) if ok else None
+            outside = re.sub(r"\([^)]*\)", " ", who).split()  # the words outside brackets
+            if len(who) > 150 or len(who.split()) > 16:  # too long for a name
+                return None
+            if re.search(r"[,.;?!\"“”]", who):  # a sentence, not a name
+                return None
+            for w in outside:
+                if not (w[0].isupper() or w in SMALL):  # "Minister for Roads", but not "he said"
+                    return None
+            return (" ".join(who.split()), rest.strip(), j)
     return None
 
 
 def speeches(text: str) -> list[tuple[str, str]]:
     """(speaker heading, speech) in order. Text before the first heading (contents, front matter) is dropped."""
     lines = [ln.strip() for ln in text.splitlines()]
-    out, i, skip_title = [], 0, False
+    out = []  # [speaker heading, [lines of the speech]]
+    i = 0
+    skip_title = False
     while i < len(lines):
         ln = lines[i]
         h = _heading(lines, i)
         if h:
-            out.append([h[0], [h[1]] if h[1] else []])
+            first = [h[1]] if h[1] else []  # the speech may start on the heading's own line
+            out.append([h[0], first])
             i = h[2] + 1
             continue
         i += 1
@@ -83,13 +91,16 @@ def who(heading: str) -> str:
     role = heading.split("(")[0]
     if role.split() and role.split()[0] in PERSONAL or re.search(r"speaker|chair", role, re.I):
         return heading  # a named member ("Dr X (NPP — Walewale)"): the linker drops the brackets itself
-    names = [g.strip() for g in re.findall(r"\(([^)]*)\)", heading) if "—" not in g and g.strip() != "MP"]
-    return names[0] if names else heading
+    for g in re.findall(r"\(([^)]*)\)", heading):  # the first bracket that is a name, not "(NPP — Walewale)" or "(MP)"
+        if "—" not in g and g.strip() != "MP":
+            return g.strip()
+    return heading
 
 
 def build(sittings: dict[str, str], out: Path, mps: list[MP]) -> int:
     """sittings: ISO date -> the sitting's text."""
-    linker, n = Linker(mps), 0
+    linker = Linker(mps)
+    n = 0
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
@@ -105,8 +116,9 @@ def build(sittings: dict[str, str], out: Path, mps: list[MP]) -> int:
 
 
 def main() -> None:
-    sittings = {p.stem: subprocess.run(["pdftotext", str(p), "-"], capture_output=True, text=True, check=True).stdout
-                for p in sorted(PDFS.glob("*.pdf"))}
+    sittings = {}  # date -> the sitting's text
+    for p in sorted(PDFS.glob("*.pdf")):
+        sittings[p.stem] = subprocess.run(["pdftotext", str(p), "-"], capture_output=True, text=True, check=True).stdout
     n = build(sittings, OUT, read_mps(ROOT / "common" / "mps.csv"))
     print(f"wrote {n} utterances from {len(sittings)} sittings to {OUT.relative_to(ROOT)}")
 

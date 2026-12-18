@@ -25,11 +25,18 @@ def key(word: str) -> str:
 def speaker_tokens(raw: str) -> list[str]:
     """Name words without titles or bracketed honorifics; [] if the speaker is not a single named member."""
     s = re.sub(r"\([^)]*\)?", " ", raw).replace(")", " ").replace(".", ". ")  # "(retd" is often left unclosed
-    words = [w.strip(".,;:") for w in s.split()]
-    words = [w for w in words if w]
+    words = []
+    for w in s.split():
+        w = w.strip(".,;:")
+        if w:  # a lone "." or "," leaves nothing
+            words.append(w)
     if any(w.lower() in NOT_A_MEMBER for w in words):
         return []
-    return [w for w in words if w.lower() not in TITLES]
+    tokens = []
+    for w in words:
+        if w.lower() not in TITLES:
+            tokens.append(w)
+    return tokens
 
 
 def _words(mp_name: str) -> list[str]:
@@ -41,7 +48,10 @@ def _given_fit(words: list[str], given: list[str]) -> bool:
     i = 0
     for t in words:
         k = key(t)
-        while i < len(given) and not (key(given[i]) == k or (len(k) == 1 and key(given[i]).startswith(k))):
+        while i < len(given):  # skip given names until one fits this word
+            g = key(given[i])
+            if g == k or (len(k) == 1 and g.startswith(k)):  # the same name, or its initial
+                break
             i += 1
         if i == len(given):
             return False
@@ -52,11 +62,21 @@ def _given_fit(words: list[str], given: list[str]) -> bool:
 def _surname_splits(mp_name: str) -> list[tuple[list[str], str]]:
     """(given names, surname key) for each way to read the name; 'Osei Kyei Mensah Bonsu' can end in 'Kyei-Mensah-Bonsu'."""
     w = _words(mp_name)
-    return [(w[:-k], key("".join(w[-k:]))) for k in range(1, len(w))] or [([], key(w[0]))]
+    splits = []
+    for k in range(1, len(w)):  # the last k words are the surname
+        splits.append((w[:-k], key("".join(w[-k:]))))
+    if not splits:  # a one-word name is all surname
+        splits.append(([], key(w[0])))
+    return splits
 
 
 def name_matches(tokens: list[str], mp_name: str) -> bool:
-    return bool(tokens) and any(key(tokens[-1]) == sk and _given_fit(tokens[:-1], g) for g, sk in _surname_splits(mp_name))
+    if not tokens:
+        return False
+    for given, sk in _surname_splits(mp_name):
+        if key(tokens[-1]) == sk and _given_fit(tokens[:-1], given):
+            return True
+    return False
 
 
 def surname_first_matches(tokens: list[str], mp_name: str) -> bool:
@@ -78,19 +98,30 @@ class Linker:
         for m in mps:
             for w in _words(m.name)[1:-1]:
                 self.by_middle.setdefault(key(w), []).append(m)
-            for sk in {sk for _, sk in _surname_splits(m.name)}:
+            surnames = set()  # one entry per surname, even if two splits give the same one
+            for _, sk in _surname_splits(m.name):
+                surnames.add(sk)
+            for sk in surnames:
                 self.by_surname.setdefault(sk, []).append(m)
             self.by_first.setdefault(key(_words(m.name)[0]), []).append(m)
 
     def candidates(self, tokens: list[str], day: str) -> dict[str, MP]:
         if not tokens:
             return {}
-        sitting = lambda m: m.start_date <= day <= (m.end_date or "9999")
+
+        def sitting(m):
+            return m.start_date <= day <= (m.end_date or "9999")  # no end date: still sitting
+
         k = key(tokens[-1])
-        found = {m.mp_id: m for m in self.by_surname.get(k, []) if sitting(m) and name_matches(tokens, m.name)}
+        found = {}
+        for m in self.by_surname.get(k, []):
+            if sitting(m) and name_matches(tokens, m.name):
+                found[m.mp_id] = m
         if not found and not any(sitting(m) for m in self.by_middle.get(k, [])):
             # the fallback is only safe when no sitting MP has this word mid-name ("Samuel George Nartey")
-            found = {m.mp_id: m for m in self.by_first.get(k, []) if sitting(m) and surname_first_matches(tokens, m.name)}
+            for m in self.by_first.get(k, []):
+                if sitting(m) and surname_first_matches(tokens, m.name):
+                    found[m.mp_id] = m
         return found
 
     def link_sitting(self, day: str, speakers: list[str]) -> list[tuple[str | None, str]]:
@@ -100,14 +131,23 @@ class Linker:
             if s not in cache:
                 tokens = speaker_tokens(s)
                 cache[s] = (tokens, self.candidates(tokens, day))
-        named = {next(iter(c)) for _, c in cache.values() if len(c) == 1}  # MPs this sitting names unambiguously
+        named = set()  # MPs this sitting names unambiguously
+        for _, c in cache.values():
+            if len(c) == 1:
+                named.update(c)  # the one mp_id
         out = []
         for s in speakers:
             tokens, cands = cache[s]
             if len(cands) == 1:
-                mp = next(iter(cands.values()))
+                mp = list(cands.values())[0]
                 out.append((mp.mp_id, "exact" if _is_exact(tokens, mp.name) else "parliament_list"))
                 continue
-            seen = [i for i in cands if i in named]
-            out.append((seen[0], "same_day") if len(seen) == 1 else (None, "unknown"))
+            seen = []  # the candidates named in full elsewhere in this sitting
+            for i in cands:
+                if i in named:
+                    seen.append(i)
+            if len(seen) == 1:
+                out.append((seen[0], "same_day"))
+            else:
+                out.append((None, "unknown"))
         return out

@@ -46,7 +46,10 @@ def download(out: Path = OUT, chunk: int = CHUNK) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     part = out.with_suffix(".part")
     with open(part, "wb") as f:
-        while data := _piece(f.tell(), chunk):  # ends at the "past the end" answer, since a short reply may just be cut
+        while True:
+            data = _piece(f.tell(), chunk)
+            if not data:  # stop only at the "past the end" answer, since a short reply may just be cut
+                break
             f.write(data)
     part.rename(out)  # only a complete download gets the real name
 
