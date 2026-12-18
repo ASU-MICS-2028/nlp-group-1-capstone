@@ -80,42 +80,50 @@ Every number in this README and in the report comes from a saved run in [`eval/r
 ## How the team split the work
 
 ```mermaid
-flowchart TB
-    subgraph J["Joseph Delali Kodzo Etse: lead, A, R, M, D"]
-        j1["#3 day-1 contract<br/>#6 corpus linker · #32 Daily Reports"]
-        j2["#8 search · #9 question set<br/>#11 RAG vs MeMo"]
-        j3["#12 cited answers · #91 Jev check<br/>#72 stance · #25 promises"]
-        j4["#18 place → MP · #37 the app<br/>#7 #13 #62 person checks"]
-        j5["#80 voice test and int8<br/>#119 page in Twi · #23 report"]
+flowchart LR
+    subgraph J1["Joseph Delali Kodzo Etse: lead, slots A, R, M and D"]
+        j1["#3 day-1 contract · #6 corpus linker<br/>#32 Daily Reports · #8 search · #9 question set<br/>#11 RAG vs MeMo · #12 cited answers · #91 Jev<br/>#72 stance · #25 promises · #18 place → MP<br/>#37 the app · #7 #13 #62 person checks"]
     end
     subgraph M["Michael Boadi: V, voice"]
         m1["#111 voice input in the app"]
     end
     subgraph A["Alice Kara-Acquah: T, Twi"]
-        a1["#81 30 Twi questions<br/>translator comparison · ratings"]
+        a1["#81 30 Twi questions,<br/>translator comparison, ratings"]
     end
-    subgraph E["Eric Elikplim Sunu: C, small stance model"]
-        e1["#83 DeBERTa-v3-base<br/>on 1,980 Haiku labels"]
+    subgraph E["Eric Elikplim Sunu: C, stance"]
+        e1["#83 small stance model,<br/>DeBERTa-v3-base on 1,980 Haiku labels"]
     end
     subgraph B["Bernard Adjei Marfo: F, fairness"]
         b1["#82 fairness audit<br/>#107 chart card problem"]
     end
-    j4 -->|"the app page"| m1
-    m1 -->|"voice box → 30-clip test, int8"| j5
-    a1 -->|"scores → Opus in the app, decision 0018"| j5
-    j3 -->|"120-speech stance test set"| e1
-    b1 -->|"audit completed by the team, 17 Dec"| j5
+    subgraph J2["Joseph Delali Kodzo Etse: finishing, from 17 Dec"]
+        j2["#80 voice test and int8<br/>#119 page in Twi<br/>#23 report"]
+    end
+    j1 -->|"the app page"| m1
+    j1 -->|"the app's answers"| a1
+    j1 -->|"120-speech stance test set"| e1
+    j1 -->|"linked speeches"| b1
+    m1 -->|"voice box → 30-clip test"| j2
+    a1 -->|"scores → Opus in the app"| j2
+    e1 -->|"0.697 → report"| j2
+    b1 -->|"audit completed by the team, 17 Dec"| j2
 
     classDef jo fill:#F4EEDF,stroke:#1C2541,stroke-width:2px,color:#1C2541
     classDef mi fill:#F4EEDF,stroke:#B23A2E,stroke-width:2px,color:#1C2541
     classDef al fill:#F4EEDF,stroke:#8A6D3B,stroke-width:2px,color:#1C2541
     classDef er fill:#F4EEDF,stroke:#3F6E5A,stroke-width:2px,color:#1C2541
     classDef be fill:#F4EEDF,stroke:#6B4C7A,stroke-width:2px,color:#1C2541
-    class j1,j2,j3,j4,j5 jo
+    class j1,j2 jo
     class m1 mi
     class a1 al
     class e1 er
     class b1 be
+    style J1 fill:#EADFC8,stroke:#C9BFA8,color:#1C2541
+    style J2 fill:#EADFC8,stroke:#C9BFA8,color:#1C2541
+    style M fill:#EADFC8,stroke:#B23A2E,color:#1C2541
+    style A fill:#EADFC8,stroke:#8A6D3B,color:#1C2541
+    style E fill:#EADFC8,stroke:#3F6E5A,color:#1C2541
+    style B fill:#EADFC8,stroke:#6B4C7A,color:#1C2541
 ```
 
 Bernard took data, as he proposed; the other slots were drawn at random ([decision 0002](docs/decisions/0002-owners.md)). From 6 December Joseph held search and MeMo so nobody waited on anybody ([0009](docs/decisions/0009-work-split-after-prosit-3.md)). On 10 December the deadline moved to 18 December and each other member took one extension: voice, Twi, the small stance model and the fairness audit, with all four sharing the user study ([0016](docs/decisions/0016-extensions-for-each-member.md)). Every merged pull request has a change record in [`docs/changes/`](docs/changes/README.md) saying who did the work and how AI was used; handovers are written there and in the decisions.
