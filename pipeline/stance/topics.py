@@ -103,8 +103,11 @@ def _write_counts(folder: Path, model: str, margin: float, table: Path, out: Pat
     ids = [r["utt_id"] for r in csv.DictReader(open(folder / f"assign_{model}.csv"))]
     got = pick(np.load(folder / f"sims_{model}.npy").astype(np.float32), topic_texts()[0], margin)
     topic = {u: t for u, (t, _) in zip(ids, got)}
-    counts = count_by_year((u.utt_id, u.mp_id, u.sitting_date, topic[u.utt_id])
-                           for u in read_utterances(table) if u.utt_id in topic)
+    rows = []  # (utt_id, mp_id, sitting_date, topic) for every speech that was given a topic
+    for u in read_utterances(table):
+        if u.utt_id in topic:
+            rows.append((u.utt_id, u.mp_id, u.sitting_date, topic[u.utt_id]))
+    counts = count_by_year(rows)
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["mp_id", "topic", "year", "count"])
@@ -122,4 +125,7 @@ if __name__ == "__main__":
     a.add_argument("--model", default="bge-base")
     a.add_argument("--margin", type=float, default=0.0, help="chosen in eval/results/c-topics/margin.json")
     args = a.parse_args()
-    _write_counts(args.counts, args.model, args.margin, args.table) if args.counts else _gpu(args.table, args.out)
+    if args.counts:  # locally, from the GPU output
+        _write_counts(args.counts, args.model, args.margin, args.table)
+    else:  # on Modal
+        _gpu(args.table, args.out)
