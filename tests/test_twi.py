@@ -78,14 +78,15 @@ def test_twi_question_and_answer_through_the_service():
     assert out.summary.startswith("<en>tw:") and note == ""
 
 
-def test_failed_translation_keeps_the_english_answer_with_a_note():
+def test_failed_translation_keeps_the_english_answer_with_a_note(caplog):
     def broke(text, src, dst):
         raise TimeoutError
 
     s = service(broke)
     assert s.from_twi("kwan")[0] is None
     out, note = s.to_twi(ANSWER)
-    assert out == ANSWER and "TimeoutError" in note
+    assert out == ANSWER and "in English" in note and "TimeoutError" not in note
+    assert "TimeoutError" in caplog.text  # the reason goes to the server log (journalctl), not to the voter
 
 
 def test_spend_cap_says_so():

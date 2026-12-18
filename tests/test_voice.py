@@ -7,7 +7,16 @@ from streamlit.testing.v1 import AppTest
 from app import voice
 
 
-def test_voice_waits_for_search_and_uses_the_edited_question(monkeypatch):
+APP = (
+    'import streamlit as st\n'
+    'from app.voice import question_input\n'
+    'query = question_input("Question", ["roads"], "mp", "{model}")\n'
+    'if query:\n'
+    '    st.write(query, st.session_state["source-mp"])\n'
+)
+
+
+def test_voice_fills_the_bar_and_waits_for_search(monkeypatch):
     calls = []
 
     def transcribe(model_dir, recording):
@@ -15,59 +24,59 @@ def test_voice_waits_for_search_and_uses_the_edited_question(monkeypatch):
         return "Roads in Tamil"
 
     monkeypatch.setattr(voice, "transcribe", transcribe)
-    at = AppTest.from_string(
-        'import streamlit as st\n'
-        'from app.voice import question_input\n'
-        'query = question_input("Question", ["roads"], "mp", "/model")\n'
-        'if query:\n'
-        '    st.write(query)\n'
-    ).run()
+    at = AppTest.from_string(APP.format(model="/model")).run()
     at.audio_input[0].upload("clip.wav", b"recording").run()
-    assert not at.markdown
-    assert calls == []
+    assert not at.markdown and calls == []
 
     at.button(key="transcribe-mp").click().run()
     assert at.text_input[0].value == "Roads in Tamil"
     assert not at.markdown
 
-    at.text_input[0].set_value("Roads in Tamale").run()
-    assert not at.markdown
+    at.text_input[0].set_value("Roads in Tamale")
     at.button(key="search-mp").click().run()
-    assert at.markdown[0].value == "Roads in Tamale"
+    assert at.markdown[0].value == "Roads in Tamale voice"
     assert calls == [("/model", b"recording")]
     assert not at.exception
 
 
-def test_typing_works_without_a_checkpoint():
-    at = AppTest.from_string(
-        'import streamlit as st\n'
-        'from app.voice import question_input\n'
-        'st.write(question_input("Question", ["roads"], "mp", ""))\n'
-    ).run()
+def test_typing_waits_for_search_without_a_checkpoint():
+    at = AppTest.from_string(APP.format(model="")).run()
     assert not at.audio_input
     at.text_input[0].set_value("Roads in Tamale").run()
-    assert at.markdown[0].value == "Roads in Tamale"
+    assert not at.markdown  # typing alone does not search
+    at.text_input[0].set_value("Roads in Tamale")
+    at.button(key="search-mp").click().run()
+    assert at.markdown[0].value == "Roads in Tamale typed"
 
 
-def test_failed_transcription_keeps_typed_question(monkeypatch):
+def test_a_topic_searches_at_once():
+    at = AppTest.from_string(APP.format(model="")).run()
+    at.button_group[0].set_value("roads").run()
+    assert at.markdown[0].value == "roads topic"
+    assert at.text_input[0].value == "roads"
+
+
+
+def test_a_topic_in_twi_shows_twi_but_searches_in_english():
+    app = APP.format(model="").replace('"mp", "")', '"mp", "", t=lambda s: {"roads": "akwan"}.get(s, s))')
+    at = AppTest.from_string(app).run()
+    at.button_group[0].set_value("roads").run()
+    assert at.markdown[0].value == "roads topic"
+    assert at.text_input[0].value == "akwan"
+
+def test_failed_transcription_keeps_the_typed_question(monkeypatch):
     def unavailable(model_dir, recording):
         raise FileNotFoundError(model_dir)
 
     monkeypatch.setattr(voice, "transcribe", unavailable)
-    at = AppTest.from_string(
-        'import streamlit as st\n'
-        'from app.voice import question_input\n'
-        'query = question_input("Question", ["roads"], "mp", "/missing-model")\n'
-        'if query:\n'
-        '    st.write(query)\n'
-    ).run()
-    at.text_input[0].set_value("Roads in Tamale").run()
+    at = AppTest.from_string(APP.format(model="/missing-model")).run()
+    at.text_input[0].set_value("Roads in Tamale")
+    at.button(key="search-mp").click().run()
     at.audio_input[0].upload("clip.wav", b"recording").run()
     at.button(key="transcribe-mp").click().run()
-    assert at.warning
-    assert not at.exception
+    assert at.warning and not at.exception
     assert at.text_input[0].value == "Roads in Tamale"
-    assert at.markdown[0].value == "Roads in Tamale"
+    assert at.markdown[0].value == "Roads in Tamale typed"
 
 
 def test_decoding_uses_prosit_settings_and_normalised_pcm(monkeypatch):
