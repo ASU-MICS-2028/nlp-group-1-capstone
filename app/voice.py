@@ -111,7 +111,7 @@ def question_input(label: str, topics: list[str], speaker_id: str, model_dir: st
     st.pills(t("Or tap a topic"), topics, selection_mode="single", key=topic_key, on_change=pick, format_func=t)
 
     if model_dir:
-        recording = st.audio_input(t("Or ask by voice"), sample_rate=SAMPLE_RATE, key=f"audio-{speaker_id}")
+        recording = st.audio_input(t("Or ask by voice, in English"), sample_rate=SAMPLE_RATE, key=f"audio-{speaker_id}")
         if recording is not None and st.button(t("Write down what I said"), key=f"transcribe-{speaker_id}"):
             try:
                 with st.spinner(t("Writing down your question (about 7 seconds)...")):
