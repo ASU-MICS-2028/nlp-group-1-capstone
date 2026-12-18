@@ -366,22 +366,13 @@
      "linked_share": 0.858
     },
     "male": {
-     "mps": 230,
-     "median_speeches": 22.0,
-     "mean_speeches": 77.8,
+     "mps": 235,
+     "median_speeches": 22,
+     "mean_speeches": 76.9,
      "zero_speech_mps": 13,
-     "speeches": 17891,
-     "maybe_missed": 1288,
+     "speeches": 18075,
+     "maybe_missed": 1292,
      "linked_share": 0.933
-    },
-    "unknown": {
-     "mps": 5,
-     "median_speeches": 13,
-     "mean_speeches": 36.8,
-     "zero_speech_mps": 0,
-     "speeches": 184,
-     "maybe_missed": 4,
-     "linked_share": 0.979
     }
    },
    "9": {
@@ -395,22 +386,22 @@
      "linked_share": 0.971
     },
     "male": {
-     "mps": 214,
-     "median_speeches": 20.0,
-     "mean_speeches": 98.8,
-     "zero_speech_mps": 21,
-     "speeches": 21152,
-     "maybe_missed": 1088,
-     "linked_share": 0.951
+     "mps": 229,
+     "median_speeches": 20,
+     "mean_speeches": 93.9,
+     "zero_speech_mps": 23,
+     "speeches": 21511,
+     "maybe_missed": 1095,
+     "linked_share": 0.952
     },
     "unknown": {
-     "mps": 23,
-     "median_speeches": 13,
-     "mean_speeches": 20.2,
-     "zero_speech_mps": 5,
-     "speeches": 464,
-     "maybe_missed": 30,
-     "linked_share": 0.939
+     "mps": 8,
+     "median_speeches": 10.0,
+     "mean_speeches": 13.1,
+     "zero_speech_mps": 3,
+     "speeches": 105,
+     "maybe_missed": 23,
+     "linked_share": 0.82
     }
    }
   },

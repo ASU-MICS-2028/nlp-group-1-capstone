@@ -1,0 +1,1084 @@
+{
+ "unlinked_role_breakdown": {
+  "8": {
+   "total_utterances": 40889,
+   "linked_utterances": 19340,
+   "unlinked_utterances": 21549,
+   "minister_or_ag_total": 54,
+   "minister_with_bracketed_name": 3,
+   "minister_office_only": 51,
+   "chair_or_group": 16836,
+   "other_named_unlinked": 4659
+  },
+  "9": {
+   "total_utterances": 54759,
+   "linked_utterances": 22925,
+   "unlinked_utterances": 31834,
+   "minister_or_ag_total": 153,
+   "minister_with_bracketed_name": 119,
+   "minister_office_only": 34,
+   "chair_or_group": 29231,
+   "other_named_unlinked": 2450
+  }
+ },
+ "zero_speech_total": 50,
+ "zero_speech_with_unlinked_match": 34,
+ "zero_speech_total_recovered_speeches": 759,
+ "by_reason": {
+  "heading_parse_noise": 2,
+  "married_or_hyphen_surname": 5,
+  "no_unlinked_match_found": 16,
+  "spelling_difference": 8,
+  "word_order_or_extra_name": 19
+ },
+ "by_gender_and_reason": {
+  "female": {
+   "heading_parse_noise": 1,
+   "married_or_hyphen_surname": 5,
+   "no_unlinked_match_found": 1,
+   "spelling_difference": 2,
+   "word_order_or_extra_name": 2
+  },
+  "male": {
+   "heading_parse_noise": 1,
+   "no_unlinked_match_found": 13,
+   "spelling_difference": 5,
+   "word_order_or_extra_name": 17
+  },
+  "unknown": {
+   "no_unlinked_match_found": 2,
+   "spelling_difference": 1
+  }
+ },
+ "recovered_speeches_by_gender": {
+  "female": 268,
+  "male": 485,
+  "unknown": 6
+ },
+ "per_zero_speech_mp": [
+  {
+   "mp_id": "akanvariva-lydia-lamisi",
+   "name": "Akanvariva Lydia Lamisi",
+   "parliament": "8",
+   "party": "NDC",
+   "constituency": "Tempane",
+   "gender": "female",
+   "primary_reason": "spelling_difference",
+   "unlinked_speeches_found": 40,
+   "top_speaker_strings": [
+    [
+     "Ms Lydia Lamisi Akanvariba",
+     21
+    ],
+    [
+     "Ms Akanvariba",
+     11
+    ],
+    [
+     "Ms Lydia L. Akanvariba",
+     2
+    ],
+    [
+     "Q. 261. Ms Lydia Lamisi Akanvariba",
+     2
+    ],
+    [
+     "Mrs Akanvariba",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "alexander-agyare",
+   "name": "Alexander Agyare",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Kade",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "alhassan-abdallah-ididi",
+   "name": "Alhassan Abdallah Ididi",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Salaga North",
+   "gender": "male",
+   "primary_reason": "spelling_difference",
+   "unlinked_speeches_found": 6,
+   "top_speaker_strings": [
+    [
+     "Mr Alhassan Abdallah Iddi",
+     3
+    ],
+    [
+     "Abdallah A. Iddi",
+     1
+    ],
+    [
+     "Mr Abdallah Iddi Alhassan",
+     1
+    ],
+    [
+     "Mr Alhassan A. Iddi",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "andrew-dari-chiwetey",
+   "name": "Andrew Dari Chiwetey",
+   "parliament": "8",
+   "party": "NDC",
+   "constituency": "Sawla-Tuna-Kalba",
+   "gender": "male",
+   "primary_reason": "spelling_difference",
+   "unlinked_speeches_found": 135,
+   "top_speaker_strings": [
+    [
+     "Mr Chiwitey",
+     67
+    ],
+    [
+     "Mr Andrew Dari Chiwitey",
+     53
+    ],
+    [
+     "Mr Andrew D. Chiwitey",
+     8
+    ],
+    [
+     "Mr Andrew Chari Chiwitey",
+     1
+    ],
+    [
+     "Mr Andrew Chiwitey Dari",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "bede-a-zeideng",
+   "name": "Bede A. Zeideng",
+   "parliament": "8",
+   "party": "NDC",
+   "constituency": "Lawra",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "bright-wireko-brobbey",
+   "name": "Bright Wireko Brobbey",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Hemang Lower Denkyira",
+   "gender": "male",
+   "primary_reason": "spelling_difference",
+   "unlinked_speeches_found": 9,
+   "top_speaker_strings": [
+    [
+     "Mr Wireko-Brobby",
+     5
+    ],
+    [
+     "Mr Bright Wireko-Brobby",
+     4
+    ]
+   ]
+  },
+  {
+   "mp_id": "cletus-seidu-dapilaah",
+   "name": "Cletus Seidu Dapilaah",
+   "parliament": "8",
+   "party": "NDC",
+   "constituency": "Jirapa",
+   "gender": "male",
+   "primary_reason": "spelling_difference",
+   "unlinked_speeches_found": 30,
+   "top_speaker_strings": [
+    [
+     "Mr Dapilah",
+     17
+    ],
+    [
+     "Mr Cletus Seidu Dapilah",
+     10
+    ],
+    [
+     "Mr Cletus S. Dapilah",
+     1
+    ],
+    [
+     "Mr Cletus Seidu Dapilah (Mr Adams Mohammed Sukparu)",
+     1
+    ],
+    [
+     "Mr Cletus Seidu Dapilah NDC \u2014 Sissala West",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "dan-abdul-latif",
+   "name": "Dan Abdul-latif",
+   "parliament": "8",
+   "party": "NDC",
+   "constituency": "Ablekuma Central",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "dorcas-affo-toffey",
+   "name": "Dorcas Affo-Toffey",
+   "parliament": "8",
+   "party": "NDC",
+   "constituency": "Jomoro",
+   "gender": "female",
+   "primary_reason": "married_or_hyphen_surname",
+   "unlinked_speeches_found": 17,
+   "top_speaker_strings": [
+    [
+     "Ms Dorcas Toffey",
+     9
+    ],
+    [
+     "Ms Toffey",
+     7
+    ],
+    [
+     "Mrs Dorcas Toffey",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "issahaku-amidu-chinnia",
+   "name": "Issahaku Amidu Chinnia",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Sissala East",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 10,
+   "top_speaker_strings": [
+    [
+     "Mr Amidu Issahaku Chinnia",
+     7
+    ],
+    [
+     "Mr Amidu I. Chinnia",
+     1
+    ],
+    [
+     "Mr Amidu Issahaku Chinnia) (MP",
+     1
+    ],
+    [
+     "Q. 1584. Mr Amidu Issahaku Chinnia",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "john-bennam-jabaah",
+   "name": "John Bennam Jabaah",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Zabzugu",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 5,
+   "top_speaker_strings": [
+    [
+     "Mr Jabaah John Bennam",
+     2
+    ],
+    [
+     "Mr JaBaah John Bennam",
+     1
+    ],
+    [
+     "Mr John Jabaah Bennam",
+     1
+    ],
+    [
+     "Q. 1043. Mr John Jabaah Bennam",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "mahama-asei-seini",
+   "name": "Mahama Asei Seini",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Daboya-Mankarigu",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 1,
+   "top_speaker_strings": [
+    [
+     "Mr Asei Mahama Seini",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "naana-eyiah-quansah",
+   "name": "Naana Eyiah Quansah",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Gomoa Central",
+   "gender": "female",
+   "primary_reason": "heading_parse_noise",
+   "unlinked_speeches_found": 1,
+   "top_speaker_strings": [
+    [
+     "Q. 803. Ms Naana Eyiah",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "naser-toure-mahama",
+   "name": "Naser Toure Mahama",
+   "parliament": "8",
+   "party": "NDC",
+   "constituency": "Ayawaso East",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "ophelia-hayford",
+   "name": "Ophelia Hayford",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Mfantseman",
+   "gender": "female",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 11,
+   "top_speaker_strings": [
+    [
+     "Mrs Ophelia Mensah Hayford",
+     5
+    ],
+    [
+     "Mrs Ophelia M. Hayford",
+     3
+    ],
+    [
+     "Mrs Ophelia Mensah Hayford)",
+     1
+    ],
+    [
+     "Mrs Ophelia Mensah Hayford) (MP",
+     1
+    ],
+    [
+     "Ms Ophelia Mensah-Hayford) (MP",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "patrick-boakye-yiadom",
+   "name": "Patrick Boakye-Yiadom",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Obuasi East",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "thomas-mbomba",
+   "name": "Thomas Mbomba",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Tatale-Sanguli",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "ursula-g-owusu",
+   "name": "Ursula G Owusu",
+   "parliament": "8",
+   "party": "NPP",
+   "constituency": "Ablekuma West",
+   "gender": "female",
+   "primary_reason": "married_or_hyphen_surname",
+   "unlinked_speeches_found": 91,
+   "top_speaker_strings": [
+    [
+     "Mrs Owusu-Ekuful",
+     62
+    ],
+    [
+     "Mrs Ursula Owusu-Ekuful",
+     11
+    ],
+    [
+     "Mrs Ursula Gifty Owusu-Ekuful",
+     5
+    ],
+    [
+     "Mrs Ursula G. Owusu-Ekuful",
+     3
+    ],
+    [
+     "Mrs Ursula Owusu-Ekuful) (MP",
+     3
+    ]
+   ]
+  },
+  {
+   "mp_id": "abdul-rauf-tongym-tubazu",
+   "name": "Abdul Rauf Tongym Tubazu",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Ayawaso Central",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "adams-abdul-salam",
+   "name": "Adams Abdul Salam",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "New Edubease",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 4,
+   "top_speaker_strings": [
+    [
+     "Mr Abdul-Salam Adams (NDC \u2014 New Edubiase)",
+     3
+    ],
+    [
+     "Mr Abdul-Salam Adams",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "akanvariva-lydia-lamisi",
+   "name": "Akanvariva Lydia Lamisi",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Tempane",
+   "gender": "female",
+   "primary_reason": "spelling_difference",
+   "unlinked_speeches_found": 14,
+   "top_speaker_strings": [
+    [
+     "Ms Akanvariba",
+     8
+    ],
+    [
+     "Ms Lydia Lamisi Akanvariba (NDC \u2014 Tempane)",
+     3
+    ],
+    [
+     "Minister Ms Akanvariba",
+     1
+    ],
+    [
+     "Minister of State in Charge of Public Sector Reforms (Ms Lydia Lamisi Akanvariba) (MP)",
+     1
+    ],
+    [
+     "Ms Lydia Lamisi Akanvariba (NDC\u2014 Tempane)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "baba-jamal",
+   "name": "Baba Jamal",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Ayawaso East",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 18,
+   "top_speaker_strings": [
+    [
+     "Mr Baba Jamal Mohammed Ahmed",
+     8
+    ],
+    [
+     "Mr Baba Jamal Mohammed Ahmed (NDC \u2014 Ayawaso East)",
+     8
+    ],
+    [
+     "Alhaji Baja Jamal Mohammed Ahmed (NDC \u2014 Ayawaso East)",
+     1
+    ],
+    [
+     "Mr Baba Jamal Mohammed Ahmed (NDC\u2014 Ayawaso East)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "bede-a-zeideng",
+   "name": "Bede A. Zeideng",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Lawra",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 9,
+   "top_speaker_strings": [
+    [
+     "Mr Bede Anwataazumo Ziedeng (NDC \u2014 Lawra)",
+     5
+    ],
+    [
+     "Mr Bede Antwataazumo Ziedeng (NDC \u2014 Lawra)",
+     1
+    ],
+    [
+     "Mr Bede Anwaataazuma Ziedeng (NDC \u2014 Lawra)",
+     1
+    ],
+    [
+     "Mr Bede Anwataazumo Ziedeng (Lawra)",
+     1
+    ],
+    [
+     "Mr Bede Anwataazumo Ziedeng (NDC\u2014Lawra)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "bentil-godfred-henry",
+   "name": "Bentil Godfred Henry",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Mpohor",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 1,
+   "top_speaker_strings": [
+    [
+     "Mr Henry Godfred Bentil (NDC \u2014 Mpohor)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "cletus-seidu-dapilaah",
+   "name": "Cletus Seidu Dapilaah",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Jirapa",
+   "gender": "male",
+   "primary_reason": "spelling_difference",
+   "unlinked_speeches_found": 13,
+   "top_speaker_strings": [
+    [
+     "Mr Dapilah",
+     8
+    ],
+    [
+     "Mr Cletus Seidu Dapilah (NDC \u2014 Jirapa)",
+     5
+    ]
+   ]
+  },
+  {
+   "mp_id": "comfort-doyoe-cudjoe-ghansah",
+   "name": "Comfort Doyoe Cudjoe-Ghansah",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Ada",
+   "gender": "female",
+   "primary_reason": "married_or_hyphen_surname",
+   "unlinked_speeches_found": 84,
+   "top_speaker_strings": [
+    [
+     "Ms Comfort Doyoe Cudjoe",
+     41
+    ],
+    [
+     "First Deputy Majority Whip (Ms Comfort Doyoe Cudjoe)",
+     22
+    ],
+    [
+     "Ms Comfort Doyoe Cudjoe (NDC \u2014 Ada)",
+     13
+    ],
+    [
+     "Ms Comfort Doyoe Cudjoe (Ada)",
+     2
+    ],
+    [
+     "First Deputy Minority Whip (Ms Comfort Doyoe Cudjoe)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "dan-abdul-latif",
+   "name": "Dan Abdul-latif",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Ablekuma Central",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "daniel-keshi-bessey",
+   "name": "Daniel Keshi Bessey",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Sege",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 1,
+   "top_speaker_strings": [
+    [
+     "Mr Daniel Bessey Keshi",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "dorcas-affo-toffey",
+   "name": "Dorcas Affo-Toffey",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Jomoro",
+   "gender": "female",
+   "primary_reason": "married_or_hyphen_surname",
+   "unlinked_speeches_found": 8,
+   "top_speaker_strings": [
+    [
+     "Ms Dorcas Afo Toffey (Jomoro)",
+     2
+    ],
+    [
+     "Ms Toffey",
+     2
+    ],
+    [
+     "Hon Dorcas Toffey (Jomoro)",
+     1
+    ],
+    [
+     "Ms Dorcas Toffee (NDC\u2014Jomoro)",
+     1
+    ],
+    [
+     "Ms Dorcas Toffey (NDC \u2014 Jomoro)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "ekow-othniel-kwainoe",
+   "name": "Ekow Othniel Kwainoe",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Ekumfi",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 4,
+   "top_speaker_strings": [
+    [
+     "Dr Othniel Ekow Kwainoe (NDC \u2014 Ekumfi)",
+     3
+    ],
+    [
+     "Dr Othneil Ekow Kwainoe (NDC \u2014 Ekumfi)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "emmanuel-kwadwo-agyekum",
+   "name": "Emmanuel Kwadwo Agyekum",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Nkoranza South",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "emmanuel-tobin",
+   "name": "Emmanuel Tobin",
+   "parliament": "9",
+   "party": "NPP",
+   "constituency": "Anyaa-Sowutuom",
+   "gender": "unknown",
+   "primary_reason": "spelling_difference",
+   "unlinked_speeches_found": 6,
+   "top_speaker_strings": [
+    [
+     "Mr Emmanuel Tobbin (NPP \u2014 Anyaa-Sowutuom)",
+     3
+    ],
+    [
+     "Mr Emmanuel Tobbin",
+     2
+    ],
+    [
+     "Mr Emmanuel Tobbin (NPP \u2014 Anyaa Sowutuom)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "frimpong-yaw-addo",
+   "name": "Frimpong Yaw Addo",
+   "parliament": "9",
+   "party": "NPP",
+   "constituency": "Manso Edubia",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 6,
+   "top_speaker_strings": [
+    [
+     "Chairperson of the Committee (Mr Yaw Frimpong Addo)",
+     2
+    ],
+    [
+     "Mr Yaw Frimpong Addo",
+     2
+    ],
+    [
+     "Chairman of the Committee (Mr Yaw Frimpong Addo)",
+     1
+    ],
+    [
+     "Mr Yaw Frimpong Addo (NPP \u2014 Manso Adubia)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "geoffrey-kini",
+   "name": "Geoffrey Kini",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Nkwanta South",
+   "gender": "male",
+   "primary_reason": "heading_parse_noise",
+   "unlinked_speeches_found": 1,
+   "top_speaker_strings": [
+    [
+     "The Renewed Conflict in Nkwanta South Mr Geoffrey Kini (NDC \u2014 Nkwanta South)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "godwin-animli-dzogbazi-dorani",
+   "name": "Godwin Animli Dzogbazi-Dorani",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Adansi-Asokwa",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 1,
+   "top_speaker_strings": [
+    [
+     "Mr Godwin Animli DorgbadziDorani (NDC \u2014 Adansi Asokwa)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "john-oti-bless",
+   "name": "John Oti Bless",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Nkwanta North",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 7,
+   "top_speaker_strings": [
+    [
+     "Mr John Kwabena Bless Oti",
+     2
+    ],
+    [
+     "Chairman of the Committee (Mr John Kwabena Bless Oti)",
+     1
+    ],
+    [
+     "Chairman of the Committee on Sanitation and Water Resources (Mr John Kwabena Bless Oti) (MP)",
+     1
+    ],
+    [
+     "Chairperson of the Committee (Mr John Kwabena Oti Bless)",
+     1
+    ],
+    [
+     "Chairperson of the Committee on Sanitation and Water Resources (Mr John Kwabena Bless Oti)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "joseph-akuerteh-tettey",
+   "name": "Joseph Akuerteh Tettey",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Kpone-Katamanso",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "joseph-frempong",
+   "name": "Joseph Frempong",
+   "parliament": "9",
+   "party": "NPP",
+   "constituency": "Nkawkaw",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "joseph-kwasi-mensah",
+   "name": "Joseph Kwasi Mensah",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Nkoranza North",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "joycelyn-tetteh",
+   "name": "Joycelyn Tetteh",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "North Dayi",
+   "gender": "female",
+   "primary_reason": "married_or_hyphen_surname",
+   "unlinked_speeches_found": 1,
+   "top_speaker_strings": [
+    [
+     "Mrs Joycelyn Quashie (NDC \u2014 North Dayi)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "kweku-addo",
+   "name": "Kweku Addo",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Ablekuma West",
+   "gender": "unknown",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "linda-obenewaa-akweley-ocloo",
+   "name": "Linda Obenewaa Akweley Ocloo",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Shai-Osudoku",
+   "gender": "female",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "mahama-tiah-abdul-kabiru",
+   "name": "Mahama Tiah Abdul-Kabiru",
+   "parliament": "9",
+   "party": "NPP",
+   "constituency": "Walewale",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 159,
+   "top_speaker_strings": [
+    [
+     "Dr Abdul Kabiru Tiah Mahama",
+     62
+    ],
+    [
+     "Dr Abdul Kabiru Tiah Mahama (NPP \u2014 Walewale)",
+     61
+    ],
+    [
+     "Dr Tiah Abdul Kabiru Mahama",
+     7
+    ],
+    [
+     "Dr Tiah Abdul Kabiru Mahama (NPP \u2014 Walewale)",
+     5
+    ],
+    [
+     "Dr Abdul Kabiru Tia Mahama (Walewale)",
+     4
+    ]
+   ]
+  },
+  {
+   "mp_id": "mohammed-haruna",
+   "name": "Mohammed Haruna",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Asunafo North",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 3,
+   "top_speaker_strings": [
+    [
+     "Mr Haruna Mohammed (NDC \u2014 Asunafo North)",
+     3
+    ]
+   ]
+  },
+  {
+   "mp_id": "mustapha-amadu-tanko",
+   "name": "Mustapha Amadu Tanko",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Bia West",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 5,
+   "top_speaker_strings": [
+    [
+     "Mr Tanko Mustapha Amadu (Bia West)",
+     2
+    ],
+    [
+     "Mr Mustapha Tanko Amadu (NDC \u2014 Bia West)",
+     1
+    ],
+    [
+     "Mr Tanko Mustapha Amadu",
+     1
+    ],
+    [
+     "Mr Tanko Mustapha Amadu (NDC \u2014 Bia West)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "nicholas-amankwah",
+   "name": "Nicholas Amankwah",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Amenfi East",
+   "gender": "male",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "nurien-shaibu-migyimah",
+   "name": "Nurien Shaibu Migyimah",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Assin Central",
+   "gender": "unknown",
+   "primary_reason": "no_unlinked_match_found",
+   "unlinked_speeches_found": 0,
+   "top_speaker_strings": []
+  },
+  {
+   "mp_id": "queenstar-pokua-sawyerr",
+   "name": "Queenstar Pokua Sawyerr",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Agona East",
+   "gender": "female",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 1,
+   "top_speaker_strings": [
+    [
+     "Chairperson of the Committee (Mrs Queenstar Maame Pokuah Sawyerr)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "samuel-george-nartey",
+   "name": "Samuel George Nartey",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Ningo-Prampram",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 16,
+   "top_speaker_strings": [
+    [
+     "Mr Samuel Nartey George",
+     12
+    ],
+    [
+     "Mr Samuel Nartey George (NDC \u2014 Ningo-Prampram)",
+     3
+    ],
+    [
+     "Mr Samuel Nartey George (NDC \u2014 Ningo Prampram)",
+     1
+    ]
+   ]
+  },
+  {
+   "mp_id": "suhuyini-alhassan-sayibu",
+   "name": "Suhuyini Alhassan Sayibu",
+   "parliament": "9",
+   "party": "NDC",
+   "constituency": "Tamale North",
+   "gender": "male",
+   "primary_reason": "word_order_or_extra_name",
+   "unlinked_speeches_found": 41,
+   "top_speaker_strings": [
+    [
+     "Alhaji Suhuyini Sayibu Alhassan",
+     18
+    ],
+    [
+     "Alhaji Suhuyini Sayibu Alhassan (NDC \u2014 Tamale North)",
+     11
+    ],
+    [
+     "Deputy Minister for Roads and Highways (Alhaji Suhuyini Sayibu Alhassan)",
+     3
+    ],
+    [
+     "Deputy Minister for Roads and Highways (Alhaji Suhuyini Sayibu Alhassan) (MP)",
+     2
+    ],
+    [
+     "Alhaji Sayibu Suhuyini Alhassan",
+     1
+    ]
+   ]
+  }
+ ]
+}
