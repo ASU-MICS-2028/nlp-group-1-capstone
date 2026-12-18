@@ -1,9 +1,9 @@
 """Choose the "procedure" margin (#72) on odd-numbered questions, report it on even-numbered ones, so the reported
 accuracy is not tuned on its own test speeches. Reads sims_<model>.npy and assign_<model>.csv (same row order).
 
-    uv run python eval/results/c-topics/tune_margin.py data/topics bge-base > eval/results/c-topics/margin.json
+    uv run python eval/results/c-topics/tune_margin.py data/topics bge-base > eval/results/c-topics/margin_bge-base.json   # and bge-small
 
-The saved files are named per model, margin_bge-base.json and margin_bge-small.json (run.md step 3).
+One file per model: margin_bge-base.json and margin_bge-small.json (run.md step 3).
 The margin grid is 0 to 0.15 in steps of 0.01; ties go to the smaller margin. A speech goes to
 "procedure" only if procedure beats the best real topic by more than the margin (pipeline.stance.topics.pick).
 Writes: JSON to stdout: tune accuracy per margin, the chosen margin, test accuracy at 0 and at the chosen
