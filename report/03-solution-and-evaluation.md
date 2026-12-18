@@ -8,8 +8,8 @@ Every number comes from a saved, re-runnable run; its folder under `eval/results
 
 1. **Data.** The Ghanaian rows of the PoliticalDebatesCorpus (CC BY-NC-ND 4.0): 346,173 speeches from 1,583 sittings, 2005 to July 2024, whose PDF extraction lost all digits. For September 2024 to November 2026 we wrote our own parser for Parliament's 214 Daily Report PDFs, which keeps the numbers: 56,135 speeches (`d-hansard`).
 2. **Speaker → MP linking.** A printed name ("Mr Iddrisu") is matched to the MP lists of the 4th to 9th Parliaments, and linked only when exactly one MP fits.
-3. **Place → MP.** A town goes to its constituency through seat names, old seat names and a GeoNames town gazetteer.
-4. **Retrieval.** Stemmed BM25 over that MP's speeches (top 50), reranked by a MiniLM cross-encoder on the server's CPU.
+3. **Place → MP.** A town goes to its seat through seat names, old seat names and a GeoNames town gazetteer.
+4. **Retrieval.** Stemmed BM25 over that MP's speeches (top 50), reranked on CPU by a MiniLM cross-encoder.
 5. **Cited answers, checked.** Claude Opus 5.5 writes a short answer under a JSON schema; every claim must cite one of the retrieved speeches, or it is dropped. Then TypeSafe's Jev, from another company, checks each claim against its speech: unbacked claims are removed, and one that adds a detail is marked "partly" (decision 0017).
 6. **Stance and topics.** Haiku 5.5 labels each speech shown as backing, criticising or taking no side on the government's handling of the question, told the date, the party in power, the speaker and the speaker's party. A bge-base embedding sorts speeches into 15 topics for a per-MP chart.
 7. **Promise tracking.** Haiku picks concrete pledges from commitment-like sentences and Sonnet 5.5 re-checks them; BM25 finds later speeches about each pledge; Opus with web search checks the news on request. The page shows evidence only, never a verdict.
@@ -45,11 +45,13 @@ The reranker beats stemmed BM25 on 71 questions and loses on 16 (sign test, p = 
 
 **RAG vs MeMo** (`m-rag-vs-memo`, 22 questions about 5 MPs). MeMo answers from Qwen2.5-1.5B with a LoRA adapter trained on 12,114 question–answer pairs Haiku wrote from 1,269 speeches ("0xN"), or 24,537 with distractor speeches by other MPs ("1xN").
 
-| System | Correct or partly (of 22) | Claims a speech supports |
-|---|---|---|
-| MeMo 0xN / 1xN | 5 / 4 | 2% / 3% |
-| RAG 0xN / 1xN | 11 / 10 | 82% / 75% |
-| RAG 1xN, MP only (the app) | 16 | 79% |
+| System | Speeches | Correct or partly (of 22) | Claims a speech supports |
+|---|---|---|---|
+| MeMo | 0xN | 5 | 2% |
+| MeMo | 1xN | 4 | 3% |
+| RAG, all MPs | 0xN | 11 | 82% |
+| RAG, all MPs | 1xN | 10 | 75% |
+| RAG, MP's own (app) | 1xN | 16 | 79% |
 
 At this scale MeMo invents fluently and answered both questions that have no answer; ours is far smaller than the paper's, so this is not a refutation.
 
