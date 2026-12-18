@@ -67,7 +67,7 @@ At this scale MeMo invents fluently, with dates and quote-like detail, and it an
 | Claude Haiku 5.5 | 0.27 | 0.48 |
 | Claude Opus 5.5 (the app) | 0.60 | 0.78 |
 
-GhanaNLP's Khaya refused every call (HTTP 401), so it is not measured. A native speaker rated all 60 Haiku and Opus answers 5 of 5 for meaning and fluency, so the ratings do not separate them; the second set of ratings was not independent. Both translators drift towards Akuapem forms although asked for Asante.
+GhanaNLP's Khaya, run later through its web API, gets 0.30: its English reads well but often loses the topic word ("dumsor" became "the drummer", "tourism" became "the visit"), which is what the search needs. This tests one job, turning a short question into search words, on 30 questions; it does not rate Khaya's Twi in general. A native speaker rated all 60 Haiku and Opus answers 5 of 5 for meaning and fluency, so the ratings do not separate them; the second set of ratings was not independent. Both translators drift towards Akuapem forms although asked for Asante.
 
 **A small stance model (c-distil, the same 120 speeches).** Haiku costs money for every speech, so we trained DeBERTa-v3-base on 1,980 speeches labelled by Haiku (US$0.22 of labels, US$2.21 of GPU). It reaches macro-F1 0.697 (three seeds: 0.699, 0.699, 0.693), below Haiku's 0.818 but well above zero-shot NLI (0.523), with no API cost and 0.66 s a speech on a CPU. It mostly reads the speech: the speech alone gives 0.677, everything but the speech 0.543. The app keeps Haiku; the small model is the offline fallback.
 
