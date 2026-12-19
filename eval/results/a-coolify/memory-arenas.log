@@ -1,0 +1,10 @@
+load_default                   8.96 s  now  1122 MB  peak  1122 MB
+speeches 402308
+search: roads in my area       7.12 s  now  1595 MB  peak  1818 MB
+    corpus:2020-03-20:00135 corpus:2008-10-30:00098 corpus:2021-07-28:00061 corpus:2011-11-04:00090 corpus:2010-03-05:00097 corpus:2020-11-07:00184 corpus:2020-06-26:00009 corpus:2005-03-10:00173
+search: school feeding programme   6.00 s  now  1600 MB  peak  1840 MB
+    corpus:2007-03-23:00063 corpus:2012-03-01:00052 hansard_pdf:2026-06-24:00083 corpus:2021-07-06:00049 corpus:2021-07-06:00050 corpus:2013-03-19:00145 corpus:2015-12-07:00296 corpus:2021-07-06:00047
+search: galamsey and rivers    5.69 s  now  1599 MB  peak  1840 MB
+    hansard_pdf:2025-02-19:00229 hansard_pdf:2024-09-03:00034 hansard_pdf:2026-02-26:00076 hansard_pdf:2025-02-19:00257 hansard_pdf:2026-11-19:00161 hansard_pdf:2025-03-28:00334 corpus:2022-06-21:00097 hansard_pdf:2025-03-28:00320
+voice, 5 s clip, run 1         7.90 s  now  2518 MB  peak  2606 MB
+voice, 5 s clip, run 2         6.31 s  now  2650 MB  peak  2650 MB

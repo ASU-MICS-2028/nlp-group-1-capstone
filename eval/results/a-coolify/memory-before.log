@@ -1,0 +1,12 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'cross-encoder/ms-marco-MiniLM-L-6-v2'.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 10413.36it/s]
+load_default                   7.00 s  now  1122 MB  peak  1122 MB
+speeches 402308
+search: roads in my area       7.10 s  now  1580 MB  peak  1803 MB
+    corpus:2020-03-20:00135 corpus:2008-10-30:00098 corpus:2021-07-28:00061 corpus:2011-11-04:00090 corpus:2010-03-05:00097 corpus:2020-11-07:00184 corpus:2020-06-26:00009 corpus:2005-03-10:00173
+search: school feeding programme   5.80 s  now  1580 MB  peak  1825 MB
+    corpus:2007-03-23:00063 corpus:2012-03-01:00052 hansard_pdf:2026-06-24:00083 corpus:2021-07-06:00049 corpus:2021-07-06:00050 corpus:2013-03-19:00145 corpus:2015-12-07:00296 corpus:2021-07-06:00047
+search: galamsey and rivers    5.60 s  now  1609 MB  peak  1825 MB
+    hansard_pdf:2025-02-19:00229 hansard_pdf:2024-09-03:00034 hansard_pdf:2026-02-26:00076 hansard_pdf:2025-02-19:00257 hansard_pdf:2026-11-19:00161 hansard_pdf:2025-03-28:00334 corpus:2022-06-21:00097 hansard_pdf:2025-03-28:00320
+voice, 5 s clip, run 1         8.40 s  now  2664 MB  peak  2664 MB
+voice, 5 s clip, run 2         6.40 s  now  2576 MB  peak  2679 MB
