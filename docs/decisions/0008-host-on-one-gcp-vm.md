@@ -1,6 +1,6 @@
 ---
 title: Host the app on one new Google Cloud VM, as Prosit 2 did
-status: Accepted
+status: Superseded by 0020
 date: 2026-12-05
 decided-by: Joseph (lead), for the group
 ai-use: Claude laid out the options and set up the server; Joseph chose a new VM

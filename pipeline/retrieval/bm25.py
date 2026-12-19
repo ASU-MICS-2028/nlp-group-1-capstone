@@ -18,7 +18,8 @@ Writes:
       the index is stemmed). Both tables index in about 26 s on a laptop (eval/results/d-hansard/run.md).
 
 Place in the pipeline: the app (app/service.py) searches with `search`, then reranks the top 50 with MiniLM
-(pipeline/retrieval/hybrid.py, decision 0012). deploy/setup_server.sh rebuilds the index on the server.
+(pipeline/retrieval/hybrid.py, decision 0012). The live server gets a copy of the built index
+(decision 0020).
 """
 
 import json

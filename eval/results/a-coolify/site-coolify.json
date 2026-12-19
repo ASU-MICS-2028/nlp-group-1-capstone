@@ -1,0 +1,45 @@
+{
+ "url": "https://nlp1-mp.asumics.online",
+ "asked": [
+  {
+   "place": "Tamale South",
+   "question": "school feeding",
+   "open_seconds": 61.2,
+   "seconds": 46.1,
+   "summary": true,
+   "speeches": [
+    "2017-03-15 · Mr Iddrisu ",
+    "2009-03-10 · Mr. H. Iddrisu ",
+    "2026-06-18 · Mr Haruna Iddrisu ",
+    "2017-11-22 · Mr Iddrisu ",
+    "2025-12-04 · Mr Haruna Iddrisu ",
+    "2026-05-29 · Mr Haruna Iddrisu ",
+    "2025-12-11 · Minister for Education (Mr Haruna Iddrisu) (MP) ",
+    "2025-11-27 · Mr Haruna Iddrisu "
+   ],
+   "errors": 0
+  },
+  {
+   "place": "Bawku Central",
+   "question": "roads",
+   "open_seconds": 5.1,
+   "seconds": 16.0,
+   "summary": true,
+   "speeches": [
+    "2026-05-26 · Mr Ayariga ",
+    "2013-02-22 · Mr Mahama Ayariga ",
+    "2026-07-21 · Mr Ayariga ",
+    "2026-03-11 · Mr Mahama Ayariga ",
+    "2025-10-29 · Mr Ayariga ",
+    "2026-03-24 · Mr Mahama Ayariga ",
+    "2026-02-19 · Mr Ayariga ",
+    "2025-12-10 · Mr Ayariga "
+   ],
+   "errors": 0
+  }
+ ],
+ "voice": {
+  "heard": "What has he said about school feeding?",
+  "seconds": 16.5
+ }
+}
