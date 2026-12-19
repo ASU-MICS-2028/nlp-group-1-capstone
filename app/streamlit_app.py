@@ -19,8 +19,8 @@ app/service.py reads.
 Writes: nothing itself. The day's Claude spend goes to data/spend.json, and a news check is saved in
 data/promise_checks.sqlite.
 
-Place in the pipeline: the last step. The live copy runs at https://34-38-179-68.sslip.io (decision 0008), set up by
-deploy/setup_server.sh.
+Place in the pipeline: the last step. The live copy runs at https://nlp1-mp.asumics.online, built from the
+Dockerfile by the class Coolify server (decision 0020).
 """
 
 import csv

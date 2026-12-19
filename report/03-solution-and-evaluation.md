@@ -4,7 +4,7 @@ Every number comes from a saved, re-runnable run; its folder under `eval/results
 
 ## 3.1 What we built
 
-*What Did My MP Say?* is a live web app (https://34-38-179-68.sslip.io). A visitor types a place and a question in everyday words. The pipeline:
+*What Did My MP Say?* is a live web app (https://nlp1-mp.asumics.online). A visitor types a place and a question in everyday words. The pipeline:
 
 1. **Data.** The Ghanaian rows of the PoliticalDebatesCorpus (CC BY-NC-ND 4.0): 346,173 speeches from 1,583 sittings, 2005 to July 2024, whose PDF extraction lost all digits. For September 2024 to November 2026 we wrote our own parser for Parliament's 214 Daily Report PDFs, which keeps the numbers: 56,135 speeches (`d-hansard`).
 2. **Speaker → MP linking.** A printed name ("Mr Iddrisu") is matched to the MP lists of the 4th to 9th Parliaments, and linked only when exactly one MP fits.

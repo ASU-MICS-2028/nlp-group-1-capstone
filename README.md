@@ -9,7 +9,7 @@
 <p align="center">NLP Group 1 · ICS554 Natural Language Processing · Ashesi University · December 2026</p>
 
 <p align="center">
-  <a href="https://34-38-179-68.sslip.io">Live app</a> ·
+  <a href="https://nlp1-mp.asumics.online">Live app</a> ·
   <a href="#reproduce-it">Reproduce</a> ·
   <a href="#how-the-pieces-fit-together">How it fits together</a> ·
   <a href="#the-team">The team</a> ·
@@ -20,7 +20,7 @@
 
 Ghanaians elect 276 MPs, but most cannot find out what their own MP has said on their behalf. The record is public: Parliament prints a Daily Report (Hansard) for every sitting, and the Right to Information Act gives everyone a right to it. But each sitting is a separate two-column PDF, a median of 79 pages, and one MP turns up under several names. **A voter types a town and a question ("what has my MP said about our roads?"); the app finds the constituency and its MP, searches that MP's speeches from 2005 to 2026, and writes a short answer in which every claim cites a speech the voter can open.** It also shows where each speech stands on the government and the MP's pledges in the House. You can ask by voice or in Twi.
 
-Status: finished on 18 December 2026. There was no presentation (#24 was closed). The live app still runs at https://34-38-179-68.sslip.io, capped at US$2 a day. Six people tried the live app in a user study on 18 December (#84).
+Status: finished on 18 December 2026. There was no presentation (#24 was closed). The live app still runs at https://nlp1-mp.asumics.online, capped at US$2 a day. Six people tried the live app in a user study on 18 December (#84).
 
 ## Why this matters
 
@@ -253,7 +253,7 @@ Neighbourhoods are still the gap: seven places (East Legon, Labadi, Sakumono and
   <img src="docs/media/app.gif" width="720" alt="The app: typing Ejisu finds Kwabena Boateng (NPP, Ejisu, MP since 2025, 32 speeches on record); tapping roads and transport gives a list of cited claims, each ending in a red speech number; the speeches below are blurred here. Switching to Twi puts the whole page, the summary and the claims in Twi.">
 </p>
 
-Live at **https://34-38-179-68.sslip.io**. Type your town (or pick your constituency from the list) and check that the card names your MP. Then type a question, speak one, or tap a topic. Read the answer as a list of points, each ending in a red number: that number is the speech it comes from, with its date, further down. A point the speech backs only in part is marked so. Next to each speech is where the speaker stands on the government, "as read by AI", which agrees with a stronger model on about 8 in 10 speeches. Under the MP card, before you ask anything, are the MP's topics over the years (rough) and a button that opens their pledges with the later evidence. Choose **Twi** at the top and the whole page, answer included, is in Twi; the speeches stay in English, with a "Read it in Twi" button. In the recording above the speeches are blurred, because the corpus licence (CC BY-NC-ND) does not allow us to share its text.
+Live at **https://nlp1-mp.asumics.online**. Type your town (or pick your constituency from the list) and check that the card names your MP. Then type a question, speak one, or tap a topic. Read the answer as a list of points, each ending in a red number: that number is the speech it comes from, with its date, further down. A point the speech backs only in part is marked so. Next to each speech is where the speaker stands on the government, "as read by AI", which agrees with a stronger model on about 8 in 10 speeches. Under the MP card, before you ask anything, are the MP's topics over the years (rough) and a button that opens their pledges with the later evidence. Choose **Twi** at the top and the whole page, answer included, is in Twi; the speeches stay in English, with a "Read it in Twi" button. In the recording above the speeches are blurred, because the corpus licence (CC BY-NC-ND) does not allow us to share its text.
 
 ## Reproduce it
 
@@ -294,14 +294,18 @@ Voice is optional. Copy the fine-tuned Prosit 3 Whisper-small checkpoint from th
 WHISPER_MODEL_DIR=/path/to/checkpoint uv run streamlit run app/streamlit_app.py
 ```
 
-On the server (one Google Cloud VM, [decision 0008](docs/decisions/0008-host-on-one-gcp-vm.md); Caddy in front, a systemd service called `mpapp`), set up or update with:
+### On the server
 
-```sh
-gcloud compute ssh <vm-name> --project <project-id> --zone <zone>
-bash setup_server.sh <host>          # e.g. <ip-with-dashes>.sslip.io; pulls main, rebuilds, restarts mpapp
-```
+The live copy runs on the class Coolify server ([decision 0020](docs/decisions/0020-move-to-the-class-coolify-server.md)), as the app `mp-say` in the project `nlp-group-1`. Coolify builds the [`Dockerfile`](Dockerfile) from `main` and redeploys on every push. The app listens on port 8501 (`PORT` changes it), answers health checks at `/_stcore/health`, and has a 3 GB memory limit ([why](eval/results/a-coolify/run.md)).
 
-The script is [`deploy/setup_server.sh`](deploy/setup_server.sh). Keys go in `/home/mpapp/repo/.env` (chmod 600), never in the repo. For voice on the server, convert the checkpoint to CTranslate2 int8 (`ct2-transformers-converter --quantization int8`, [decision 0019](docs/decisions/0019-voice-faster-whisper-int8.md)), set `WHISPER_MODEL_DIR` in that `.env` to the converted folder (the one with `model.bin`) and restart `mpapp`. Errors go to `sudo journalctl -u mpapp`.
+| Variable | What it is for | Example |
+|---|---|---|
+| `LLM_API_KEY` | Claude: answers, stance, news checks, Twi | `sk-ant-...` |
+| `TYPESAFE_JEV_API_KEY` | the Jev claim check; leave out to switch it off | `...` |
+| `KHAYA_API_KEY` | Twi voice; leave out to switch it off | `...` |
+| `WHISPER_MODEL_DIR` | English voice; leave out to switch it off | `/app/data/whisper` |
+
+The speeches, index and pledges are licensed or private, so they are not in the image. They sit in a folder on the server that is mounted at `/app/data`, and must be copied again after a new build of the tables. It holds `utterances_corpus.csv`, `utterances_hansard.csv`, `index/bm25/`, `pledges.jsonl` and `followups.jsonl` in both `promises/` and `promises_hansard/`, `promises_twi.json`, `promise_checks.sqlite`, and `whisper/` (the int8 voice model, [decision 0019](docs/decisions/0019-voice-faster-whisper-int8.md)). User 1000 must own the folder, because the app writes the day's spend and the news checks there. Errors show in the app's Logs tab in Coolify.
 
 ## Where things are
 
@@ -312,10 +316,10 @@ The script is [`deploy/setup_server.sh`](deploy/setup_server.sh). Keys go in `/h
 | [`common/`](common/) | The day-1 contract every stage uses: shared types, the MP lists, the topics |
 | [`eval/`](eval/README.md) | Fixed test sets and scorers; [`eval/results/`](eval/results/README.md) holds every saved run |
 | [`report/`](report/report.md) | The final report and its build script |
-| [`docs/decisions/`](docs/decisions/README.md) | 19 numbered decision records |
+| [`docs/decisions/`](docs/decisions/README.md) | 20 numbered decision records |
 | [`docs/changes/`](docs/changes/README.md) | A change record for each piece of work, from its pull request: who did it, how AI was used |
 | [`knowledge/`](knowledge/README.md), [`learnings/`](learnings/README.md) | What the team knows, and what we found while building, one idea per file |
-| [`deploy/`](deploy/) | The server setup script and the Modal GPU job |
+| [`deploy/`](deploy/) | The Modal GPU job |
 | [`docs/media/`](docs/media/) | The GIFs on this page |
 | [`AGENTS.md`](AGENTS.md) | The rules AI coding assistants follow in this repo |
 

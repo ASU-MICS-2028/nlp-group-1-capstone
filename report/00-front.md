@@ -4,6 +4,6 @@
 
 Michael Boadi · Joseph Delali Kodzo Etse · Alice Kara-Acquah · Bernard Marfo · Eric Sunu
 
-**Code:** https://github.com/ASU-MICS-2028/nlp-group-1-capstone · **Live app:** https://34-38-179-68.sslip.io
+**Code:** https://github.com/ASU-MICS-2028/nlp-group-1-capstone · **Live app:** https://nlp1-mp.asumics.online
 
 December 2026

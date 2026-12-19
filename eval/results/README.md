@@ -10,6 +10,7 @@ Every saved result, one folder per run: predictions, `scores.json`, logs, and a 
 | [The app on the real data, four journeys, driven headless](a-app-smoke/run.md) | A | Joseph Etse | 4/4 journeys ran with no error; data loads in about 5 s |
 | [The app in the deck's Hansard-paper look, and its motion under reduced motion](a-app-theme/run.md) | A | Joseph Etse | motion on without a preference, off (drift hidden, no stamp, no ink-in) under reduced motion; 183 tests passed |
 | [Topic chart card labels](a-chart-card/run.md) | A | Joseph | tooltip field names |
+| [The app on the class Coolify server against the Google Cloud VM, and its memory](a-coolify/run.md) | A | Joseph Delali Kodzo Etse (run by Claude Code) | same 8 speeches in the same order on 2 of 2 questions; typed answers 46.1 s and 16.0 s (VM 33.1 s and 13.9 s); voice 16.5 s (VM 14.5 s); memory peak 2,679 MB in a 3 GB container |
 | [Place → MP lookup on 29 hand-labelled places (labels not yet checked)](a-find-mp/run.md) | A | Joseph Etse | right seat in the list 97%; exact list 79%; wrong-only 0 (29 places, unchecked labels) |
 | [Place → MP lookup with a GeoNames town gazetteer](a-find-mp-gazetteer/run.md) | A | Joseph Etse | right seat in list 81.2% (was 64.6%); exact 52.1% (was 50%); 2 wrong-only (was 1) on 48 sourced places |
 | [Place → MP lookup with old seat names (51 sourced renames and splits)](a-find-mp-old-names/run.md) | A | Joseph Etse | right seat in list 64.6% (was 62.5%); exact 50%; 1 wrong-only (48 sourced places) |
