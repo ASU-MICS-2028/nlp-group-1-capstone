@@ -10,7 +10,7 @@ A team of five students (ICS554 NLP, Ashesi University) is building "What Did My
 
 1. **Find the member's issue.** Run `gh issue list --assignee <their GitHub login>`. Slots and logins are in `knowledge/team.md`. Work only on an issue assigned to them. If they ask for something with no issue, help them open one first (`.github/ISSUE_TEMPLATE/task.yml`).
 2. **Read, in this order:**
-   - `knowledge/README.md`: the index of everything the team knows, starting with `knowledge/sources/final-project-brief.md`
+   - `knowledge/README.md`: the index of everything the team knows
    - the issue, including its **Plan** section (the plan lives in the issue, not in a file)
    - `docs/decisions/README.md` and every decision that touches the issue, always including 0003 (the day-1 contract)
    - `learnings/README.md`, for findings others already made on the same problem

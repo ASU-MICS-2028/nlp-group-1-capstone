@@ -17,7 +17,7 @@ from pathlib import Path
 import pypandoc
 
 HERE = Path(__file__).resolve().parent
-DRIVE = Path.home() / "Library/CloudStorage/GoogleDrive-joseph.etse@ashesi.edu.gh/My Drive/NLP-GROUP-1/final project/report"
+DRIVE = Path.home() / "Library/CloudStorage/<drive-folder>/My Drive/NLP-GROUP-1/final project/report"
 NAME = "What Did My MP Say - Final Report"
 CITE = ["--citeproc", "--bibliography", str(HERE / "references.bib"), "--csl", str(HERE / "ieee.csl")]
 
