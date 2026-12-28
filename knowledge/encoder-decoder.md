@@ -1,7 +1,7 @@
 ---
 title: An encoder-decoder compresses the input into a representation, then generates the output from it
 tags: [architectures]
-source: knowledge/sources/lecture-12.md; Radford et al. 2023 (Whisper)
+source: Lecture 12; Radford et al. 2023 (Whisper)
 author: Joseph Etse
 ai-use: Claude drafted from the source; to be checked against Jurafsky and Martin ch. 16 (issue #13)
 ---

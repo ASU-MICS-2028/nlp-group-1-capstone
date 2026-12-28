@@ -1,7 +1,7 @@
 ---
 title: Human-in-the-loop means people check AI output they can actually judge before it is used
 tags: [ai-use, lecture-07]
-source: knowledge/sources/lecture-07.md
+source: Lecture 7
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

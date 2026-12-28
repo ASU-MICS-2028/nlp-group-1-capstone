@@ -1,7 +1,7 @@
 ---
 title: Hallucination is confident, fluent output that is wrong, because the model fills gaps with likely content
 tags: [llm-behaviour, lecture-04]
-source: knowledge/sources/lecture-04.md
+source: Lecture 4
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

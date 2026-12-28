@@ -1,7 +1,7 @@
 ---
 title: Ad hoc retrieval has changing queries over fixed documents; filtering has a fixed query over changing documents
 tags: [retrieval, lecture-04]
-source: knowledge/sources/lecture-04.md
+source: Lecture 4
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

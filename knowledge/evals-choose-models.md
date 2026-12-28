@@ -1,7 +1,7 @@
 ---
 title: An eval is a fixed set of prompts with a definition of good output, used to compare models
 tags: [evaluation, lecture-10]
-source: knowledge/sources/lecture-10.md
+source: Lecture 10
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

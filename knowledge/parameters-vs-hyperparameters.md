@@ -1,7 +1,7 @@
 ---
 title: Parameters are learned from data; hyperparameters are chosen by you and tuned by trial
 tags: [training, lecture-02]
-source: knowledge/sources/lecture-02.md
+source: Lecture 2
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

@@ -1,7 +1,7 @@
 ---
 title: LoRA fine-tunes a big model by training two small matrices instead of the full weights
 tags: [fine-tuning]
-source: knowledge/sources/lecture-06.md; knowledge/sources/prosit-1.md
+source: Lecture 6; knowledge/sources/prosit-1.md
 author: Joseph Etse
 ai-use: Claude drafted from the source; Joseph reviewed
 ---

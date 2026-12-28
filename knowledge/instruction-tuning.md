@@ -1,7 +1,7 @@
 ---
 title: Instruction tuning (SFT) fine-tunes a pre-trained model on instruction-answer pairs so it follows requests
 tags: [post-training, lecture-04]
-source: knowledge/sources/lecture-04.md
+source: Lecture 4
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

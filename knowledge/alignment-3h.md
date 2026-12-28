@@ -1,7 +1,7 @@
 ---
 title: An aligned model is helpful, honest and harmless, and the three can conflict
 tags: [alignment, lecture-06]
-source: knowledge/sources/lecture-06.md
+source: Lecture 6
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

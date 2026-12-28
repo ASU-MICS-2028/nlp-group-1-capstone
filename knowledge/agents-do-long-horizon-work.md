@@ -1,7 +1,7 @@
 ---
 title: Agents became possible once models could work for 15 to 30 minutes on one task without going off track
 tags: [agents, lecture-09]
-source: knowledge/sources/lecture-09.md
+source: Lecture 9
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

@@ -10,7 +10,7 @@ ai-use: Claude found the instructor's answer in the Lecture 15 recording and dra
 
 ## Context
 
-Issue #4 asked for faculty approval. The instructor answered in class ([Lecture 15](../../knowledge/sources/lecture-15.md)). He liked our idea but thought a fully independent project was unrealistic in the time left, so the default final project is now an extension of Prosit 3. A separate idea is allowed if it is submitted before exams start: the final project is due **Sunday 13 December**. The Prosit 3 code is due Sunday 6 December, and its presentation and quiz are on Tuesday 8 December, so the two overlap. This replaces the "about two weeks" in the design.
+Issue #4 asked for faculty approval. The instructor answered in class (Lecture 15). He liked our idea but thought a fully independent project was unrealistic in the time left, so the default final project is now an extension of Prosit 3. A separate idea is allowed if it is submitted before exams start: the final project is due **Sunday 13 December**. The Prosit 3 code is due Sunday 6 December, and its presentation and quiz are on Tuesday 8 December, so the two overlap. This replaces the "about two weeks" in the design.
 
 ## Options considered
 

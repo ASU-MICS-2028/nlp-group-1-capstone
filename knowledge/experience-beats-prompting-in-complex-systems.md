@@ -1,7 +1,7 @@
 ---
 title: In complex systems, experience finds bugs that prompting alone misses
 tags: [ai-use, lecture-11]
-source: knowledge/sources/lecture-11.md
+source: Lecture 11
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

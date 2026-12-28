@@ -1,7 +1,7 @@
 ---
 title: Pre-training hides part of unlabelled text and learns to predict it, so no human labels are needed
 tags: [training, lecture-01]
-source: knowledge/sources/lecture-01.md
+source: Lecture 1
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

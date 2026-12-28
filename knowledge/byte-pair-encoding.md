@@ -1,7 +1,7 @@
 ---
 title: Byte pair encoding builds a subword vocabulary by repeatedly merging the most frequent adjacent pair
 tags: [tokenisation, lecture-09]
-source: knowledge/sources/lecture-09.md
+source: Lecture 9
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

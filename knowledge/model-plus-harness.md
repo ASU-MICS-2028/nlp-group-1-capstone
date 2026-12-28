@@ -1,7 +1,7 @@
 ---
 title: An agent is a model plus a harness: the model predicts tokens, the harness gives it tools and a loop
 tags: [agents, lecture-10]
-source: knowledge/sources/lecture-10.md
+source: Lecture 10
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

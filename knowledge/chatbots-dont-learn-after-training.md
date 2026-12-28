@@ -1,7 +1,7 @@
 ---
 title: Chatbots do not learn from conversations: their weights are frozen, so memory is only the context
 tags: [learning, lecture-03-part-1]
-source: knowledge/sources/lecture-03-part-1.md
+source: Lecture 3 part 1
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

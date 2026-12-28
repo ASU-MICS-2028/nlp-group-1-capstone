@@ -1,7 +1,7 @@
 ---
 title: A language model outputs a probability distribution over the vocabulary, not a single token
 tags: [language-models, lecture-03-part-2]
-source: knowledge/sources/lecture-03-part-2.md
+source: Lecture 3 part 2
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

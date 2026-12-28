@@ -1,7 +1,7 @@
 ---
 title: Code is liability: submit the smallest code that does the job
 tags: [rules, viva]
-source: knowledge/sources/lecture-07.md
+source: Lecture 7
 author: Joseph Etse
 ai-use: none
 ---

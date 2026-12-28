@@ -1,7 +1,7 @@
 ---
 title: An agent needs tools because an LLM only produces text; MCP lets services list their tools
 tags: [agents, lecture-08]
-source: knowledge/sources/lecture-08.md
+source: Lecture 8
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

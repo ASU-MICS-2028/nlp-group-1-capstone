@@ -1,7 +1,7 @@
 ---
 title: Reinforcement learning trains an agent to choose actions that maximise reward in an environment
 tags: [learning, lecture-06]
-source: knowledge/sources/lecture-06.md
+source: Lecture 6
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

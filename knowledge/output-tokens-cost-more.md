@@ -1,7 +1,7 @@
 ---
 title: Output tokens cost more than input tokens because generation is one token at a time
 tags: [llm-economics, lecture-05]
-source: knowledge/sources/lecture-05.md
+source: Lecture 5
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

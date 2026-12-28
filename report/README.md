@@ -1,6 +1,6 @@
 # The report
 
-4–7 pages, excluding references and images (brief: `knowledge/sources/final-project-brief.md`), with the repo link on page 1. One file per section; `build.py` joins them.
+4–7 pages, excluding references and images, with the repo link on page 1. One file per section; `build.py` joins them.
 
 | File | Section | Grade weight |
 |---|---|---|

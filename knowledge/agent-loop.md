@@ -1,7 +1,7 @@
 ---
 title: An agent runs a while loop of plan, act, check until the goal is met
 tags: [agents, lecture-08]
-source: knowledge/sources/lecture-08.md
+source: Lecture 8
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

@@ -1,7 +1,7 @@
 ---
 title: An n-gram model predicts the next word from only the previous N-1 words
 tags: [language-models, lecture-02]
-source: knowledge/sources/lecture-02.md
+source: Lecture 2
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

@@ -1,7 +1,7 @@
 ---
 title: RAG retrieves relevant documents at answer time and has the model answer from them
 tags: [retrieval, lecture-04]
-source: knowledge/sources/lecture-04.md
+source: Lecture 4
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

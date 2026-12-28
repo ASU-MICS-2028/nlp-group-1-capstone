@@ -1,7 +1,7 @@
 ---
 title: Embeddings turn meaningless token IDs into vectors where similar meanings sit close together
 tags: [representations, lecture-03-part-2]
-source: knowledge/sources/lecture-03-part-2.md
+source: Lecture 3 part 2
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

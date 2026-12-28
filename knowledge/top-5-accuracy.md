@@ -1,7 +1,7 @@
 ---
 title: Top-5 accuracy is the share of examples whose true label is among the model's five most likely predictions
 tags: [evaluation, lecture-09]
-source: knowledge/sources/lecture-09.md
+source: Lecture 9
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

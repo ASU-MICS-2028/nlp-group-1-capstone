@@ -1,7 +1,7 @@
 ---
 title: Parameter-efficient fine-tuning trains only a small subset of parameters instead of the whole model
 tags: [post-training, lecture-05]
-source: knowledge/sources/lecture-05.md
+source: Lecture 5
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

@@ -1,7 +1,7 @@
 ---
 title: When an API limits input size, split the input into chunks, process each, and join the results
 tags: [deployment, lecture-11]
-source: knowledge/sources/lecture-11.md
+source: Lecture 11
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

@@ -1,7 +1,7 @@
 ---
 title: Attention lets a model weight the words that matter most for the current prediction
 tags: [architectures, lecture-05]
-source: knowledge/sources/lecture-05.md
+source: Lecture 5
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

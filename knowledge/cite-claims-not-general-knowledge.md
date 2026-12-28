@@ -1,7 +1,7 @@
 ---
 title: Cite results and others' claims; general knowledge in your own words needs no citation
 tags: [rules, report]
-source: knowledge/sources/lecture-04.md
+source: Lecture 4
 author: Joseph Etse
 ai-use: none
 ---

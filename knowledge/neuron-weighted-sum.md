@@ -1,7 +1,7 @@
 ---
 title: A neuron outputs a weighted sum of its inputs, and a model is just its learned weights
 tags: [neural-networks, lecture-01]
-source: knowledge/sources/lecture-01.md
+source: Lecture 1
 author: NLP Group 1
 ai-use: Claude extracted this from the lecture summary; the team checks it before citing
 ---

@@ -1,7 +1,7 @@
 ---
 title: An RNN reads a sequence one step at a time, carrying a hidden state forward
 tags: [architectures]
-source: knowledge/sources/lecture-12.md; Jurafsky and Martin ch. 8 and 16
+source: Lecture 12; Jurafsky and Martin ch. 8 and 16
 author: Joseph Etse
 ai-use: Claude drafted from the source; to be checked against Jurafsky and Martin ch. 16 (issue #13)
 ---
